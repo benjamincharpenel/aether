@@ -2,6 +2,10 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## Non publié
+
+- Charte fondatrice v1.1 ajoutée telle que transmise (`AETHER_CHARTER.md`), et relevé des écarts (`docs/CHARTER_GAPS.md`). Aucun changement de code.
+
 ## [0.2.2] AURA, 2026-12-22
 
 Version consacrée à l'identité visuelle. Aucun changement de shader, de modèle, de donnée ni d'explication scientifique.

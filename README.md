@@ -67,6 +67,7 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 - [Guide de l'expérience](docs/UX_GUIDELINES.md) · [Audit de l'interface](docs/UX_AUDIT.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
+- [Charte fondatrice](AETHER_CHARTER.md) · [Écarts avec la charte](docs/CHARTER_GAPS.md)
 - [Règles de développement](CLAUDE.md)
 
 ## Licences des données

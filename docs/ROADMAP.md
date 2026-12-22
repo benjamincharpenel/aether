@@ -20,7 +20,7 @@ Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale
 
 ## 0.2.3 INTEGRITY
 
-Prochaine version. Contenu à préciser avec le fondateur.
+Prochaine version. Contenu à préciser avec le fondateur ; les écarts relevés dans [CHARTER_GAPS.md](CHARTER_GAPS.md) en sont une base possible.
 
 ## 0.2.4 RESONANCE
 
