@@ -19,13 +19,17 @@ interface IconButtonProps {
   guide?: string;
 }
 
+/** The word one sees starts the name one hears: voice control relies on it (WCAG 2.5.3). */
+const spoken = (label: string, caption?: string): string =>
+  !caption || label.toLowerCase().includes(caption.toLowerCase()) ? label : `${caption}, ${label}`;
+
 /** An icon never stands alone: it has a tooltip, and a caption where there is room for one. */
 export function IconButton({ label, onClick, children, pressed, disabled, caption, shortcut, tip = 'below', guide }: IconButtonProps) {
   return (
     <button
       type="button"
       className={caption ? `${css.iconButton} ${css.captioned}` : css.iconButton}
-      aria-label={label}
+      aria-label={spoken(label, caption)}
       data-guide={guide}
       aria-pressed={pressed}
       disabled={disabled}

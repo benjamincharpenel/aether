@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { assert, explore, luminance, orbit, OUTPUT, until, withApp } from './harness.mjs';
+import { createRequire } from 'node:module';
+import { assert, BASE, explore, luminance, orbit, OUTPUT, until, withApp } from './harness.mjs';
+
+/** What docs/SECURITY.md recommends to the host. The application must work under it. */
+const SECURITY_HEADERS = JSON.parse(readFileSync(new URL('../../tools/security-headers.json', import.meta.url), 'utf8'));
 
 export const scenarios = {
   'introduction, approach and arrival': () =>
@@ -915,5 +919,226 @@ export const scenarios = {
         }
       }
       assert(problems.length === 0, problems.join('\n'));
+    }),
+
+  // --- INTEGRITY ---
+
+  'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>
+    withApp({ width: 1100, height: 720 }, async (page) => {
+      await explore(page);
+      await page.waitForTimeout(1500);
+      const before = await page.evaluate(() => {
+        window.canvas = document.querySelector('canvas');
+        return JSON.stringify([window.gpu, window.aether.rig.current]);
+      });
+      await page.keyboard.press('k');
+      const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+      await room.waitFor();
+      assert((await room.locator('li button').count()) === 6, 'six rooms expected');
+      await room.getByRole('button', { name: /Références scientifiques/ }).click();
+      const items = room.locator('li button');
+      const total = await items.count();
+      assert(total >= 34, `only ${total} references`);
+      await room.getByRole('radio', { name: 'Par extraits' }).click();
+      const extracts = await items.count();
+      assert(extracts > 0 && extracts < total, 'the filter changes nothing');
+      assert((await room.getByRole('status').first().textContent()).startsWith(String(extracts)), 'the count is not announced');
+      assert((await room.getByText('Document jamais ouvert').count()) === extracts, 'the filter mixes statuses');
+      await room.getByRole('searchbox').fill('schwarzschild 1916');
+      await room.getByRole('button', { name: /gravitational field of a mass point/ }).click();
+      await room.getByRole('heading', { name: /gravitational field of a mass point/ }).waitFor();
+      assert(await page.evaluate(() => document.activeElement?.tagName === 'H3'), 'the focus does not follow');
+      await room.getByText('Consultée le').waitFor();
+      const link = room.getByRole('link', { name: /Ouvrir le document/ });
+      assert((await link.getAttribute('href')) === 'https://arxiv.org/abs/physics/9905030' && (await link.getAttribute('rel')) === 'noreferrer', 'wrong link');
+      const after = await page.evaluate(() => [window.canvas === document.querySelector('canvas'), JSON.stringify([window.gpu, window.aether.rig.current])]);
+      assert(after[0] && after[1] === before, `the scene was touched: ${before} -> ${after[1]}`);
+      // Back to what relies on it, and from there to the source again.
+      await room.getByRole('button', { name: 'Trou noir', exact: true }).click();
+      await room.waitFor({ state: 'detached' });
+      await page.locator('aside').getByRole('heading', { name: 'Trou noir' }).waitFor();
+      await page.locator('aside').getByRole('button', { name: /^S. M. Carroll/ }).first().click();
+      await room.getByRole('heading', { name: 'Lecture notes on general relativity' }).waitFor();
+      await page.keyboard.press('Escape');
+      await room.waitFor({ state: 'detached' });
+      await page.locator('aside').waitFor();
+    }),
+
+  'integrity: models, corrections, licences and methods can be read, in English too': () =>
+    withApp({ width: 900, height: 640, language: 'en' }, async (page) => {
+      await explore(page);
+      await page.getByRole('button', { name: 'Settings' }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Where this knowledge comes from' }).click();
+      const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+      const back = () => room.getByRole('button', { name: 'Back', exact: true }).click();
+      await room.getByRole('button', { name: /Models and approximations/ }).click();
+      await room.getByRole('button', { name: /Temperature of the thin disk/ }).click();
+      for (const part of ['Assumptions', 'Where it holds', 'Simplifications', 'What is missing', 'Artistic choices', 'Tests', 'What the tests do not say']) await room.getByRole('heading', { name: part, exact: true }).waitFor();
+      await back();
+      await back();
+      await room.getByRole('button', { name: /Scientific corrections/ }).click();
+      await room.getByRole('button', { name: /What GRAVITY measured/ }).click();
+      await room.getByText('transverse Doppler effect').first().waitFor();
+      await back();
+      await back();
+      await room.getByRole('button', { name: /Methods and transparency/ }).click();
+      await room.getByRole('button', { name: /Who checked/ }).click();
+      await room.getByText('No astrophysicist has reviewed them yet').waitFor();
+      await back();
+      await back();
+      await room.getByRole('button', { name: /Licences and credits/ }).click();
+      await room.getByRole('button', { name: /Newsreader/ }).waitFor();
+      const href = await room.getByRole('link', { name: /licence notices/ }).getAttribute('href');
+      const notices = await page.evaluate(async (h) => (await fetch(h)).text(), href);
+      for (const part of ['HYG Database v4.1', 'CC BY-SA 4.0', 'SIL OPEN FONT LICENSE', 'Newsreader', 'react-dom', 'three']) assert(notices.includes(part), `${part} is missing from the notices shipped with the build`);
+      const french = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] *')].filter((e) => e.children.length === 0 && /[éèàç]|\b(les|une|des)\b/.test(e.textContent)).map((e) => e.textContent));
+      assert(french.length === 0, `French in the English version: ${french.slice(0, 3).join(' | ')}`);
+    }),
+
+  'integrity: a report is prepared here and sent nowhere': () =>
+    withApp({ width: 900, height: 700, permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true }, async (page) => {
+      await explore(page);
+      const requests = [];
+      page.on('request', (r) => requests.push(r.url()));
+      await page.keyboard.press('a');
+      const panel = page.locator('aside');
+      await panel.getByRole('searchbox').fill('ombre');
+      await panel.getByRole('button', { name: /^Ombre du trou noir/ }).click();
+      await panel.getByRole('button', { name: 'Signaler une erreur' }).click();
+      const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+      assert((await room.getByLabel('Article ou affirmation').inputValue()) === 'Ombre du trou noir', 'the subject is not filled in');
+      await room.getByText('rien n’est envoyé').waitFor();
+      await room.getByLabel('Nature de l’erreur').selectOption('source');
+      await room.getByLabel('Que faut-il corriger ?').fill('Une <balise> & un doute.');
+      const text = await room.getByLabel('Votre signalement').inputValue();
+      for (const part of ['SINGULARITY', 'Ombre du trou noir', 'Source absente ou inadaptée', 'Une <balise> & un doute.', '0.2.']) assert(text.includes(part), `${part} is missing from the report`);
+      await room.getByRole('button', { name: 'Copier' }).click();
+      await room.getByText('il n’a pas été envoyé').waitFor();
+      assert((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '') === text, 'the clipboard holds something else');
+      const [file] = await Promise.all([page.waitForEvent('download'), room.getByRole('button', { name: /Enregistrer/ }).click()]);
+      assert(/^aether-.*\.txt$/.test(file.suggestedFilename()), 'wrong file name');
+      assert(requests.every((u) => u.startsWith('blob:') || new URL(u).origin === new URL(page.url()).origin), `something was sent: ${requests.join(', ')}`);
+    }),
+
+  'integrity: preferences are reset on confirmation, and nothing else is erased': async () => {
+    for (const [language, words] of [
+      ['fr', { settings: 'Paramètres', reset: 'Réinitialiser les préférences', no: 'Annuler', yes: 'Oui, réinitialiser', done: 'C’est fait.' }],
+      ['en', { settings: 'Settings', reset: 'Reset preferences', no: 'Cancel', yes: 'Yes, reset', done: 'Done.' }],
+    ]) {
+      await withApp({ width: 900, height: 640, language, locale: language }, async (page) => {
+        await explore(page);
+        await page.evaluate(() => {
+          localStorage.setItem('another-app', 'kept');
+          document.documentElement.dataset.probe = '1';
+        });
+        await page.getByRole('button', { name: words.settings }).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByRole('switch').first().click(); // glass
+        const stored = () => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+        assert(JSON.parse((await stored())['aether.settings']).state.material === 'glass', 'the change is not saved');
+        await dialog.getByRole('button', { name: words.reset }).click();
+        assert(await page.evaluate((no) => document.activeElement?.textContent === no, words.no), 'the safe answer does not take the focus');
+        await dialog.getByRole('button', { name: words.no }).click();
+        assert(JSON.parse((await stored())['aether.settings']).state.material === 'glass', 'cancelling resets');
+        await dialog.getByRole('button', { name: words.reset }).click();
+        await dialog.getByRole('button', { name: words.yes }).click();
+        await dialog.getByText(words.done).waitFor();
+        const left = await stored();
+        assert(JSON.stringify(left) === JSON.stringify({ 'another-app': 'kept' }), `left in the browser: ${Object.keys(left).join(', ')}`);
+        assert(await page.evaluate(() => document.documentElement.dataset.material === 'light' && document.documentElement.dataset.probe === '1'), 'the application does not follow, or was reloaded');
+      });
+    }
+  },
+
+  'integrity: nothing is loaded from elsewhere, even under a strict security policy': () =>
+    withApp({ width: 900, height: 640, init: () => void (window.violations = []), headers: SECURITY_HEADERS }, async (page) => {
+      await page.evaluate(() => document.addEventListener('securitypolicyviolation', (e) => window.violations.push(`${e.violatedDirective} ${e.blockedURI}`)));
+      const seen = new Set();
+      page.on('request', (r) => seen.add(r.url()));
+      await page.reload();
+      await page.locator('main button').first().waitFor();
+      await explore(page);
+      await page.keyboard.press('s');
+      await page.keyboard.press('i');
+      await page.locator('aside').getByRole('radio', { name: 'Expert' }).click();
+      await page.locator('aside h3 button').nth(1).click();
+      await page.locator('.katex').first().waitFor();
+      await page.keyboard.press('g');
+      await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
+      await page.waitForTimeout(800);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('k');
+      await page.getByRole('dialog', { name: 'Open Knowledge' }).waitFor();
+      const outside = [...seen].filter((u) => !/^(data|blob):/.test(u) && new URL(u).origin !== new URL(BASE).origin);
+      assert(outside.length === 0, `loaded from elsewhere: ${outside.join(', ')}`);
+      assert((await page.evaluate(() => window.violations)).length === 0, `the policy blocks: ${(await page.evaluate(() => window.violations)).join(', ')}`);
+      const kept = await page.evaluate(() => [document.cookie, Object.keys(localStorage).toSorted().join(), Object.keys(sessionStorage).join()]);
+      assert(kept[0] === '' && kept[1] === 'aether.guide,aether.settings' && kept[2] === '', `stored: ${JSON.stringify(kept)}`);
+      assert((await page.context().cookies()).length === 0, 'a cookie was set');
+    }),
+
+  'integrity: no accessibility fault that a machine can see': async () => {
+    const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    const faults = [];
+    const states = {
+      scene: async () => undefined,
+      explorer: (page) => page.keyboard.press('g'),
+      understand: async (page) => {
+        await page.keyboard.press('i');
+        await page.locator('aside h3 button').nth(1).click();
+      },
+      experiment: (page) => page.keyboard.press('e'),
+      model: async (page) => {
+        await page.keyboard.press('i');
+        await page.getByRole('radio', { name: 'Modèle' }).click();
+      },
+      atlas: (page) => page.keyboard.press('a'),
+      settings: (page) => page.getByRole('button', { name: 'Paramètres' }).click(),
+      help: (page) => page.keyboard.press('?'),
+      knowledge: (page) => page.keyboard.press('k'),
+      report: async (page) => {
+        await page.keyboard.press('k');
+        await page.getByRole('dialog').getByRole('button', { name: 'Signaler une erreur' }).click();
+      },
+      contemplation: (page) => page.keyboard.press('c'),
+    };
+    await withApp({ width: 1000, height: 640, motion: 'reduced' }, async (page) => {
+      await page.evaluate(axe);
+      const check = async (name) => {
+        const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`));
+        faults.push(...found.map((f) => `${name}: ${f}`));
+      };
+      await check('introduction');
+      await explore(page);
+      for (const [name, open] of Object.entries(states)) {
+        await open(page);
+        await page.waitForTimeout(500);
+        await check(name);
+        if (name !== 'scene') await page.keyboard.press('Escape');
+        await page.waitForTimeout(350);
+      }
+    });
+    assert(faults.length === 0, faults.join('\n'));
+  },
+
+  'integrity: many changes of mode leave nothing behind': () =>
+    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await page.waitForTimeout(1500);
+      const round = async (n) => {
+        for (let i = 0; i < n; i++) {
+          for (const key of ['i', 'e', 'a', 'k', 'Escape', 'g', 'Escape', 'c', 'c', 'Escape']) await page.keyboard.press(key);
+          await page.waitForTimeout(60);
+        }
+      };
+      const state = () => page.evaluate(() => ({ gpu: JSON.stringify(window.gpu), nodes: document.querySelectorAll('*').length }));
+      await round(2);
+      await page.waitForTimeout(1500);
+      const before = await state();
+      await round(15);
+      await page.waitForTimeout(2500);
+      const after = await state();
+      assert(before.gpu === after.gpu, `GPU resources pile up: ${before.gpu} -> ${after.gpu}`);
+      assert(after.nodes <= before.nodes + 5, `the page grows: ${before.nodes} -> ${after.nodes}`);
     }),
 };

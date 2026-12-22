@@ -1,5 +1,6 @@
 import type { Evidence, SourceId } from '@/data/sources';
 import type { ConceptId } from '@/knowledge/atlas/types';
+import type { Basis } from '@/knowledge/types';
 
 /**
  * What can be located in the scene. Each phenomenon is an entry of the Atlas, which holds its
@@ -21,9 +22,12 @@ export type PhenomenonId = (typeof PHENOMENA)[number];
 
 /** One statement, with its status and where it comes from. */
 export interface Statement {
+  /** Same in every language: `exact.stars`. */
+  id: string;
   evidence: Evidence;
   text: string;
   sources: readonly SourceId[];
+  basis: readonly Basis[];
 }
 
 export interface Control {

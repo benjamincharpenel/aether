@@ -14,7 +14,7 @@ export const MATHEMATICS = {
         definition('On compare deux ordres de grandeur en soustrayant les exposants : de 10¹ km à 10¹⁰ km, il y a neuf ordres de grandeur, soit un facteur d’un milliard.', 'Compare two orders of magnitude by subtracting exponents: from 10¹ km to 10¹⁰ km there are nine orders of magnitude, a factor of a billion.'),
       ],
       expert: [
-        approximation([], 'Les comparaisons d’AETHER sont arrondies à deux chiffres significatifs et précédées de « environ » : elles situent une valeur, elles ne la mesurent pas.', 'Comparisons in AETHER are rounded to two significant digits and introduced by “about”: they place a value, they do not measure it.'),
+        approximation([], 'Les comparaisons d’AETHER sont arrondies à deux chiffres significatifs et précédées de « environ » : elles situent une valeur, elles ne la mesurent pas.', 'Comparisons in AETHER are rounded to two significant digits and introduced by “about”: they place a value, they do not measure it.', ['model:figures']),
       ],
     },
     related: ['powerOfTen', 'logarithmicScale', 'ratio'],
@@ -29,7 +29,7 @@ export const MATHEMATICS = {
         definition('Une pièce de monnaie tenue à bout de bras peut cacher la Lune. Elle n’est pas aussi grande : elle a seulement une plus grande taille apparente.', 'A coin held at arm’s length can hide the Moon. It is not as big: it just has a larger apparent size.'),
       ],
       enthusiast: [
-        calculated([], 'Pour un petit angle, taille apparente (en radians) ≈ diamètre / distance. Doubler la distance divise la taille apparente par deux.', 'For a small angle, apparent size (in radians) ≈ diameter / distance. Doubling the distance halves the apparent size.'),
+        calculated([], 'Pour un petit angle, taille apparente (en radians) ≈ diamètre / distance. Doubler la distance divise la taille apparente par deux.', 'For a small angle, apparent size (in radians) ≈ diameter / distance. Doubling the distance halves the apparent size.', [{ fr: 'Géométrie : la tangente d’un petit angle vaut l’angle, en radians.', en: 'Geometry: the tangent of a small angle equals the angle, in radians.' }]),
       ],
       expert: [
         calculated(['synge1966'], 'Près d’un trou noir, cette règle échoue : la déviation de la lumière agrandit l’image, et la formule de Synge remplace le simple arc tangente.', 'Near a black hole this rule fails: the bending of light enlarges the image, and Synge’s formula replaces the plain arctangent.'),
@@ -45,7 +45,7 @@ export const MATHEMATICS = {
     short: ['La façon dont une grandeur change quand une autre change : au même rythme, à l’inverse, ou bien plus vite.', 'How one quantity changes when another does: at the same pace, the opposite way, or much faster.'],
     levels: {
       discovery: [
-        calculated([], 'Un trou noir deux fois plus lourd est deux fois plus large : sa taille est proportionnelle à sa masse. Mais il est deux fois plus froid : sa température de Hawking est inversement proportionnelle.', 'A black hole twice as heavy is twice as wide: its size is proportional to its mass. But it is half as warm: its Hawking temperature is inversely proportional.'),
+        calculated([], 'Un trou noir deux fois plus lourd est deux fois plus large : sa taille est proportionnelle à sa masse. Mais il est deux fois plus froid : sa température de Hawking est inversement proportionnelle.', 'A black hole twice as heavy is twice as wide: its size is proportional to its mass. But it is half as warm: its Hawking temperature is inversely proportional.', ['formula:schwarzschildRadius', 'formula:hawking']),
       ],
       enthusiast: [
         definition('On écrit y ∝ xⁿ. Si n = 1, doubler x double y ; si n = 2, y est multiplié par 4 ; si n = −1, y est divisé par 2 ; si n = 1/2, y est multiplié par 1,41.', 'One writes y ∝ xⁿ. If n = 1, doubling x doubles y; if n = 2, y is multiplied by 4; if n = −1, y is halved; if n = 1/2, y is multiplied by 1.41.'),
@@ -69,7 +69,7 @@ export const MATHEMATICS = {
         definition('La position est proportionnelle au logarithme de la valeur. Les curseurs de masse et de luminosité sont logarithmiques, car ils couvrent plusieurs ordres de grandeur.', 'Position is proportional to the logarithm of the value. The mass and luminosity sliders are logarithmic because they span several orders of magnitude.'),
       ],
       expert: [
-        calculated([], 'Curseur de masse : M(t) = M_min (M_max/M_min)^t avec t ∈ [0, 1], de 3 à 10¹⁰ masses solaires, soit 9,5 décades en 400 pas.', 'Mass slider: M(t) = M_min (M_max/M_min)^t with t ∈ [0, 1], from 3 to 10¹⁰ solar masses, or 9.5 decades in 400 steps.'),
+        calculated([], 'Curseur de masse : M(t) = M_min (M_max/M_min)^t avec t ∈ [0, 1], de 3 à 10¹⁰ masses solaires, soit 9,5 décades en 400 pas.', 'Mass slider: M(t) = M_min (M_max/M_min)^t with t ∈ [0, 1], from 3 to 10¹⁰ solar masses, or 9.5 decades in 400 steps.', [{ fr: 'Définition du curseur.', en: 'Definition of the slider.' }]),
       ],
     },
     detailed: ['magnitude'],
@@ -88,8 +88,8 @@ export const MATHEMATICS = {
         definition('Des pas plus courts donnent un résultat plus juste mais demandent plus de calcul. C’est ce que règle la qualité graphique.', 'Shorter steps give a more accurate result but take more computing. This is what the graphics quality sets.'),
       ],
       expert: [
-        approximation([], 'Runge-Kutta d’ordre 4, pas égal à 0,20 r (qualité basse) jusqu’à 0,08 r (ultra), avec 72 à 220 pas au plus. Écart maximal mesuré sur l’angle de sortie, pour des périapses de 1,6 à 10 r_s : 4,6 × 10⁻³ rad en qualité basse.', 'Fourth-order Runge–Kutta, step from 0.20 r (low quality) down to 0.08 r (ultra), with at most 72 to 220 steps. Largest measured deviation of the exit angle, for periapses from 1.6 to 10 r_s: 4.6 × 10⁻³ rad at low quality.'),
-        approximation([], 'Un rayon encore en rotation près de 1,5 r_s au dernier pas est compté comme capturé. Le calcul sur la carte graphique est en simple précision.', 'A ray still circling near 1.5 r_s at the last step is counted as captured. Computation on the graphics card is in single precision.'),
+        approximation([], 'Runge-Kutta d’ordre 4, pas égal à 0,20 r (qualité basse) jusqu’à 0,08 r (ultra), avec 72 à 220 pas au plus. Écart maximal mesuré sur l’angle de sortie, pour des périapses de 1,6 à 10 r_s : 4,6 × 10⁻³ rad en qualité basse.', 'Fourth-order Runge–Kutta, step from 0.20 r (low quality) down to 0.08 r (ultra), with at most 72 to 220 steps. Largest measured deviation of the exit angle, for periapses from 1.6 to 10 r_s: 4.6 × 10⁻³ rad at low quality.', ['model:lightPaths']),
+        approximation([], 'Un rayon encore en rotation près de 1,5 r_s au dernier pas est compté comme capturé. Le calcul sur la carte graphique est en simple précision.', 'A ray still circling near 1.5 r_s at the last step is counted as captured. Computation on the graphics card is in single precision.', ['model:lightPaths']),
       ],
     },
     detailed: ['geodesic'],

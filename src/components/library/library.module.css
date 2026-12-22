@@ -1,0 +1,93 @@
+/* A reading room: one quiet column over the night. */
+.library { max-width: 1180px; margin: 0 auto; padding: var(--s-5) var(--s-6) calc(var(--s-7) + var(--safe-bottom)); }
+.tools { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
+.tools > :first-child { flex: 1; max-width: 640px; }
+.tools > button { flex: none; }
+.lead { max-width: 62ch; font: var(--voice); color: var(--text-soft); text-wrap: pretty; }
+.aside { max-width: 70ch; margin-top: 6px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); }
+.heading { max-width: 24em; margin-bottom: 10px; font: var(--title-l); outline: none; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* --- Entrance --- */
+.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: var(--s-5) 0 var(--s-4); }
+.rooms button { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 168px; padding: 22px 24px; border-radius: 22px; background: var(--surface); text-align: left; transition: background-color var(--quick); }
+.rooms button:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
+.roomName { font: var(--title-m); padding-right: 40px; text-wrap: balance; }
+.roomHint { margin-top: 8px; color: var(--text-dim); font-size: var(--size-body); line-height: 1.5; }
+.roomCount { position: absolute; top: 24px; right: 24px; color: var(--text-dim); font: var(--figure); font-variant-numeric: tabular-nums; }
+
+/* --- Lists --- */
+.filters { display: grid; justify-items: start; gap: 4px; margin: var(--s-4) 0 var(--s-2); }
+.items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: var(--s-4); }
+.items button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 16px 20px 18px; border-radius: var(--round-l); background: var(--surface); text-align: left; transition: background-color var(--quick); }
+.items button:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
+.itemTitle { font: var(--question); font-size: 1.1875rem; overflow-wrap: anywhere; }
+.itemSub { margin: 4px 0 10px; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; text-wrap: pretty; }
+.items button > :last-child { margin-top: auto; }
+
+/* A word and a shape: never the colour alone. */
+.status { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); font-size: var(--size-small); font-weight: var(--w-label); line-height: 1.4; }
+.status::before { content: ''; flex: none; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.status[data-status='verified']::before { background: var(--accent); }
+.status[data-status='partial']::before { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.status[data-status='excerpts']::before { border-color: var(--ember); border-style: dashed; }
+.status[data-status='unverified']::before, .status[data-status='recheck']::before { border-color: var(--ember); border-radius: 2px; }
+.status[data-status='superseded']::before { border-color: var(--text-off); border-radius: 2px; background: var(--text-off); }
+
+/* --- Sheets --- */
+.library .sheet { max-width: 760px; padding: 0; }
+.sheet p { line-height: var(--leading); }
+.paragraph { margin-top: var(--s-3); font-size: var(--size-lead); color: var(--text-soft); text-wrap: pretty; }
+.block { margin-top: var(--s-6); }
+.block h4 { margin-bottom: var(--s-2); font: var(--title-m); }
+.block > p { color: var(--text-soft); text-wrap: pretty; }
+.facts { margin-top: var(--s-4); }
+.block .facts { margin-top: 0; }
+.facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 20px; padding: 7px 0; font-size: var(--size-body); line-height: 1.5; }
+.facts dt { color: var(--text-dim); }
+.facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.points { display: grid; gap: 8px; }
+.points li { position: relative; padding-left: 20px; color: var(--text-soft); line-height: var(--leading); text-wrap: pretty; }
+.points li::before { content: ''; position: absolute; left: 3px; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--ember); }
+.equations li { padding: 10px 16px; border-radius: var(--round-m); background: var(--surface); font: var(--w-label) var(--size-body) / 1.5 var(--sans); overflow-x: auto; }
+.equations li + li { margin-top: 6px; }
+.tests li { padding: 5px 0; color: var(--text-soft); font-size: var(--size-small); line-height: 1.5; }
+.tests span { display: block; color: var(--text-dim); font-size: var(--size-tiny); overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links button { min-height: 38px; padding: 0 15px; border-radius: 19px; background: var(--surface); color: var(--text-soft); font-size: var(--size-body); font-weight: var(--w-label); transition: background-color var(--quick), color var(--quick); }
+.links button:hover { background: var(--press); color: var(--text); }
+.places li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; padding: 4px 0; }
+.places li > :first-child { color: var(--text-dim); font-size: var(--size-small); }
+.places button { justify-self: start; min-height: 32px; padding: 2px 0; color: var(--accent); text-align: left; }
+.places button:hover { color: var(--text); }
+.placeText { color: var(--text-soft); font-size: var(--size-body); line-height: 1.5; }
+.external { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--accent); font-weight: var(--w-label); }
+.external svg { width: 16px; height: 16px; }
+.packages { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 10px 0; font-size: var(--size-small); }
+.packages li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 6px 0; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.packages li > :first-child { color: var(--text); overflow-wrap: anywhere; }
+.end { margin: var(--s-6) 0 0 -12px; }
+/* Read aloud, not shown. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- Report --- */
+.form { display: grid; max-width: 640px; }
+.form label { margin-top: var(--s-4); color: var(--text); font-weight: var(--w-strong); }
+.form input, .form select, .form textarea { width: 100%; margin-top: 6px; padding: 11px 16px; border: 1px solid var(--field-line); border-radius: var(--round-m); background: var(--surface); color: var(--text); font: inherit; line-height: 1.5; }
+.form textarea { resize: vertical; }
+.form textarea[readonly] { color: var(--text-soft); font-size: var(--size-small); }
+.form select { min-height: 48px; }
+.formActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-4); }
+.outcome { min-height: 3.2em; margin-top: var(--s-3); color: var(--ember); line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .library { padding: var(--s-3) 16px calc(var(--s-7) + var(--safe-bottom)); }
+  .tools { flex-wrap: wrap; gap: 4px; margin-bottom: var(--s-4); }
+  .tools > :first-child { flex: 1 1 100%; }
+  .rooms, .items { grid-template-columns: 1fr; gap: 10px; }
+  .rooms button { min-height: 0; padding: 18px 20px; }
+  .roomCount { top: 20px; right: 20px; }
+  .packages { grid-template-columns: 1fr; }
+  .facts > div { grid-template-columns: 1fr; gap: 0; }
+  .places li { grid-template-columns: 1fr; gap: 0; }
+  .filters { overflow-x: auto; max-width: 100%; }
+}

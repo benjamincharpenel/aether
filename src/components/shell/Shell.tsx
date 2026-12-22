@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useCopy } from '@/i18n';
 import { useModules } from '@/stores/modules';
 import { useSession } from '@/stores/session';
@@ -7,6 +7,7 @@ import { useStage } from '@/stores/stage';
 import { Contemplation } from '@/components/contemplation/Contemplation';
 import { Guide } from '@/components/guide/Guide';
 import { Tips } from '@/components/guide/Tips';
+import { OpenKnowledge } from '@/components/library';
 import { useResting } from '@/hooks/useResting';
 import { useGuide } from '@/stores/guide';
 import { CameraDock } from './CameraDock';
@@ -96,6 +97,11 @@ export function Shell() {
         {overlay === 'modules' && <ModuleIndex key="modules" />}
         {overlay === 'settings' && <SettingsDialog key="settings" />}
         {overlay === 'help' && <HelpDialog key="help" />}
+        {overlay === 'knowledge' && (
+          <Suspense key="knowledge" fallback={null}>
+            <OpenKnowledge />
+          </Suspense>
+        )}
       </AnimatePresence>
     </>
   );

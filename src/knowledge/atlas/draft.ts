@@ -1,7 +1,7 @@
 import type { Evidence, SourceId } from '@/data/sources';
 import type { Localized } from '@/i18n/types';
 import type { FormulaId } from '../formulas';
-import type { Level, Passage } from '../types';
+import type { Basis, Level, Passage } from '../types';
 import type { Category, EntryId } from './types';
 
 /** How an entry is written: both languages side by side, so that they cannot drift apart. */
@@ -17,9 +17,9 @@ export interface Draft {
   related: readonly EntryId[];
 }
 
-const passage = (evidence: Evidence | null) => (sources: readonly SourceId[], fr: string, en: string): Passage => {
+const passage = (evidence: Evidence | null) => (sources: readonly SourceId[], fr: string, en: string, basis: readonly Basis[] = []): Passage => {
   const text: Localized<string> = { fr, en };
-  return { evidence, sources, text };
+  return { evidence, sources, basis, text };
 };
 
 export const observed = passage('observed');

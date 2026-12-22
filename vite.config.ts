@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { notices } from './tools/notices.ts';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
@@ -16,7 +17,7 @@ const katexFonts: Plugin = {
 export default defineConfig({
   // Relative base: the build can be served from any sub-path or static host.
   base: './',
-  plugins: [react(), katexFonts],
+  plugins: [react(), notices(), katexFonts],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
     target: 'es2023',

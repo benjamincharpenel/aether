@@ -1,6 +1,7 @@
 import type { ModuleBundle } from '@/core/modules/registry';
 import { Annotations } from './Annotations';
 import { BlackHoleScene } from './BlackHoleScene';
+import { CLAIMS } from './content';
 import { DockControls } from './DockControls';
 import { live, locate } from './live';
 import { PICTURES } from './pictures';
@@ -23,6 +24,7 @@ const bundle: ModuleBundle = {
   DockControls,
   live,
   locate,
+  claims: CLAIMS,
   shortcuts: [
     { key: ' ', label: { fr: 'Suspendre le temps', en: 'Pause time' }, run: () => useSingularity.setState((s) => ({ paused: !s.paused })) },
     { key: 'l', label: { fr: 'Repères : nommer ce que l’on voit', en: 'Labels: name what you see' }, run: () => useSingularity.setState((s) => ({ labels: !s.labels })) },

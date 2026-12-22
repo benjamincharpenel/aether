@@ -70,8 +70,8 @@ const RELATED: Partial<Record<UnitId, readonly EntryId[]>> = {
 const TIME_UNITS: readonly UnitId[] = ['millisecond', 'second', 'minute', 'hour', 'day', 'year'];
 
 function fromUnit(unit: UnitDefinition): AtlasEntry {
-  const definition = (text: Localized<string>): Passage => ({ evidence: null, sources: unit.sources, text });
-  const plain = (text: Localized<string>): Passage => ({ evidence: null, sources: [], text });
+  const definition = (text: Localized<string>): Passage => ({ evidence: null, sources: unit.sources, basis: [], text });
+  const plain = (text: Localized<string>): Passage => ({ evidence: null, sources: [], basis: [], text });
   const examples = unit.examples.map(plain);
   return {
     id: unit.id,

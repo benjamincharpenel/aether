@@ -1,7 +1,7 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",
   "engines": {
@@ -17,7 +17,10 @@
     "test:e2e": "node tests/e2e/run.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "capture:destinations": "node scripts/capture-destinations.mjs",
-    "data:stars": "node scripts/build-star-catalog.mjs"
+    "data:stars": "node scripts/build-star-catalog.mjs",
+    "notices": "UPDATE_NOTICES=1 vite build",
+    "docs": "vitest run tests/unit/docs.test.ts --update",
+    "measure": "node scripts/measure.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
@@ -40,6 +43,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",

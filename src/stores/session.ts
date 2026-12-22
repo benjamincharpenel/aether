@@ -7,7 +7,7 @@ export const SECTIONS = ['observe', 'experiment', 'model', 'atlas'] as const;
 export type Section = (typeof SECTIONS)[number];
 /** Sections a module fills itself. */
 export type ModuleSection = Exclude<Section, 'atlas'>;
-export type Overlay = 'modules' | 'settings' | 'help' | null;
+export type Overlay = 'modules' | 'settings' | 'help' | 'knowledge' | null;
 
 interface SessionState {
   phase: Phase;

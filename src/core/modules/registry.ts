@@ -3,6 +3,7 @@ import type { CameraProfile, Orbit } from '@/core/camera/OrbitRig';
 import type { Localized } from '@/i18n/types';
 import type { EntryId } from '@/knowledge/atlas/types';
 import type { LiveValues } from '@/knowledge/formulas';
+import type { Claim } from '@/knowledge/trace';
 import type { ModuleSection } from '@/stores/session';
 
 export const MODULE_IDS = [
@@ -65,6 +66,8 @@ export interface ModuleBundle {
     /** Must return the same object as long as nothing changed. */
     get: () => LiveValues;
   };
+  /** What the module states outside the Atlas, with its sources, for Open Knowledge. */
+  claims?: readonly Claim[];
   /** Shows a concept in the scene; null when the scene has nothing to show for it. */
   locate?: (entry: EntryId) => (() => void) | null;
 }

@@ -34,8 +34,8 @@ export const en: SingularityCopy = {
     horizon: 'Diameter of the horizon',
     shadowFar: 'Diameter of the shadow, from very far away',
     photonDiameter: 'Diameter of the photon sphere',
-    deflection: 'Bending of a ray passing at 10 r_s, about',
-    peakTemperature: 'Real peak temperature',
+    deflection: 'Bending at 10 r_s, to first order',
+    peakTemperature: 'Peak temperature, according to the model',
     peakBand: 'Peak of the emission',
     peakWavelength: 'Most emitted wavelength',
     innerSpeed: 'Gas speed at the inner edge',
@@ -95,7 +95,7 @@ export const en: SingularityCopy = {
     rs: 'Schwarzschild radius',
     speedup: 'Time acceleration',
     period: 'Orbit at the inner edge',
-    temperature: 'Peak temperature of the disk',
+    temperature: 'Peak temperature, according to the model',
     band: 'Peak of the emission',
     tide: 'Tidal stretch at the horizon, over 2 m',
     hawking: 'Hawking temperature',
@@ -105,50 +105,18 @@ export const en: SingularityCopy = {
   model: {
     lead: 'What this scene shows, and how far to trust it.',
     simple: [
-      {
-        evidence: 'calculated',
-        text: 'The shape of the image is computed: for every point of the screen, the program follows a ray of light around the black hole, using Einstein’s equations.',
-        sources: ['schwarzschild1916'],
-      },
-      {
-        evidence: 'approximation',
-        text: 'The disk of gas is simplified: it is a thin, regular layer. Real disks are more turbulent and more complicated.',
-        sources: [],
-      },
-      {
-        evidence: 'artistic',
-        text: 'The orange colour, the filaments and the glow are visual choices. The Milky Way in the background is drawn, but its bright stars are in their true places.',
-        sources: ['hyg'],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Some things are missing: real black holes probably spin, and some launch jets of matter.',
-        sources: [],
-      },
+      { id: 'simple.image', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'The shape of the image is computed: for every point of the screen, the program follows a ray of light around the black hole, using Einstein’s equations.' },
+      { id: 'simple.disk', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'The disk of gas is simplified: it is a thin, regular layer. Real disks are more turbulent and more complicated.' },
+      { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'The orange colour, the filaments and the glow are visual choices. The Milky Way in the background is drawn, but its bright stars are in their true places.' },
+      { id: 'simple.missing', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Some things are missing: real black holes probably spin, and some launch jets of matter.' },
     ],
     method: {
       title: 'Method and numerical limits',
       items: [
-        {
-          evidence: 'approximation',
-          text: 'Fourth-order Runge–Kutta integration, step from 0.20 r to 0.08 r depending on quality, at most 72 to 220 steps. Largest measured deviation of the exit angle: 4.6 × 10⁻³ rad at low quality.',
-          sources: [],
-        },
-        {
-          evidence: 'approximation',
-          text: 'The graphics card computes in single precision, about 7 significant digits. The step error dominates.',
-          sources: [],
-        },
-        {
-          evidence: 'calculated',
-          text: 'Displayed values are computed separately, in double precision, from GM☉ and not from G × M: their precision does not depend on that of G.',
-          sources: ['prsa2016', 'codata2022'],
-        },
-        {
-          evidence: 'approximation',
-          text: 'Numbers are rounded to three significant digits, comparisons to two.',
-          sources: [],
-        },
+        { id: 'method.integration', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Fourth-order Runge–Kutta integration, step from 0.20 r to 0.08 r depending on quality, at most 72 to 220 steps. Largest measured deviation of the exit angle: 4.6 × 10⁻³ rad at low quality.' },
+        { id: 'method.precision', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'The graphics card computes in single precision, about 7 significant digits. The step error dominates.' },
+        { id: 'method.values', evidence: 'calculated', sources: ['prsa2016', 'codata2022'], basis: ['model:figures'], text: 'Displayed values are computed separately, in double precision, from GM☉ and not from G × M: their precision does not depend on that of G.' },
+        { id: 'method.rounding', evidence: 'approximation', sources: [], basis: ['model:figures'], text: 'Numbers are rounded to three significant digits, comparisons to two.' },
       ],
     },
     constants: 'Constants used',
@@ -156,82 +124,34 @@ export const en: SingularityCopy = {
       exact: {
         title: 'Computed in the model',
         items: [
-          {
-            evidence: 'calculated',
-            text: 'Light paths: null geodesics of the Schwarzschild metric, checked against the exact solution to better than 0.3° in the automated tests.',
-            sources: ['schwarzschild1916'],
-          },
-          {
-            evidence: 'calculated',
-            text: 'Gravitational and Doppler shifts of gas on circular orbits, as seen by an observer at rest.',
-            sources: ['bardeen1972', 'luminet1979'],
-          },
-          {
-            evidence: 'observed',
-            text: 'Positions, brightness and colours of 41,487 stars, down to [[magnitude|magnitude]] 8.',
-            sources: ['hyg', 'ballesteros2012'],
-          },
+          { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Light paths: null geodesics of the Schwarzschild metric, checked against the exact solution to better than 0.3° in the automated tests.' },
+          { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Gravitational and Doppler shifts of gas on circular orbits, as seen by an observer at rest.' },
+          { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions and brightness of 41,487 stars, down to [[magnitude|magnitude]] 8, and colours of all but 112.' },
         ],
       },
       approximated: {
         title: 'Approximated',
         items: [
-          {
-            evidence: 'approximation',
-            text: 'Far from the black hole, beyond the disk, bending uses the weak-field formula.',
-            sources: [],
-          },
-          {
-            evidence: 'approximation',
-            text: 'The disk is a Gaussian layer whose thickness is a constant fraction of the radius. Its opacity is adjustable, with no radiative transfer.',
-            sources: [],
-          },
-          {
-            evidence: 'approximation',
-            text: 'Light travel time is ignored: the whole disk is shown at the same instant.',
-            sources: [],
-          },
-          {
-            evidence: 'approximation',
-            text: 'Stars are treated as small spots, which the lens stretches. A real star would remain a point and change in brightness. Their contrast is compressed for the screen.',
-            sources: [],
-          },
+          { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Far from the black hole, beyond the disk, bending uses the weak-field formula.' },
+          { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'The disk is a Gaussian layer whose thickness is a constant fraction of the radius. Its opacity is adjustable, with no radiative transfer.' },
+          { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Light travel time is ignored: the whole disk is shown at the same instant.' },
+          { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Stars are treated as small spots, which the lens stretches. A real star would remain a point and change in brightness. Their contrast is compressed for the screen.' },
         ],
       },
       artistic: {
         title: 'Artistic',
         items: [
-          { evidence: 'artistic', text: 'Texture of the gas, hue and brightness of the disk, glow, image grain.', sources: [] },
-          {
-            evidence: 'artistic',
-            text: 'Clouds and dust of the Milky Way: the band follows the real galactic plane, its details are invented.',
-            sources: [],
-          },
-          {
-            evidence: 'artistic',
-            text: 'The sky is the one seen from Earth, placed behind an imaginary black hole. The proposed masses are real, but the image does not reconstruct any of these objects.',
-            sources: [],
-          },
+          { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture of the gas, hue and brightness of the disk, glow, image grain.' },
+          { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Clouds and dust of the Milky Way: the band follows the real galactic plane, its details are invented.' },
+          { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'The sky is the one seen from Earth, placed behind an imaginary black hole. The proposed masses are real, but the image does not reconstruct any of these objects.' },
         ],
       },
       missing: {
         title: 'Not in this version',
         items: [
-          {
-            evidence: 'approximation',
-            text: 'The rotation of the black hole (Kerr metric), which would offset the shadow and bring the disk closer.',
-            sources: ['james2015'],
-          },
-          {
-            evidence: 'approximation',
-            text: 'Magnetic fields, jets, and matter falling freely below the last stable orbit.',
-            sources: [],
-          },
-          {
-            evidence: 'approximation',
-            text: 'The motion of the camera: it is at rest at every instant, with no aberration or Doppler effect from its own movement.',
-            sources: [],
-          },
+          { id: 'missing.rotation', evidence: 'approximation', sources: ['james2015'], basis: ['model:lightPaths'], text: 'The rotation of the black hole (Kerr metric), which would offset the shadow and bring the disk closer.' },
+          { id: 'missing.matter', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Magnetic fields, jets, and matter falling freely below the last stable orbit.' },
+          { id: 'missing.camera', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'The motion of the camera: it is at rest at every instant, with no aberration or Doppler effect from its own movement.' },
         ],
       },
     },

@@ -1,4 +1,4 @@
-import { ArrowLeft, Focus, Search, X } from 'lucide-react';
+import { ArrowLeft, Flag, Focus, Library, Search, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/Controls';
@@ -14,6 +14,7 @@ import { conversions, formatMeasure, type Measure } from '@/knowledge/measure';
 import type { Aspect, QuantityId } from '@/knowledge/types';
 import { UNITS, type UnitId } from '@/knowledge/units';
 import { useAtlas } from '@/stores/atlas';
+import { openLibrary } from '@/stores/library';
 import { useModules } from '@/stores/modules';
 import { useLevel, useSettings } from '@/stores/settings';
 import { useLiveValues } from '@/hooks/useLiveValues';
@@ -68,6 +69,7 @@ function Categories() {
           );
         })}
       </ul>
+      <KnowledgeLinks />
     </>
   );
 }
@@ -177,11 +179,12 @@ function Article({ id }: { id: EntryId }) {
           <SourceList ids={entry.sources} />
         </section>
       )}
+      <KnowledgeLinks about={entry.title[lang]} />
     </article>
   );
 }
 
-/** Full references, with an honest word on how far they were checked. */
+/** Full references. Each leads to its sheet, which tells how far it was checked. */
 export function SourceList({ ids }: { ids: AtlasEntry['sources'] }) {
   const copy = useCopy().atlas;
   return (
@@ -191,9 +194,9 @@ export function SourceList({ ids }: { ids: AtlasEntry['sources'] }) {
           const s = SOURCES[id];
           return (
             <li key={id} className={css.reference}>
-              <a href={s.url} target="_blank" rel="noreferrer">
+              <button type="button" lang="en" onClick={() => openLibrary({ kind: 'source', id })}>
                 {s.title}
-              </a>
+              </button>
               <span>{[s.authors, s.venue, s.year, s.access !== 'opened' && copy.excerpt].filter(Boolean).join(', ')}</span>
             </li>
           );
@@ -201,6 +204,26 @@ export function SourceList({ ids }: { ids: AtlasEntry['sources'] }) {
       </ul>
       {ids.some((id) => SOURCES[id].access !== 'opened') && <p className={css.small}>{copy.unopened}</p>}
     </>
+  );
+}
+
+/** Quiet way into Open Knowledge, and to a report about what one is reading. */
+export function KnowledgeLinks({ about }: { about?: string }) {
+  const copy = useCopy().library;
+  return (
+    <p className={css.origins}>
+      {about === undefined ? (
+        <button type="button" onClick={() => openLibrary()}>
+          <Library aria-hidden />
+          {copy.open}
+        </button>
+      ) : (
+        <button type="button" onClick={() => openLibrary({ kind: 'report', about })}>
+          <Flag aria-hidden />
+          {copy.report.open}
+        </button>
+      )}
+    </p>
   );
 }
 

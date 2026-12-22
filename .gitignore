@@ -5,3 +5,4 @@ dist
 .cache
 tests/e2e/output
 .DS_Store
+measures/

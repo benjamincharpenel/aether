@@ -1,0 +1,149 @@
+[
+  {
+    "name": "@fontsource-variable/hanken-grotesk",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "copyright": "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) HankenGrotesk-Italic[wght].ttf: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)",
+    "url": "https://fontsource.org/fonts/hanken-grotesk"
+  },
+  {
+    "name": "@fontsource-variable/newsreader",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "copyright": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
+    "url": "https://fontsource.org/fonts/newsreader"
+  },
+  {
+    "name": "@fontsource/ibm-plex-mono",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "copyright": "Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.",
+    "url": "https://fontsource.org/fonts/ibm-plex-mono"
+  },
+  {
+    "name": "@react-three/drei",
+    "version": "10.7.9",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2020 react-spring",
+    "url": "https://github.com/pmndrs/drei"
+  },
+  {
+    "name": "@react-three/fiber",
+    "version": "9.8.2",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2019-2025 Poimandres",
+    "url": "https://github.com/pmndrs/react-three-fiber#readme"
+  },
+  {
+    "name": "framer-motion",
+    "version": "15.0.3",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2018 Framer B.V.",
+    "url": "https://github.com/motiondivision/motion/"
+  },
+  {
+    "name": "its-fine",
+    "version": "2.1.1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2022-2025 Poimandres",
+    "url": "https://github.com/pmndrs/its-fine"
+  },
+  {
+    "name": "katex",
+    "version": "0.19.1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2013-2020 Khan Academy and other contributors",
+    "url": "https://katex.org"
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.95.0",
+    "license": "ISC",
+    "copyright": "Copyright (c) 2026 Lucide Icons and Contributors",
+    "url": "https://lucide.dev"
+  },
+  {
+    "name": "motion-dom",
+    "version": "15.0.3",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2024 [Motion](https://motion.dev) B.V.",
+    "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "motion-utils",
+    "version": "15.0.0",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2024 [Motion](https://motion.dev) B.V.",
+    "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "copyright": "",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "copyright": "",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "react-use-measure",
+    "version": "2.1.7",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2019-2025 Poimandres",
+    "url": "https://github.com/pmndrs/react-use-measure"
+  },
+  {
+    "name": "rolldown",
+    "version": "1.5.1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2024-present VoidZero Inc. & Contributors",
+    "url": "https://rolldown.rs/"
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "copyright": "",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "suspend-react",
+    "version": "0.1.3",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2021 Paul Henschel",
+    "url": "https://github.com/pmndrs/suspend-react#readme"
+  },
+  {
+    "name": "three",
+    "version": "0.188.0",
+    "license": "MIT",
+    "copyright": "Copyright © 2010-2026 three.js authors",
+    "url": "https://threejs.org/"
+  },
+  {
+    "name": "use-sync-external-store",
+    "version": "1.7.0",
+    "license": "MIT",
+    "copyright": "",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "vite",
+    "version": "8.4.5",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
+    "url": "https://vite.dev"
+  },
+  {
+    "name": "zustand",
+    "version": "5.1.1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2019 Paul Henschel",
+    "url": "https://github.com/pmndrs/zustand"
+  }
+]

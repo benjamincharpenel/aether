@@ -1,4 +1,4 @@
-import { SourceList } from '@/components/knowledge/Atlas';
+import { KnowledgeLinks, SourceList } from '@/components/knowledge/Atlas';
 import { Explain } from '@/components/knowledge/Explain';
 import { Rich } from '@/components/ui/Rich';
 import { SOURCES, type SourceId } from '@/data/sources';
@@ -40,6 +40,7 @@ export function ModelTab() {
       <section className={css.group}>
         <p className={css.lead}>{model.lead}</p>
         {level === 'discovery' && <StatementList items={model.simple} />}
+        <KnowledgeLinks />
       </section>
       {level !== 'discovery' &&
         [...Object.values(model.notes), ...(level === 'expert' ? [model.method] : [])].map((note) => (

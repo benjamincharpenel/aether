@@ -34,134 +34,54 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
   exact: {
     title: 'Calculé dans le modèle',
     items: [
-      {
-        evidence: 'calculated',
-        text: 'Trajectoires de la lumière : géodésiques nulles de la métrique de Schwarzschild, vérifiées contre la solution exacte à mieux que 0,3° près dans les tests automatisés.',
-        sources: ['schwarzschild1916'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'Décalages gravitationnel et Doppler d’un gaz en orbite circulaire, vus par un observateur immobile.',
-        sources: ['bardeen1972', 'luminet1979'],
-      },
-      {
-        evidence: 'observed',
-        text: 'Positions, éclats et couleurs de 41 487 étoiles, jusqu’à la [[magnitude|magnitude]] 8.',
-        sources: ['hyg', 'ballesteros2012'],
-      },
+      { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Trajectoires de la lumière : géodésiques nulles de la métrique de Schwarzschild, vérifiées contre la solution exacte à mieux que 0,3° près dans les tests automatisés.' },
+      { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Décalages gravitationnel et Doppler d’un gaz en orbite circulaire, vus par un observateur immobile.' },
+      { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions et éclats de 41 487 étoiles, jusqu’à la [[magnitude|magnitude]] 8, et couleurs de toutes sauf 112.' },
     ],
   },
   approximated: {
     title: 'Approché',
     items: [
-      {
-        evidence: 'approximation',
-        text: 'Loin du trou noir, au-delà du disque, la déviation utilise la formule du champ faible.',
-        sources: [],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Le disque est une couche gaussienne d’épaisseur constante en proportion du rayon. Son opacité est réglable, sans calcul de transfert radiatif.',
-        sources: [],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Le retard de la lumière est ignoré : tout le disque est montré au même instant.',
-        sources: [],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Les étoiles sont traitées comme de petites taches, que la lentille étire. Une vraie étoile resterait ponctuelle et changerait d’éclat. Leur contraste est comprimé pour l’écran.',
-        sources: [],
-      },
+      { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Loin du trou noir, au-delà du disque, la déviation utilise la formule du champ faible.' },
+      { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le disque est une couche gaussienne d’épaisseur constante en proportion du rayon. Son opacité est réglable, sans calcul de transfert radiatif.' },
+      { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le retard de la lumière est ignoré : tout le disque est montré au même instant.' },
+      { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Les étoiles sont traitées comme de petites taches, que la lentille étire. Une vraie étoile resterait ponctuelle et changerait d’éclat. Leur contraste est comprimé pour l’écran.' },
     ],
   },
   artistic: {
     title: 'Artistique',
     items: [
-      { evidence: 'artistic', text: 'Texture du gaz, teinte et luminosité du disque, halo lumineux, grain de l’image.', sources: [] },
-      {
-        evidence: 'artistic',
-        text: 'Nuages et poussières de la Voie lactée : la bande suit le vrai plan galactique, ses détails sont inventés.',
-        sources: [],
-      },
-      {
-        evidence: 'artistic',
-        text: 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire. Les masses proposées sont réelles, l’image ne reconstitue aucun de ces objets.',
-        sources: [],
-      },
+      { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture du gaz, teinte et luminosité du disque, halo lumineux, grain de l’image.' },
+      { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Nuages et poussières de la Voie lactée : la bande suit le vrai plan galactique, ses détails sont inventés.' },
+      { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire. Les masses proposées sont réelles, l’image ne reconstitue aucun de ces objets.' },
     ],
   },
   missing: {
     title: 'Absent de cette version',
     items: [
-      {
-        evidence: 'approximation',
-        text: 'La rotation du trou noir (métrique de Kerr), qui décalerait l’ombre et rapprocherait le disque.',
-        sources: ['james2015'],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Les champs magnétiques, les jets et la matière en chute libre sous la dernière orbite stable.',
-        sources: [],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Le mouvement propre de la caméra : elle est immobile à chaque instant, sans aberration ni effet Doppler dû à son déplacement.',
-        sources: [],
-      },
+      { id: 'missing.rotation', evidence: 'approximation', sources: ['james2015'], basis: ['model:lightPaths'], text: 'La rotation du trou noir (métrique de Kerr), qui décalerait l’ombre et rapprocherait le disque.' },
+      { id: 'missing.matter', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Les champs magnétiques, les jets et la matière en chute libre sous la dernière orbite stable.' },
+      { id: 'missing.camera', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Le mouvement propre de la caméra : elle est immobile à chaque instant, sans aberration ni effet Doppler dû à son déplacement.' },
     ],
   },
 };
 
 /** The same four headings in plain words. */
 const simple: Statement[] = [
-  {
-    evidence: 'calculated',
-    text: 'La forme de l’image est calculée : pour chaque point de l’écran, le programme suit un rayon de lumière autour du trou noir, selon les équations d’Einstein.',
-    sources: ['schwarzschild1916'],
-  },
-  {
-    evidence: 'approximation',
-    text: 'Le disque de gaz est simplifié : c’est une fine couche régulière. Les vrais disques sont plus turbulents et plus compliqués.',
-    sources: [],
-  },
-  {
-    evidence: 'artistic',
-    text: 'La couleur orangée, les filaments et le halo sont des choix visuels. La Voie lactée du fond est dessinée, mais ses étoiles brillantes sont à leur vraie place.',
-    sources: ['hyg'],
-  },
-  {
-    evidence: 'approximation',
-    text: 'Il manque des choses : les vrais trous noirs tournent sans doute sur eux-mêmes, et certains lancent des jets de matière.',
-    sources: [],
-  },
+  { id: 'simple.image', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'La forme de l’image est calculée : pour chaque point de l’écran, le programme suit un rayon de lumière autour du trou noir, selon les équations d’Einstein.' },
+  { id: 'simple.disk', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le disque de gaz est simplifié : c’est une fine couche régulière. Les vrais disques sont plus turbulents et plus compliqués.' },
+  { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'La couleur orangée, les filaments et le halo sont des choix visuels. La Voie lactée du fond est dessinée, mais ses étoiles brillantes sont à leur vraie place.' },
+  { id: 'simple.missing', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Il manque des choses : les vrais trous noirs tournent sans doute sur eux-mêmes, et certains lancent des jets de matière.' },
 ];
 
 /** For experts: how the numbers are obtained and where they stop being reliable. */
 const method: { title: string; items: Statement[] } = {
   title: 'Méthode et limites numériques',
   items: [
-    {
-      evidence: 'approximation',
-      text: 'Intégration de Runge-Kutta d’ordre 4, pas de 0,20 r à 0,08 r selon la qualité, 72 à 220 pas au plus. Écart maximal mesuré sur l’angle de sortie : 4,6 × 10⁻³ rad en qualité basse.',
-      sources: [],
-    },
-    {
-      evidence: 'approximation',
-      text: 'La carte graphique calcule en simple précision, soit environ 7 chiffres significatifs. L’erreur du pas domine.',
-      sources: [],
-    },
-    {
-      evidence: 'calculated',
-      text: 'Les valeurs affichées sont calculées à part, en double précision, à partir de GM☉ et non de G × M : leur précision ne dépend pas de celle de G.',
-      sources: ['prsa2016', 'codata2022'],
-    },
-    {
-      evidence: 'approximation',
-      text: 'Les nombres sont arrondis à trois chiffres significatifs, les comparaisons à deux.',
-      sources: [],
-    },
+    { id: 'method.integration', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Intégration de Runge-Kutta d’ordre 4, pas de 0,20 r à 0,08 r selon la qualité, 72 à 220 pas au plus. Écart maximal mesuré sur l’angle de sortie : 4,6 × 10⁻³ rad en qualité basse.' },
+    { id: 'method.precision', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'La carte graphique calcule en simple précision, soit environ 7 chiffres significatifs. L’erreur du pas domine.' },
+    { id: 'method.values', evidence: 'calculated', sources: ['prsa2016', 'codata2022'], basis: ['model:figures'], text: 'Les valeurs affichées sont calculées à part, en double précision, à partir de GM☉ et non de G × M : leur précision ne dépend pas de celle de G.' },
+    { id: 'method.rounding', evidence: 'approximation', sources: [], basis: ['model:figures'], text: 'Les nombres sont arrondis à trois chiffres significatifs, les comparaisons à deux.' },
   ],
 };
 
@@ -178,8 +98,8 @@ export const fr = {
     horizon: 'Diamètre de l’horizon',
     shadowFar: 'Diamètre de l’ombre, vue de très loin',
     photonDiameter: 'Diamètre de la sphère de photons',
-    deflection: 'Déviation d’un rayon passant à 10 r_s, environ',
-    peakTemperature: 'Température maximale réelle',
+    deflection: 'Déviation à 10 r_s, au premier ordre',
+    peakTemperature: 'Température maximale, selon le modèle',
     peakBand: 'Maximum du rayonnement',
     peakWavelength: 'Longueur d’onde la plus émise',
     innerSpeed: 'Vitesse du gaz au bord interne',
@@ -239,7 +159,7 @@ export const fr = {
     rs: 'Rayon de Schwarzschild',
     speedup: 'Accélération du temps',
     period: 'Orbite au bord interne',
-    temperature: 'Température maximale du disque',
+    temperature: 'Température maximale, selon le modèle',
     band: 'Maximum du rayonnement',
     tide: 'Étirement de marée à l’horizon, sur 2 m',
     hawking: 'Température de Hawking',

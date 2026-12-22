@@ -1,0 +1,82 @@
+# Corrections scientifiques
+
+> Écrit à partir de `src/data/corrections.ts` par `npm run docs`. Ne pas modifier à la main : corriger le registre.
+
+Distinct du journal des versions. Seules y figurent les corrections réellement faites et documentées dans le dépôt : l’historique antérieur à la v0.2.1 n’a pas été reconstitué.
+
+## SC-001 : Constantes portées à CODATA 2022
+
+2026-12-22, version 0.2.1.
+
+- **Avant** : CODATA 2018 : σ_T = 6,6524587321 × 10⁻²⁹ m², m_p = 1,67262192369 × 10⁻²⁷ kg.
+- **Après** : CODATA 2022 : σ_T = 6,6524587051 × 10⁻²⁹ m², m_p = 1,67262192595 × 10⁻²⁷ kg. Les autres constantes n’ont pas changé.
+- **Pourquoi** : Une édition plus récente était publiée.
+- **Impact** : Écarts inférieurs à 10⁻⁸, invisibles à l’écran.
+- **Références** : P. J. Mohr 2025
+- **Tests** : `tests/unit/units.test.ts`
+
+## SC-002 : Ce que GRAVITY a mesuré sur l’étoile S2
+
+2026-12-22, version 0.2.1.
+
+- **Avant** : « La lumière de S2 a montré le décalage gravitationnel prévu. »
+- **Après** : Elle porte sur la somme du décalage gravitationnel et de l’effet Doppler transverse.
+- **Pourquoi** : C’est ce que dit l’article, une fois ouvert.
+- **Impact** : Texte seulement. L’image et les calculs ne changent pas.
+- **Références** : GRAVITY Collaboration 2018
+- **Tests** : aucun
+
+## SC-003 : La dernière orbite stable
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : « En deçà d’une certaine distance, aucune vitesse ne suffit » pour tourner, à propos du bord du disque à 3 r_s.
+- **Après** : À moins de 3 r_s, une orbite circulaire est encore possible mais instable : le moindre écart fait plonger la matière.
+- **Pourquoi** : L’ancienne phrase n’est vraie que sous 1,5 r_s. Entre 1,5 et 3 r_s, des orbites instables existent, ce que le niveau Expert disait déjà.
+- **Impact** : Texte seulement. L’image et les calculs ne changent pas.
+- **Références** : S. M. Carroll 1997
+- **Tests** : `tests/unit/physics.test.ts`
+
+## SC-004 : Couleur de 112 étoiles
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : La couleur des 41 487 étoiles était dite mesurée pour toutes.
+- **Après** : 112 d’entre elles n’ont pas d’indice de couleur au catalogue et reçoivent celui du Soleil.
+- **Pourquoi** : Recomptage à partir du catalogue d’origine.
+- **Impact** : Texte seulement. L’image et les calculs ne changent pas.
+- **Références** : D. Nash (astronexus)
+- **Tests** : `tests/unit/integrity.test.ts`
+
+## SC-005 : Déviation de la lumière à 10 r_s
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : 11,5° « environ », sans dire que la formule sous-estime la valeur.
+- **Après** : La valeur est annoncée au premier ordre. Le calcul exact donne 13,5°, soit 18 % de plus.
+- **Pourquoi** : À 10 r_s, le terme suivant n’est plus négligeable.
+- **Impact** : Libellé et textes. L’image utilisait déjà le calcul complet à cette distance.
+- **Références** : J.-P. Luminet 1979
+- **Tests** : `tests/unit/geodesic.test.ts`, `tests/unit/integrity.test.ts`
+
+## SC-006 : « Température maximale réelle » du disque
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : La valeur calculée était dite réelle.
+- **Après** : Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit, est documenté.
+- **Pourquoi** : Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’une hypothèse, le disque mince newtonien.
+- **Impact** : Texte seulement. L’image et les calculs ne changent pas.
+- **Références** : N. I. Shakura 1973 ; J.-P. Luminet 1979
+- **Tests** : `tests/unit/integrity.test.ts`
+
+## SC-007 : Sources mieux attribuées
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : Des affirmations sur l’horizon, les trois nombres qui décrivent un trou noir ou la chute libre renvoyaient à l’article de Schwarzschild de 1916.
+- **Après** : Elles renvoient à un cours de relativité ouvert et vérifié. L’article de 1916 ne garde que la métrique.
+- **Pourquoi** : L’article de 1916 ne traite ni d’horizon ni de trou noir.
+- **Impact** : Références seulement.
+- **Références** : K. Schwarzschild 1916 ; S. M. Carroll 1997
+- **Tests** : `tests/unit/integrity.test.ts`

@@ -22,7 +22,7 @@
 
 /* The catalogue takes the whole sky; a dialog on the side takes the place of the panel. */
 .shell > * { transition: opacity var(--t-2); }
-.shell[data-overlay='modules'] > *, .shell[data-overlay='modules'] .intents { opacity: 0; }
+.shell:is([data-overlay='modules'], [data-overlay='knowledge']) > *, .shell:is([data-overlay='modules'], [data-overlay='knowledge']) .intents { opacity: 0; }
 .shell[data-overlay='settings'] > .panel, .shell[data-overlay='help'] > .panel { visibility: hidden; }
 
 /* A floating piece of the interface. */
@@ -174,6 +174,8 @@
 .settings h4 { margin: 16px 0 2px; font-size: var(--size-small); font-weight: var(--w-label); color: var(--text-dim); }
 .settings .segments { margin: 0 -6px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.confirm { margin-top: 12px; }
+.confirm > p { margin-bottom: 10px; font-weight: var(--w-strong); }
 .keys > div { display: grid; grid-template-columns: minmax(84px, max-content) 1fr; gap: 14px; align-items: baseline; padding: 5px 0; font-size: var(--size-small); }
 .keys + button { margin: 12px 0 6px; }
 .keys dt { color: var(--text); font-weight: var(--w-label); }

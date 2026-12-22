@@ -1,0 +1,85 @@
+/**
+ * Scientific corrections, apart from the general changelog. Only those that really happened and are
+ * documented in the repository. A correction is never edited afterwards: a new one refers to it.
+ */
+import type { Localized } from '@/i18n/types';
+import type { SourceId } from './sources';
+
+export interface Correction {
+  /** Stable: SC-001, SC-002… in the order they were made. */
+  id: string;
+  date: string;
+  version: string;
+  title: Localized<string>;
+  before: Localized<string>;
+  after: Localized<string>;
+  why: Localized<string>;
+  sources: readonly SourceId[];
+  /** On what one reads, and on the picture. */
+  impact: Localized<string>;
+  tests: readonly string[];
+}
+
+const t = (fr: string, en: string): Localized<string> => ({ fr, en });
+const TEXT_ONLY = t('Texte seulement. L’image et les calculs ne changent pas.', 'Text only. The image and the computations do not change.');
+
+export const CORRECTIONS: readonly Correction[] = [
+  {
+    id: 'SC-001', date: '2026-12-22', version: '0.2.1',
+    title: t('Constantes portées à CODATA 2022', 'Constants moved to CODATA 2022'),
+    before: t('CODATA 2018 : σ_T = 6,6524587321 × 10⁻²⁹ m², m_p = 1,67262192369 × 10⁻²⁷ kg.', 'CODATA 2018: σ_T = 6.6524587321 × 10⁻²⁹ m², m_p = 1.67262192369 × 10⁻²⁷ kg.'),
+    after: t('CODATA 2022 : σ_T = 6,6524587051 × 10⁻²⁹ m², m_p = 1,67262192595 × 10⁻²⁷ kg. Les autres constantes n’ont pas changé.', 'CODATA 2022: σ_T = 6.6524587051 × 10⁻²⁹ m², m_p = 1.67262192595 × 10⁻²⁷ kg. The other constants did not change.'),
+    why: t('Une édition plus récente était publiée.', 'A more recent edition had been published.'),
+    sources: ['codata2022'],
+    impact: t('Écarts inférieurs à 10⁻⁸, invisibles à l’écran.', 'Differences below 10⁻⁸, invisible on screen.'),
+    tests: ['tests/unit/units.test.ts'],
+  },
+  {
+    id: 'SC-002', date: '2026-12-22', version: '0.2.1',
+    title: t('Ce que GRAVITY a mesuré sur l’étoile S2', 'What GRAVITY measured on the star S2'),
+    before: t('« La lumière de S2 a montré le décalage gravitationnel prévu. »', '“The light of S2 showed the predicted gravitational redshift.”'),
+    after: t('Elle porte sur la somme du décalage gravitationnel et de l’effet Doppler transverse.', 'It bears on the sum of the gravitational redshift and of the transverse Doppler effect.'),
+    why: t('C’est ce que dit l’article, une fois ouvert.', 'This is what the paper says, once opened.'),
+    sources: ['gravity2018'], impact: TEXT_ONLY, tests: [],
+  },
+  {
+    id: 'SC-003', date: '2026-12-22', version: '0.2.3',
+    title: t('La dernière orbite stable', 'The last stable orbit'),
+    before: t('« En deçà d’une certaine distance, aucune vitesse ne suffit » pour tourner, à propos du bord du disque à 3 r_s.', '“Below a certain distance, no speed is enough” to stay in orbit, about the edge of the disk at 3 r_s.'),
+    after: t('À moins de 3 r_s, une orbite circulaire est encore possible mais instable : le moindre écart fait plonger la matière.', 'Below 3 r_s, a circular orbit is still possible but unstable: the slightest deviation sends matter plunging.'),
+    why: t('L’ancienne phrase n’est vraie que sous 1,5 r_s. Entre 1,5 et 3 r_s, des orbites instables existent, ce que le niveau Expert disait déjà.', 'The former sentence only holds below 1.5 r_s. Between 1.5 and 3 r_s, unstable orbits exist, as the Expert level already said.'),
+    sources: ['carroll1997'], impact: TEXT_ONLY, tests: ['tests/unit/physics.test.ts'],
+  },
+  {
+    id: 'SC-004', date: '2026-12-22', version: '0.2.3',
+    title: t('Couleur de 112 étoiles', 'Colour of 112 stars'),
+    before: t('La couleur des 41 487 étoiles était dite mesurée pour toutes.', 'The colour of all 41,487 stars was said to be measured.'),
+    after: t('112 d’entre elles n’ont pas d’indice de couleur au catalogue et reçoivent celui du Soleil.', '112 of them have no colour index in the catalogue and are given that of the Sun.'),
+    why: t('Recomptage à partir du catalogue d’origine.', 'Recount from the original catalogue.'),
+    sources: ['hyg'], impact: TEXT_ONLY, tests: ['tests/unit/integrity.test.ts'],
+  },
+  {
+    id: 'SC-005', date: '2026-12-22', version: '0.2.3',
+    title: t('Déviation de la lumière à 10 r_s', 'Bending of light at 10 r_s'),
+    before: t('11,5° « environ », sans dire que la formule sous-estime la valeur.', '“About” 11.5°, without saying that the formula underestimates the value.'),
+    after: t('La valeur est annoncée au premier ordre. Le calcul exact donne 13,5°, soit 18 % de plus.', 'The value is stated to first order. The exact computation gives 13.5°, 18 % more.'),
+    why: t('À 10 r_s, le terme suivant n’est plus négligeable.', 'At 10 r_s, the next term is no longer negligible.'),
+    sources: ['luminet1979'], impact: t('Libellé et textes. L’image utilisait déjà le calcul complet à cette distance.', 'Label and texts. The image already used the full computation at this distance.'), tests: ['tests/unit/geodesic.test.ts', 'tests/unit/integrity.test.ts'],
+  },
+  {
+    id: 'SC-006', date: '2026-12-22', version: '0.2.3',
+    title: t('« Température maximale réelle » du disque', '“Actual peak temperature” of the disk'),
+    before: t('La valeur calculée était dite réelle.', 'The computed value was called actual.'),
+    after: t('Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit, est documenté.', 'It is said to be “according to the model”. The gap with the relativistic solution, 23 % too high at the same accretion rate, is documented.'),
+    why: t('Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’une hypothèse, le disque mince newtonien.', 'The word was meant to tell it from the hue on screen, but it promised a measurement. It is the outcome of an assumption, the Newtonian thin disk.'),
+    sources: ['shakura1973', 'luminet1979'], impact: TEXT_ONLY, tests: ['tests/unit/integrity.test.ts'],
+  },
+  {
+    id: 'SC-007', date: '2026-12-22', version: '0.2.3',
+    title: t('Sources mieux attribuées', 'Better attributed sources'),
+    before: t('Des affirmations sur l’horizon, les trois nombres qui décrivent un trou noir ou la chute libre renvoyaient à l’article de Schwarzschild de 1916.', 'Statements on the horizon, on the three numbers describing a black hole or on free fall pointed to Schwarzschild’s 1916 paper.'),
+    after: t('Elles renvoient à un cours de relativité ouvert et vérifié. L’article de 1916 ne garde que la métrique.', 'They point to lecture notes on relativity, opened and checked. The 1916 paper only keeps the metric.'),
+    why: t('L’article de 1916 ne traite ni d’horizon ni de trou noir.', 'The 1916 paper deals with neither horizons nor black holes.'),
+    sources: ['schwarzschild1916', 'carroll1997'], impact: t('Références seulement.', 'References only.'), tests: ['tests/unit/integrity.test.ts'],
+  },
+];

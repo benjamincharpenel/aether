@@ -1,8 +1,9 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, Ref } from 'react';
 import css from './ui.module.css';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** `main`, once per view, for what one most likely wants; `quiet` for what one may ignore. */
+  ref?: Ref<HTMLButtonElement>;
   tone?: 'main' | 'plain' | 'quiet';
 }
 

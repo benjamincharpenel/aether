@@ -1,5 +1,7 @@
 import type { Evidence, SourceId } from '@/data/sources';
 import type { Localized } from '@/i18n/types';
+import type { FormulaId } from './formulas';
+import type { ModelId } from './models';
 
 /** Depth of every explanation in the application. Global, chosen by the user. */
 export const LEVELS = ['discovery', 'enthusiast', 'expert'] as const;
@@ -58,9 +60,16 @@ export const QUANTITY_OF: Readonly<Record<Aspect, QuantityId>> = {
   multiple: 'ratio',
 };
 
+/**
+ * What a statement rests on when no document says it: a model of the application, one of its
+ * formulas, or a short derivation written out.
+ */
+export type Basis = `model:${ModelId}` | `formula:${FormulaId}` | Localized<string>;
+
 /** One paragraph of an explanation. `evidence` is null for a definition or a convention. */
 export interface Passage {
   evidence: Evidence | null;
   sources: readonly SourceId[];
+  basis: readonly Basis[];
   text: Localized<string>;
 }

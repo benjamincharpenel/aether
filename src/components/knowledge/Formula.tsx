@@ -12,7 +12,7 @@ import type { UnitId } from '@/knowledge/units';
 import { useSettings } from '@/stores/settings';
 import { Explain } from './Explain';
 import css from './knowledge.module.css';
-import { Citations } from './Passages';
+import { Origins } from '@/components/library/Links';
 import { Quantity } from './Quantity';
 
 type Typeset = (tex: string, display: boolean) => string;
@@ -135,7 +135,7 @@ export function Formula({ id }: { id: FormulaId }) {
         </div>
       )}
       <EvidenceMark kind={f.evidence} />
-      <Citations ids={f.sources} />
+      <Origins sources={f.sources} basis={[]} />
     </div>
   );
 }

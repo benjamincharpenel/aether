@@ -116,7 +116,7 @@ const DRAFTS: Record<UnitId, Draft> = {
     simple: t('La distance moyenne entre la Terre et le Soleil. Elle évite d’aligner les zéros dans le Système solaire.', 'The average distance between Earth and the Sun. It avoids long strings of zeros within the Solar System.'),
     scientific: t('Longueur conventionnelle fixée à 149 597 870 700 m exactement (UAI 2012, résolution B2).', 'Conventional length set to exactly 149,597,870,700 m (IAU 2012 Resolution B2).'),
     examples: [t('Neptune tourne à environ 30 ua du Soleil.', 'Neptune orbits about 30 au from the Sun.')],
-    sources: ['iauMeasuring', 'nasaNeptune'],
+    sources: ['bipm2019', 'prsa2016', 'iauMeasuring', 'nasaNeptune'],
   },
   lightYear: {
     symbol: { fr: 'al', en: 'ly' }, aliases: ['a.-l.', 'a.l.', 'ly', 'année-lumière', 'light-year', 'light year', 'année lumière'],

@@ -6,6 +6,7 @@ import { rig } from '@/core/camera/OrbitRig';
 import type { Shortcut } from '@/core/modules/registry';
 import { toggleFullscreen } from '@/hooks/useFullscreen';
 import { openOverlay, resetCamera, startTravel, toggleAtlas, toggleContemplation, toggleInterface, toggleSection } from '@/stores/navigation';
+import { openLibrary } from '@/stores/library';
 import { useSession } from '@/stores/session';
 
 const TURN = 0.09;
@@ -41,6 +42,7 @@ const NAVIGATE: readonly AppShortcut[] = [
   { group: 'navigate', key: 'e', label: { fr: 'Expérimenter', en: 'Experiment' }, run: () => toggleSection('experiment') },
   { group: 'navigate', key: 'c', label: { fr: 'Contempler', en: 'Contemplate' }, run: toggleContemplation },
   { group: 'navigate', key: 'a', label: { fr: 'Atlas', en: 'Atlas' }, run: toggleAtlas },
+  { group: 'navigate', key: 'k', label: { fr: 'Open Knowledge : d’où viennent ces connaissances', en: 'Open Knowledge: where this knowledge comes from' }, run: () => openLibrary() },
 ];
 
 const COMFORT: readonly AppShortcut[] = [

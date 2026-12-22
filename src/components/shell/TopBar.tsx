@@ -29,11 +29,11 @@ export function TopBar() {
         <button
           type="button"
           className={css.language}
-          aria-label={copy.top.language}
+          aria-label={`FR EN, ${copy.top.language}`}
           title={copy.top.language}
           onClick={() => setSettings({ language: language === 'fr' ? 'en' : 'fr' })}
         >
-          <span data-on={language === 'fr'}>FR</span>
+          <span data-on={language === 'fr'}>FR</span>{' '}
           <span data-on={language === 'en'}>EN</span>
         </button>
         <IconButton label={soundOn ? copy.top.soundOff : copy.top.soundOn} shortcut="S" pressed={soundOn} onClick={() => set({ soundOn: !soundOn })}>

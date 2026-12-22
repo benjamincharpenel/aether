@@ -9,13 +9,13 @@ export const COSMOS = {
     levels: {
       discovery: [
         observed(['bipm2019'], 'Rien ne va plus vite. Pourtant l’Univers est si grand que la lumière met plus de 8 minutes à venir du Soleil, et plus de 4 ans depuis l’étoile suivante.', 'Nothing goes faster. Yet the Universe is so large that light takes over 8 minutes to come from the Sun, and over 4 years from the next star.'),
-        calculated([], 'Regarder loin, c’est donc regarder dans le passé.', 'To look far away is therefore to look into the past.'),
+        calculated([], 'Regarder loin, c’est donc regarder dans le passé.', 'To look far away is therefore to look into the past.', ['formula:lightTime']),
       ],
       enthusiast: [
-        calculated([], 'Une onde a une longueur d’onde λ et une fréquence ν, liées par λν = c. Plus la fréquence est haute, plus chaque [[photon|photon]] porte d’énergie.', 'A wave has a wavelength λ and a frequency ν, linked by λν = c. The higher the frequency, the more energy each [[photon|photon]] carries.'),
+        calculated(['bipm2019'], 'Une onde a une longueur d’onde λ et une fréquence ν, liées par λν = c. Plus la fréquence est haute, plus chaque [[photon|photon]] porte d’énergie.', 'A wave has a wavelength λ and a frequency ν, linked by λν = c. The higher the frequency, the more energy each [[photon|photon]] carries.', [{ fr: 'Définition de la vitesse d’une onde, et énergie hν d’un photon.', en: 'Definition of the speed of a wave, and energy hν of a photon.' }]),
       ],
       expert: [
-        approximation([], 'L’optique géométrique suffit ici : les longueurs d’onde sont infimes devant r_s. Le temps de trajet dans le disque est ignoré, si bien que tout le disque est montré au même instant.', 'Geometric optics is enough here: wavelengths are minute compared with r_s. Travel time within the disk is ignored, so the whole disk is shown at the same instant.'),
+        approximation([], 'L’optique géométrique suffit ici : les longueurs d’onde sont infimes devant r_s. Le temps de trajet dans le disque est ignoré, si bien que tout le disque est montré au même instant.', 'Geometric optics is enough here: wavelengths are minute compared with r_s. Travel time within the disk is ignored, so the whole disk is shown at the same instant.', ['model:lightPaths', 'model:diskLayer']),
       ],
     },
     main: ['lightTime'],
@@ -53,7 +53,7 @@ export const COSMOS = {
         calculated(['codata2022'], 'Un corps deux fois plus chaud émet surtout à une longueur d’onde deux fois plus courte.', 'A body twice as hot emits mostly at a wavelength half as long.'),
       ],
       expert: [
-        approximation([], 'Le domaine affiché est celui du maximum de B_λ. En fréquence, le maximum de B_ν tombe ailleurs ; et un disque réel, qui additionne des anneaux de températures différentes, a un spectre plus large qu’un seul corps noir.', 'The displayed band is that of the peak of B_λ. In frequency, the peak of B_ν falls elsewhere; and a real disk, which adds rings at different temperatures, has a broader spectrum than a single blackbody.'),
+        approximation([], 'Le domaine affiché est celui du maximum de B_λ. En fréquence, le maximum de B_ν tombe ailleurs ; et un disque réel, qui additionne des anneaux de températures différentes, a un spectre plus large qu’un seul corps noir.', 'The displayed band is that of the peak of B_λ. In frequency, the peak of B_ν falls elsewhere; and a real disk, which adds rings at different temperatures, has a broader spectrum than a single blackbody.', ['model:thinDisk', 'formula:wien']),
       ],
     },
     main: ['wien'],
@@ -66,7 +66,7 @@ export const COSMOS = {
     short: ['Un objet qui brille seulement parce qu’il est chaud, comme un métal chauffé. Sa couleur révèle sa température.', 'An object that glows only because it is hot, like heated metal. Its colour reveals its temperature.'],
     levels: {
       discovery: [
-        calculated([], 'Chauffé, un métal devient rouge, puis orange, puis blanc. Une étoile bleue est plus chaude qu’une étoile rouge, pour la même raison.', 'Heated metal turns red, then orange, then white. A blue star is hotter than a red one for the same reason.'),
+        calculated([], 'Chauffé, un métal devient rouge, puis orange, puis blanc. Une étoile bleue est plus chaude qu’une étoile rouge, pour la même raison.', 'Heated metal turns red, then orange, then white. A blue star is hotter than a red one for the same reason.', ['formula:wien']),
         definition('Le nom est trompeur : un corps noir peut être éblouissant. On l’appelle ainsi parce qu’il absorbe toute la lumière qu’il reçoit.', 'The name misleads: a blackbody can be dazzling. It is so called because it absorbs all the light it receives.'),
       ],
       enthusiast: [
@@ -74,8 +74,8 @@ export const COSMOS = {
         observed(['hyg', 'ballesteros2012'], 'Les couleurs des étoiles du ciel d’AETHER viennent de leur indice de couleur mesuré, converti en température.', 'The colours of the stars in the sky of AETHER come from their measured colour index, converted to temperature.'),
       ],
       expert: [
-        calculated(['wyman2013', 'ballesteros2012'], 'Les teintes sont obtenues en intégrant la loi de Planck avec un ajustement des fonctions colorimétriques CIE 1931, de 380 à 780 nm, puis en passant en sRGB linéaire.', 'Hues are obtained by integrating Planck’s law with a fit of the CIE 1931 colour matching functions, from 380 to 780 nm, then converting to linear sRGB.'),
-        approximation([], 'Les composantes hors du gamut sRGB sont ramenées à zéro. La conversion des indices de couleur a été vérifiée dans l’article d’origine ; les coefficients de l’ajustement CIE n’ont pas pu l’être.', 'Components outside the sRGB gamut are clipped to zero. The conversion of colour indices was checked against the original paper; the coefficients of the CIE fit could not be.'),
+        calculated(['wyman2013', 'ballesteros2012'], 'Les teintes sont obtenues en intégrant la loi de Planck avec un ajustement des fonctions colorimétriques CIE 1931, de 380 à 780 nm, puis en passant en sRGB linéaire.', 'Hues are obtained by integrating Planck’s law with a fit of the CIE 1931 colour matching functions, from 380 to 780 nm, then converting to linear sRGB.', ['model:colours']),
+        approximation([], 'Les composantes hors du gamut sRGB sont ramenées à zéro. Les coefficients des deux ajustements ont été vérifiés dans leurs articles, et le second contre la table CIE de 1931.', 'Components outside the sRGB gamut are clipped to zero. The conversion of colour indices was checked against the original paper; the CIE fit was checked against the 1931 table, not in the paper.', ['model:colours']),
       ],
     },
     main: ['wien'],
@@ -114,14 +114,14 @@ export const COSMOS = {
     short: ['L’éclat au-delà duquel la lumière repousse le gaz plus fort que la gravité ne l’attire. Un trou noir ne peut guère briller davantage.', 'The brightness beyond which light pushes gas away harder than gravity pulls it in. A black hole can hardly shine more.'],
     levels: {
       discovery: [
-        calculated(['shakura1973'], 'La lumière pousse la matière, très légèrement. Si le disque brille trop, cette poussée finit par chasser le gaz, et le trou noir s’affame lui-même.', 'Light pushes matter, very slightly. If the disk shines too much, this push ends up driving the gas away, and the black hole starves itself.'),
+        calculated(['shakura1973', 'abramowicz2013'], 'La lumière pousse la matière, très légèrement. Si le disque brille trop, cette poussée finit par chasser le gaz, et le trou noir s’affame lui-même.', 'Light pushes matter, very slightly. If the disk shines too much, this push ends up driving the gas away, and the black hole starves itself.'),
       ],
       enthusiast: [
-        calculated(['shakura1973'], 'Elle est proportionnelle à la masse : 1,26 × 10³¹ W par masse solaire, soit environ 33 000 fois l’éclat du Soleil.', 'It is proportional to mass: 1.26 × 10³¹ W per solar mass, about 33,000 times the output of the Sun.'),
-        hypothesis(['shakura1973'], 'Le disque mince est jugé valable entre 1 et 30 % environ de cette limite.', 'The thin disk is considered valid between about 1 and 30% of this limit.'),
+        calculated(['shakura1973', 'abramowicz2013'], 'Elle est proportionnelle à la masse : 1,26 × 10³¹ W par masse solaire, soit environ 33 000 fois l’éclat du Soleil.', 'It is proportional to mass: 1.26 × 10³¹ W per solar mass, about 33,000 times the output of the Sun.'),
+        hypothesis(['abramowicz2013'], 'Le disque mince est jugé valable entre 1 et 30 % environ de cette limite.', 'The thin disk is considered valid between about 1 and 30% of this limit.', ['model:thinDisk']),
       ],
       expert: [
-        approximation([], 'Équilibre entre pression de radiation sur les électrons (diffusion Thomson) et gravité sur les protons, pour un hydrogène ionisé et une émission à symétrie sphérique. Un disque n’a pas cette symétrie et peut dépasser la limite.', 'Balance between radiation pressure on electrons (Thomson scattering) and gravity on protons, for ionised hydrogen and spherically symmetric emission. A disk lacks that symmetry and can exceed the limit.'),
+        approximation(['abramowicz2013'], 'Équilibre entre pression de radiation sur les électrons (diffusion Thomson) et gravité sur les protons, pour un hydrogène ionisé et une émission à symétrie sphérique. Un disque n’a pas cette symétrie et peut dépasser la limite.', 'Balance between radiation pressure on electrons (Thomson scattering) and gravity on protons, for ionised hydrogen and spherically symmetric emission. A disk lacks that symmetry and can exceed the limit.', ['formula:eddington']),
       ],
     },
     main: ['eddington'],
@@ -154,13 +154,13 @@ export const COSMOS = {
     short: ['L’élan d’un objet qui tourne. Il se conserve, et c’est lui qui empêche le gaz de tomber tout droit.', 'The momentum of a turning object. It is conserved, and it is what keeps gas from falling straight in.'],
     levels: {
       discovery: [
-        calculated([], 'Une patineuse qui ramène les bras tourne plus vite. De même, un gaz qui s’approche du trou noir accélère sa rotation au lieu de tomber.', 'A skater who pulls in their arms spins faster. Likewise, gas that comes closer to the black hole circles faster instead of falling.'),
+        calculated([], 'Une patineuse qui ramène les bras tourne plus vite. De même, un gaz qui s’approche du trou noir accélère sa rotation au lieu de tomber.', 'A skater who pulls in their arms spins faster. Likewise, gas that comes closer to the black hole circles faster instead of falling.', [{ fr: 'Conservation du moment cinétique.', en: 'Conservation of angular momentum.' }]),
       ],
       enthusiast: [
-        hypothesis(['shakura1973'], 'Pour s’approcher, le gaz doit céder son moment cinétique à des couches plus lointaines. La turbulence du disque jouerait ce rôle.', 'To move closer, gas must hand its angular momentum over to layers farther out. Turbulence in the disk is thought to do this.'),
+        hypothesis(['shakura1973', 'abramowicz2013'], 'Pour s’approcher, le gaz doit céder son moment cinétique à des couches plus lointaines. La turbulence du disque jouerait ce rôle.', 'To move closer, gas must hand its angular momentum over to layers farther out. Turbulence in the disk is thought to do this.'),
       ],
       expert: [
-        hypothesis(['shakura1973'], 'Le modèle α paramètre la contrainte turbulente par t_rφ = αP, sans en donner l’origine. La température de surface, elle, ne dépend pas de α à l’état stationnaire.', 'The α model parametrises the turbulent stress as t_rφ = αP, without giving its origin. Surface temperature does not depend on α in steady state.'),
+        hypothesis(['shakura1973', 'abramowicz2013'], 'Le modèle α paramètre la contrainte turbulente par t_rφ = αP, sans en donner l’origine. La température de surface, elle, ne dépend pas de α à l’état stationnaire.', 'The α model parametrises the turbulent stress as t_rφ = αP, without giving its origin. Surface temperature does not depend on α in steady state.'),
       ],
     },
     related: ['accretionDisk', 'isco', 'rotatingBlackHole'],
@@ -172,14 +172,14 @@ export const COSMOS = {
     short: ['Une boule de gaz si massive que son cœur produit de l’énergie nucléaire. Le Soleil en est une.', 'A ball of gas so massive that its core produces nuclear energy. The Sun is one.'],
     levels: {
       discovery: [
-        observed(['hyg'], 'Les 41 487 étoiles du ciel d’AETHER sont réelles : position, éclat et couleur viennent d’un catalogue de mesures.', 'The 41,487 stars in the sky of AETHER are real: position, brightness and colour come from a catalogue of measurements.'),
-        artistic([], 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire.', 'The sky is the one seen from Earth, placed behind an imaginary black hole.'),
+        observed(['hyg'], 'Les 41 487 étoiles du ciel d’AETHER sont réelles : position et éclat viennent d’un catalogue de mesures, et la couleur aussi, sauf pour 112 d’entre elles.', 'The 41,487 stars in the sky of AETHER are real: position and brightness come from a catalogue of measurements, and so does colour, except for 112 of them.', ['model:stars']),
+        artistic([], 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire.', 'The sky is the one seen from Earth, placed behind an imaginary black hole.', ['model:stars']),
       ],
       enthusiast: [
         observed(['hyg', 'ballesteros2012'], 'Le catalogue va jusqu’à la [[magnitude|magnitude]] 8, un peu au-delà de ce que voit l’œil nu. Les couleurs sont tirées de l’indice B−V.', 'The catalogue goes down to [[magnitude|magnitude]] 8, slightly beyond what the naked eye can see. Colours are derived from the B−V index.'),
       ],
       expert: [
-        approximation([], 'Les étoiles sont de petites taches dans une carte cubique, que la lentille étire. Une vraie étoile resterait ponctuelle et serait amplifiée par le jacobien de la déviation. Le contraste d’éclat est comprimé.', 'Stars are small spots in a cube map, which the lens stretches. A real star would stay point-like and be magnified by the Jacobian of the bending. Brightness contrast is compressed.'),
+        approximation([], 'Les étoiles sont de petites taches dans une carte cubique, que la lentille étire. Une vraie étoile resterait ponctuelle et serait amplifiée par le jacobien de la déviation. Le contraste d’éclat est comprimé.', 'Stars are small spots in a cube map, which the lens stretches. A real star would stay point-like and be magnified by the Jacobian of the bending. Brightness contrast is compressed.', ['model:stars']),
       ],
     },
     detailed: ['magnitude'],
@@ -193,13 +193,13 @@ export const COSMOS = {
     levels: {
       discovery: [
         observed(['esaGalaxy'], 'Son disque mesure environ 100 000 [[lightYear|années-lumière]] de diamètre. Vu de l’intérieur, il forme une bande pâle qui traverse le ciel.', 'Its disk is about 100,000 [[lightYear|light-years]] across. Seen from inside, it forms a pale band across the sky.'),
-        artistic([], 'Dans la scène, la bande suit le vrai plan de la galaxie, mais ses nuages sont inventés.', 'In the scene, the band follows the true plane of the galaxy, but its clouds are invented.'),
+        artistic([], 'Dans la scène, la bande suit le vrai plan de la galaxie, mais ses nuages sont inventés.', 'In the scene, the band follows the true plane of the galaxy, but its clouds are invented.', ['model:milkyWay']),
       ],
       enthusiast: [
         observed(['gravity2022', 'esaGalaxy'], 'En son centre se trouve [[sagittariusA|Sagittarius A*]], un trou noir de 4,3 millions de masses solaires.', 'At its centre lies [[sagittariusA|Sagittarius A*]], a black hole of 4.3 million solar masses.'),
       ],
       expert: [
-        artistic([], 'Bande procédurale : profil de densité dans le plan galactique J2000, bulbe et poussières ajoutés par un bruit fractal. Aucune donnée photométrique n’est utilisée.', 'Procedural band: density profile in the J2000 galactic plane, with bulge and dust added by fractal noise. No photometric data are used.'),
+        artistic([], 'Bande procédurale : profil de densité dans le plan galactique J2000, bulbe et poussières ajoutés par un bruit fractal. Aucune donnée photométrique n’est utilisée.', 'Procedural band: density profile in the J2000 galactic plane, with bulge and dust added by fractal noise. No photometric data are used.', ['model:milkyWay']),
       ],
     },
     related: ['sagittariusA', 'star', 'lightYear'],
@@ -218,7 +218,7 @@ export const COSMOS = {
         observed(['gravity2022', 'gravity2018'], 'Le suivi de plusieurs étoiles, dont S2, donne environ 4,30 × 10⁶ masses solaires. La lumière de S2 a montré le [[gravitationalRedshift|décalage]] prévu par la relativité.', 'Tracking several stars, including S2, gives about 4.30 × 10⁶ solar masses. The light of S2 showed the [[gravitationalRedshift|shift]] predicted by relativity.'),
       ],
       expert: [
-        hypothesis(['narayan1994'], 'Son éclat est très inférieur à la limite d’Eddington. On le décrit par un écoulement chaud et peu rayonnant, et non par un disque mince : la température calculée ici ne s’y applique pas.', 'Its output is far below the Eddington limit. It is described by a hot, radiatively inefficient flow, not by a thin disk: the temperature computed here does not apply to it.'),
+        hypothesis(['narayan1994', 'abramowicz2013'], 'Son éclat est très inférieur à la limite d’Eddington. On le décrit par un écoulement chaud et peu rayonnant, et non par un disque mince : la température calculée ici ne s’y applique pas.', 'Its output is far below the Eddington limit. It is described by a hot, radiatively inefficient flow, not by a thin disk: the temperature computed here does not apply to it.'),
       ],
     },
     related: ['milkyWay', 'eventHorizonTelescope', 'blackHole', 'messier87'],
@@ -255,7 +255,7 @@ export const COSMOS = {
         observed(['millerjones2021'], 'Une mesure de 2021 a relevé sa masse à 21,2 ± 2,2 masses solaires, ce qui a obligé à revoir la perte de matière des étoiles massives.', 'A 2021 measurement raised its mass to 21.2 ± 2.2 solar masses, which forced a revision of how much matter massive stars lose.'),
       ],
       expert: [
-        approximation([], 'Avec le disque mince de cette scène, sa température maximale tombe dans les rayons X. Le véritable objet tourne probablement vite, ce que le modèle sans rotation ne reproduit pas.', 'With the thin disk of this scene, its peak temperature falls in the X-rays. The real object probably spins fast, which the non-rotating model does not reproduce.'),
+        approximation(['millerjones2021'], 'Avec le disque mince de cette scène, sa température maximale tombe dans les rayons X. Le véritable objet tourne probablement vite, ce que le modèle sans rotation ne reproduit pas.', 'With the thin disk of this scene, its peak temperature falls in the X-rays. The real object probably spins fast, which the non-rotating model does not reproduce.', ['model:thinDisk']),
       ],
     },
     related: ['blackHole', 'accretionDisk', 'tidalForces', 'electromagneticSpectrum'],

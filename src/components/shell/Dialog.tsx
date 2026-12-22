@@ -12,7 +12,7 @@ interface DialogProps {
   children: ReactNode;
 }
 
-const FOCUSABLE = 'button:not(:disabled), a[href], input, [tabindex="0"]';
+const FOCUSABLE = 'button:not(:disabled), a[href], input, select, textarea, [tabindex="0"]';
 
 /** Full-height layer over the scene. Keeps the focus inside while open and restores it after. */
 export function Dialog({ title, closeLabel, wide = false, children }: DialogProps) {

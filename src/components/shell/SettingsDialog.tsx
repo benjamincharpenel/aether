@@ -1,4 +1,5 @@
 import { CircleHelp } from 'lucide-react';
+import { KnowledgeLinks } from '@/components/knowledge/Atlas';
 import { LevelPicker } from '@/components/knowledge/LevelPicker';
 import { Button } from '@/components/ui/Button';
 import { DataRow, Segmented, Slider, Toggle } from '@/components/ui/Controls';
@@ -10,6 +11,7 @@ import { useStage } from '@/stores/stage';
 import { openOverlay } from '@/stores/navigation';
 import { Dialog } from './Dialog';
 import { GuideSettings } from './HelpDialog';
+import { ResetPreferences } from './ResetPreferences';
 import css from './shell.module.css';
 
 const QUALITIES = ['auto', 'low', 'medium', 'high', 'ultra'] as const;
@@ -103,9 +105,11 @@ export function SettingsDialog() {
           </div>
           <GuideSettings />
         </section>
+        <ResetPreferences />
         <section>
           <h3>{copy.credits}</h3>
           <p className={css.note}>{copy.creditsText}</p>
+          <KnowledgeLinks />
         </section>
       </div>
     </Dialog>
