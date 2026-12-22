@@ -1,6 +1,6 @@
 # Dossier scientifique
 
-> Phase A de SINGULARITY II. Unités : G = c = M = 1, voir [CONVENTIONS.md](CONVENTIONS.md). Chaque équation dit d'où elle vient et ce qui a été contrôlé.
+> Écrit en phase A, complété en phase B. Unités : G = c = M = 1, voir [CONVENTIONS.md](CONVENTIONS.md). Chaque équation dit d'où elle vient et ce qui a été contrôlé.
 
 **Nature** : *exact* (résultat mathématique dans le modèle), *numérique* (solution calculée, erreur connue), *approximation physique*, *simplification graphique*, *artistique*, *observé*.
 
@@ -68,9 +68,9 @@ Constantes : énergie E, moment cinétique λ = L/E, constante de Carter η = Q/
 
 **Source première** : Carter 1968, non consulté ici. Les équations viennent de BPT, et concordent avec Cunningham 1975 (A3 à A5) et Gralla et Lupsasca 2020.
 
-### La forme retenue, sans pôle
+### La forme retenue, sans singularité polaire
 
-> **Dérivation propre à ce travail : ni publiée, ni relue.** Ses trois identités sont vérifiées par calcul formel (`research/kerr/symbolic.py`) et ses résultats par deux méthodes indépendantes. À relire en priorité.
+> **Dérivation propre à ce travail : ni publiée, ni relue.** Ses trois identités sont vérifiées par calcul formel (`research/kerr/symbolic.py`) et ses résultats par deux méthodes indépendantes. ChatGPT en a contrôlé la cohérence avec les équations de Kerr en décembre 2026. **Aucune nouveauté mathématique n'est revendiquée** : une forme équivalente a pu être publiée ailleurs, et la relecture d'un physicien reste à faire.
 
 Poser w = 1/r et u = cosθ :
 
@@ -86,11 +86,60 @@ Séparer φ en deux : φ = ψ + χ, avec ψ′ = λ/sin²θ (mouvement sur la sp
 
 Ce que cela apporte :
 
-- **Pas de pôle** : rien ne diverge sur l'axe, et aucune fonction trigonométrique n'est nécessaire pendant le trajet.
-- **Pas de point de retournement à gérer** : l'équation est du second ordre, le signe s'inverse seul.
+- **Pas de singularité polaire** : rien ne diverge sur l'axe, et aucune fonction trigonométrique n'est nécessaire pendant le trajet.
+- **Des retournements implicites.** Les rayons font toujours demi-tour, en rayon et en latitude. Mais l'équation est du second ordre : la dérivée s'annule et change de signe d'elle-même, sans qu'il faille détecter le point ni choisir une racine.
 - **L'infini est à distance finie** : w = 0 est atteint en un temps de Mino fini. L'approximation du champ lointain, nécessaire aujourd'hui, disparaît.
 - **À spin nul**, w″ = −λ²w + 3λ²w² (à l'équateur, η = 0) : c'est l'équation de Binet, exacte pour Schwarzschild.
-- Une seule division par évaluation, celle de χ′. Elle ne diverge qu'à l'horizon, que les rayons utiles n'atteignent pas.
+- Une seule division par évaluation, celle de χ′.
+
+### Ce que cette forme ne règle pas
+
+| Point | Ce qui reste vrai | Ce que fait le code |
+| --- | --- | --- |
+| **L'horizon** | Les coordonnées de Boyer-Lindquist y restent singulières. χ′ y diverge comme 1/Δ : l'azimut n'y a pas de limite, sans que rien de physique ne s'y passe | Arrêt à 1,001 fois l'horizon. Dans un pas, l'entraînement n'est jamais évalué au-delà du point cherché |
+| **L'approche de l'horizon** | L'azimut perd en précision avant même l'arrêt | Mesuré plus bas. Le disque commence à 1,16 fois l'horizon, au plus près |
+| **L'axe** | L'azimut n'a pas de sens *sur* l'axe : c'est une propriété des coordonnées sphériques | Le trajet passe sans rien remarquer. Seul l'azimut d'un point situé exactement sur l'axe reste indéfini |
+| **Les orbites critiques** | Racine double du potentiel radial : toute erreur grandit de façon exponentielle à chaque tour | Aucun pas n'y remédie. Le sort du rayon se décide sans le suivre (plus bas) ; s'il faut le suivre, il peut finir « non résolu » |
+
+**Précision de l'azimut près de l'horizon**, au pas 0,1, loin du bord de l'ombre (shader, simple précision) :
+
+<!-- horizon -->
+| r / r₊ | Passages | Médiane (rad) | Centile 99 | Maximum |
+| --- | --- | --- | --- | --- |
+| 1,001 à 1,01 | 4 | 7,3 × 10⁻⁷ | 0,33 | 0,33 |
+| 1,01 à 1,02 | 8 | 3,8 × 10⁻⁴ | 0,018 | 0,018 |
+| 1,02 à 1,05 | 47 | 2,7 × 10⁻⁴ | 0,024 | 0,024 |
+| 1,05 à 1,1 | 97 | 3,4 × 10⁻⁵ | 0,0067 | 0,0067 |
+| 1,1 à 1,2 | 237 | 4,4 × 10⁻⁶ | 0,0017 | 0,002 |
+| 1,2 à 1,5 | 986 | 1,1 × 10⁻⁶ | 1,4 × 10⁻⁴ | 9,0 × 10⁻⁴ |
+| 1,5 à 100 | 18 250 | 1,0 × 10⁻⁷ | 9,9 × 10⁻⁶ | 6,4 × 10⁻⁵ |
+<!-- /horizon -->
+
+### Conditions initiales, signes et sens
+
+1. **Le photon qui arrive.** p est sa quantité de mouvement, dirigée vers le futur. Il arrive à la caméra : son impulsion locale est l'opposé de la ligne de visée. Dans le repère de l'observateur, pour un regard (droite, haut, avant) de longueur 1 et une énergie locale de 1 : p^(r) = +avant, p^(θ) = +haut, p^(φ) = −droite. « Droite » va vers φ croissant, « haut » vers θ décroissant, « avant » vers r décroissant.
+2. **Vers le ZAMO.** Poussée de vitesse β le long de φ : E_z = γ(1 + βp^(φ)), p_z^(φ) = γ(p^(φ) + β). Pour un ZAMO, β = 0.
+3. **Constantes.** v = √(A/Σ) p_z^(φ) est λ/sin θ, avant normalisation : **c'est v qui est calculé, et non λ divisé par sin θ**, ce qui reste régulier sur l'axe. E = √(ΣΔ/A) E_z + ω v sin θ. Puis λ = v sin θ/E et η = Σ(p^(θ)/E)² + cos²θ (v²/E² − a²).
+4. **Sens de l'intégration.** On remonte le temps : toutes les dérivées premières changent de signe, les constantes λ et η gardent le leur.
+   - w₀ = 1/r, w₀′ = +√(ΣΔ) p^(r)/(E r²) : positif quand on regarde vers le trou noir ;
+   - n₀ = (sin θ cos φ, sin θ sin φ, cos θ) ;
+   - n₀′ = −(√Σ p^(θ)/E) e_θ − (v/E) e_φ ;
+   - χ₀ = 0, et χ′ = −a w(2 − aλw)/(1 − 2w + a²w²).
+5. **Position.** φ = angle(n) + χ. À l'infini, la même somme donne la direction du ciel d'où vient la lumière.
+
+### Le sort d'un rayon, sans le suivre
+
+W′(w) est w fois un polynôme du second degré : son minimum sur un intervalle est donc connu en forme fermée. Un rayon qui descend fait demi-tour si W s'annule entre la caméra et l'horizon, et tombe sinon. **Aucune équation du quatrième degré à résoudre, aucun pas à choisir.** La valeur de ce minimum mesure la distance au bord de l'ombre, qu'elle annule.
+
+*Vérification à spin nul* : le minimum est en w = 1/3, et vaut 1 − b²/27. Il s'annule pour b = √27, le paramètre critique.
+
+C'est ce verdict qui trace le bord de l'ombre dans `shadow.ts`, à toute distance et pour les deux observateurs.
+
+### Deux passages dans le plan ne tiennent jamais dans un même pas
+
+La hauteur u obéit à u″ = −(η + λ² − a² + 2a²u²)u. La parenthèse ne dépasse pas η + λ² + a². D'après le théorème de comparaison de Sturm, deux zéros successifs de u sont donc séparés d'au moins π/√(η + λ² + a²). Or le pas vaut s/√(η + λ² + a² + 1), avec s ≤ 0,2 : il y a toujours plus de 15 pas entre deux passages. Le shader peut se contenter d'une racine par pas ; le code de référence en cherche jusqu'à trois.
+
+**Un rayon ne peut pas être tangent au plan** : à u = 0, (u′)² = η. Il le traverse franchement si η > 0, reste dedans si η = 0, ne l'atteint jamais si η < 0. Les rayons rasants sont ceux où η est petit : ils traversent, très en biais.
 
 ### Région photonique et ombre
 
@@ -134,6 +183,8 @@ Perlick et Tsupko signalent une coquille dans l'équation 42b de Bardeen 1973.
 | 5 r_s | 0,011 c | 0,022 c | 1,3° |
 | 23 r_s (vue d'ouverture) | 0,0005 c | 0,001 c | 0,06° |
 
+**Implémentés et contrôlés séparément en phase B** (`observer.ts`) : tétrades, constantes, aller et retour, refus. Le détail à 2, 8, 23 et 60 r_s est dans [KERR.md](KERR.md).
+
 **Conséquence heureuse : la caméra d'AETHER ne descend pas sous 2 r_s, et la limite statique ne dépasse jamais 1 r_s.** Aucune position actuelle n'est impossible. La première version peut garder l'observateur immobile, sans changer le sens de « immobile ».
 
 **Règle proposée** : sous 1,05 fois la limite statique, un observateur statique est *refusé* par la fonction, qui renvoie une erreur, jamais une valeur. Descendre plus bas demandera un autre observateur, nommé à l'écran.
@@ -155,6 +206,18 @@ L'intensité totale varie comme g⁴ et la température comme g, inchangé.
 **Retard de la lumière** : dt/dτ = (r² + a²)(r² + a² − aλ)/Δ + a(λ − a sin²θ). Une variable de plus. Extension possible, non retenue pour les phases B à D.
 
 ## 6. Le disque relativiste
+
+### Cinq grandeurs à ne pas confondre
+
+| Grandeur | Définition | À spin nul | À spin 0,998 | Où |
+| --- | --- | --- | --- | --- |
+| **Rendement de liaison** | 1 − E(r_in) : énergie cédée par la matière jusqu'au bord interne | 5,72 % | 32,1 % | `bindingEfficiency`, phase B |
+| **Rendement après capture** | Le même, moins la lumière que le trou noir avale | 5,70 % | 30,4 % | Recherche ; Thorne 1974 pour contrôle |
+| **Puissance émise localement** | σT⁴ par face, dans le repère du gaz, par unité de *son* temps | Selon le rayon | Selon le rayon | Phase C |
+| **Puissance reçue à l'infini** | La précédente, pondérée par l'énergie des photons et les horloges : c'est elle que compte le rendement | Ṁc² × rendement | Idem | Phase C |
+| **Luminosité affichée** | Choix de l'écran : exposition, teinte, halo | Réglage | Réglage | Phase D |
+
+Les deux premières sont des nombres sans dimension, les deux suivantes des watts, la dernière n'est pas une grandeur physique.
 
 **Page et Thorne 1974, équations 11b et 12.** Énergie quittant une face, dans le repère du gaz, avec Ṁ le débit de masse :
 
@@ -214,6 +277,8 @@ Calcul refait de zéro : autre langage, intégrale numérique au lieu de la form
 | Même puissance rayonnée, bord à 3 r_s | +12 % | **+12,0 %** |
 | Luminosité demandée égale, bord à 9 r_s | −17 % | **−16,6 %** |
 
+**Troisième calcul, par ChatGPT, pendant la revue de la phase A** : +23,0002 %, +11,9523 % et −16,5971 %, avec des maximums à 4,0833 et 4,7755 r_s. Les valeurs calculées ici sont les mêmes, à la dernière décimale donnée. Ces chiffres deviennent des références de la phase C.
+
 | Bord interne | Maximum actuel | Maximum relativiste | η cohérent | Même débit | Même puissance | Affiché aujourd'hui |
 | --- | --- | --- | --- | --- | --- | --- |
 | 3 r_s | 4,08 r_s | 4,78 r_s | 5,72 % | 1,230 | 1,120 | 1,230 |
@@ -263,6 +328,7 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 | C. T. Cunningham 1975, ApJ 202, 788, [10.1086/154033](https://doi.org/10.1086/154033) | **Vérifiée** | A5 à A14 |
 | V. Perlick, O. Yu. Tsupko 2022, arXiv [2105.07101](https://arxiv.org/abs/2105.07101) | **Vérifiée** | 44 à 58, tableau I. Déjà au registre |
 | S. E. Gralla, A. Lupsasca 2020, « Null geodesics of the Kerr exterior », arXiv [1910.12881](https://arxiv.org/abs/1910.12881) v3 | **Vérifiée** | 19, 38, 95, B13, B35 à B59 : programmées et comparées |
+| Récit de R. P. Kerr 2007, « Discovering the Kerr and Kerr-Schild metrics », arXiv [0706.1109](https://arxiv.org/abs/0706.1109) | Partielle | Début, jusqu'à la forme de Kerr-Schild (1.27), par l'auteur de la solution |
 | J.-P. Luminet 1979, A&A 75, 228 | **Vérifiée** en v0.2.3 | Valeurs du maximum. Coquille √3/3 dans son équation 15 |
 | M. A. Abramowicz, P. C. Fragile 2013, arXiv [1104.5499](https://arxiv.org/abs/1104.5499) | Partielle | § 5.3, conditions au bord interne |
 | O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne 2015, arXiv [1502.03808](https://arxiv.org/abs/1502.03808) | Partielle | § 1 et 2, annexe A.1 à A.3 |
@@ -275,10 +341,10 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 | M. Visser 2007, arXiv [0706.0622](https://arxiv.org/abs/0706.0622) | Partielle | Forme de Kerr-Schild |
 | S. E. Gralla, A. Lupsasca 2020, « Lensing by Kerr black holes », arXiv [1910.12873](https://arxiv.org/abs/1910.12873) | Partielle | Résumé, 37 à 43 |
 | A. Cárdenas-Avendaño et al. 2022, AART, arXiv [2211.07469](https://arxiv.org/abs/2211.07469) ; A. Riazuelo, arXiv [1511.06025](https://arxiv.org/abs/1511.06025) | Partielle | Résumés, et le rendu des étoiles chez Riazuelo |
-| R. P. Kerr 1963, Phys. Rev. Lett. 11, 237 | **Non consultée** | Site de l'éditeur inaccessible d'ici |
-| B. Carter 1968, Phys. Rev. 174, 1559, [10.1103/PhysRev.174.1559](https://doi.org/10.1103/PhysRev.174.1559) | **Non consultée** | Idem. Ses résultats sont pris chez BPT |
-| I. D. Novikov, K. S. Thorne 1973, dans *Black Holes (Les Astres Occlus)*, p. 343 | **Non consultée** | Livre. Le modèle est pris chez Page et Thorne, et chez Abramowicz et Fragile |
+| R. P. Kerr 1963, Phys. Rev. Lett. 11, 237 | **Non consultée** | Éditeur inaccessible d'ici. Une copie trouvée en ligne vient d'un hébergeur dont les droits ne sont pas établis : non ouverte. Le récit de l'auteur (2007) a été lu à la place |
+| B. Carter 1968, Phys. Rev. 174, 1559, [10.1103/PhysRev.174.1559](https://doi.org/10.1103/PhysRev.174.1559) | **Non consultée** | Même situation : une copie aux droits inconnus, non ouverte. La page de l'auteur à l'Observatoire de Paris renvoie vers un serveur non autorisé ici ; d'après sa description, elle ne porte que deux chapitres de sa thèse, pas cet article. Ses résultats sont pris chez BPT |
+| I. D. Novikov, K. S. Thorne 1973, dans *Black Holes (Les Astres Occlus)*, p. 343 | **Non consultée** | Livre épuisé, aucune version légale trouvée (Internet Archive, NASA NTRS, recherche web). Le certificat du site de K. Thorne à Caltech n'est pas valable : non consulté. Le modèle est pris chez Page et Thorne, et chez Abramowicz et Fragile |
 
 Les références bibliographiques des trois documents non consultés ont été relevées dans les listes des articles ouverts.
 
-**Ces sources ne sont pas encore au registre de l'application.** `src/data/sources.ts` est affiché dans Open Knowledge : l'enrichir changerait la version validée. Elles y entreront en phase B, avec les affirmations qu'elles appuient.
+**Au registre de l'application depuis la phase B** : les sept sources qu'une fiche de modèle utilise, chacune avec son vrai statut. Les autres ne servent qu'à la recherche et restent ici.

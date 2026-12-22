@@ -1042,7 +1042,7 @@ export const scenarios = {
       await room.getByRole('button', { name: /Modèles et approximations/ }).click();
       const cards = room.locator('[data-view^="model "]');
       const ids = await cards.evaluateAll((list) => list.map((e) => e.dataset.view));
-      assert(ids.length === 12, `${ids.length} models`);
+      assert(ids.length === 15, `${ids.length} models`);
       assert(engine.length === 0, 'the formula engine loads before any formula is shown');
       let equations = 0;
       for (const width of [390, 320]) {
@@ -1062,9 +1062,40 @@ export const scenarios = {
           assert((await page.evaluate(() => document.activeElement?.dataset.view)) === id, `going back from ${id} loses the place`);
         }
       }
-      assert(equations === 38, `${equations} equations seen`);
+      assert(equations === 54, `${equations} equations seen`);
       assert(engine.length > 0, 'the engine was never asked for');
     }),
+
+  'kerr: the rotating black hole is documented as in preparation, in both languages, and is accessible': async () => {
+    const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    const say = {
+      fr: { settings: 'Paramètres', from: 'D’où viennent ces connaissances', models: /Modèles et approximations/, light: /Lumière autour d’un trou noir en rotation/, note: 'Le trou noir affiché ne tourne pas', list: 'Modèle théorique, en préparation', back: 'Retour', sound: /Musique et ambiances/, enter: 'on peut entrer en silence', old: 'par défaut' },
+      en: { settings: 'Settings', from: 'Where this knowledge comes from', models: /Models and approximations/, light: /Light around a rotating black hole/, note: 'The black hole on screen does not rotate', list: 'Theoretical model, in preparation', back: 'Back', sound: /Music and ambience/, enter: 'one can enter in silence', old: 'by default' },
+    };
+    for (const [language, t] of Object.entries(say)) {
+      await withApp({ width: language === 'fr' ? 390 : 1100, height: 780, language }, async (page) => {
+        await explore(page);
+        await page.getByRole('button', { name: t.settings }).first().click();
+        await page.getByRole('dialog').getByRole('button', { name: t.from }).click();
+        const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+        await room.getByRole('button', { name: t.models }).click();
+        assert((await room.getByText(t.list, { exact: true }).count()) === 3, 'the list does not say that three models are in preparation');
+        await room.getByRole('button', { name: t.light }).click();
+        await room.locator('[data-prepared]', { hasText: t.note }).waitFor();
+        await room.locator('.katex math').first().waitFor();
+        await steady(page, 'body');
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert(wide <= 0, `the sheet overflows by ${wide} px`);
+        await page.evaluate(axe);
+        const faults = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => v.id));
+        assert(faults.length === 0, `accessibility: ${faults.join(', ')}`);
+        await room.getByRole('button', { name: t.back, exact: true }).click();
+        await room.getByRole('button', { name: t.sound }).click();
+        const text = await room.getByText(t.enter).first().textContent();
+        assert(!text.includes(t.old), 'sound is still said to be off by default');
+      });
+    }
+  },
 
   'integrity: Open Knowledge is walked through with the keyboard': () =>
     withApp({ width: 1000, height: 700, motion: 'reduced' }, async (page) => {

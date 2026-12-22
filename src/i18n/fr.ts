@@ -314,6 +314,7 @@ export const fr = {
     },
     model: {
       represents: 'Ce qu’il représente', equations: 'Équations', assumptions: 'Hypothèses', validity: 'Domaine de validité', simplifications: 'Simplifications', uncertainties: 'Incertitudes', absent: 'Ce qui manque', artistic: 'Choix artistiques',
+      prepared: 'En préparation', preparedNote: 'Ce modèle est écrit et testé, mais rien de ce que vous voyez dans AETHER ne l’utilise encore. Le trou noir affiché ne tourne pas.',
       tests: 'Tests', testLimits: 'Ce que les tests ne disent pas', history: 'Introduit en {since}, revu en {changed}.', sources: 'Sources', relies: 'Textes qui s’appuient dessus', noTest: 'Aucun test.',
     },
     correction: { before: 'Avant', after: 'Après', why: 'Pourquoi', impact: 'Ce que cela change', sources: 'Références', tests: 'Tests associés', none: 'Aucun test associé.' },

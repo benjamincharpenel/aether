@@ -46,13 +46,25 @@ Décision attendue de cette mesure :
 | 8 à 16 ms | Conforme à l'objectif de 60 images par seconde |
 | Plus de 16 ms | Demi-définition hors de l'anneau, à étudier avant la phase D |
 
+## Trois coûts à distinguer
+
+| | Ce que l'on mesure | Où |
+| --- | --- | --- |
+| **Banc isolé** | Un shader seul, en boucle, sans rien d'autre | `bench.html`. Ce que le fondateur mesurera sur sa RTX |
+| **Coût du shader dans l'application** | Le même, avec le ciel, les textures réelles et l'anneau affiné | Phase D |
+| **Coût de l'application** | Tout : halo, tons, interface, navigateur | `npm run measure`, phases D et E |
+
+Un bon résultat au banc ne garantit pas 60 images par seconde dans l'application.
+
+**La page de mesure date de la phase A.** Elle utilise l'observateur ZAMO et les fonctions trigonométriques de la carte. Les corrections de la phase B n'y sont pas, volontairement, pour ne pas changer l'outil pendant que vous l'utilisez. Elles ajoutent une douzaine d'opérations par événement, et non par pas : *l'effet attendu est faible, il n'est pas mesuré*.
+
 ## Points étudiés
 
 | Sujet | Constat |
 | --- | --- |
 | Itérations par rayon | 33 en moyenne au pas 0,1, 160 au plus. Les plus longs sont au bord de l'ombre |
 | Précision | La simple précision suffit jusqu'à 0,998. `highp` obligatoire : `mediump` ne tient pas |
-| Fonctions coûteuses | Une division par évaluation. Sinus et cosinus une fois par passage dans le disque et une fois à la sortie |
+| Fonctions coûteuses | Une division par évaluation. Sinus, cosinus et arc tangente une fois par passage et une fois à la sortie, **en polynômes** : ceux de la carte ne sont pas assez précis |
 | Branchements divergents | Les pixels voisins ont presque le même nombre de pas, sauf au bord de l'ombre. Sortie anticipée sous l'orbite de la lumière |
 | Tables | Une ligne pour le profil du disque |
 | Transferts | Une table de 512 valeurs, au changement de spin seulement |

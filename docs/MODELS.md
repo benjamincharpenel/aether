@@ -245,13 +245,92 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Musique et ambiances (`ambience`)
 
-**Nature : choix artistique.** Rien de physique : une présence, une émotion. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.4.
+**Nature : choix artistique.** Rien de physique : une présence, une émotion. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Absent**
   - Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.
 - **Choix artistiques**
-  - Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Coupés par défaut.
+  - Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Ils commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.
   - Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.
 - **Tests** : aucun
 - **Ce que les tests ne disent pas**
   - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : elle a été jugée à l’écoute par le fondateur.
+
+## Orbites autour d’un trou noir en rotation (`kerrOrbits`)
+
+> **En préparation** : écrit et testé, utilisé par rien dans l’application.
+
+**Nature : modèle théorique.** Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
+
+- **Équations** : `ω = 2ar/A` ; `Ω = 1/(r√r + a)` ; `η = 1 − E`
+- **Sources** : J. M. Bardeen 1972 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; R. P. Kerr 1963 (par extraits) ; I. D. Novikov 1973 (par extraits)
+- **Hypothèses**
+  - Trou noir en rotation, sans charge, dans le vide.
+  - Gaz sur des orbites circulaires, dans le plan de l’équateur, toujours dans le même sens. Le signe de la rotation dit si le trou noir tourne avec lui ou contre lui.
+- **Domaine de validité**
+  - Rotation de −0,998 à 0,998 fois la valeur extrême. Thorne (1974) : la lumière avalée par le trou noir l’empêche de tourner plus vite. C’est un résultat de modèle, pas une mesure.
+  - Longueurs comptées en GM/c², la moitié d’un rayon de Schwarzschild.
+- **Incertitudes**
+  - Le rendement 1 − E est une énergie de liaison. La lumière avalée en retire peu sans rotation, 5 % à rotation maximale.
+- **Absent**
+  - Température et éclat du disque : calculés aujourd’hui sans rotation.
+  - Matière sous la dernière orbite stable.
+- **Tests**
+  - `tests/unit/kerr.test.ts` : has the limits printed by Bardeen et al. (1972)
+  - `tests/unit/kerr.test.ts` : follows geodesics: u.u = -1, constant E and L from the metric, and the right period
+  - `tests/unit/kerr.test.ts` : releases what Thorne (1974) prints: 0.0572, 0.318 and 0.423
+- **Ce que les tests ne disent pas**
+  - Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.
+
+## Regarder un trou noir en rotation (`kerrObservers`)
+
+> **En préparation** : écrit et testé, utilisé par rien dans l’application.
+
+**Nature : modèle théorique.** Ce que voit un observateur immobile, et pourquoi il ne peut plus l’être trop près. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
+
+- **Équations** : `r_0 = 1 + √(1 − a² cos² θ)` ; `β = −ωA sin θ/(Σ√Δ)`
+- **Sources** : J. M. Bardeen 1972 (vérifiée) ; O. James 2015 (vérifiée)
+- **Hypothèses**
+  - Observateur principal : immobile par rapport aux étoiles lointaines, comme la caméra d’AETHER.
+  - Second observateur, pour les calculs : sans moment cinétique, emporté par la rotation de l’espace.
+- **Domaine de validité**
+  - L’observateur immobile existe hors de l’ergosphère seulement. Plus près, le calcul refuse de répondre.
+  - La caméra d’AETHER ne descend pas sous 2 r_s : elle ne peut pas y entrer.
+- **Simplifications**
+  - Tourner autour du trou noir change le point de vue, sans que la caméra ait une vitesse.
+- **Incertitudes**
+  - Entre les deux observateurs, la même lumière est vue à 9,6° d’écart au plus à 2 r_s, et à 0,06° à 23 r_s.
+- **Absent**
+  - Chute libre, orbite, traversée de l’horizon.
+- **Tests**
+  - `tests/unit/kerr.test.ts` : carries orthonormal frames, at the four distances
+  - `tests/unit/kerr.test.ts` : refuses an observer that cannot exist, and never lets the camera of AETHER reach that place
+
+## Lumière autour d’un trou noir en rotation (`kerrLight`)
+
+> **En préparation** : écrit et testé, utilisé par rien dans l’application.
+
+**Nature : modèle théorique.** Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
+
+- **Équations** : `R = (r² + a² − aλ)² − Δ((λ − a)² + η)` ; `Θ = η + a² cos² θ − λ² cos² θ/sin² θ` ; `Δ = r² − 2r + a²`
+- **Sources** : B. Carter 1968 (par extraits) ; J. M. Bardeen 1972 (vérifiée) ; S. E. Gralla 2020 (vérifiée) ; V. Perlick 2022 (vérifiée) ; C. T. Cunningham 1975 (vérifiée) ; M. Visser 2007 (partielle)
+- **Hypothèses**
+  - Trou noir en rotation, sans charge, dans le vide. Le disque ne courbe pas l’espace-temps.
+  - Optique géométrique : la longueur d’onde est infime devant le trou noir.
+- **Domaine de validité**
+  - Hors de l’horizon. L’azimut n’y a pas de limite dans ces coordonnées : les rayons sont arrêtés juste avant.
+  - Au bord même de l’ombre, la moindre erreur grandit à chaque tour. Aucun calcul par pas n’y échappe.
+- **Simplifications**
+  - Runge-Kutta d’ordre 4, dont le pas est presque un angle constant.
+  - Un rayon qui n’est pas suivi jusqu’au bout est déclaré non résolu, jamais capturé.
+- **Incertitudes**
+  - Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.
+- **Absent**
+  - Retard de la lumière. Lumière que le disque se renvoie.
+- **Tests**
+  - `tests/unit/kerr-rays.test.ts` : finds the sky, and the place, the azimuth and the order of every crossing
+  - `tests/unit/kerr-rays.test.ts` : is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58
+  - `tests/unit/kerr-rays.test.ts` : says so, instead of calling them captured
+- **Ce que les tests ne disent pas**
+  - Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.
+  - Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.

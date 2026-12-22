@@ -54,6 +54,8 @@ Rapport des flux : 2,289. Puissance un quart : **1,230**. La valeur newtonienne 
 
 Il ne faut donc pas écrire « 23 % » sans ses conditions.
 
+**Valeurs de référence**, calculées trois fois de façon indépendante, dont une par ChatGPT le 22 décembre 2026 : +23,0002 % à même débit et +11,9523 % à même puissance, bord à 3 r_s ; −16,5971 % avec le réglage actuel, bord à 9 r_s ; maximums à 4,0833 et 4,7755 r_s.
+
 ## Rendement, débit et profil : une incohérence à lever
 
 Le débit est déduit de la luminosité demandée : Ṁ = λ L_Edd / (η c²), avec η fixé à 5,7 %.
@@ -89,7 +91,7 @@ Changeront aussi : la température maximale et la longueur d'onde affichées dan
 1. Maximum à 9,55 GM/c² et flux de 1,146 × 10⁻⁴ (Luminet 1979). *Existe déjà.*
 2. Accord entre la formule et l'intégrale de l'équation 12. *Existe déjà.*
 3. Énergie totale à l'infini égale à η(r_in), pour plusieurs bords internes.
-4. Retour au profil newtonien loin du trou noir : écart de température sous 1 % au-delà d'un rayon à déterminer.
+4. Retour au profil newtonien loin du trou noir, par une loi de décroissance. *L'ancien critère, « moins de 1 % au-delà d'un certain rayon », ne serait satisfait que très loin : l'écart est encore de 3 % à 100 r_s.*
 5. Flux nul au bord interne, positif ensuite, sans valeur invalide en simple précision près du bord.
 6. Accord entre le shader et son double TypeScript, sur toute la plage de réglages.
 7. Accord entre la valeur affichée, la formule de l'Atlas et le profil dessiné.

@@ -235,6 +235,11 @@ function ModelSheet({ id }: { id: ModelId }) {
         <NatureMark nature={m.nature} />
         <span className={css.note}>{natures[m.nature].means}</span>
       </p>
+      {m.prepared && (
+        <p className={css.lead} data-prepared>
+          <strong>{copy.prepared}.</strong> {copy.preparedNote}
+        </p>
+      )}
       <p className={css.lead}><Rich text={m.represents[lang]} /></p>
       {m.equations.length > 0 && (
         <Block title={copy.equations}>

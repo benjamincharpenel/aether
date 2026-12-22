@@ -1,6 +1,6 @@
 # Architecture cible
 
-> Proposition. Rien n'est déplacé ni créé dans `src` pendant la phase A.
+> Proposée en phase A. **La partie « physique » est réalisée en phase B**, sans rien brancher sur l'image. Les écarts sont signalés.
 
 ## Principe
 
@@ -55,7 +55,35 @@ research/                  hors de l'application, hors du build
 
 **Pourquoi dans le module et non dans `core`.** Un seul module s'en sert. `core/physics` garde ce qui est commun : constantes, corps noir. Si un second objet compact arrive (étoile à neutrons), `physics/kerr` montera dans `core` d'un bloc : il n'importe rien du module.
 
-## Interfaces
+## Ce que la phase B a réellement créé
+
+```
+src/modules/singularity/physics/
+  units.ts            types distincts, passages, contrôle des entrées
+  kerr/
+    metric.ts         métrique et son inverse, horizon, limite statique, distance propre
+    orbits.ts         orbites, dernière orbite stable, décalage de fréquence, énergie de liaison
+    observer.ts       statique et ZAMO, tétrades, photon reçu, aller et retour, axes de la scène
+    rays.ts           trajets, événements ordonnés, statut « non résolu »
+    shadow.ts         verdict sans suivre le rayon, bord de l'ombre
+tests/unit/
+  kerr-units.test.ts, kerr.test.ts, kerr-rays.test.ts
+  fixtures/kerr-gold.json   336 rayons en trente chiffres, figés
+research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
+```
+
+| Écart avec la proposition | Raison |
+| --- | --- |
+| `mino.ts` s'appelle `rays.ts` | Le nom dit ce que l'on obtient, pas la variable employée |
+| Pas d'interface `Spacetime` commune à Schwarzschild et Kerr | À spin nul, Kerr *est* Schwarzschild, et les tests le comparent au moteur actuel. Une interface sans second usage aurait été une abstraction de trop |
+| L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
+| Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
+
+**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr` ou `physics/units`. La phase D devra le retirer, consciemment.
+
+## Interfaces proposées
+
+*Texte de la phase A. Les noms réels sont ceux du code.*
 
 ```ts
 interface Spacetime {

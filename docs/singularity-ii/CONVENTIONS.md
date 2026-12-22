@@ -1,6 +1,6 @@
 # Conventions du moteur de Kerr
 
-> Proposées en phase A. Elles deviennent obligatoires dès la première ligne de la phase B. Rien n'est encore dans l'application.
+> Validées par le fondateur et appliquées en phase B : `src/modules/singularity/physics/units.ts` et `physics/kerr/`. Aucune image n'en dépend encore.
 
 ## Unités
 
@@ -18,9 +18,10 @@
 **Contre l'erreur de facteur deux** :
 
 1. Une seule paire de fonctions de passage, dans un seul fichier.
-2. Des types nominaux en TypeScript (`LengthM`, `LengthRs`) : additionner les deux ne compile pas.
+2. Des types distincts en TypeScript (`LengthM`, `LengthRs`, `TimeM`, `RateM`…). *Correction d'une affirmation de la phase A* : additionner deux unités compile, TypeScript ne sachant pas l'interdire. Mais la somme redevient un nombre nu, refusé partout où une unité est attendue. Un test le vérifie.
 3. Un suffixe obligatoire dans les shaders : `rM`, `rS`.
-4. Des tests avec des valeurs connues dans les deux unités : horizon 2 M = 1 r_s, dernière orbite stable 6 M = 3 r_s, sphère de photons 3 M = 1,5 r_s, bord de l'ombre √27 M = 2,598 r_s, vitesse angulaire à 3 r_s.
+4. Des entrées contrôlées : une longueur négative, un spin au-delà de 0,998, un nombre infini ou invalide lèvent une erreur.
+5. Des tests avec des valeurs connues dans les deux unités : horizon 2 M = 1 r_s, dernière orbite stable 6 M = 3 r_s, sphère de photons 3 M = 1,5 r_s, bord de l'ombre √27 M = 2,598 r_s, vitesse angulaire à 3 r_s, face au moteur actuel.
 
 **SI** : GM☉ nominal (UAI 2015, B3) et constantes CODATA 2022, déjà dans `src/core/physics/constants.ts`. GM/c² vaut 1 476,6 m par masse solaire.
 
@@ -39,7 +40,7 @@
 - **Le disque tourne toujours autour de +y**, dans le sens de l'azimut croissant de la caméra. C'est déjà le cas aujourd'hui.
 - **Le signe du spin est celui du trou noir par rapport au disque.** a > 0 : même sens (prograde). a < 0 : sens contraire (rétrograde). Le disque ne change donc jamais de sens à l'écran.
 - **Scène vers Boyer-Lindquist** : X = z, Y = x, Z = y. C'est une permutation circulaire, donc l'orientation est conservée, et φ est exactement l'azimut de la caméra.
-- Un trou noir de spin −a est l'image dans un miroir d'un trou noir de spin +a. Contrôlé : même résultat au bit près.
+- **Inverser le spin retourne les trajets de la lumière comme dans un miroir, pas l'image.** Le disque, lui, continue de tourner dans le même sens : sa dernière orbite stable se déplace, et le côté lumineux reste le même. Un spin −a ne donne donc jamais l'image miroir d'un spin +a. Les tests vérifient les deux points.
 
 ## Observateur
 

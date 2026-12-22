@@ -34,12 +34,20 @@ L'identité sonore : une pièce originale, deux ambiances, huit sons d'interacti
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
-## 0.3.0 SINGULARITY II (phase A terminée, à valider)
+## 0.3.0 SINGULARITY II (phases A et B terminées)
 
-**Découpage proposé en cinq phases** : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md). Il suggère de sortir plusieurs points de la liste ci-dessous de la v0.3.0 ; la liste reste inchangée tant que le fondateur n'a pas décidé.
+Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 
-- **Profil relativiste du disque** (Page et Thorne) **et rendement énergétique, traités ensemble**. Orientation confirmée par le fondateur, sous réserve de validation scientifique et technique. Doit fermer l'écart E-17. Préparation : [DISK_PROFILE.md](DISK_PROFILE.md).
-- Trou noir en rotation (métrique de Kerr) : ombre décalée, dernière orbite stable selon le spin.
+- **A. FOUNDATIONS** : étude. Validée par le fondateur.
+- **B. KERR** : physique du trou noir en rotation, testée, non branchée. À valider.
+- **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. Doit fermer l'écart E-17.
+- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer.
+- **E. DISCOVERY** : l'expérience et les explications.
+
+## Après la 0.3.0
+
+Sortis de la 0.3.0 par le fondateur, le 22 décembre 2026 :
+
 - Retard de la lumière dans le disque.
 - Aberration et effet Doppler dus au mouvement de la caméra ; chute libre jusqu'à l'horizon.
 - Étoiles traitées comme des points, avec magnification.

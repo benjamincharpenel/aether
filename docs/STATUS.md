@@ -6,7 +6,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
-**SINGULARITY II (0.3.0), phase A, terminée et en attente de validation**, sur la branche `singularity-ii-v0.3.0` : étude de la rotation, comparaison des méthodes, recalcul d'E-17, architecture et protocole de validation. **Aucun changement dans l'application.** Voir [singularity-ii/OVERVIEW.md](singularity-ii/OVERVIEW.md).
+**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, terminée et en attente de validation** : unités, métrique, orbites, observateurs, trajets de la lumière et ombre d'un trou noir en rotation, testés mais **branchés sur rien**. L'image, le son et les shaders sont ceux de la 0.2.4. Seul Open Knowledge change : trois fiches « en préparation », sept sources, une phrase corrigée sur le son. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
 
 ## Fonctionne
 
@@ -16,7 +16,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 - Identité visuelle « Celestial Elegance », validée par le fondateur. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
-- **Open Knowledge** : 41 sources, 12 modèles, 8 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
+- **Open Knowledge** : 48 sources, 15 modèles dont trois en préparation, 8 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
 - **Son** : une pièce originale en deux versions, deux ambiances, huit sons d'interaction, quatre volumes. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
 - **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
@@ -26,15 +26,15 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 286 sur 286 |
+| Tests unitaires | 341 sur 341, dont 50 pour la physique de Kerr |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 49 sur 49 |
+| Scénarios de bout en bout, Chromium | 50 sur 50 |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
 | Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
 | Image comparée à AURA, trois vues | Écart moyen de 1,2 à 1,4 sur 255 ; deux prises de la même version diffèrent de 1,2 (grain) |
-| Sources | 37 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
+| Sources | 40 vérifiées, 3 partielles, 5 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
 | Intégration continue, GitHub | Réussie le 22 décembre 2026 sur `resonance-v0.2.4` : types, règles, tests, build, audit et 49 scénarios. |
@@ -44,6 +44,8 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires, en verre et Open Knowledge |
 | Équations des modèles | 19, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
+| Image 3D depuis la 0.2.4 | 19 vues de référence identiques au bit près ; code de la scène inchangé dans le build |
+| Physique de Kerr, non branchée | 25 200 rayons sur 168 configurations : aucun mal classé au pas 0,1. Détail et maximums dans [singularity-ii/KERR.md](singularity-ii/KERR.md) |
 | Shaders, moteur, physique | Aucun fichier modifié par AURA, INTEGRITY ni RESONANCE, hors déclaration du son et version |
 | Performances | Même outil, rendu logiciel : identiques à AURA, son éteint ou allumé. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
 | Téléchargement ajouté par RESONANCE | 11 ko compressés. **Aucun son avant de l'activer** ; ensuite jusqu'à 9,2 Mo, lus en flux |
@@ -63,7 +65,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt et un écarts suivis, dont onze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt et un écarts suivis, dont douze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -79,4 +81,4 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 ## Prochaine étape conseillée
 
-Revue de la phase A par ChatGPT, puis validation du fondateur. **La phase B n'est pas commencée.** Une mesure sur une vraie carte graphique, avec `research/kerr/gpu/bench.html`, éclairerait les choix. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de la phase B par ChatGPT, puis validation du fondateur. **La phase C n'est pas commencée.** La mesure sur la RTX 4070 Ti Super, avec `research/kerr/gpu/bench.html`, reste attendue. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

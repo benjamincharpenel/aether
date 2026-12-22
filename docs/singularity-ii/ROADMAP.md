@@ -1,10 +1,10 @@
 # Découpage de SINGULARITY II
 
-> Proposition. La phase B ne commence qu'après la revue de ChatGPT et la validation explicite du fondateur. Toute modification de la feuille de route générale reste au fondateur.
+> Phases A et B terminées. **La phase B attend la revue de ChatGPT et la validation du fondateur. La phase C n'est pas commencée.**
 
 ```mermaid
 flowchart LR
-  A[A. FOUNDATIONS<br/>faite, à valider] --> B[B. KERR<br/>physique et tests]
+  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>faite, à valider]
   B --> C[C. ACCRETION<br/>E-17]
   B --> D[D. VISUALIZATION<br/>shader]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
@@ -39,6 +39,18 @@ flowchart LR
 | **Risques** | Compilation sous Direct3D ; cartes intégrées ; éclat du disque à spin élevé |
 | **Acceptation** | Zéro rayon mal classé ; centile 99 sous un demi-pixel ; 19 vues de référence identiques au bit près pour le shader actuel ; 60 images par seconde sur la RTX en 3440 × 1440, mesurées |
 | **Visible** | Derrière `#debug` seulement |
+
+**Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
+
+| Traitement | Principe | Ce qu'il faut dire au visiteur |
+| --- | --- | --- |
+| 1. Exposition fixe | Celle d'aujourd'hui, quel que soit le spin | Rien de plus. À 0,998, le disque devient presque illisible : c'est le point à étudier |
+| 2. Exposition photographique adaptative | Comme un appareil photo : elle suit la lumière reçue, avec une loi écrite et des bornes | L'éclat d'une vue à l'autre ne se compare plus |
+| 3. Interprétation artistique AETHER | Une compression des contrastes choisie, propre à AETHER | Choix artistique, réglable, séparé du modèle |
+
+À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
+
+**Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 
 ## E. DISCOVERY
 
@@ -90,12 +102,13 @@ flowchart LR
 | Chute libre jusqu'à l'horizon | Forte : autre observateur, Kerr-Schild | Version ultérieure |
 | Étoiles à neutrons, pulsars | Forte : surface, atmosphère, magnétisme. **Un autre objet, pas une option de celui-ci** | Un module à part |
 
-**Écart avec la feuille de route actuelle** : `docs/ROADMAP.md` place les cinq en 0.3.0. Les y laisser retarderait Kerr et le disque. **Décision du fondateur.** La feuille de route générale n'a pas été modifiée sur ce point.
+**Décision du fondateur, 22 décembre 2026 : les cinq sont hors de la v0.3.0.** `docs/ROADMAP.md` est à jour.
 
-## Recommandations pour la phase B
+## Préparation de la phase C, sans développement
 
-1. Faire relire la dérivation sans pôle par ChatGPT, puis par un physicien si possible.
-2. Commencer par `units.ts` et ses tests, avant toute formule.
-3. Figer les valeurs de `research/kerr` dans un fichier, et ne plus y toucher pour faire passer un test.
-4. Ne rien montrer dans l'interface.
-5. Mesurer sur la RTX sans attendre la phase D : le résultat peut changer les préréglages.
+1. **Point de départ** : `orbits.ts` donne déjà E, L et Ω, vérifiés par trois voies.
+2. **À écrire** : le flux de Page et Thorne (forme fermée et intégrale), le rendement selon le bord, la table du profil, la température affichée.
+3. **Références déjà figées** : Luminet 1979 (9,55 et 1,146 × 10⁻⁴), Thorne 1974 (0,00498 ; 0,0570 ; 0,302), les trois écarts d'E-17 calculés trois fois.
+4. **Ordre** : les nombres d'abord, l'image ensuite. L'image à spin nul changera : liseré interne plus sombre, disque externe plus clair.
+5. **À décider avant de toucher à l'image** : les huit vues de comparaison de [DISK_PROFILE.md](../DISK_PROFILE.md) conviennent-elles toujours ?
+6. **À remplacer** : le test « moins de 1 % au-delà d'un certain rayon », qui n'est vrai que très loin, par une loi de décroissance.

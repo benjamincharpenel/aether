@@ -1,5 +1,7 @@
 # Méthodes de calcul
 
+> **Rectification, phase B.** La première version de ce document disait l'erreur « sous le pixel ». C'est vrai de 99 % des rayons, pas de chacun. Détail juste après la recommandation.
+
 > Six approches comparées, dont cinq programmées. *Mesuré* : obtenu ici, script et résultat dans `research/kerr`. *Estimé* : déduit, non mesuré. *Publié* : lu dans une source.
 
 ## Recommandation
@@ -9,14 +11,52 @@
 Raisons, dans l'ordre :
 
 1. **Aucun rayon mal classé** sur 60 480, en simple précision, dans un vrai shader, de −0,998 à 0,998 et de 0° à 89°.
-2. **Erreur sous le pixel** : au pas 0,1, 99 % des rayons sortent à moins de 9 × 10⁻⁵ rad de la référence. Un pixel en 1080p vaut 6,5 × 10⁻⁴ rad.
+2. **Erreur petite devant le pixel pour l'immense majorité des rayons** : voir la rectification ci-dessous.
 3. **Deux fois moins de pas** que Kerr-Schild pour une erreur vingt fois plus petite au centile 99.
-4. **Aucun cas particulier** : ni pôle, ni signe à inverser, ni champ lointain.
+4. **Peu de cas particuliers** : ni singularité polaire, ni signe à inverser, ni champ lointain. L'horizon et les orbites critiques demandent toujours des précautions : [PHYSICS.md](PHYSICS.md).
 5. **À spin nul**, elle redonne Schwarzschild exactement : un seul moteur peut servir aux deux.
 
 Sa faiblesse : la forme sans pôle est une dérivation propre à ce travail. **Elle est démontrée par calcul formel et contrôlée par deux autres méthodes, mais n'a aucune relecture humaine.**
 
-## Précision
+## Rectification des affirmations de précision
+
+Shader de la phase A, pas 0,1, 60 480 rayons à 23 r_s, un pixel de 1080p valant 6,46 × 10⁻⁴ rad au centre de l'image :
+
+| | Erreur angulaire sur le ciel | En pixels |
+| --- | --- | --- |
+| Médiane | 7,9 × 10⁻⁶ rad | 0,012 |
+| Centile 99 | 9,1 × 10⁻⁵ rad | 0,14 |
+| **Maximum** | **9,9 × 10⁻⁴ rad** | **1,5** |
+
+**Aucune précision inférieure au pixel n'est garantie pour chaque rayon.** Le maximum dépassait un pixel, et le document ne le disait pas.
+
+Sept mesures différentes, à ne jamais confondre :
+
+| Mesure | Ce qu'elle dit |
+| --- | --- |
+| Médiane, centiles 95 et 99, maximum | Quatre choses différentes. Un centile ne borne rien |
+| Erreur angulaire | Écart sur la direction du ciel, *après* la lentille |
+| Erreur d'intersection | Écart sur le point du disque : rayon et azimut |
+| Erreur de classement | Un rayon capturé dit échappé, ou l'inverse |
+| **Déplacement dans l'image** | De combien il faut bouger à l'écran pour annuler l'erreur. **C'est ce que l'œil verrait** |
+| Rayons non résolus | Ni capturés, ni échappés : on ne sait pas |
+| Taille de l'échantillon et conditions | Sans elles, les autres nombres ne veulent rien dire |
+
+**L'erreur angulaire et le déplacement dans l'image diffèrent beaucoup.** Au bord de l'ombre, la lentille comprime tout le ciel dans une bande plus fine qu'un pixel : une grande erreur sur le ciel y est un déplacement invisible. Près d'un point où la lentille étire le ciel, c'est l'inverse.
+
+### Où étaient les erreurs
+
+La phase B a trouvé trois causes, corrigées dans le shader de diagnostic :
+
+1. **Les sinus et cosinus de la carte graphique.** La norme leur permet une erreur de l'ordre de 5 × 10⁻⁴. Le même calcul, avec eux puis avec des polynômes, passe de 9,2 × 10⁻⁵ à 5,2 × 10⁻⁶ rad au centile 99. **C'était l'essentiel du 9,1 × 10⁻⁵ de la phase A.**
+2. **L'entraînement interpolé en ligne droite** à l'intérieur d'un pas. Il est maintenant intégré.
+3. **L'ordre des événements** : un rayon pouvait s'arrêter sans compter un passage dans le plan situé plus tôt dans le même pas.
+
+![Sinus et cosinus de la carte, ou polynômes](../../research/kerr/figures/b-trigonometry.png)
+
+Les résultats de la phase B, sur 168 configurations, sont dans [KERR.md](KERR.md).
+
+## Précision, mesures de la phase A
 
 10 080 rayons : 7 spins × 6 inclinaisons, caméra à 23 r_s. Référence : temps de Mino en double précision, pas 0,005.
 
@@ -29,7 +69,7 @@ Sa faiblesse : la forme sans pôle est une dérivation propre à ce travail. **E
 | Mino et formules elliptiques : passages (relatif) | 1,6 × 10⁻¹² | 2,0 × 10⁻¹⁰ | 3,9 × 10⁻⁹ | 49 listes différentes |
 
 - **Le maximum de 7,8 × 10⁻² rad** vient d'un rayon presque critique : il tourne longtemps près de l'orbite de la lumière, et toute erreur y grandit de façon exponentielle. Aucune méthode n'y échappe.
-- **Les 49 listes différentes** ont été examinées sur un second tirage de 6 000 rayons (12 cas) : un passage très loin du disque, au-delà de 400 GM/c², que l'intégrateur ne note pas à son dernier pas ; ou un passage à moins de 1 % de l'horizon. **Aucun ne touche le disque.**
+- **Les 49 listes différentes** ont été examinées sur un second tirage de 6 000 rayons (12 cas) : un passage très loin du disque, au-delà de 400 GM/c², que l'intégrateur ne notait pas à son dernier pas (**le défaut d'ordre des événements, corrigé en phase B**) ; ou un passage à moins de 1 % de l'horizon. **Aucun ne touche le disque.**
 
 ### Les candidates en simple précision
 

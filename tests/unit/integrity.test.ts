@@ -146,7 +146,7 @@ describe('models', () => {
 
   it('typesets every equation, in both languages, without changing a sign of it', () => {
     const POWERS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-    const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '' };
+    const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', Omega: 'Ω', Sigma: 'Σ', chi: 'χ', theta: 'θ', Theta: 'Θ', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '' };
     // What is left once the grouping is set aside, fractions being written with a bar or a slash.
     const signs = (s: string): string => s.replace(/[()[\]{}/·_^\s\u00a0\u202f]/g, '');
     const ofText = (s: string): string => signs(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
@@ -163,7 +163,22 @@ describe('models', () => {
       expect(html).toContain('<math');
       expect(/\d[.,]\d/.exec(text[lang])?.[0].includes(lang === 'fr' ? '.' : ',') ?? false, text[lang]).toBe(false);
     }
-    expect(count).toBe(38);
+    expect(count).toBe(54);
+  });
+
+  it('says of the rotating black hole that nothing on screen uses it, and means it', () => {
+    expect(MODEL_IDS.filter((id) => MODELS[id].prepared)).toEqual(['kerrOrbits', 'kerrObservers', 'kerrLight']);
+    // Nothing of the application imports it: only the models above and their tests know it.
+    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !f.includes('physics/kerr/'));
+    expect(sources.length).toBeGreaterThan(80);
+    for (const f of sources) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/from '[^']*(physics\/kerr|physics\/units|\/kerr\/)/);
+  });
+
+  it('describes sound as it behaves: from the entrance, announced, and refusable', () => {
+    const text = MODELS.ambience.artistic.map((x) => `${x.fr} ${x.en}`).join(' ');
+    expect(text).not.toMatch(/par défaut|by default/i);
+    expect(text).toContain('entrer en silence');
+    expect(text).toContain('enter in silence');
   });
 
   it('tells a theory from a hypothesis, an approximation and a measurement', () => {
@@ -171,6 +186,7 @@ describe('models', () => {
       lightPaths: 'theory', thinDisk: 'theory', shifts: 'theory', clocks: 'theory',
       farField: 'approximation', diskLayer: 'approximation', colours: 'approximation', guides: 'approximation', figures: 'approximation',
       stars: 'observation', milkyWay: 'artistic', ambience: 'artistic',
+      kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory',
     });
     // Known to be 23 % off: neither a guess nor an exact result.
     expect(FORMULAS.diskTemperature.evidence).toBe('approximation');

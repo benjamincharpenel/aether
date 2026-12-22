@@ -2,7 +2,7 @@
 
 > Écrit à partir de `src/data/sources.ts` par `npm run docs`. Ne pas modifier à la main : corriger le registre.
 
-41 sources. Vérifiée : 37. Partielle : 2. Par extraits : 2.
+48 sources. Vérifiée : 40. Partielle : 3. Par extraits : 5.
 
 « Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : le document n’a jamais été ouvert.
 
@@ -108,7 +108,7 @@ V. Perlick, O. Yu. Tsupko. *Calculating black hole shadows: review of analytical
   - L’ombre couvre la moitié du ciel pour un observateur placé sur la sphère de photons.
 - **Limites**
   - La date est celle de la version 2 de la prépublication.
-- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Lentille gravitationnelle » ; modèle « Trajets de la lumière » ; modèle « Déviation au loin »
+- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Lentille gravitationnelle » ; modèle « Trajets de la lumière » ; modèle « Déviation au loin » ; modèle « Lumière autour d’un trou noir en rotation »
 
 ## J. M. Bardeen 1972 (`bardeen1972`)
 
@@ -123,7 +123,117 @@ J. M. Bardeen, W. H. Press, S. A. Teukolsky. *Rotating black holes: locally nonr
 - **Retrouvé ou confirmé**
   - Sans rotation : orbite des photons en 3M, dernière orbite stable en 6M (équations 2.18 à 2.21).
   - À rotation maximale, énergie de la dernière orbite stable égale à 1/√3 (équation 2.23), soit 42 % libérés.
-- **Utilisée par** : Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’à la dernière orbite stable » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; modèle « Température du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; SINGULARITY `model.exact.shifts`
+  - Avec rotation : métrique, horizon, limite statique, constantes du mouvement et orbites circulaires (équations 2.1 à 2.21), observateur sans moment cinétique (équations 3.1 et 3.2).
+- **Utilisée par** : Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’à la dernière orbite stable » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; modèle « Température du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; modèle « Orbites autour d’un trou noir en rotation » ; modèle « Regarder un trou noir en rotation » ; modèle « Lumière autour d’un trou noir en rotation » ; SINGULARITY `model.exact.shifts`
+
+## R. P. Kerr 1963 (`kerr1963`)
+
+R. P. Kerr. *Gravitational field of a spinning mass as an example of algebraically special metrics*. Physical Review Letters 11, 237, 1963.
+
+- **Lien** : <https://doi.org/10.1103/PhysRevLett.11.237>
+- **DOI** : 10.1103/PhysRevLett.11.237 ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Licence** : non relevée
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Première solution pour une masse en rotation. Référence relevée dans des articles ouverts, et racontée par son auteur en 2007 (arXiv 0706.1109), dont le début a été lu.
+- **Limites**
+  - L’article de 1963 n’a pas été ouvert : AETHER prend la métrique chez Bardeen et al. (1972).
+- **Utilisée par** : modèle « Orbites autour d’un trou noir en rotation »
+
+## B. Carter 1968 (`carter1968`)
+
+B. Carter. *Global structure of the Kerr family of gravitational fields*. Physical Review 174, 1559, 1968.
+
+- **Lien** : <https://doi.org/10.1103/PhysRev.174.1559>
+- **DOI** : 10.1103/PhysRev.174.1559 ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Licence** : non relevée
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Quatrième constante du mouvement, qui sépare les équations des trajets. Citée ainsi par Bardeen et al. (1972), Gralla et Lupsasca (2020), Perlick et Tsupko (2022).
+- **Limites**
+  - L’article n’a pas été ouvert : les équations viennent de Bardeen et al. (1972).
+- **Utilisée par** : modèle « Lumière autour d’un trou noir en rotation »
+
+## I. D. Novikov 1973 (`novikovThorne1973`)
+
+I. D. Novikov, K. S. Thorne. *Astrophysics of black holes*. Black Holes (Les Astres Occlus), Gordon and Breach, p. 343, 1973.
+
+- **Lien** : <https://ui.adsabs.harvard.edu/abs/1973blho.conf..343N/abstract>
+- **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Licence** : non relevée
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Disque mince relativiste. Citée ainsi par Page et Thorne (1974), Abramowicz et Fragile (2013), Li et al. (2005).
+- **Limites**
+  - Le livre n’a pas été ouvert. AETHER ne calcule pas encore son disque ainsi.
+- **Utilisée par** : modèle « Orbites autour d’un trou noir en rotation »
+
+## K. S. Thorne 1974 (`thorne1974`)
+
+K. S. Thorne. *Disk-accretion onto a black hole. II. Evolution of the hole*. ApJ 191, 507, 1974-07-15.
+
+- **Lien** : <https://ui.adsabs.harvard.edu/abs/1974ApJ...191..507T/abstract>
+- **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Vérifiée ; **consultée** : 2026-12-22 ; **lu** : Article numérisé, NASA Astrophysics Data System
+- **Licence** : non relevée
+- **Droits** : © 1974. The American Astronomical Society. All rights reserved.
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Rotation limitée à 0,998 environ par la lumière du disque que le trou noir avale.
+  - Tableau 1, énergie libérée sans puis avec la lumière avalée : 0,0572 et 0,0570 sans rotation ; 0,318 et 0,302 à 0,9978. Les quatre valeurs ont été recalculées ici.
+- **Utilisée par** : modèle « Orbites autour d’un trou noir en rotation »
+
+## C. T. Cunningham 1975 (`cunningham1975`)
+
+C. T. Cunningham. *The effects of redshifts and focusing on the spectrum of an accretion disk around a Kerr black hole*. ApJ 202, 788, 1975-12-15.
+
+- **Lien** : <https://doi.org/10.1086/154033>
+- **DOI** : 10.1086/154033 ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Vérifiée ; **consultée** : 2026-12-22 ; **lu** : Article numérisé, NASA Astrophysics Data System
+- **Licence** : non relevée
+- **Droits** : © 1975. The American Astronomical Society. All rights reserved.
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Équations A7 à A10 : vitesse du gaz en orbite et rapport des fréquences reçue et émise.
+- **Utilisée par** : modèle « Lumière autour d’un trou noir en rotation »
+
+## S. E. Gralla 2020 (`grallaLupsasca2020`)
+
+S. E. Gralla, A. Lupsasca. *Null geodesics of the Kerr exterior*. Physical Review D, 2020.
+
+- **Lien** : <https://arxiv.org/abs/1910.12881>
+- **DOI** : non renseigné ; **arXiv** : 1910.12881 ; **version** : v3
+- **Statut** : Vérifiée ; **consultée** : 2026-12-22 ; **lu** : Prépublication arXiv, v3
+- **Licence** : Licence de diffusion accordée à arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Solutions exactes des trajets par fonctions elliptiques. Les équations 19, 38, 95 et B35 à B59 ont été programmées et servent de contrôle.
+- **Limites**
+  - La version imprimée n’a pas été comparée à la prépublication.
+- **Utilisée par** : modèle « Lumière autour d’un trou noir en rotation »
+
+## M. Visser 2007 (`visser2007`)
+
+M. Visser. *The Kerr spacetime: a brief introduction*. arXiv, 2007.
+
+- **Lien** : <https://arxiv.org/abs/0706.0622>
+- **DOI** : non renseigné ; **arXiv** : 0706.0622 ; **version** : v3
+- **Statut** : Partielle ; **consultée** : 2026-12-22 ; **lu** : Prépublication arXiv, v3
+- **Licence** : Licence de diffusion présumée par arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Coordonnées cartésiennes de Kerr-Schild, régulières à l’horizon et sur l’axe : elles servent aux calculs de contrôle.
+- **Limites**
+  - Seules les parties sur ces coordonnées ont été lues.
+- **Utilisée par** : modèle « Lumière autour d’un trou noir en rotation »
 
 ## N. I. Shakura 1973 (`shakura1973`)
 
@@ -291,7 +401,7 @@ O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne. *Gravitational lensing b
   - Ombre aplatie d’un côté par la rotation ; décalages Doppler volontairement omis dans le film.
 - **Limites**
   - La version imprimée n’a pas été comparée à la prépublication.
-- **Utilisée par** : Atlas « Trou noir » ; Atlas « Trou noir en rotation » ; Atlas « Lentille gravitationnelle » ; Atlas « Effet Doppler relativiste » ; modèle « Décalages de la lumière » ; SINGULARITY `model.missing.rotation`
+- **Utilisée par** : Atlas « Trou noir » ; Atlas « Trou noir en rotation » ; Atlas « Lentille gravitationnelle » ; Atlas « Effet Doppler relativiste » ; modèle « Décalages de la lumière » ; modèle « Regarder un trou noir en rotation » ; SINGULARITY `model.missing.rotation`
 
 ## A. Prša et al. 2016 (`prsa2016`)
 

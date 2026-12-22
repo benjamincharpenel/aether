@@ -1,5 +1,7 @@
 # Protocole de validation
 
+> Critères fixés en phase A. **Les résultats de la phase B sont dans [KERR.md](KERR.md) et [KERR_MATRIX.md](KERR_MATRIX.md).** Aucun seuil n'a été relâché.
+
 Trois familles, séparées dans les fichiers comme dans les rapports :
 
 - **Physique** : le modèle est-il celui des articles ?
@@ -19,7 +21,7 @@ Spins −0,998 ; −0,9 ; −0,5 ; 0 ; 0,5 ; 0,9 ; 0,998. Inclinaisons 0°, 30°
 | Horizon, orbites aux spins 0, 1 et −1 | Valeurs imprimées par BPT : 2, 1 ; 3, 1, 4 ; 6, 1, 9 | 10⁻¹² : formules fermées | Exact |
 | Dernière orbite stable | Minimum de E(r), cherché numériquement | 10⁻⁹ | 4 × 10⁻¹¹ |
 | Orbites circulaires | u·u = −1 | 10⁻¹² | 1,3 × 10⁻¹⁵ |
-| Prograde et rétrograde | Symétrie de miroir : spin −a, image retournée | Identité | Identique |
+| Prograde et rétrograde | Miroir pour la **lumière** seulement : spin −a, trajets retournés. Le disque ne se retourne pas | Identité des trajets ; bords internes différents | Identique ; écart de plus de 3 GM/c² |
 | Haut et bas, vus du plan | Symétrie | 10⁻¹² | 8 × 10⁻¹⁶ |
 | Retour à Schwarzschild, spin 0 | Déviation exacte par quadrature | 10⁻⁶ rad | 6 × 10⁻⁸ |
 | Continuité, spin 10⁻⁶ contre 0 | L'un par l'autre | 10⁻⁴ : rayons critiques | 4 × 10⁻⁵ au pire, 1 × 10⁻⁷ en médiane |

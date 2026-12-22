@@ -28,7 +28,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
-| E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Ouvert |
+| E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
 
 ## Détail
 
@@ -58,7 +58,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-06. Sources non ouvertes, aucune relecture spécialisée
 
-- **Preuve** : huit des dix documents restants ont été ouverts. 41 sources : 37 vérifiées, 2 partielles, 2 par extraits.
+- **Preuve** : huit des dix documents restants ont été ouverts. 48 sources : 40 vérifiées, 3 partielles, 5 par extraits.
 - **Reste** : Hawking 1975, dont le site refuse la lecture automatique ; la page de l'UAI, introuvable ; et surtout **la relecture d'un astrophysicien**.
 
 ### E-07. Préférences non réinitialisables
@@ -128,6 +128,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Décision du fondateur, 22 décembre 2026** : traiter ensemble le profil relativiste et le rendement énergétique dans SINGULARITY II (v0.3.0), sous réserve de validation scientifique et technique. Rien n'est implémenté.
 - **Fait** : préparation complète dans [DISK_PROFILE.md](DISK_PROFILE.md) ; écart écrit dans l'Atlas et dans la fiche du modèle.
 - **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
+- **22 décembre 2026** : les trois écarts (+23 %, +12 %, −17 %) sont recalculés de façon indépendante par ChatGPT, et retrouvés à l'identique. La phase B de SINGULARITY II fournit les orbites nécessaires. **Toujours ouvert** : la correction appartient à la phase C.
 
 ### E-18. Contenus produits avec une IA (nouveau)
 
@@ -145,10 +146,10 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **La validation artistique du fondateur ne tranche pas cette question.** Il n'a signalé aucune ressemblance, et ne l'a pas exclue.
 - **Reste** : l'oreille d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
 
-### E-21. Open Knowledge dit le son « coupé par défaut » (nouveau)
+### E-21. Open Knowledge dit le son « coupé par défaut »
 
 - **Constat** : la fiche « Musique et ambiances » (`src/knowledge/models.ts`) porte encore « Coupés par défaut ». C'est faux depuis la v0.2.4 : le son commence à l'entrée, annoncé et refusable. Le reste de l'application le dit correctement.
-- **Reste** : une phrase à corriger, dans les deux langues. Relevé pendant la phase A de SINGULARITY II, qui n'a pas le droit de toucher à l'application.
+- **Corrigé en phase B**, dans les deux langues, après relecture du code du son et des scénarios de RESONANCE : départ au geste d'entrée, annonce, entrée en silence retenue, page rechargée muette. Un test unitaire et un scénario empêchent le retour de l'ancienne phrase.
 
 ## Les vingt articles
 
@@ -159,7 +160,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
 | 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
-| 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 ouvert |
+| 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
 | 11 Performances | E-13 bloqué |

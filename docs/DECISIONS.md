@@ -172,5 +172,17 @@ Choix du fondateur après écoute, 22 décembre 2026. La première version reste
 ### 56. La recherche vit hors de l'application
 `research/` a ses propres outils et n'est importé par rien. Les valeurs de référence en sortent une fois, figées dans un fichier : un test ne se compare jamais à une copie de lui-même.
 
-### 57. Propositions de la phase A, en attente du fondateur
-Méthode, plage du spin, observateur, bord interne, éclat, extensions : la liste est dans [singularity-ii/OVERVIEW.md](singularity-ii/OVERVIEW.md). Aucune n'est acquise.
+### 57. Les choix de la phase A sont validés
+Par le fondateur, le 22 décembre 2026 : trajets en temps de Mino sans singularité polaire ; spin de −0,998 à 0,998, nul à l'ouverture, compté par rapport au disque ; caméra immobile ; bord interne à la dernière orbite stable ; moteur actuel gardé comme référence et repli ; profil et rendement corrigés ensemble. Trois traitements de l'éclat seront comparés en phase D. Les autres extensions sortent de la 0.3.0.
+
+### 58. Un rayon non résolu n'est pas un rayon capturé
+Peindre en noir ce que l'on n'a pas su calculer ferait passer une limite de calcul pour un trou noir. Trois issues, pas deux.
+
+### 59. Les événements d'un pas sont triés avant d'être crus
+Arrêter le rayon d'abord perdait un passage dans le disque situé plus tôt dans le même pas.
+
+### 60. Pas de sinus ni de cosinus de la carte graphique dans les trajets
+La norme leur laisse une erreur d'environ 5 × 10⁻⁴. Des polynômes, appelés une fois par événement, divisent l'erreur par dix-huit au centile 99.
+
+### 61. Rien ne se branche par accident
+Un test échoue si un fichier de l'application importe la physique de Kerr. La phase D le retirera en connaissance de cause.

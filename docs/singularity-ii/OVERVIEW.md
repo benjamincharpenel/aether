@@ -1,5 +1,7 @@
 # SINGULARITY II, phase A : vue d'ensemble
 
+> **Phase A validée par le fondateur le 22 décembre 2026**, comme étude de faisabilité scientifique, numérique et architecturale. Ce n'est ni une certification scientifique, ni une validation des performances sur carte graphique ou du rendu final. **Phase B terminée** : [KERR.md](KERR.md). Le texte ci-dessous est celui de la phase A ; les corrections y sont signalées.
+
 > 22 décembre 2026. Branche `singularity-ii-v0.3.0`, partie de `530bc1b`. **Recherche seulement : `src`, les shaders et le son n'ont pas changé.** Dans l'attente de la revue de ChatGPT et de la validation du fondateur.
 
 | Document | Contenu |
@@ -11,11 +13,13 @@
 | [VALIDATION.md](VALIDATION.md) | Tests, tolérances, résultats obtenus |
 | [PERFORMANCE.md](PERFORMANCE.md) | Mesures logicielles, protocole pour la RTX |
 | [ROADMAP.md](ROADMAP.md) | Phases B à E, expérience, extensions |
-| `AETHER-SINGULARITY-II-FOUNDATIONS.md` | Le tout en un seul fichier, pour relecture |
+| [KERR.md](KERR.md), [KERR_MATRIX.md](KERR_MATRIX.md) | **Phase B** : ce qui est construit, et les 168 configurations |
+| `AETHER-SINGULARITY-II-FOUNDATIONS.md` | La phase A en un seul fichier, telle qu'elle a été relue |
+| `AETHER-SINGULARITY-II-KERR.md` | La phase B en un seul fichier, pour la prochaine revue |
 
 ## En bref
 
-- **Kerr en temps réel est réaliste.** Le trajet de la lumière coûte environ deux fois plus d'opérations qu'aujourd'hui, pour une erreur sous le pixel en simple précision.
+- **Kerr en temps réel est réaliste.** Le trajet de la lumière coûte environ deux fois plus d'opérations qu'aujourd'hui, pour une erreur petite devant le pixel sur 99 % des rayons (*rectifié en phase B : le maximum atteignait 1,5 pixel*).
 - **Méthode proposée** : équations séparées, sous une forme sans pôle ni point de retournement. Démontrée par calcul formel, contrôlée par deux autres méthodes, **non relue**.
 - **E-17 est confirmé** : +23 %, +12 % et −17 %, recalculés autrement.
 - **La caméra actuelle n'atteint jamais une position impossible**, même à spin maximal.
@@ -93,7 +97,7 @@ En parallèle, `geodesic.ts` refait le trajet pour les tests, et `Annotations.ts
 
 | Où | Quoi | Action |
 | --- | --- | --- |
-| Open Knowledge, fiche « Musique et ambiances » (`src/knowledge/models.ts`) | « Coupés par défaut » : **faux depuis que le son commence à l'entrée** (v0.2.4) | Écart **E-21**, ouvert. Non corrigé : la phase A ne touche pas à l'application |
+| Open Knowledge, fiche « Musique et ambiances » (`src/knowledge/models.ts`) | « Coupés par défaut » : **faux depuis que le son commence à l'entrée** (v0.2.4) | Écart **E-21**, corrigé en phase B |
 | `docs/DISK_PROFILE.md`, test n° 4 | Le retour au profil newtonien à 1 % n'arrive que très loin : encore 3 % d'écart à 100 r_s | Critère à remplacer en phase C |
 | `docs/ROADMAP.md`, 0.3.0 | Range étoiles à neutrons et chute libre avec Kerr | Décision du fondateur |
 
@@ -115,7 +119,9 @@ Aucune erreur trouvée dans les équations du shader actuel : son décalage de f
 6. Disque traversé au point exact du passage dans le prototype, et non à chaque pas.
 7. Écart E-21 ajouté au registre.
 
-## Décisions qui reviennent au fondateur
+## Décisions du fondateur
+
+**Toutes validées le 22 décembre 2026**, sauf la 6 : trois traitements seront comparés en phase D. La 7 y sera tranchée sur images.
 
 | # | Question | Proposition |
 | --- | --- | --- |

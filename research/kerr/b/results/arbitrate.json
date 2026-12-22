@@ -1,0 +1,55 @@
+{
+ "examined": 5089,
+ "wrong_reference": [
+  {
+   "ray": 567,
+   "spin": -0.998,
+   "r_obs": 4.0,
+   "inclination": 75.0,
+   "lowest_potential": 1.921976812083775e-06,
+   "truth": "captured",
+   "kerr_schild": "escaped",
+   "reference_uncertainty": null
+  },
+  {
+   "ray": 13193,
+   "spin": -0.998,
+   "r_obs": 46.0,
+   "inclination": 75.0,
+   "lowest_potential": 1.893957816582669e-06,
+   "truth": "captured",
+   "kerr_schild": "escaped",
+   "reference_uncertainty": null
+  },
+  {
+   "ray": 13499,
+   "spin": -0.998,
+   "r_obs": 46.0,
+   "inclination": 89.0,
+   "lowest_potential": 6.590134969044658e-07,
+   "truth": "captured",
+   "kerr_schild": "escaped",
+   "reference_uncertainty": null
+  },
+  {
+   "ray": 18711,
+   "spin": 0.998,
+   "r_obs": 46.0,
+   "inclination": 85.0,
+   "lowest_potential": 2.61186223303951e-06,
+   "truth": "captured",
+   "kerr_schild": "escaped",
+   "reference_uncertainty": null
+  },
+  {
+   "ray": 19636,
+   "spin": -0.998,
+   "r_obs": 120.0,
+   "inclination": 85.0,
+   "lowest_potential": 2.13828644494075e-06,
+   "truth": "captured",
+   "kerr_schild": "escaped",
+   "reference_uncertainty": null
+  }
+ ]
+}

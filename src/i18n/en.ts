@@ -316,6 +316,7 @@ export const en: Copy = {
     },
     model: {
       represents: 'What it stands for', equations: 'Equations', assumptions: 'Assumptions', validity: 'Where it holds', simplifications: 'Simplifications', uncertainties: 'Uncertainties', absent: 'What is missing', artistic: 'Artistic choices',
+      prepared: 'In preparation', preparedNote: 'This model is written and tested, but nothing you see in AETHER uses it yet. The black hole on screen does not rotate.',
       tests: 'Tests', testLimits: 'What the tests do not say', history: 'Introduced in {since}, reviewed in {changed}.', sources: 'Sources', relies: 'Texts that rest on it', noTest: 'No test.',
     },
     correction: { before: 'Before', after: 'After', why: 'Why', impact: 'What it changes', sources: 'References', tests: 'Related tests', none: 'No related test.' },

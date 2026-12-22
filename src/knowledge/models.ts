@@ -30,6 +30,8 @@ export interface ModelRecord {
   /** Module it belongs to; `common` when several can use it. */
   module: 'singularity' | 'common';
   nature: Nature;
+  /** Written and tested, but nothing on screen uses it yet. Said wherever the record is shown. */
+  prepared?: true;
   title: Localized<string>;
   /** The phenomenon it stands for. */
   represents: Localized<string>;
@@ -60,7 +62,7 @@ const eq = (text: string, tex: string, en: { text: string; tex: string } = { tex
 });
 const EYE = t('L’accord à l’œil avec des images publiées n’est pas une vérification.', 'Looking like published images is not a verification.');
 
-export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience'] as const;
+export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience', 'kerrOrbits', 'kerrObservers', 'kerrLight'] as const;
 export type ModelId = (typeof MODEL_IDS)[number];
 
 export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
@@ -334,11 +336,111 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     assumptions: [], validity: [], simplifications: [], uncertainties: [],
     absent: [t('Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.', 'Any real signal. Sound does not travel through a vacuum, and no data is turned into sound.')],
     artistic: [
-      t('Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Coupés par défaut.', 'An original piece, two layers of ambience and interaction sounds, played by recorded instruments. Off by default.'),
+      t('Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Ils commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.', 'An original piece, two layers of ambience and interaction sounds, played by recorded instruments. They start with the gesture of entering, which the screen announces; one can enter in silence, and that choice is kept. A page that is loaded again stays silent until one enters.'),
       t('Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.', 'Written for contemplation at 1×: ten bars per view. The pace of the camera never changes the tempo nor the pitch.'),
     ],
     tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : elle a été jugée à l’écoute par le fondateur.', 'Tests check silence, levels and transitions, not beauty: the founder judged it by listening.')],
-    since: '0.1.0', changed: '0.2.4',
+    since: '0.1.0', changed: '0.3.0',
+  },
+  kerrOrbits: {
+    module: 'singularity', nature: 'theory', prepared: true,
+    title: t('Orbites autour d’un trou noir en rotation', 'Orbits around a rotating black hole'),
+    represents: t('Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin.', 'How close matter can come without falling, and the energy it gives up on the way.'),
+    equations: [
+      eq('ω = 2ar/A', String.raw`\omega=\frac{2ar}{A}`),
+      eq('Ω = 1/(r√r + a)', String.raw`\Omega=\frac{1}{r\sqrt{r}+a}`),
+      eq('η = 1 − E', String.raw`\eta=1-E`),
+    ],
+    formulas: [],
+    sources: ['bardeen1972', 'thorne1974', 'kerr1963', 'novikovThorne1973'],
+    assumptions: [
+      t('Trou noir en rotation, sans charge, dans le vide.', 'Rotating black hole, without charge, in vacuum.'),
+      t('Gaz sur des orbites circulaires, dans le plan de l’équateur, toujours dans le même sens. Le signe de la rotation dit si le trou noir tourne avec lui ou contre lui.', 'Gas on circular orbits, in the plane of the equator, always turning the same way. The sign of the rotation says whether the hole turns with it or against it.'),
+    ],
+    validity: [
+      t('Rotation de −0,998 à 0,998 fois la valeur extrême. Thorne (1974) : la lumière avalée par le trou noir l’empêche de tourner plus vite. C’est un résultat de modèle, pas une mesure.', 'Rotation from −0.998 to 0.998 times the extreme value. Thorne (1974): the light swallowed by the hole keeps it from turning faster. A result of a model, not a measurement.'),
+      t('Longueurs comptées en GM/c², la moitié d’un rayon de Schwarzschild.', 'Lengths counted in GM/c², half a Schwarzschild radius.'),
+    ],
+    simplifications: [],
+    uncertainties: [t('Le rendement 1 − E est une énergie de liaison. La lumière avalée en retire peu sans rotation, 5 % à rotation maximale.', 'The efficiency 1 − E is a binding energy. The light swallowed takes little of it without rotation, 5 % at maximum rotation.')],
+    absent: [
+      t('Température et éclat du disque : calculés aujourd’hui sans rotation.', 'Temperature and brightness of the disk: computed today without rotation.'),
+      t('Matière sous la dernière orbite stable.', 'Matter below the last stable orbit.'),
+    ],
+    artistic: [],
+    tests: [
+      { file: 'tests/unit/kerr.test.ts', title: 'has the limits printed by Bardeen et al. (1972)' },
+      { file: 'tests/unit/kerr.test.ts', title: 'follows geodesics: u.u = -1, constant E and L from the metric, and the right period' },
+      { file: 'tests/unit/kerr.test.ts', title: 'releases what Thorne (1974) prints: 0.0572, 0.318 and 0.423' },
+    ],
+    testLimits: [t('Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.', 'No test is about the image: this model is not used there yet.')],
+    since: '0.3.0', changed: '0.3.0',
+  },
+  kerrObservers: {
+    module: 'singularity', nature: 'theory', prepared: true,
+    title: t('Regarder un trou noir en rotation', 'Looking at a rotating black hole'),
+    represents: t('Ce que voit un observateur immobile, et pourquoi il ne peut plus l’être trop près.', 'What an observer at rest sees, and why there is no rest too close.'),
+    equations: [
+      eq('r_0 = 1 + √(1 − a² cos² θ)', String.raw`r_0=1+\sqrt{1-a^2\cos^2\theta}`),
+      eq('β = −ωA sin θ/(Σ√Δ)', String.raw`\beta=-\frac{\omega A\sin\theta}{\Sigma\sqrt{\Delta}}`),
+    ],
+    formulas: [],
+    sources: ['bardeen1972', 'james2015'],
+    assumptions: [
+      t('Observateur principal : immobile par rapport aux étoiles lointaines, comme la caméra d’AETHER.', 'Main observer: at rest with respect to the distant stars, as the camera of AETHER.'),
+      t('Second observateur, pour les calculs : sans moment cinétique, emporté par la rotation de l’espace.', 'Second observer, for the computations: without angular momentum, carried along by the rotation of space.'),
+    ],
+    validity: [
+      t('L’observateur immobile existe hors de l’ergosphère seulement. Plus près, le calcul refuse de répondre.', 'The observer at rest exists only outside the ergosphere. Closer, the computation refuses to answer.'),
+      t('La caméra d’AETHER ne descend pas sous 2 r_s : elle ne peut pas y entrer.', 'The camera of AETHER does not go below 2 r_s: it cannot enter there.'),
+    ],
+    simplifications: [t('Tourner autour du trou noir change le point de vue, sans que la caméra ait une vitesse.', 'Going around the hole changes the point of view, without giving the camera a speed.')],
+    uncertainties: [t('Entre les deux observateurs, la même lumière est vue à 9,6° d’écart au plus à 2 r_s, et à 0,06° à 23 r_s.', 'Between the two observers, the same light is seen at most 9.6° apart at 2 r_s, and 0.06° at 23 r_s.')],
+    absent: [t('Chute libre, orbite, traversée de l’horizon.', 'Free fall, orbit, crossing of the horizon.')],
+    artistic: [],
+    tests: [
+      { file: 'tests/unit/kerr.test.ts', title: 'carries orthonormal frames, at the four distances' },
+      { file: 'tests/unit/kerr.test.ts', title: 'refuses an observer that cannot exist, and never lets the camera of AETHER reach that place' },
+    ],
+    testLimits: [],
+    since: '0.3.0', changed: '0.3.0',
+  },
+  kerrLight: {
+    module: 'singularity', nature: 'theory', prepared: true,
+    title: t('Lumière autour d’un trou noir en rotation', 'Light around a rotating black hole'),
+    represents: t('Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte.', 'The paths of light when space is dragged along, and the displaced, flattened shadow that follows.'),
+    equations: [
+      eq('R = (r² + a² − aλ)² − Δ((λ − a)² + η)', String.raw`R=(r^2+a^2-a\lambda)^2-\Delta((\lambda-a)^2+\eta)`),
+      eq('Θ = η + a² cos² θ − λ² cos² θ/sin² θ', String.raw`\Theta=\eta+a^2\cos^2\theta-\lambda^2\frac{\cos^2\theta}{\sin^2\theta}`),
+      eq('Δ = r² − 2r + a²', String.raw`\Delta=r^2-2r+a^2`),
+    ],
+    formulas: [],
+    sources: ['carter1968', 'bardeen1972', 'grallaLupsasca2020', 'perlick2022', 'cunningham1975', 'visser2007'],
+    assumptions: [
+      t('Trou noir en rotation, sans charge, dans le vide. Le disque ne courbe pas l’espace-temps.', 'Rotating black hole, without charge, in vacuum. The disk does not bend spacetime.'),
+      t('Optique géométrique : la longueur d’onde est infime devant le trou noir.', 'Geometrical optics: the wavelength is tiny compared with the hole.'),
+    ],
+    validity: [
+      t('Hors de l’horizon. L’azimut n’y a pas de limite dans ces coordonnées : les rayons sont arrêtés juste avant.', 'Outside the horizon. The azimuth has no limit there in these coordinates: rays are stopped just before.'),
+      t('Au bord même de l’ombre, la moindre erreur grandit à chaque tour. Aucun calcul par pas n’y échappe.', 'On the very edge of the shadow, the slightest error grows with every turn. No computation by steps escapes it.'),
+    ],
+    simplifications: [
+      t('Runge-Kutta d’ordre 4, dont le pas est presque un angle constant.', 'Fourth-order Runge–Kutta, with a step that is almost a constant angle.'),
+      t('Un rayon qui n’est pas suivi jusqu’au bout est déclaré non résolu, jamais capturé.', 'A ray that is not followed to its end is reported as unresolved, never as captured.'),
+    ],
+    uncertainties: [t('Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.', 'Internal derivation: AETHER does not follow these equations as they stand, but an equivalent form, without trouble at the poles. It is checked by formal computation and by two other methods. No physicist has reviewed it, and it is not presented as new.')],
+    absent: [t('Retard de la lumière. Lumière que le disque se renvoie.', 'Delay of light. Light that the disk sends back to itself.')],
+    artistic: [],
+    tests: [
+      { file: 'tests/unit/kerr-rays.test.ts', title: 'finds the sky, and the place, the azimuth and the order of every crossing' },
+      { file: 'tests/unit/kerr-rays.test.ts', title: 'is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58' },
+      { file: 'tests/unit/kerr-rays.test.ts', title: 'says so, instead of calling them captured' },
+    ],
+    testLimits: [
+      t('Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.', 'The references were written by the same assistant, with other equations. A shared misunderstanding remains possible.'),
+      t('Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.', 'No test is about the image: this model is not used there yet.'),
+    ],
+    since: '0.3.0', changed: '0.3.0',
   },
 };
 

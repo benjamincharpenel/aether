@@ -2,6 +2,22 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [Non publié] SINGULARITY II, phase B : KERR
+
+**L'image, le son et les shaders n'ont pas changé.**
+
+### Ajouté
+
+- Physique d'un trou noir en rotation : unités distinctes, métrique, orbites, observateur immobile et observateur entraîné, trajets de la lumière, bord de l'ombre. Testée, branchée sur rien.
+- Un rayon qui n'est pas suivi jusqu'au bout est déclaré non résolu, jamais capturé.
+- Références indépendantes : 336 rayons en trente chiffres, 36 000 en coordonnées de Kerr-Schild, sur 168 configurations.
+- Open Knowledge : trois fiches de modèle « en préparation » et sept sources, avec leur vrai statut.
+
+### Corrigé
+
+- Open Knowledge disait encore le son « coupé par défaut » (E-21).
+- Dossier de la phase A : la précision « sous le pixel » n'était pas garantie pour chaque rayon.
+
 ## [Non publié] SINGULARITY II, phase A
 
 Recherche seulement : l'application est identique à la 0.2.4.
