@@ -1,3 +1,4 @@
+import { G_STANDARD } from '@/core/physics/constants';
 import { diskPeakTemperature, peakBand, THIN_DISK_RANGE } from './physics/disk';
 import {
   hawkingTemperature,
@@ -7,8 +8,6 @@ import {
   tidalStretch,
 } from './physics/schwarzschild';
 import type { PhysicalParams } from './store';
-
-const G_EARTH = 9.80665;
 
 /** Dimensional values that follow from the physical parameters. */
 export function derive(p: PhysicalParams) {
@@ -22,7 +21,7 @@ export function derive(p: PhysicalParams) {
     ...peakBand(temperature),
     thinDiskValid: p.eddington >= THIN_DISK_RANGE[0] && p.eddington <= THIN_DISK_RANGE[1],
     /** In units of standard gravity. */
-    tide: tidalStretch(p.mass, 1, 2) / G_EARTH,
+    tide: tidalStretch(p.mass, 1, 2) / G_STANDARD,
     hawking: hawkingTemperature(p.mass),
   };
 }

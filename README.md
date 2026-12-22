@@ -3,7 +3,9 @@
 *An immersive journey through existence.*
 
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
-Version actuelle : **GENESIS v0.1.0**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+Version actuelle : **UNDERSTANDING v0.2.0**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+
+Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 
 ## Démarrer
 
@@ -42,11 +44,14 @@ npm run test:e2e
 | `O` | Observation automatique |
 | `Espace` | Suspendre le temps |
 | `I` | Panneau scientifique |
+| `A` | Atlas |
 | `L` | Annotations |
 | `H` | Masquer l'interface |
 | `F` | Plein écran |
 | `S` | Son |
 | `Échap` | Passer l'introduction, fermer |
+
+Une unité ou un mot souligné de points s'explique au survol, au clic, au toucher ou avec `Entrée`.
 
 Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images mesurée y est affichée.
 
@@ -54,9 +59,9 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 
 - [Vision](docs/VISION.md) · [Feuille de route](docs/ROADMAP.md) · [État](docs/STATUS.md) · [Journal](docs/CHANGELOG.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
-- [Science : modèle, approximations, sources](docs/SCIENCE.md)
+- [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Règles de développement](CLAUDE.md)
 
 ## Licences des données
 
-`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. La licence du code reste à choisir par le propriétaire du projet.
+`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. KaTeX est sous licence MIT. La licence du code reste à choisir par le propriétaire du projet.

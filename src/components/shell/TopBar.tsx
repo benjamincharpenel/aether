@@ -4,13 +4,14 @@ import { Wordmark } from '@/components/ui/Wordmark';
 import { returnToIntro } from '@/stores/journey';
 import { toggleFullscreen, useFullscreen } from '@/hooks/useFullscreen';
 import { useCopy } from '@/i18n';
+import { toggleAtlas } from '@/stores/atlas';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import css from './shell.module.css';
 
 export function TopBar() {
   const copy = useCopy();
-  const { activeModule, soundOn, overlay, set } = useSession();
+  const { activeModule, soundOn, overlay, panelOpen, panelView, set } = useSession();
   const language = useSettings((s) => s.language);
   const setSettings = useSettings((s) => s.set);
   const fullscreen = useFullscreen();
@@ -29,6 +30,9 @@ export function TopBar() {
         >
           {copy.modules.items[activeModule][0]}
           <ChevronDown aria-hidden />
+        </button>
+        <button type="button" className={css.atlasButton} aria-pressed={panelOpen && panelView === 'atlas'} title={copy.atlas.open} onClick={toggleAtlas}>
+          {copy.atlas.title}
         </button>
       </nav>
       <div className={css.utilities}>

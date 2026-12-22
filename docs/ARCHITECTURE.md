@@ -20,16 +20,19 @@ App
 | `src/scenes` | Composants R3F communs à tous les modules |
 | `src/shaders` | GLSL ES 3.00 |
 | `src/modules/<nom>` | Un module complet : scène, panneau, contenu, physique, état |
-| `src/components` | `ui` (briques), `intro`, `shell` |
-| `src/stores` | Zustand : `settings` (persisté), `session`, `stage`, `modules` |
+| `src/knowledge` | Savoir, sans React : unités, mesures, comparaisons, formules, Atlas |
+| `src/components` | `ui` (briques), `knowledge` (explications), `intro`, `shell` |
+| `src/stores` | Zustand : `settings` (persisté, dont le niveau), `session`, `stage`, `modules`, `atlas`, `explain` ; `journey` enchaîne introduction, approche et exploration |
 | `src/hooks`, `src/i18n`, `src/data`, `src/styles` | Comme leur nom l'indique |
 | `scripts` | Préparation des données, hors application |
 | `tests/unit`, `tests/e2e` | Vitest ; Playwright sur le build |
 
 ## Ajouter un module
 
-1. Créer `src/modules/<nom>/index.ts` qui exporte par défaut un `ModuleBundle` : profil de caméra, unité, repères de zoom, `Scene`, `Panel`, `Telemetry`, `Annotations`, `DockControls`, `hotkeys`.
+1. Créer `src/modules/<nom>/index.ts` qui exporte par défaut un `ModuleBundle` : profil de caméra, unité, repères de zoom, `Scene`, `Panel`, `Telemetry`, `Annotations`, `DockControls`, `hotkeys`, et si possible `live` (valeurs pour les formules) et `locate` (montrer un concept).
 2. Lui donner un `load` dans `src/core/modules/registry.ts`.
+
+3. Écrire ses explications dans l'Atlas : voir [EDUCATION.md](EDUCATION.md).
 
 L'interface commune n'a rien d'autre à savoir. Le module devient un fichier JavaScript séparé, téléchargé à la première ouverture.
 
@@ -39,6 +42,12 @@ L'interface commune n'a rien d'autre à savoir. Le module devient un fichier Jav
 - **Session** (phase, panneau, son, interface visible) : `session`.
 - **Paramètres du module** : son propre store.
 - **Ce qui change à chaque image** : objets simples hors de React (`rig`, `view`, `postSettings`). La télémétrie et les annotations lisent `view` et écrivent directement dans le DOM.
+
+## Explications
+
+Une infobulle appartient au bouton qui l'ouvre (`Explain`) et s'affiche par un portail dans `body`. Un seul identifiant ouvert est partagé (`explain`), si bien que rien d'autre ne se redessine. Le panneau latéral montre soit le module, soit l'Atlas, à la même place : passer de l'un à l'autre ne déplace pas la scène. Le module reste monté, masqué, pour garder son onglet et son défilement.
+
+Chargement : la scène et l'interface sont des fichiers séparés, l'interface arrivant pendant l'introduction. KaTeX et ses polices ne sont téléchargés qu'à la première formule ; en attendant, ou en cas d'échec, la formule est écrite en texte.
 
 ## Une image
 
@@ -73,4 +82,5 @@ Un seul triangle plein écran. Pour chaque pixel : passage du repère local de l
 
 - **Unitaires** : physique contre valeurs connues, intégrateur contre la solution exacte, placement des annotations, caméra, formats, parité français-anglais, sources.
 - **De bout en bout** : parcours complet, clavier et souris, mouvement réduit, taille de l'ombre rendue contre la théorie, position des étoiles, fuites GPU, perte de contexte, petit écran tactile.
+- **Savoir** : registre complet, conversions, comparaisons, proportions, valeurs extrêmes, formules évaluées et comparées à la physique, liens de l'Atlas, recherche, persistance du niveau.
 - L'adresse `#debug` expose `window.aether` (caméra, vue, paramètres). C'est ce qu'utilisent ces tests.

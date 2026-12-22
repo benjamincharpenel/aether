@@ -1,11 +1,17 @@
 import { useEffect, useRef } from 'react';
+import { Explain } from '@/components/knowledge/Explain';
 import { Rich } from '@/components/ui/Rich';
 import { view } from '@/core/camera/view';
+import type { EntryId } from '@/knowledge/atlas/types';
+import { formatNumber } from '@/i18n/format';
+import { PANEL_WIDTH, SHEET_HEIGHT, SHEET_WIDTH } from '@/hooks/useSubjectShift';
+import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { useSingularityCopy } from './content';
 import type { SingularityCopy } from './content/fr';
 import type { PhenomenonId } from './content/types';
 import css from './Annotations.module.css';
-import { apparentAngle, impactParameterFrom, R_ISCO, shadowAngularRadius } from './physics/schwarzschild';
+import { apparentAngle, impactParameterFrom, lapse, R_ISCO, R_PHOTON_SPHERE, shadowAngularRadius } from './physics/schwarzschild';
 import { useSingularity } from './store';
 
 type LabelId = keyof SingularityCopy['annotations'];
@@ -16,14 +22,37 @@ interface Placement {
   anchor: Point;
   /** Offset of the text from the anchor; none puts the text on the anchor. */
   leader?: Point;
+  /** Radius of a circle to draw around the centre, in pixels. */
+  circle?: number;
+  /** Dashed when it marks a place that cannot be seen. */
+  dashed?: boolean;
 }
 
-const FOR_PHENOMENON: Partial<Record<PhenomenonId, readonly LabelId[]>> = {
+const FOR_PHENOMENON: Readonly<Record<PhenomenonId, readonly LabelId[]>> = {
+  eventHorizon: ['horizon'],
   shadow: ['shadow'],
-  ring: ['ring'],
-  lensing: ['lensing'],
-  doppler: ['approaching', 'receding'],
+  photonSphere: ['photonSphere'],
+  photonRing: ['ring'],
+  gravitationalLensing: ['lensing'],
+  accretionDisk: ['disk'],
+  relativisticDoppler: ['approaching', 'receding'],
   isco: ['isco'],
+  gravitationalRedshift: ['redshift'],
+  timeDilation: ['clock'],
+};
+/** Entry of the Atlas that explains each label. */
+const ENTRY: Record<LabelId, EntryId> = {
+  horizon: 'eventHorizon',
+  shadow: 'shadow',
+  photonSphere: 'photonSphere',
+  ring: 'photonRing',
+  lensing: 'gravitationalLensing',
+  disk: 'accretionDisk',
+  approaching: 'relativisticDoppler',
+  receding: 'relativisticDoppler',
+  isco: 'isco',
+  redshift: 'gravitationalRedshift',
+  clock: 'timeDilation',
 };
 const ALL: readonly LabelId[] = ['shadow', 'ring', 'lensing', 'approaching', 'receding', 'isco'];
 
@@ -41,8 +70,11 @@ function project(p: readonly [number, number, number], lensing: boolean): Point 
   return [view.cx + (x / flat) * tangent * view.focal, view.cy - (y / flat) * tangent * view.focal];
 }
 
-/** Screen position of each label, or null when it makes no sense from the current viewpoint. */
-function place(id: LabelId, lensing: boolean): Placement | null {
+/**
+ * Screen position of each label, or null when it makes no sense from the current viewpoint.
+ * `outlined` circles the shadow, when it is the one being explained.
+ */
+function place(id: LabelId, lensing: boolean, outlined: boolean, innerRadius: number): Placement | null {
   const { cx, cy, focal, distance, right, toCamera, height } = view;
   const elevation = Math.asin(toCamera[1]); // above the plane of the disk
   const angular = shadowAngularRadius(distance);
@@ -52,9 +84,20 @@ function place(id: LabelId, lensing: boolean): Placement | null {
   const edgeOn = Math.abs(elevation) < 0.75;
 
   switch (id) {
+    case 'horizon':
+    case 'photonSphere': {
+      // Neither can be seen: drawn at the size they would have without any bending of light.
+      const size = focal * Math.tan(Math.asin(Math.min(0.99, (id === 'horizon' ? 1 : R_PHOTON_SPHERE) / distance)));
+      return {
+        anchor: [cx + size * Math.cos(0.6), cy - size * Math.sin(0.6)],
+        leader: [reach * 1.7, -reach * 1.9],
+        circle: size,
+        dashed: true,
+      };
+    }
     case 'shadow':
       return radius > 54 && lensing
-        ? { anchor: [cx, cy - radius * 0.36 * above] }
+        ? { anchor: [cx, cy - radius * 0.36 * above], ...(outlined && { circle: radius }) }
         : { anchor: [cx, cy], leader: [-reach, reach * 1.2] };
     case 'ring':
       if (!lensing || radius < 14) return null;
@@ -75,44 +118,79 @@ function place(id: LabelId, lensing: boolean): Placement | null {
       const [x, y] = project([right[0] * side, right[1] * side, right[2] * side], lensing);
       return { anchor: [x, y], leader: [Math.sign(side) * reach * 0.7, reach * 1.5] };
     }
+    case 'disk':
+    case 'redshift':
+    case 'clock':
     case 'isco': {
       // On the near side, away from the shadow.
       const flat = Math.hypot(toCamera[0], toCamera[2]) || 1;
-      const a = 0.65;
+      // Spread along the edge, so that they can all be read together.
+      const a = id === 'redshift' ? -0.65 : id === 'clock' ? -0.1 : 0.65;
+      const r = id === 'disk' ? 8 : id === 'redshift' ? innerRadius : R_ISCO;
       const nx = toCamera[0] / flat;
       const nz = toCamera[2] / flat;
       const point = [
-        R_ISCO * (nx * Math.cos(a) + right[0] * Math.sin(a)),
+        r * (nx * Math.cos(a) + right[0] * Math.sin(a)),
         0,
-        R_ISCO * (nz * Math.cos(a) + right[2] * Math.sin(a)),
+        r * (nz * Math.cos(a) + right[2] * Math.sin(a)),
       ] as const;
       const [x, y] = project(point, lensing);
-      return { anchor: [x, y], leader: [reach * 0.9, reach * 1.9 * above] };
+      return { anchor: [x, y], leader: [Math.sign(a) * reach * 0.9, reach * 1.9 * above] };
     }
   }
 }
 
-function Label({ id, text }: { id: LabelId; text: string }) {
+/** Part of the window that nothing covers: bar on top, dock and values below, panel aside. */
+function freeArea(): { right: number; top: number; bottom: number } {
+  const { interfaceVisible, panelOpen } = useSession.getState();
+  if (!interfaceVisible) return { right: view.width, top: 12, bottom: view.height - 12 };
+  const sheet = view.width <= SHEET_WIDTH;
+  return {
+    right: panelOpen && !sheet ? view.width - PANEL_WIDTH : view.width,
+    top: 72,
+    bottom: panelOpen && sheet ? view.height * (1 - SHEET_HEIGHT) : view.height - 96,
+  };
+}
+/** Corner of the values, bottom left. */
+const VALUES = { width: 270, height: 160 };
+
+function Label({ id, text, outlined }: { id: LabelId; text: string; outlined: boolean }) {
+  const circle = useRef<SVGCircleElement>(null);
+  const interactive = useSession((s) => s.interfaceVisible);
   const root = useRef<HTMLDivElement>(null);
   const line = useRef<SVGLineElement>(null);
   const dot = useRef<SVGCircleElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
+  const label = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const tick = (): void => {
       frame = requestAnimationFrame(tick);
-      if (!root.current || !label.current || !line.current || !dot.current) return;
-      const placement = place(id, useSingularity.getState().lensing);
-      root.current.style.opacity = placement ? '1' : '0';
-      if (!placement) return;
+      if (!root.current || !label.current || !line.current || !dot.current || !circle.current) return;
+      const { lensing, innerRadius } = useSingularity.getState();
+      const placement = place(id, lensing, outlined, innerRadius);
+      const area = freeArea();
+      const [ax, ay] = placement?.anchor ?? [-1, -1];
+      const shown = placement !== null && ax > 0 && ay > 0 && ax < area.right && ay < area.bottom;
+      root.current.style.opacity = shown ? '1' : '0';
+      root.current.style.visibility = shown ? '' : 'hidden';
+      if (!shown) return;
       const { anchor, leader } = placement;
       const half = label.current.offsetWidth / 2 + 12;
       const wanted = anchor[0] + (leader?.[0] ?? 0);
-      const x = Math.max(half, Math.min(view.width - half, wanted));
-      const y = Math.max(76, Math.min(view.height - 110, anchor[1] + (leader?.[1] ?? 0)));
+      const x = Math.max(half, Math.min(area.right - half, wanted));
       const below = leader ? Math.sign(leader[1]) : 0;
+      // The text hangs above or below this point, depending on the side of the leader.
+      const tall = label.current.offsetHeight;
+      const overValues = view.width > 1000 && x - half < VALUES.width;
+      const floor = Math.min(area.bottom, overValues ? view.height - VALUES.height : Infinity);
+      const y = Math.max(area.top + (below < 0 ? tall : 0), Math.min(floor - (below > 0 ? tall : 0), anchor[1] + (leader?.[1] ?? 0)));
       label.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, ${below < 0 ? '-100%' : below > 0 ? '0' : '-50%'})`;
+      circle.current.style.display = placement.circle ? '' : 'none';
+      circle.current.setAttribute('cx', String(view.cx));
+      circle.current.setAttribute('cy', String(view.cy));
+      circle.current.setAttribute('r', String(placement.circle ?? 0));
+      circle.current.setAttribute('stroke-dasharray', placement.dashed ? '4 5' : '');
       const visible = leader ? '' : 'none';
       line.current.style.display = visible;
       dot.current.style.display = visible;
@@ -125,26 +203,46 @@ function Label({ id, text }: { id: LabelId; text: string }) {
     };
     tick();
     return () => cancelAnimationFrame(frame);
-  }, [id]);
+  }, [id, outlined]);
 
   return (
     <div ref={root} className={css.item}>
       <svg className={css.lines} aria-hidden>
         <line ref={line} />
+        <circle ref={circle} className={css.outline} />
         <circle ref={dot} r="2" />
       </svg>
-      <span ref={label} className={css.label}>
-        <Rich text={text} />
-      </span>
+      <div ref={label} className={css.label}>
+        {interactive ? (
+          <Explain entry={ENTRY[id]} className={css.button}>
+            <Rich text={text} />
+          </Explain>
+        ) : (
+          <Rich text={text} />
+        )}
+      </div>
     </div>
   );
 }
 
-/** Names the features of the image: all of them, or those of the open explanation. */
+/**
+ * Names the features of the image: all of them, or those of the open explanation. Each label opens
+ * the explanation of what it names. With the interface hidden, only labels asked for remain.
+ */
 export function Annotations() {
   const copy = useSingularityCopy().annotations;
+  const lang = useSettings((s) => s.language);
   const labels = useSingularity((s) => s.labels);
-  const phenomenon = useSingularity((s) => s.phenomenon);
-  const ids = labels ? ALL : ((phenomenon && FOR_PHENOMENON[phenomenon]) ?? []);
-  return ids.map((id) => <Label key={id} id={id} text={copy[id]} />);
+  const innerRadius = useSingularity((s) => s.innerRadius);
+  const visible = useSession((s) => s.interfaceVisible);
+  const phenomenon = useSingularity((s) => (visible ? s.phenomenon : null));
+  const chosen = (phenomenon && FOR_PHENOMENON[phenomenon]) ?? [];
+  const ids = labels ? [...new Set([...ALL, ...chosen])] : chosen;
+  const values: Partial<Record<LabelId, number>> = {
+    redshift: (1 - lapse(innerRadius)) * 100,
+    clock: lapse(R_ISCO) * 60,
+  };
+  return ids.map((id) => (
+    <Label key={id} id={id} outlined={phenomenon === 'shadow'} text={copy[id].replace('{v}', formatNumber(values[id] ?? 0, lang, 2))} />
+  ));
 }

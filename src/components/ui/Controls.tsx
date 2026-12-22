@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Rich } from './Rich';
+import { useId, type ReactNode } from 'react';
+import { plain, Rich } from './Rich';
 import css from './ui.module.css';
 
 interface IconButtonProps {
@@ -28,6 +28,9 @@ export function IconButton({ label, onClick, children, pressed, disabled }: Icon
 
 interface SliderProps {
   label: string;
+  /** Drawn in place of the label and of the value, to make them explainable. */
+  labelNode?: ReactNode;
+  valueNode?: ReactNode;
   hint?: string | undefined;
   value: number;
   range: readonly [number, number];
@@ -39,18 +42,18 @@ interface SliderProps {
 
 const STEPS = 400;
 
-export function Slider({ label, hint, value, range: [min, max], display, onChange, log }: SliderProps) {
+export function Slider({ label, labelNode, valueNode, hint, value, range: [min, max], display, onChange, log }: SliderProps) {
+  const id = useId();
   const t = log ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min);
   const position = Math.round(t * STEPS);
   return (
-    <label className={css.field}>
-      <span className={css.fieldHead}>
-        <span className={css.fieldLabel}>{label}</span>
-        <span className={css.fieldValue}>
-          <Rich text={display} />
-        </span>
-      </span>
+    <div className={css.field}>
+      <div className={css.fieldHead}>
+        <span className={css.fieldLabel}>{labelNode ?? <label htmlFor={id}>{label}</label>}</span>
+        <span className={css.fieldValue}>{valueNode ?? <Rich text={display} />}</span>
+      </div>
       <input
+        id={id}
         type="range"
         className={css.range}
         min={0}
@@ -58,7 +61,7 @@ export function Slider({ label, hint, value, range: [min, max], display, onChang
         step={1}
         value={position}
         aria-label={label}
-        aria-valuetext={display.replaceAll('r_s', 'rs')}
+        aria-valuetext={plain(display)}
         style={{ '--fill': `${(position / STEPS) * 100}%` }}
         onChange={(e) => {
           const k = Number(e.target.value) / STEPS;
@@ -70,7 +73,7 @@ export function Slider({ label, hint, value, range: [min, max], display, onChang
           <Rich text={hint} />
         </span>
       )}
-    </label>
+    </div>
   );
 }
 
@@ -102,15 +105,17 @@ interface SegmentedProps<T extends string> {
   value: T;
   options: readonly { value: T; label: string }[];
   onChange: (value: T) => void;
+  /** Without rule, for the head of a panel. */
+  compact?: boolean;
 }
 
-export function Segmented<T extends string>({ label, value, options, onChange }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, value, options, onChange, compact }: SegmentedProps<T>) {
   const index = options.findIndex((o) => o.value === value);
   return (
     <div
       role="radiogroup"
       aria-label={label}
-      className={css.segments}
+      className={compact ? `${css.segments} ${css.compact}` : css.segments}
       onKeyDown={(e) => {
         const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!step) return;

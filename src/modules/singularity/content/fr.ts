@@ -1,143 +1,17 @@
-import type { Control, Phenomenon, PhenomenonId, Statement } from './types';
+import type { Control, PhenomenonId, Statement } from './types';
 
-const phenomena: Record<PhenomenonId, Phenomenon> = {
-  shadow: {
-    title: 'Horizon et ombre',
-    lead: 'La région noire n’est pas l’horizon lui-même : c’est son ombre, agrandie par la gravité.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'L’horizon des événements est la surface de rayon r_s = 2GM/c². Rien de ce qui la franchit ne peut en ressortir, pas même la lumière.',
-        sources: ['schwarzschild1916'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'Tout rayon lumineux visant à moins de 2,6 r_s du centre est capturé. Vue de loin, l’ombre est donc 2,6 fois plus large que l’horizon.',
-        sources: ['synge1966', 'luminet1979'],
-      },
-      {
-        evidence: 'observed',
-        text: 'L’Event Horizon Telescope a mesuré un anneau de 42 ± 3 microsecondes d’arc autour de M87*, et de 51,8 ± 2,3 autour de Sagittarius A*.',
-        sources: ['eht2019', 'eht2022'],
-      },
-    ],
-  },
-  ring: {
-    title: 'Anneau de photons',
-    lead: 'Le mince fil lumineux qui borde l’ombre est fait de lumière qui a tourné autour du trou noir avant de nous parvenir.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'À 1,5 r_s, la lumière peut suivre une orbite circulaire. Cette orbite est instable : le moindre écart la fait tomber ou s’échapper.',
-        sources: ['bardeen1972'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'L’anneau est une superposition d’images du disque de plus en plus fines, une par demi-tour supplémentaire.',
-        sources: ['luminet1979', 'nasa2019'],
-      },
-    ],
-  },
-  lensing: {
-    title: 'Lentille gravitationnelle',
-    lead: 'L’arche au-dessus de l’ombre est la face arrière du disque : sa lumière passe par-dessus le trou noir et se courbe vers nous.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'Un rayon passant à la distance b, loin du trou noir, est dévié d’un angle proche de 2 r_s / b. Plus près, l’angle augmente sans limite.',
-        sources: ['luminet1979', 'james2015'],
-      },
-      {
-        evidence: 'observed',
-        text: 'La déviation de la lumière par une masse a été mesurée pour la première fois sur des étoiles proches du Soleil, pendant l’éclipse du 29 mai 1919.',
-        sources: ['dyson1920'],
-      },
-      {
-        evidence: 'approximation',
-        text: 'Ici, chaque pixel suit un rayon intégré pas à pas dans l’espace-temps d’un trou noir sans rotation. Désactivez la lentille dans Expérimenter pour comparer.',
-        sources: [],
-      },
-    ],
-  },
-  disk: {
-    title: 'Disque d’accrétion',
-    lead: 'Le gaz qui spirale vers le trou noir s’échauffe par frottement et rayonne avant de disparaître.',
-    statements: [
-      {
-        evidence: 'hypothesis',
-        text: 'Le modèle du disque mince suppose une turbulence qui évacue le moment cinétique du gaz. La température culmine à 1,36 fois le rayon interne, puis décroît vers l’extérieur.',
-        sources: ['shakura1973'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'La vraie température dépend de la masse et du débit de matière. Elle place souvent le maximum du rayonnement dans l’ultraviolet ou les rayons X, invisibles à l’œil.',
-        sources: ['shakura1973'],
-      },
-      {
-        evidence: 'artistic',
-        text: 'Les filaments du gaz et la teinte orangée sont des choix visuels. Le mouvement suit la vitesse orbitale réelle à chaque rayon.',
-        sources: [],
-      },
-    ],
-  },
-  doppler: {
-    title: 'Effet Doppler relativiste',
-    lead: 'Un côté du disque est nettement plus brillant : c’est celui où le gaz vient vers nous.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'À 3 r_s, le gaz tourne à la moitié de la vitesse de la lumière pour un observateur immobile sur place. Sa lumière est concentrée vers l’avant et décalée vers le bleu.',
-        sources: ['bardeen1972', 'luminet1979'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'L’intensité totale reçue varie comme la puissance quatrième du rapport des fréquences : un faible décalage suffit à créer un fort contraste.',
-        sources: ['luminet1979'],
-      },
-      {
-        evidence: 'artistic',
-        text: 'L’équipe du film Interstellar a volontairement écarté cette asymétrie, jugée déroutante pour le public. Elle est conservée ici.',
-        sources: ['james2015'],
-      },
-    ],
-  },
-  isco: {
-    title: 'Dernière orbite stable',
-    lead: 'En deçà d’un certain rayon, aucune orbite ne tient : la matière plonge.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'Pour un trou noir sans rotation, la dernière orbite circulaire stable se trouve à 3 r_s. Le bord interne du disque y est placé par défaut.',
-        sources: ['bardeen1972'],
-      },
-      {
-        evidence: 'calculated',
-        text: 'En descendant jusque-là, la matière libère 5,7 % de son énergie de masse. Avec une rotation maximale, ce serait 42 %.',
-        sources: ['bardeen1972'],
-      },
-      {
-        evidence: 'hypothesis',
-        text: 'À faible débit, le disque mince s’interromprait plus loin et laisserait place à un gaz chaud et ténu. Le réglage du rayon interne permet d’en voir l’effet.',
-        sources: [],
-      },
-    ],
-  },
-  time: {
-    title: 'Ralentissement du temps',
-    lead: 'Plus une horloge est proche de l’horizon, plus elle retarde sur une horloge lointaine.',
-    statements: [
-      {
-        evidence: 'calculated',
-        text: 'Une horloge immobile au rayon r bat √(1 − r_s/r) fois moins vite qu’une horloge lointaine. La lumière qui s’éloigne est rougie dans le même rapport.',
-        sources: ['schwarzschild1916'],
-      },
-      {
-        evidence: 'observed',
-        text: 'Ce rougissement a été détecté dans la lumière de l’étoile S2 lors de son passage près de Sagittarius A*, en 2018.',
-        sources: ['gravity2018'],
-      },
-    ],
-  },
+/** Where to look on the screen for each phenomenon. */
+const where: Record<PhenomenonId, string> = {
+  eventHorizon: 'Invisible, caché dans l’ombre. Le cercle en pointillé montre la taille qu’il aurait si la lumière allait tout droit.',
+  shadow: 'La grande tache noire au centre. Le cercle en suit le bord calculé.',
+  photonSphere: 'Invisible elle aussi. Le cercle en pointillé la situe, entre l’horizon et le bord de l’ombre.',
+  photonRing: 'Le fil lumineux très fin, collé au bord de l’ombre. Approchez-vous pour le détacher du disque.',
+  gravitationalLensing: 'L’arche au-dessus de l’ombre : c’est l’arrière du disque, relevé par la déviation.',
+  accretionDisk: 'Toute la matière lumineuse autour de l’ombre.',
+  relativisticDoppler: 'Comparez les deux côtés du disque : celui de gauche vient vers vous.',
+  isco: 'Le bord intérieur du disque, souligné en bleu.',
+  gravitationalRedshift: 'Sur le bord intérieur du disque, là où la lumière part du plus profond.',
+  timeDilation: 'Rien ne le montre dans l’image. Approchez-vous, et regardez l’horloge locale.',
 };
 
 const c = (label: string, hint?: string): Control => (hint ? { label, hint } : { label });
@@ -158,7 +32,7 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
       },
       {
         evidence: 'observed',
-        text: 'Positions, éclats et couleurs de 41 487 étoiles, jusqu’à la magnitude 8.',
+        text: 'Positions, éclats et couleurs de 41 487 étoiles, jusqu’à la [[magnitude|magnitude]] 8.',
         sources: ['hyg', 'ballesteros2012'],
       },
     ],
@@ -226,26 +100,88 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
   },
 };
 
+/** The same four headings in plain words. */
+const simple: Statement[] = [
+  {
+    evidence: 'calculated',
+    text: 'La forme de l’image est calculée : pour chaque point de l’écran, le programme suit un rayon de lumière autour du trou noir, selon les équations d’Einstein.',
+    sources: ['schwarzschild1916'],
+  },
+  {
+    evidence: 'approximation',
+    text: 'Le disque de gaz est simplifié : c’est une fine couche régulière. Les vrais disques sont plus turbulents et plus compliqués.',
+    sources: [],
+  },
+  {
+    evidence: 'artistic',
+    text: 'La couleur orangée, les filaments et le halo sont des choix visuels. La Voie lactée du fond est dessinée, mais ses étoiles brillantes sont à leur vraie place.',
+    sources: ['hyg'],
+  },
+  {
+    evidence: 'approximation',
+    text: 'Il manque des choses : les vrais trous noirs tournent sans doute sur eux-mêmes, et certains lancent des jets de matière.',
+    sources: [],
+  },
+];
+
+/** For experts: how the numbers are obtained and where they stop being reliable. */
+const method: { title: string; items: Statement[] } = {
+  title: 'Méthode et limites numériques',
+  items: [
+    {
+      evidence: 'approximation',
+      text: 'Intégration de Runge-Kutta d’ordre 4, pas de 0,20 r à 0,08 r selon la qualité, 72 à 220 pas au plus. Écart maximal mesuré sur l’angle de sortie : 4,6 × 10⁻³ rad en qualité basse.',
+      sources: [],
+    },
+    {
+      evidence: 'approximation',
+      text: 'La carte graphique calcule en simple précision, soit environ 7 chiffres significatifs. L’erreur du pas domine.',
+      sources: [],
+    },
+    {
+      evidence: 'calculated',
+      text: 'Les valeurs affichées sont calculées à part, en double précision, à partir de GM☉ et non de G × M : leur précision ne dépend pas de celle de G.',
+      sources: ['prsa2016', 'codata2018'],
+    },
+    {
+      evidence: 'approximation',
+      text: 'Les nombres sont arrondis à trois chiffres significatifs, les comparaisons à deux.',
+      sources: [],
+    },
+  ],
+};
+
 export const fr = {
   tabs: { observe: 'Observer', experiment: 'Expérimenter', model: 'Modèle' },
   intro:
     'Un trou noir sans rotation et son disque de gaz, tels que la relativité générale les ferait apparaître.',
+  whereLabel: 'Où regarder',
   frame: 'Se placer au meilleur point de vue',
-  sourcesLabel: 'Sources',
-  phenomena,
+  article: 'Lire l’article complet dans l’Atlas',
+  where,
   live: {
     shadowNow: 'Diamètre apparent de l’ombre, d’ici',
     horizon: 'Diamètre de l’horizon',
-    photonRadius: 'Rayon de l’orbite des photons',
-    deflection: 'Déviation à b = 10 r_s',
-    deflectionNote: '≈ {v}, champ faible',
+    shadowFar: 'Diamètre de l’ombre, vue de très loin',
+    photonDiameter: 'Diamètre de la sphère de photons',
+    deflection: 'Déviation d’un rayon passant à 10 r_s, environ',
     peakTemperature: 'Température maximale réelle',
     peakBand: 'Maximum du rayonnement',
+    peakWavelength: 'Longueur d’onde la plus émise',
     innerSpeed: 'Vitesse du gaz au bord interne',
-    iscoRadius: 'Rayon de la dernière orbite stable',
+    iscoDiameter: 'Diamètre de la dernière orbite stable',
     iscoPeriod: 'Durée d’une orbite, vue de loin',
     clock: 'Votre horloge, face à une horloge lointaine',
     clockIsco: 'Horloge immobile à 3 r_s',
+    lag: 'Votre retard, pour une année passée au loin',
+    shift: 'Fréquence reçue au loin, depuis le bord du disque',
+  },
+  radii: {
+    horizon: 'Horizon, 1 r_s',
+    photonSphere: 'Sphère de photons, 1,5 r_s',
+    shadow: 'Ombre vue de loin, 2,6 r_s',
+    isco: 'Dernière orbite stable, 3 r_s',
+    caption: 'Rayons à l’échelle. En pointillé, ce que l’on ne voit pas. L’ombre n’est pas un lieu : c’est la taille de la tache noire pour l’œil.',
   },
   bands: { xray: 'Rayons X', ultraviolet: 'Ultraviolet', visible: 'Visible', infrared: 'Infrarouge' },
   experiment: {
@@ -256,7 +192,10 @@ export const fr = {
     overlays: 'Repères',
     visual: 'Réglages visuels',
     visualNote: 'Aucune valeur physique : ils changent l’image, pas le modèle.',
+    size: 'La taille de ce trou noir',
     computed: 'Valeurs calculées',
+    horizonDiameter: 'Diamètre de l’horizon',
+    luminosity: 'Puissance lumineuse',
     computedNote: 'Déduites de la masse, du débit et du rayon interne.',
     reset: 'Rétablir les valeurs initiales',
     massNote:
@@ -295,7 +234,10 @@ export const fr = {
   },
   model: {
     lead: 'Ce que montre cette scène, et jusqu’où lui faire confiance.',
+    simple,
     notes: modelNotes,
+    method,
+    constants: 'Constantes utilisées',
     references: 'Références',
   },
   telemetry: {
@@ -311,6 +253,11 @@ export const fr = {
     approaching: 'Le gaz s’approche',
     receding: 'Le gaz s’éloigne',
     isco: 'Dernière orbite stable, 3 r_s',
+    horizon: 'Horizon, taille sans déviation',
+    photonSphere: 'Sphère de photons, taille sans déviation',
+    disk: 'Disque d’accrétion',
+    redshift: 'Lumière rougie : fréquence −{v} %',
+    clock: 'Ici, {v} min s’écoulent quand il passe 1 h au loin',
   },
   dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Annotations' },
 };

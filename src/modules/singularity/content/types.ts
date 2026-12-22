@@ -1,6 +1,22 @@
 import type { Evidence, SourceId } from '@/data/sources';
+import type { ConceptId } from '@/knowledge/atlas/types';
 
-export const PHENOMENA = ['shadow', 'ring', 'lensing', 'disk', 'doppler', 'isco', 'time'] as const;
+/**
+ * What can be located in the scene. Each phenomenon is an entry of the Atlas, which holds its
+ * explanations: the module only adds where to look and what to measure.
+ */
+export const PHENOMENA = [
+  'eventHorizon',
+  'shadow',
+  'photonSphere',
+  'photonRing',
+  'gravitationalLensing',
+  'accretionDisk',
+  'relativisticDoppler',
+  'isco',
+  'gravitationalRedshift',
+  'timeDilation',
+] as const satisfies readonly ConceptId[];
 export type PhenomenonId = (typeof PHENOMENA)[number];
 
 /** One statement, with its status and where it comes from. */
@@ -8,12 +24,6 @@ export interface Statement {
   evidence: Evidence;
   text: string;
   sources: readonly SourceId[];
-}
-
-export interface Phenomenon {
-  title: string;
-  lead: string;
-  statements: readonly Statement[];
 }
 
 export interface Control {

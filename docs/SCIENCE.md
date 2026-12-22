@@ -12,6 +12,8 @@ Ce document décrit ce que SINGULARITY calcule, ce qu'il approche et ce qu'il in
 | Artistique | Choix visuel, sans valeur physique |
 | Approximation | Simplification connue du calcul |
 
+Une définition ou une convention ne porte pas d'étiquette. Le registre des unités et les règles de comparaison sont dans [UNITS.md](UNITS.md).
+
 ## Unités
 
 Longueurs en rayons de Schwarzschild, r_s = 2GM/c². Temps en r_s/c. L'image ne dépend donc pas de la masse. Les valeurs en kilomètres, secondes et kelvins sont calculées à part, à partir de GM☉ nominal (UAI 2015, résolution B3) et des constantes CODATA 2018.
@@ -59,6 +61,21 @@ Les interrupteurs Courbure, Doppler et Décalage gravitationnel isolent chaque e
 
 Les repères du disque sont placés sur l'image déviée grâce à l'approximation de Beloborodov (2002), corrigée pour un observateur à distance finie. Écart inférieur à 2 % dans les cas testés. Elle ne sert jamais à l'image.
 
+## Horizon, sphère de photons, ombre, anneau
+
+| | Rayon | Nature | Dans la scène |
+| --- | --- | --- | --- |
+| Horizon des événements | r_s | Lieu, invisible | Cercle en pointillé, à la taille qu'il aurait sans déviation de la lumière |
+| Sphère de photons | 1,5 r_s | Lieu, invisible | Cercle en pointillé, même convention |
+| Ombre | 2,6 r_s vue de loin | Image : directions d'où ne vient aucune lumière | Cercle plein, taille angulaire exacte de Synge |
+| Anneau de photons | Collé au bord de l'ombre | Image très comprimée du disque | Visible dans le rendu |
+
+Les cercles en pointillé sont des repères : ils situent, ils ne montrent pas ce que l'on verrait.
+
+## Formules affichées
+
+Elles sont calculées à partir des paramètres de la scène, en SI et en double précision. Des tests évaluent chaque écriture et la comparent aux fonctions physiques du module. La déviation à 10 r_s et le temps de trajet de la lumière sont des approximations, étiquetées comme telles. L'effet Doppler est donné pour du gaz venant droit vers l'observateur : c'est la valeur extrême, pas celle de chaque point.
+
 ## Absent
 
 - Rotation (Kerr) : ombre décentrée et disque plus proche. Beaucoup de trous noirs réels tournent.
@@ -68,7 +85,7 @@ Les repères du disque sont placés sur l'image déviée grâce à l'approximati
 
 ## Références
 
-Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. Existence et identifiants vérifiés sur ADS, arXiv ou chez l'éditeur ; cela ne veut pas dire que chaque article a été relu en entier.
+Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. **Aucun de ces documents n'a pu être ouvert** depuis l'environnement de développement, dont le réseau bloque ces sites. Leur existence, leurs identifiants et les chiffres utilisés ont été confirmés par des extraits de moteur de recherche. Le champ `access` de chaque source le consigne, et l'application l'affiche sous les listes de références.
 
 | Usage | Référence |
 | --- | --- |
@@ -90,4 +107,16 @@ Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. Exi
 | Constantes solaires | Prša et al. 2016, [1605.09788](https://arxiv.org/abs/1605.09788) |
 | Couleur des étoiles | Ballesteros 2012, [10.1209/0295-5075/97/34008](https://doi.org/10.1209/0295-5075/97/34008) |
 | Fonctions colorimétriques | Wyman, Sloan, Shirley 2013, [JCGT 2(2)](https://research.nvidia.com/publication/2013-07_simple-analytic-approximations-cie-xyz-color-matching-functions) |
+| Unités SI | BIPM 2019, [10.59161/AUEZ1291](https://doi.org/10.59161/AUEZ1291) |
+| Constantes | CODATA 2018, [NIST](https://www.physics.nist.gov/cuu/pdf/all_2018.pdf) |
+| ua, année-lumière | [UAI](https://iauarchive.eso.org/public/themes/measuring/) |
+| Parsec, magnitudes | Mamajek et al. 2015, [1510.06262](https://arxiv.org/abs/1510.06262) |
+| Lune, Neptune | NASA, [Lune](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html), [Neptune](https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html) |
+| Station spatiale, Soleil, Proxima | NASA, [orbite](https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm), [Soleil](https://science.nasa.gov/sun/facts), [Proxima](https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system) |
+| Anatomie d'un trou noir | NASA, [science.nasa.gov](https://science.nasa.gov/universe/black-holes/anatomy) |
+| Voie lactée | [ESA, Gaia](https://www.esa.int/Science_Exploration/Space_Science/Gaia/Guide_to_our_galaxy) |
+| Fond cosmologique | Fixsen 2009, [10.1088/0004-637X/707/2/916](https://doi.org/10.1088/0004-637X/707/2/916) |
+| Ombre et anneaux | Gralla, Holz, Wald 2019, [10.1103/PhysRevD.100.024018](https://doi.org/10.1103/PhysRevD.100.024018) |
+| Horloges GPS | Ashby 2003, [10.12942/lrr-2003-1](https://doi.org/10.12942/lrr-2003-1) |
+| Écoulements chauds | Narayan, Yi 1994, [10.1086/187381](https://doi.org/10.1086/187381) |
 | Étoiles | [HYG Database v4.1](https://codeberg.org/astronexus/hyg), CC BY-SA 4.0 |

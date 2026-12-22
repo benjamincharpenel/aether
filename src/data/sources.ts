@@ -1,5 +1,14 @@
-/** Every reference cited by the application. Checked against ADS, arXiv or the publisher. */
+/**
+ * Every reference cited by the application.
+ *
+ * `access` says how far a reference was checked during development:
+ *   'excerpt'  its existence, identifier and the figures used were confirmed through search-engine
+ *              extracts; the document itself could not be opened (network restrictions)
+ *   'opened'   the document was opened and read for the figures used
+ * It defaults to 'excerpt'. The interface shows it: never raise it without opening the document.
+ */
 export interface Source {
+  access?: 'opened' | 'excerpt';
   authors: string;
   year?: number;
   title: string;
@@ -128,6 +137,110 @@ const LIST = {
     title: 'First Sagittarius A* Event Horizon Telescope results. I. The shadow of the supermassive black hole in the center of the Milky Way',
     venue: 'ApJL 930, L12',
     url: doi('10.3847/2041-8213/ac6674'),
+  },
+  bipm2019: {
+    authors: 'BIPM',
+    year: 2019,
+    title: 'The International System of Units (SI Brochure), 9th edition',
+    venue: 'Bureau international des poids et mesures',
+    url: doi('10.59161/AUEZ1291'),
+  },
+  codata2018: {
+    authors: 'CODATA, NIST',
+    year: 2018,
+    title: 'Fundamental physical constants, complete listing (2018 adjustment)',
+    venue: 'National Institute of Standards and Technology',
+    url: 'https://www.physics.nist.gov/cuu/pdf/all_2018.pdf',
+  },
+  iauMeasuring: {
+    authors: 'International Astronomical Union',
+    title: 'Measuring the Universe: the IAU and astronomical units',
+    venue: 'IAU',
+    url: 'https://iauarchive.eso.org/public/themes/measuring/',
+  },
+  mamajek2015: {
+    authors: 'E. E. Mamajek et al.',
+    year: 2015,
+    title: 'IAU 2015 Resolution B2 on recommended zero points for the bolometric magnitude scales',
+    venue: 'IAU, arXiv 1510.06262',
+    url: 'https://arxiv.org/abs/1510.06262',
+  },
+  nasaMoon: {
+    authors: 'NASA, D. R. Williams',
+    title: 'Moon fact sheet',
+    venue: 'NASA Space Science Data Coordinated Archive',
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html',
+  },
+  nasaNeptune: {
+    authors: 'NASA, D. R. Williams',
+    title: 'Neptune fact sheet',
+    venue: 'NASA Space Science Data Coordinated Archive',
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html',
+  },
+  nasaStation: {
+    authors: 'NASA Johnson Space Center',
+    title: 'Space Station orbit tutorial',
+    venue: 'NASA',
+    url: 'https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm',
+  },
+  nasaSun: {
+    authors: 'NASA',
+    title: 'Sun: facts',
+    venue: 'NASA Science',
+    url: 'https://science.nasa.gov/sun/facts',
+  },
+  nasaProxima: {
+    authors: 'NASA',
+    title: 'Our nearest celestial neighbor',
+    venue: 'NASA Science',
+    url: 'https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system',
+  },
+  nasaAnatomy: {
+    authors: 'NASA',
+    title: 'Black hole anatomy',
+    venue: 'NASA Science',
+    url: 'https://science.nasa.gov/universe/black-holes/anatomy',
+  },
+  esaGalaxy: {
+    authors: 'ESA',
+    title: 'Guide to our Galaxy',
+    venue: 'ESA, Gaia',
+    url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Guide_to_our_galaxy',
+  },
+  fixsen2009: {
+    authors: 'D. J. Fixsen',
+    year: 2009,
+    title: 'The temperature of the cosmic microwave background',
+    venue: 'ApJ 707, 916',
+    url: doi('10.1088/0004-637X/707/2/916'),
+  },
+  gralla2019: {
+    authors: 'S. E. Gralla, D. E. Holz, R. M. Wald',
+    year: 2019,
+    title: 'Black hole shadows, photon rings, and lensing rings',
+    venue: 'Phys. Rev. D 100, 024018',
+    url: doi('10.1103/PhysRevD.100.024018'),
+  },
+  ashby2003: {
+    authors: 'N. Ashby',
+    year: 2003,
+    title: 'Relativity in the Global Positioning System',
+    venue: 'Living Rev. Relativ. 6, 1',
+    url: doi('10.12942/lrr-2003-1'),
+  },
+  narayan1994: {
+    authors: 'R. Narayan, I. Yi',
+    year: 1994,
+    title: 'Advection-dominated accretion: a self-similar solution',
+    venue: 'ApJ 428, L13',
+    url: doi('10.1086/187381'),
+  },
+  beloborodov2002: {
+    authors: 'A. M. Beloborodov',
+    year: 2002,
+    title: 'Gravitational bending of light near compact objects',
+    venue: 'ApJ 566, L85',
+    url: doi('10.1086/339511'),
   },
   hyg: {
     authors: 'D. Nash (astronexus)',

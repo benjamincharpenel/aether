@@ -1,0 +1,197 @@
+import { approximation, calculated, definition, observed, type Draft } from './draft';
+
+export const RELATIVITY = {
+  generalRelativity: {
+    category: 'relativity',
+    title: ['Relativité générale', 'General relativity'],
+    aliases: ['Einstein, gravitation, gravité', 'Einstein, gravitation, gravity'],
+    short: ['La théorie de la gravité d’Einstein : la matière courbe l’espace et le temps, et cette courbure guide les mouvements.', 'Einstein’s theory of gravity: matter curves space and time, and this curvature guides motion.'],
+    levels: {
+      discovery: [
+        calculated(['schwarzschild1916'], 'Pour Einstein, la gravité n’est pas une force qui tire. Une masse déforme l’espace et le temps autour d’elle, et les objets suivent cette déformation, comme une bille sur une surface creusée.', 'For Einstein, gravity is not a force that pulls. A mass warps space and time around it, and objects follow the warp, like a marble on a dented surface.'),
+        approximation([], 'L’image de la surface creusée aide, mais elle est trompeuse : c’est surtout le temps qui est déformé, et non l’espace seul.', 'The picture of the dented surface helps but misleads: it is mostly time that is warped, not space alone.'),
+        observed(['ashby2003'], 'Elle sert tous les jours : sans elle, la localisation par satellite dériverait de plusieurs kilomètres par jour.', 'It is used every day: without it, satellite positioning would drift by several kilometres a day.'),
+      ],
+      enthusiast: [
+        observed(['dyson1920', 'gravity2018', 'ashby2003'], 'Ses prédictions ont été vérifiées : déviation de la lumière en 1919, rougissement de la lumière de l’étoile S2 en 2018, avance de 38 microsecondes par jour des horloges GPS.', 'Its predictions have been checked: bending of light in 1919, reddening of the light of the star S2 in 2018, GPS clocks gaining 38 microseconds a day.'),
+        calculated(['schwarzschild1916'], 'Loin des masses, elle redonne la gravité de Newton. L’écart devient important quand r se rapproche de r_s.', 'Far from masses, it gives back Newton’s gravity. The difference becomes large as r approaches r_s.'),
+      ],
+      expert: [
+        calculated([], 'Les équations G_μν = (8πG/c⁴) T_μν relient la courbure au contenu en énergie. La scène utilise une solution du vide, T_μν = 0 : le disque ne courbe pas l’espace-temps.', 'The equations G_μν = (8πG/c⁴) T_μν link curvature to energy content. The scene uses a vacuum solution, T_μν = 0: the disk does not curve spacetime.'),
+      ],
+    },
+    detailed: ['metric'],
+    related: ['spacetime', 'gravitationalLensing', 'timeDilation', 'blackHole', 'gravitationalConstant'],
+  },
+  spacetime: {
+    category: 'relativity',
+    title: ['Espace-temps', 'Spacetime'],
+    aliases: ['espace temps, courbure', 'space-time, curvature'],
+    short: ['L’espace et le temps réunis en un seul ensemble, que la matière peut déformer.', 'Space and time joined into a single whole, which matter can warp.'],
+    levels: {
+      discovery: [
+        definition('Pour donner un rendez-vous, il faut un lieu et une heure : quatre nombres. L’espace-temps est l’ensemble de tous ces « rendez-vous » possibles.', 'To set up a meeting you need a place and a time: four numbers. Spacetime is the set of all possible “meetings”.'),
+        calculated(['schwarzschild1916'], 'Près d’une masse, il se déforme : les distances changent, et le temps s’écoule moins vite.', 'Near a mass it warps: distances change, and time runs slower.'),
+      ],
+      enthusiast: [
+        calculated(['schwarzschild1916'], 'Une règle de calcul, la métrique, donne la séparation entre deux événements voisins. Toute la gravité est contenue dans cette règle.', 'A rule, the metric, gives the separation between two nearby events. All of gravity is contained in that rule.'),
+      ],
+      expert: [
+        definition('Variété de dimension 4 munie d’une métrique lorentzienne, ici de signature (−, +, +, +). Les objets libres suivent ses géodésiques.', 'Four-dimensional manifold with a Lorentzian metric, here of signature (−, +, +, +). Free objects follow its geodesics.'),
+      ],
+    },
+    detailed: ['metric'],
+    related: ['generalRelativity', 'schwarzschildMetric', 'geodesic', 'timeDilation'],
+  },
+  schwarzschildMetric: {
+    category: 'relativity',
+    title: ['Métrique de Schwarzschild', 'Schwarzschild metric'],
+    aliases: ['solution de Schwarzschild, modèle', 'Schwarzschild solution, model'],
+    symbol: 'ds²',
+    short: ['La description exacte, trouvée en 1916, de l’espace et du temps autour d’une masse sphérique qui ne tourne pas.', 'The exact description, found in 1916, of space and time around a spherical mass that does not spin.'],
+    levels: {
+      discovery: [
+        calculated(['schwarzschild1916'], 'C’est le modèle utilisé ici. Il décrit un trou noir parfaitement rond et sans rotation. Un seul nombre le règle : sa masse.', 'This is the model used here. It describes a perfectly round black hole that does not spin. A single number sets it: its mass.'),
+      ],
+      enthusiast: [
+        calculated(['schwarzschild1916'], 'Elle est valable à l’extérieur de toute masse sphérique, trou noir ou étoile. Le facteur 1 − r_s/r y règle à la fois le rythme des horloges et l’étirement des distances.', 'It holds outside any spherical mass, black hole or star. The factor 1 − r_s/r sets both the rate of clocks and the stretching of distances.'),
+      ],
+      expert: [
+        definition('r est la coordonnée aréolaire : une sphère de coordonnée r a pour aire 4πr². La distance propre radiale entre r₁ et r₂ est plus grande que r₂ − r₁.', 'r is the areal coordinate: a sphere at coordinate r has area 4πr². The proper radial distance between r₁ and r₂ is larger than r₂ − r₁.'),
+        approximation([], 'La scène dessine l’espace en coordonnées pseudo-cartésiennes construites sur r. Les rayons sont exacts, mais ces coordonnées ne sont pas des distances mesurées à la règle.', 'The scene draws space in pseudo-Cartesian coordinates built on r. The rays are exact, but these coordinates are not distances measured with a ruler.'),
+      ],
+    },
+    detailed: ['metric'],
+    related: ['schwarzschildRadius', 'eventHorizon', 'geodesic', 'spacetime', 'modelAndApproximation'],
+  },
+  geodesic: {
+    category: 'relativity',
+    title: ['Géodésique', 'Geodesic'],
+    aliases: ['trajet de la lumière, rayon lumineux', 'path of light, light ray'],
+    short: ['Le chemin le plus direct possible dans un espace courbe. C’est celui que suit la lumière.', 'The straightest possible path in a curved space. It is the one light follows.'],
+    levels: {
+      discovery: [
+        definition('Sur le globe terrestre, le trajet le plus court entre deux villes paraît courbe sur une carte. La lumière fait de même près d’un trou noir : elle va tout droit, dans un espace qui ne l’est pas.', 'On the globe, the shortest route between two cities looks curved on a map. Light does the same near a black hole: it goes straight, in a space that is not.'),
+      ],
+      enthusiast: [
+        calculated(['schwarzschild1916'], 'Pour chaque pixel, le programme part de votre œil et remonte le chemin de la lumière jusqu’au disque, au ciel, ou au trou noir.', 'For every pixel, the program starts from your eye and follows the path of light backwards to the disk, the sky or the black hole.'),
+      ],
+      expert: [
+        calculated(['schwarzschild1916'], 'Avec un paramètre affine et en coordonnées pseudo-cartésiennes, la forme d’une géodésique nulle obéit à x″ = −(3/2) r_s h² x/|x|⁵, avec h = |x × x′| constant. C’est exact pour la forme du rayon.', 'With an affine parameter and in pseudo-Cartesian coordinates, the shape of a null geodesic obeys x″ = −(3/2) r_s h² x/|x|⁵, with h = |x × x′| constant. This is exact for the shape of the ray.'),
+        approximation([], 'L’[[numericalIntegration|intégration]] est un schéma de Runge-Kutta d’ordre 4, avec un pas proportionnel à r. Écart mesuré avec la solution exacte : au plus 0,26° en qualité basse.', 'The [[numericalIntegration|integration]] is a fourth-order Runge–Kutta scheme with a step proportional to r. Measured deviation from the exact solution: at most 0.26° at low quality.'),
+      ],
+    },
+    detailed: ['geodesic'],
+    related: ['gravitationalLensing', 'light', 'photonSphere', 'numericalIntegration'],
+  },
+  gravitationalLensing: {
+    category: 'relativity',
+    title: ['Lentille gravitationnelle', 'Gravitational lensing'],
+    aliases: ['déviation de la lumière, courbure, mirage gravitationnel', 'bending of light, deflection'],
+    short: ['La gravité dévie la lumière. Elle agit comme une loupe déformante : on voit même l’arrière du disque, par-dessus le trou noir.', 'Gravity bends light. It acts like a distorting lens: you even see the back of the disk, over the top of the black hole.'],
+    levels: {
+      discovery: [
+        calculated(['luminet1979', 'james2015'], 'L’arche au-dessus de l’ombre est la face arrière du disque. Sa lumière passe par-dessus le trou noir et se courbe vers nous.', 'The arch above the shadow is the far side of the disk. Its light passes over the black hole and bends towards us.'),
+        observed(['dyson1920'], 'Le Soleil aussi dévie la lumière, très faiblement. On l’a mesuré sur des étoiles pendant l’éclipse de 1919.', 'The Sun bends light too, very slightly. It was measured on stars during the eclipse of 1919.'),
+      ],
+      enthusiast: [
+        calculated(['luminet1979', 'james2015'], 'Un rayon passant à la distance b, loin du trou noir, est dévié d’un angle proche de 2 r_s / b. Plus près, l’angle augmente sans limite.', 'A ray passing at a distance b, far from the black hole, is bent by an angle close to 2 r_s / b. Closer in, the angle grows without limit.'),
+        observed(['dyson1920'], 'La déviation de la lumière par une masse a été mesurée pour la première fois sur des étoiles proches du Soleil, pendant l’éclipse du 29 mai 1919.', 'The bending of light by a mass was first measured on stars seen near the Sun, during the eclipse of 29 May 1919.'),
+        approximation([], 'Ici, chaque pixel suit un rayon intégré pas à pas dans l’espace-temps d’un trou noir sans rotation. Désactivez la lentille dans Expérimenter pour comparer.', 'Here, each pixel follows a ray integrated step by step in the spacetime of a non-rotating black hole. Turn lensing off under Experiment to compare.'),
+      ],
+      expert: [
+        calculated(['luminet1979'], 'La déviation exacte est une intégrale elliptique, qui diverge comme un logarithme quand b tend vers b_c. Au premier ordre, 2r_s/b ; le terme suivant est (15π/16)(r_s/b)².', 'The exact bending is an elliptic integral, which diverges logarithmically as b tends to b_c. To first order it is 2r_s/b; the next term is (15π/16)(r_s/b)².'),
+        approximation([], 'Hors d’une sphère d’au moins 20 r_s, la scène utilise le premier ordre. Le raccord reste sous un pixel en 1080p.', 'Outside a sphere of at least 20 r_s, the scene uses the first order. The junction stays below one pixel at 1080p.'),
+        approximation(['beloborodov2002'], 'Les repères du disque sont posés sur l’image déviée grâce à une formule analytique approchée, juste à 2 % près dans les cas testés.', 'Labels on the disk are placed on the bent image with an approximate analytic formula, good to 2% in the cases tested.'),
+      ],
+    },
+    main: ['deflection'],
+    detailed: ['geodesic'],
+    related: ['geodesic', 'photonRing', 'shadow', 'light', 'generalRelativity'],
+  },
+  timeDilation: {
+    category: 'relativity',
+    title: ['Dilatation temporelle', 'Time dilation'],
+    aliases: ['ralentissement du temps, horloge, temps, dilatation du temps', 'slowing of time, clock, time'],
+    short: ['Le temps passe moins vite près d’une masse. Près du trou noir, une horloge prend du retard sur une horloge lointaine.', 'Time runs slower near a mass. Close to the black hole, a clock falls behind a distant one.'],
+    levels: {
+      discovery: [
+        calculated(['schwarzschild1916'], 'Plus une horloge est proche de l’horizon, plus elle retarde. Celui qui la porte ne remarque rien : la différence n’apparaît qu’en comparant deux horloges.', 'The closer a clock is to the horizon, the more it falls behind. Whoever carries it notices nothing: the difference only shows when two clocks are compared.'),
+        observed(['ashby2003'], 'L’effet existe aussi sur Terre, minuscule. Les horloges des satellites GPS avancent de 38 microsecondes par jour, et il faut les corriger.', 'The effect exists on Earth too, but tiny. The clocks of GPS satellites gain 38 microseconds a day and must be corrected.'),
+      ],
+      enthusiast: [
+        calculated(['schwarzschild1916'], 'Une horloge immobile au rayon r bat à √(1 − r_s/r) fois le rythme d’une horloge lointaine. À 3 r_s, elle compte 49 minutes quand il s’écoule une heure au loin.', 'A clock at rest at radius r ticks at √(1 − r_s/r) times the rate of a distant one. At 3 r_s, it counts 49 minutes while one hour passes far away.'),
+        calculated(['bardeen1972'], 'Une horloge en orbite retarde encore plus, car sa vitesse s’ajoute à l’effet de la gravité : √(1 − 1,5 r_s/r) au total.', 'A clock in orbit falls behind even more, as its speed adds to the effect of gravity: √(1 − 1.5 r_s/r) in total.'),
+      ],
+      expert: [
+        calculated(['schwarzschild1916'], 'Pour un observateur statique, dτ = √(−g_tt) dt/c avec −g_tt/c² = 1 − r_s/r. La même racine donne le [[gravitationalRedshift|décalage]] des fréquences entre deux observateurs statiques.', 'For a static observer, dτ = √(−g_tt) dt/c with −g_tt/c² = 1 − r_s/r. The same root gives the [[gravitationalRedshift|shift]] of frequencies between two static observers.'),
+        approximation([], 'L’horloge locale affichée suppose la caméra immobile. Son propre mouvement est ignoré.', 'The local clock on display assumes a camera at rest. Its own motion is ignored.'),
+      ],
+    },
+    main: ['timeDilation'],
+    detailed: ['metric'],
+    related: ['gravitationalRedshift', 'eventHorizon', 'spacetime', 'second', 'ratio'],
+  },
+  gravitationalRedshift: {
+    category: 'relativity',
+    title: ['Décalage gravitationnel vers le rouge', 'Gravitational redshift'],
+    aliases: ['redshift, rougissement, décalage vers le rouge', 'redshift, reddening'],
+    symbol: 'z',
+    short: ['La lumière qui s’éloigne d’une masse perd de l’énergie : elle devient plus rouge et plus faible.', 'Light climbing away from a mass loses energy: it becomes redder and fainter.'],
+    levels: {
+      discovery: [
+        calculated(['schwarzschild1916'], 'Un ballon lancé en l’air ralentit. La lumière, elle, ne peut pas ralentir : elle perd de l’énergie autrement, en changeant de couleur vers le rouge.', 'A ball thrown upwards slows down. Light cannot slow down: it loses energy another way, by shifting in colour towards the red.'),
+        observed(['gravity2018'], 'Cet effet a été détecté en 2018 dans la lumière d’une étoile passée tout près du trou noir central de notre galaxie.', 'This effect was detected in 2018 in the light of a star that passed very close to the central black hole of our galaxy.'),
+      ],
+      enthusiast: [
+        calculated(['schwarzschild1916'], 'La fréquence reçue au loin est celle émise multipliée par √(1 − r_s/r). Depuis le bord interne du disque, à 3 r_s, elle est réduite de 18 %.', 'The frequency received far away is the emitted one multiplied by √(1 − r_s/r). From the inner edge of the disk, at 3 r_s, it is reduced by 18%.'),
+        observed(['gravity2018'], 'Ce rougissement a été détecté dans la lumière de l’étoile S2 lors de son passage près de Sagittarius A*, en 2018.', 'This reddening was detected in the light of the star S2 as it passed near Sagittarius A* in 2018.'),
+      ],
+      expert: [
+        calculated(['bardeen1972', 'luminet1979'], 'Pour le gaz en orbite, le facteur total est g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D étant le facteur [[relativisticDoppler|Doppler]]. L’intensité bolométrique varie comme g⁴.', 'For orbiting gas, the total factor is g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D being the [[relativisticDoppler|Doppler]] factor. Bolometric intensity varies as g⁴.'),
+        approximation([], 'À l’écran, la couleur suit un corps noir à température décalée. La teinte de départ étant artistique, la couleur affichée n’est pas une mesure.', 'On screen, colour follows a blackbody at the shifted temperature. As the starting hue is artistic, the displayed colour is not a measurement.'),
+      ],
+    },
+    main: ['redshift'],
+    related: ['timeDilation', 'relativisticDoppler', 'light', 'electromagneticSpectrum'],
+  },
+  tidalForces: {
+    category: 'relativity',
+    title: ['Forces de marée', 'Tidal forces'],
+    aliases: ['marée, spaghettification, étirement', 'tides, spaghettification, stretching'],
+    short: ['La gravité tire plus fort sur vos pieds que sur votre tête. Près d’un petit trou noir, cette différence étire et déchire.', 'Gravity pulls harder on your feet than on your head. Near a small black hole, that difference stretches and tears.'],
+    levels: {
+      discovery: [
+        calculated([], 'C’est le même effet qui fait monter les océans : la Lune attire davantage le côté proche de la Terre que le côté opposé.', 'It is the same effect that raises the oceans: the Moon pulls the near side of Earth more than the far side.'),
+        calculated([], 'Curieusement, plus un trou noir est gros, plus son bord est doux. Essayez : passez de Cygnus X-1 à M87* dans Expérimenter.', 'Curiously, the bigger a black hole, the gentler its edge. Try it: go from Cygnus X-1 to M87* under Experiment.'),
+      ],
+      enthusiast: [
+        calculated([], 'L’étirement varie comme M/r³. À l’horizon, r étant proportionnel à M, il varie comme 1/M².', 'The stretch varies as M/r³. At the horizon, as r is proportional to M, it varies as 1/M².'),
+      ],
+      expert: [
+        calculated([], 'Pour un corps en chute libre radiale, l’équation de déviation géodésique donne Δa = 2GMℓ/r³ dans la direction radiale et −GMℓ/r³ dans les autres, exactement comme chez Newton avec r aréolaire.', 'For a body in radial free fall, the geodesic deviation equation gives Δa = 2GMℓ/r³ radially and −GMℓ/r³ sideways, exactly as in Newton’s theory with areal r.'),
+      ],
+    },
+    main: ['tide'],
+    related: ['eventHorizon', 'standardGravity', 'freeFall', 'cygnusX1'],
+  },
+  freeFall: {
+    category: 'relativity',
+    title: ['Chute libre', 'Free fall'],
+    aliases: ['apesanteur, orbite', 'weightlessness, orbit'],
+    short: ['Tomber sans que rien ne retienne. Être en orbite, c’est tomber en permanence à côté de l’astre.', 'Falling with nothing holding you back. To be in orbit is to keep falling past the body.'],
+    levels: {
+      discovery: [
+        definition('Dans la Station spatiale, les astronautes flottent parce qu’ils tombent en même temps que leur vaisseau. En tombant dans un trou noir, on ne sentirait pas non plus son poids.', 'In the Space Station, astronauts float because they fall along with their ship. Falling into a black hole, you would not feel your weight either.'),
+        approximation([], 'La caméra d’AETHER ne tombe pas : elle reste immobile, comme retenue par un moteur.', 'The camera of AETHER does not fall: it stays at rest, as if held by an engine.'),
+      ],
+      enthusiast: [
+        definition('L’idée qu’une chute libre est localement indiscernable de l’absence de gravité est le principe d’équivalence, point de départ de la relativité générale.', 'The idea that free fall is locally indistinguishable from the absence of gravity is the equivalence principle, the starting point of general relativity.'),
+      ],
+      expert: [
+        calculated([], 'Un corps lâché au repos de très loin atteint r avec la vitesse √(r_s/r) c, mesurée par un observateur statique local. Elle tend vers c à l’horizon, qu’il franchit en un temps propre fini.', 'A body released at rest from very far reaches r at speed √(r_s/r) c, measured by a local static observer. It tends to c at the horizon, which it crosses in a finite proper time.'),
+      ],
+    },
+    related: ['tidalForces', 'geodesic', 'eventHorizon', 'generalRelativity'],
+  },
+} as const satisfies Record<string, Draft>;

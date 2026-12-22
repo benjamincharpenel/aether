@@ -1,11 +1,12 @@
 # État du projet
 
-Version **0.1.0 GENESIS**, 22 décembre 2026.
+Version **0.2.0 UNDERSTANDING**, 22 décembre 2026.
 
 ## Fonctionne
 
 - Introduction, approche, interface complète en français et en anglais.
 - SINGULARITY, premier objet : trou noir de Schwarzschild et disque d'accrétion.
+- Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
 ## Vérifié
@@ -13,9 +14,11 @@ Version **0.1.0 GENESIS**, 22 décembre 2026.
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 65 sur 65 |
-| Build de production | Réussi, environ 400 ko de JavaScript compressé (gzip), dont 190 ko pour three.js |
-| Scénarios de bout en bout, Chromium | 9 sur 9 |
+| Tests unitaires | 160 sur 160 |
+| Build de production | Réussi, environ 470 ko de JavaScript compressé (gzip), dont 190 ko pour three.js et 54 ko pour l'Atlas. 77 ko de plus pour KaTeX, à la première formule |
+| Scénarios de bout en bout, Chromium | 15 sur 15 |
+| Rendu 3D comparé à la v0.1, trois points de vue | Écart moyen de 1,0 à 1,3 sur 255, égal à celui du grain d'image entre deux captures de la v0.1. Shaders inchangés |
+| Niveau, infobulles, Atlas | Aucune ressource GPU créée |
 | Taille de l'ombre rendue | Moins de 3 % d'écart avec la théorie à 12 et 23 r_s |
 
 ## Pas encore vérifié
@@ -25,10 +28,13 @@ Version **0.1.0 GENESIS**, 22 décembre 2026.
 - L'ambiance sonore démarre et s'arrête sans erreur, mais n'a pas été écoutée.
 - Le plein écran n'est pas couvert par les tests automatiques.
 - Aucun essai avec un lecteur d'écran.
-- Aucune relecture scientifique externe. Les coefficients de deux formules de couleur restent à confronter aux articles (voir SCIENCE.md, section Ciel).
+- **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte est une intention, pas un résultat.
+- Aucune relecture scientifique externe. Aucun document cité n'a pu être ouvert : les références et les chiffres ont été confirmés par des extraits de recherche. Les coefficients de deux formules de couleur restent à confronter aux articles (voir SCIENCE.md, section Ciel).
 
 ## Limites connues
 
+- Les comparaisons de durée et de distance supposent un espace plat, sauf mention contraire.
+- Les longues formules chiffrées défilent horizontalement dans le panneau.
 - Pas de rotation du trou noir ; voir la liste complète dans [SCIENCE.md](SCIENCE.md).
 - Texture du disque un peu floue vue presque par la tranche, choix fait pour éviter le scintillement.
 - Très près du trou noir, à qualité Basse, les images secondaires fines peuvent se pixelliser.
@@ -37,4 +43,4 @@ Version **0.1.0 GENESIS**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-Mesurer la fréquence d'images sur deux ou trois machines réelles, régler les préréglages, puis commencer la métrique de Kerr. Voir [ROADMAP.md](ROADMAP.md).
+Faire essayer le niveau Découverte à quelques personnes, mesurer la fréquence d'images sur des machines réelles, puis commencer la métrique de Kerr. Voir [ROADMAP.md](ROADMAP.md).

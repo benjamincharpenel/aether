@@ -1,11 +1,22 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+
+/** KaTeX lists each font in three formats; every browser with WebGL 2 reads the first one. */
+const katexFonts: Plugin = {
+  name: 'katex-woff2-only',
+  enforce: 'pre',
+  transform: (code, id) =>
+    id.includes('katex') && id.endsWith('.css')
+      ? { code: code.replace(/,url\([^)]+\.(?:woff|ttf)\) format\("(?:woff|truetype)"\)/g, ''), map: null }
+      : null,
+};
 
 export default defineConfig({
   // Relative base: the build can be served from any sub-path or static host.
   base: './',
-  plugins: [react()],
+  plugins: [react(), katexFonts],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
     target: 'es2023',
@@ -17,6 +28,8 @@ export default defineConfig({
           groups: [
             { name: 'three', test: /node_modules[\\/](three)[\\/]/, priority: 3 },
             { name: 'r3f', test: /node_modules[\\/](@react-three|its-fine|suspend-react|react-use-measure)[\\/]/, priority: 2 },
+            // Only wanted once a formula is shown.
+            { name: 'katex', test: /node_modules[\\/]katex[\\/]/, priority: 4 },
             { name: 'vendor', test: /node_modules[\\/]/, priority: 1 },
           ],
         },

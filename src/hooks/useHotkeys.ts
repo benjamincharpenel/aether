@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { rig } from '@/core/camera/OrbitRig';
 import { skipToExploration } from '@/stores/journey';
 import { toggleFullscreen } from '@/hooks/useFullscreen';
+import { toggleAtlas, useAtlas } from '@/stores/atlas';
+import { useExplain } from '@/stores/explain';
 import { useModules } from '@/stores/modules';
 import { useSession } from '@/stores/session';
 
@@ -21,22 +23,35 @@ const CAMERA_KEYS: Readonly<Record<string, () => void>> = {
 };
 
 const SHELL_KEYS: Readonly<Record<string, () => void>> = {
-  i: () => useSession.setState((s) => ({ panelOpen: !s.panelOpen, interfaceVisible: true })),
-  h: () => useSession.setState((s) => ({ interfaceVisible: !s.interfaceVisible, overlay: null })),
+  i: () =>
+    useSession.setState((s) => ({
+      panelOpen: !(s.panelOpen && s.panelView === 'science'),
+      panelView: 'science',
+      interfaceVisible: true,
+    })),
+  a: toggleAtlas,
+  h: () => {
+    useExplain.getState().close();
+    useSession.setState((s) => ({ interfaceVisible: !s.interfaceVisible, overlay: null }));
+  },
   s: () => useSession.setState((s) => ({ soundOn: !s.soundOn })),
 };
 
 function escape(): void {
   const { phase, overlay, interfaceVisible, panelOpen, set } = useSession.getState();
   if (phase !== 'explore') skipToExploration();
+  else if (useExplain.getState().openId) useExplain.getState().close();
   else if (overlay) set({ overlay: null });
   else if (!interfaceVisible) set({ interfaceVisible: true });
+  else if (panelOpen && useAtlas.getState().query) useAtlas.getState().setQuery('');
   else if (panelOpen) set({ panelOpen: false });
 }
 
 /** Keys a focused control needs for itself. */
 function reserved(target: EventTarget | null, key: string): boolean {
   if (!(target instanceof HTMLElement)) return false;
+  // Typing a word must not fly the camera around.
+  if (target.closest('input[type=search]')) return true;
   if (key === ' ' || key === 'enter') return target.closest('button, a, input') !== null;
   if (key.startsWith('arrow')) return target.closest('input, [role=radiogroup], [data-scroll]') !== null;
   return false;

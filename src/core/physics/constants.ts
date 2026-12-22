@@ -14,5 +14,20 @@ export const WIEN_B = 2.897771955e-3; // m K
 /** IAU 2015 Resolution B3 nominal solar mass parameter, m^3 s^-2. */
 export const GM_SUN = 1.3271244e20;
 
+/** IAU 2015 Resolution B3 nominal terrestrial and jovian mass parameters, m^3 s^-2. */
+export const GM_EARTH = 3.986004e14;
+export const GM_JUPITER = 1.2668653e17;
+/** IAU 2015 Resolution B3 nominal radii (equatorial for the planets), m. */
+export const R_SUN = 6.957e8;
+export const R_EARTH = 6.3781e6;
+export const R_JUPITER = 7.1492e7;
+/** IAU 2015 Resolution B3 nominal solar luminosity (W) and effective temperature (K). */
+export const L_SUN = 3.828e26;
+export const T_SUN = 5772;
+
 export const AU = 149_597_870_700; // m, exact (IAU 2012 B2)
-export const LIGHT_YEAR = C * 365.25 * 86_400; // m
+export const DAY = 86_400; // s
+export const YEAR = 365.25 * DAY; // s, Julian year
+export const LIGHT_YEAR = C * YEAR; // m, exact (IAU)
+export const PARSEC = (AU * 648_000) / Math.PI; // m, exact (IAU 2015 B2)
+export const G_STANDARD = 9.80665; // m s^-2, conventional standard gravity

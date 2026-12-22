@@ -37,3 +37,24 @@ Les navigateurs exigent un geste, et un son imprévu dérange. Ambiance artistiq
 
 ### 12. Tests de bout en bout sans cadre
 Un petit exécuteur sur Playwright suffit pour neuf scénarios. *À revoir* si leur nombre double.
+
+### 13. L'Atlas partage la place du panneau
+Une seconde colonne aurait mangé la scène. Le panneau montre le module ou l'Atlas, à la même place, et la touche `A` passe de l'un à l'autre.
+
+### 14. Les textes du module viennent de l'Atlas
+Un panneau, une infobulle et un article qui expliquent la même chose finissent par se contredire. Il n'y a plus qu'un texte, découpé par niveau.
+
+### 15. L'aspect plutôt que la grandeur
+Typer « longueur » n'empêche pas de comparer un rayon à un diamètre. Typer l'aspect rend l'erreur impossible.
+
+### 16. Formules en gabarits
+La même chaîne donne l'écriture littérale et l'écriture chiffrée, et un test l'évalue. Une faute de frappe dans une équation fait échouer les tests.
+
+### 17. KaTeX, chargé à la demande
+Rendu fidèle et MathML pour les lecteurs d'écran, 77 ko compressés. Débutants et contemplatifs ne les téléchargent pas. Un petit greffon de build retire les polices en double.
+
+### 18. Pas d'icône d'information
+Une vingtaine de « i » aurait encombré l'écran. Un soulignement pointillé sous l'unité suffit à dire que l'on peut demander.
+
+### 19. Dire jusqu'où une source a été vérifiée
+Le réseau de développement ne permet pas d'ouvrir les articles. Plutôt que de le taire, chaque source porte un champ `access` et l'interface l'affiche.

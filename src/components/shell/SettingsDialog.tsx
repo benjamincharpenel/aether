@@ -1,3 +1,4 @@
+import { LevelPicker } from '@/components/knowledge/LevelPicker';
 import { DataRow, Segmented, Slider } from '@/components/ui/Controls';
 import { useCopy } from '@/i18n';
 import { formatFixed } from '@/i18n/format';
@@ -11,13 +12,18 @@ const QUALITIES = ['auto', 'low', 'medium', 'high', 'ultra'] as const;
 const MOTIONS = ['system', 'full', 'reduced'] as const;
 
 export function SettingsDialog() {
-  const copy = useCopy().settings;
-  const { quality, motion, language, volume, set } = useSettings();
+  const { settings: copy, level: levels } = useCopy();
+  const { quality, motion, language, level, volume, set } = useSettings();
   const fps = useStage((s) => s.fps);
   const [w, h] = useStage((s) => s.resolution);
   return (
     <Dialog title={copy.title} closeLabel={copy.close}>
       <div className={css.settings} data-scroll>
+        <section>
+          <h3>{levels.label}</h3>
+          <LevelPicker />
+          <p className={css.note}>{levels.notes[level]}</p>
+        </section>
         <section>
           <h3>{copy.graphics}</h3>
           <Segmented

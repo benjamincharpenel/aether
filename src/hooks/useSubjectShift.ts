@@ -3,8 +3,11 @@ import { useSession } from '@/stores/session';
 import { useStage } from '@/stores/stage';
 
 /** Same breakpoint as the bottom-sheet layout of the panel. */
-export const SHEET_QUERY = '(max-width: 860px)';
-const PANEL_WIDTH = 400;
+export const SHEET_WIDTH = 860;
+const SHEET_QUERY = `(max-width: ${SHEET_WIDTH}px)`;
+export const PANEL_WIDTH = 400;
+/** Share of the height covered by the panel on small screens. */
+export const SHEET_HEIGHT = 0.54;
 
 /** Moves the subject out of the way of the title and of the panel. */
 export function useSubjectShift(): void {

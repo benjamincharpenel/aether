@@ -1,11 +1,16 @@
 import { RotateCcw } from 'lucide-react';
-import { DataRow, Slider, Toggle } from '@/components/ui/Controls';
-import { Rich } from '@/components/ui/Rich';
+import { SizeFigure } from '@/components/knowledge/Figures';
+import { Comparisons, MeasureRow, Quantity } from '@/components/knowledge/Quantity';
+import { Explain } from '@/components/knowledge/Explain';
 import { EvidenceMark } from '@/components/ui/EvidenceMark';
-import { formatDuration, formatFixed, formatLength, formatNumber, formatPercent, formatTemperature } from '@/i18n/format';
-import { useSettings } from '@/stores/settings';
+import { Slider, Toggle } from '@/components/ui/Controls';
+import { G, G_STANDARD, GM_SUN } from '@/core/physics/constants';
+import type { EntryId } from '@/knowledge/atlas/types';
+import { formatMeasure, type Measure } from '@/knowledge/measure';
+import { useLevel, useSettings } from '@/stores/settings';
 import { useSingularityCopy } from '../content';
 import { derive, MASS_PRESETS } from '../derived';
+import { eddingtonLuminosity } from '../physics/disk';
 import { RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
 import css from './panel.module.css';
 
@@ -14,38 +19,59 @@ const EFFECTS: readonly (keyof EffectParams)[] = ['lensing', 'doppler', 'redshif
 const OVERLAYS: readonly (keyof OverlayParams)[] = ['labels', 'guides', 'grid'];
 const VISUAL: readonly SliderKey[] = ['temperature', 'contrast', 'opacity', 'exposure', 'bloom', 'stars'];
 
+/** Entries that explain the parameters. Purely visual settings have none. */
+const EXPLAINED: Partial<Record<SliderKey, EntryId>> = {
+  mass: 'solarMass',
+  eddington: 'eddingtonLimit',
+  innerRadius: 'isco',
+  outerRadius: 'accretionDisk',
+  temperature: 'blackbody',
+};
+
 export function ExperimentTab() {
   const lang = useSettings((s) => s.language);
+  const words = useLevel() === 'discovery';
   const { experiment: copy, bands } = useSingularityCopy();
   const params = useSingularity();
   const { set, paused } = params;
   const d = derive(params);
 
-  const show: Record<SliderKey, (v: number) => string> = {
-    mass: (v) => `${formatNumber(v, lang)} M☉`,
-    eddington: (v) => formatPercent(v, lang, 2),
-    innerRadius: (v) => `${formatFixed(v, lang, 1)} r_s`,
-    outerRadius: (v) => `${formatFixed(v, lang, 1)} r_s`,
-    temperature: (v) => formatTemperature(Math.round(v / 100) * 100, lang),
-    timeRate: (v) => (paused ? copy.paused : `× ${formatNumber(v * d.timeUnit, lang, 2)}`),
-    contrast: (v) => formatPercent(v, lang, 2),
-    opacity: (v) => formatPercent(v, lang, 2),
-    exposure: (v) => formatPercent(v, lang, 2),
-    bloom: (v) => formatPercent(v, lang, 2),
-    stars: (v) => formatPercent(v, lang, 2),
+  const radius = (v: number): Measure => ({ aspect: 'radius', si: v * d.rs, unit: 'schwarzschildRadius', unitSize: d.rs, decimals: 1 });
+  const share = (v: number): Measure => ({ aspect: 'share', si: Number(v.toPrecision(2)) });
+  const mass = (v: number): Measure => ({ aspect: 'mass', si: (v * GM_SUN) / G });
+  const measures: Record<SliderKey, (v: number) => Measure> = {
+    mass,
+    eddington: share,
+    innerRadius: radius,
+    outerRadius: radius,
+    temperature: (v) => ({ aspect: 'temperature', si: Math.round(v / 100) * 100 }),
+    timeRate: (v) => ({ aspect: 'multiple', si: Number((v * d.timeUnit).toPrecision(2)) }),
+    contrast: share,
+    opacity: share,
+    exposure: share,
+    bloom: share,
+    stars: share,
   };
-  const slider = (key: SliderKey, log = false) => (
-    <Slider
-      key={key}
-      label={copy.controls[key].label}
-      hint={copy.controls[key].hint}
-      value={params[key]}
-      range={RANGES[key]}
-      display={show[key](params[key])}
-      log={log}
-      onChange={(v) => set({ [key]: v })}
-    />
-  );
+  const slider = (key: SliderKey, log = false) => {
+    const measure = measures[key](params[key]);
+    const { label, hint } = copy.controls[key];
+    const entry = EXPLAINED[key];
+    const stopped = key === 'timeRate' && paused;
+    return (
+      <Slider
+        key={key}
+        label={label}
+        labelNode={entry && <Explain entry={entry}>{label}</Explain>}
+        valueNode={stopped ? undefined : <Quantity measure={measure} />}
+        hint={hint}
+        value={params[key]}
+        range={RANGES[key]}
+        display={stopped ? copy.paused : formatMeasure(measure, lang, words)}
+        log={log}
+        onChange={(v) => set({ [key]: v })}
+      />
+    );
+  };
   const toggle = (key: keyof EffectParams | keyof OverlayParams) => (
     <Toggle
       key={key}
@@ -56,6 +82,7 @@ export function ExperimentTab() {
     />
   );
   const isSgr = params.mass === MASS_PRESETS[1].mass;
+  const diameter: Measure = { aspect: 'diameter', si: 2 * d.rs };
 
   return (
     <>
@@ -82,6 +109,7 @@ export function ExperimentTab() {
             </button>
           ))}
         </div>
+        <Comparisons measure={mass(params.mass)} />
         <p className={css.note}>{copy.massNote}</p>
         {slider('eddington', true)}
         {!d.thinDiskValid && <p className={`${css.note} ${css.caution}`}>{copy.thinDiskWarning}</p>}
@@ -91,19 +119,26 @@ export function ExperimentTab() {
       </section>
 
       <section className={css.group}>
+        <h3 className={css.groupTitle}>{copy.size}</h3>
+        <SizeFigure diameter={diameter} />
+      </section>
+
+      <section className={css.group}>
         <h3 className={css.groupTitle}>{copy.computed}</h3>
         <p className={css.note}>{copy.computedNote}</p>
         <EvidenceMark kind="calculated" />
         <dl>
-          <DataRow label={copy.rs} value={formatLength(d.rs, lang)} />
-          <DataRow label={copy.period} value={formatDuration(d.innerPeriod, lang)} />
-          <DataRow label={copy.temperature} value={formatTemperature(d.temperature, lang)} />
-          <DataRow label={copy.band} value={bands[d.band]} />
-          <DataRow label={copy.tide} value={`${formatNumber(d.tide, lang)} g`} />
+          <MeasureRow label={copy.horizonDiameter} entry="eventHorizon" measure={diameter} compared />
+          <MeasureRow label={copy.rs} entry="schwarzschildRadius" measure={{ aspect: 'radius', si: d.rs }} />
+          <MeasureRow label={copy.period} entry="isco" measure={{ aspect: 'period', si: d.innerPeriod }} compared />
+          <MeasureRow label={copy.temperature} entry="accretionDisk" measure={{ aspect: 'temperature', si: d.temperature }} compared />
+          <MeasureRow label={copy.band} entry="electromagneticSpectrum">{bands[d.band]}</MeasureRow>
+          <MeasureRow label={copy.luminosity} entry="eddingtonLimit" measure={{ aspect: 'power', si: params.eddington * eddingtonLuminosity(params.mass) }} compared />
+          <MeasureRow label={copy.tide} entry="tidalForces" measure={{ aspect: 'acceleration', si: d.tide * G_STANDARD }} />
         </dl>
         <EvidenceMark kind="hypothesis" />
         <dl>
-          <DataRow label={copy.hawking} value={formatTemperature(d.hawking, lang)} />
+          <MeasureRow label={copy.hawking} entry="hawkingRadiation" measure={{ aspect: 'temperature', si: d.hawking }} compared />
         </dl>
       </section>
 
@@ -114,9 +149,7 @@ export function ExperimentTab() {
 
       <section className={css.group}>
         <h3 className={css.groupTitle}>{copy.visual}</h3>
-        <p className={css.note}>
-          <Rich text={copy.visualNote} />
-        </p>
+        <p className={css.note}>{copy.visualNote}</p>
         {slider('timeRate')}
         {VISUAL.map((key) => slider(key))}
         <button type="button" className={css.action} onClick={params.resetParams}>

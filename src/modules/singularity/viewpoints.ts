@@ -13,11 +13,14 @@ export const CAMERA: CameraProfile = {
 
 /** Where each phenomenon shows best. */
 export const VIEWPOINTS: Record<PhenomenonId, Partial<Orbit>> = {
+  eventHorizon: { polar: deg(68), distance: 13 },
   shadow: { polar: deg(68), distance: 17 },
-  ring: { polar: deg(80), distance: 9 },
-  lensing: { polar: deg(86), distance: 19 },
-  disk: { polar: deg(52), distance: 30 },
-  doppler: { polar: deg(77), distance: 22 },
+  photonSphere: { polar: deg(68), distance: 13 },
+  photonRing: { polar: deg(80), distance: 9 },
+  gravitationalLensing: { polar: deg(86), distance: 19 },
+  accretionDisk: { polar: deg(52), distance: 30 },
+  relativisticDoppler: { polar: deg(77), distance: 22 },
   isco: { polar: deg(24), distance: 21 },
-  time: { polar: deg(84), distance: 5 },
+  gravitationalRedshift: { polar: deg(40), distance: 16 },
+  timeDilation: { polar: deg(76), distance: 9 },
 };

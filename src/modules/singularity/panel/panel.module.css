@@ -1,4 +1,4 @@
-.header { padding: 28px 28px 0; }
+.header { padding: 20px 28px 0; }
 .title { font-size: 1.0625rem; font-weight: 500; letter-spacing: var(--tracking-title); }
 .intro { margin: 8px 0 20px; color: var(--text-dim); font-size: var(--size-body); max-width: 40ch; }
 .body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 28px 40px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
@@ -25,7 +25,6 @@
 
 .statement { padding-top: 18px; }
 .statement p { margin-top: 5px; font-size: var(--size-body); line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
-.cites { font: var(--mono-tiny); color: var(--text-dim); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
 
 .values { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 8px; }
 .action {
@@ -55,11 +54,16 @@
 .preset:hover { color: var(--text); }
 .preset[aria-pressed='true'] { color: var(--text); border-color: var(--accent); }
 
-.reference { padding: 10px 0; font-size: var(--size-small); line-height: 1.5; border-bottom: 1px solid var(--line); }
-.reference span { display: block; color: var(--text-dim); }
+.where { margin-top: 12px; font-size: var(--size-body); line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
+.where span { color: var(--text-dim); }
+.where span::after { content: ' :'; white-space: pre; }
+:lang(en) .where span::after { content: ':'; }
+.constants { margin-top: 6px; font-size: var(--size-small); }
+.constants li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.constants li > span { display: block; font: var(--mono-small); color: var(--text-dim); }
 
 @media (max-width: 860px) {
-  .header { padding: 20px 20px 0; }
+  .header { padding: 14px 20px 0; }
   .intro { margin-bottom: 10px; }
   .body { padding: 0 20px 32px; }
 }

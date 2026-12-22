@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react';
 import type { CameraProfile } from '@/core/camera/OrbitRig';
+import type { EntryId } from '@/knowledge/atlas/types';
+import type { LiveValues } from '@/knowledge/formulas';
 
 export const MODULE_IDS = [
   'explore',
@@ -31,6 +33,14 @@ export interface ModuleBundle {
   DockControls: ComponentType;
   /** Extra keyboard shortcuts, by lower-case key. */
   hotkeys: Readonly<Record<string, () => void>>;
+  /** Current values of the scene, which the formulas of the Atlas are computed with. */
+  live?: {
+    subscribe: (notify: () => void) => () => void;
+    /** Must return the same object as long as nothing changed. */
+    get: () => LiveValues;
+  };
+  /** Shows a concept in the scene; null when the scene has nothing to show for it. */
+  locate?: (entry: EntryId) => (() => void) | null;
 }
 
 export interface ModuleEntry {

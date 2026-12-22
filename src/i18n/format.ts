@@ -1,4 +1,3 @@
-import { AU, LIGHT_YEAR } from '@/core/physics/constants';
 import type { Language } from './types';
 
 const NBSP = '\u00a0';
@@ -31,28 +30,30 @@ export const formatFixed = (value: number, lang: Language, decimals: number): st
     .format(value)
     .replace('-', MINUS);
 
-const unit = (value: number, name: string, lang: Language): string =>
-  `${formatNumber(value, lang)}${NBSP}${name}`;
+const SCALES: Record<Language, readonly [size: number, one: string, many: string][]> = {
+  fr: [
+    [1e9, 'milliard', 'milliards'],
+    [1e6, 'million', 'millions'],
+  ],
+  en: [
+    [1e12, 'trillion', 'trillion'],
+    [1e9, 'billion', 'billion'],
+    [1e6, 'million', 'million'],
+  ],
+};
 
-export function formatLength(metres: number, lang: Language): string {
-  if (metres >= 0.1 * LIGHT_YEAR) return unit(metres / LIGHT_YEAR, lang === 'fr' ? 'a.-l.' : 'ly', lang);
-  if (metres >= 0.1 * AU) return unit(metres / AU, lang === 'fr' ? 'ua' : 'au', lang);
-  return metres >= 1000 ? unit(metres / 1000, 'km', lang) : unit(metres, 'm', lang);
+/**
+ * Large numbers in words, "4.3 million", from one million to 10^15. French has no everyday word
+ * above the billion and says "4 300 milliards".
+ */
+export function formatWords(value: number, lang: Language, digits = 3): string {
+  const rounded = Number(value.toPrecision(digits));
+  const scale = SCALES[lang].find(([size]) => rounded >= size);
+  if (!scale || rounded >= 1e15) return formatNumber(value, lang, digits);
+  const [size, one, many] = scale;
+  const n = rounded / size;
+  return `${formatNumber(n, lang, digits)}${NBSP}${n >= 2 ? many : one}`;
 }
-
-export function formatDuration(seconds: number, lang: Language): string {
-  if (seconds < 1) return unit(seconds * 1000, 'ms', lang);
-  if (seconds < 120) return unit(seconds, 's', lang);
-  if (seconds < 7200) return unit(seconds / 60, 'min', lang);
-  if (seconds < 172_800) return unit(seconds / 3600, 'h', lang);
-  return unit(seconds / 86_400, lang === 'fr' ? 'jours' : 'days', lang);
-}
-
-export const formatTemperature = (kelvin: number, lang: Language): string => unit(kelvin, 'K', lang);
 
 export const formatPercent = (ratio: number, lang: Language, digits = 3): string =>
   new Intl.NumberFormat(lang, { style: 'percent', maximumSignificantDigits: digits }).format(ratio);
-
-export function formatAngle(radians: number, lang: Language, decimals = 1): string {
-  return `${formatFixed((radians * 180) / Math.PI, lang, decimals)}°`;
-}

@@ -2,6 +2,34 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.2.0] UNDERSTANDING, 2026-12-22
+
+### Ajouté
+
+- Trois niveaux d'explication, Découverte par défaut, enregistrés avec les préférences.
+- Registre central des unités, constantes et notations (37 entrées), avec conversions.
+- Infobulles sur les valeurs, les unités, les termes et les annotations 3D, à la souris, au clavier et au toucher.
+- Comparaisons calculées en temps réel, et figure de taille qui dit si elle est à l'échelle.
+- Atlas : 75 articles, sept catégories, recherche par mot, synonyme ou symbole, touche `A`.
+- 22 formules interactives, calculées avec les valeurs de la scène (KaTeX, chargé à la demande).
+- Trois phénomènes séparés de l'ombre et du temps : horizon, sphère de photons, décalage gravitationnel. Un repère dans la scène pour chacun des dix phénomènes.
+- Dilatation temporelle : retard accumulé pour une année passée au loin.
+- Méthode, limites numériques et constantes au niveau Expert.
+- `docs/EDUCATION.md`, `docs/UNITS.md`, 95 tests unitaires et 6 scénarios de plus.
+
+### Modifié
+
+- Les explications de SINGULARITY viennent de l'Atlas.
+- Les annotations évitent le panneau, la barre et la télémétrie, et ont un fond sombre léger.
+- Interface masquée : les repères d'un phénomène ouvert disparaissent aussi. Les annotations demandées avec `L` restent.
+- L'année-lumière s'écrit `al` en français.
+- L'interface est chargée à part, pendant l'introduction.
+
+### Corrigé
+
+- `docs/VISION.md` décrivait mal plusieurs modules à venir ; il suit de nouveau le brief initial.
+- `docs/SCIENCE.md` laissait croire que les références avaient été ouvertes. Elles ont été confirmées par des extraits de recherche, ce que l'application indique désormais.
+
 ## [0.1.0] GENESIS, 2026-12-22
 
 ### Ajouté

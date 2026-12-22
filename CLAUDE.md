@@ -14,17 +14,27 @@ Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi 
 
 ## Science : non négociable
 
-1. **Ne jamais inventer** une source, une mesure ou une référence. Une source s'ajoute dans `src/data/sources.ts` après ouverture de sa page (ADS, arXiv, éditeur, NASA, ESA).
+1. **Ne jamais inventer** une source, une mesure ou une référence. Une source s'ajoute dans `src/data/sources.ts` après vérification. Son champ `access` dit jusqu'où : ne mettre `opened` que si le document a vraiment été ouvert et lu.
 2. Chaque affirmation affichée porte une étiquette : `observed`, `calculated`, `hypothesis`, `artistic`, `approximation`. Une affirmation `observed` a au moins une source (vérifié par test).
 3. Une approximation n'est jamais présentée comme exacte. Un choix visuel est annoncé comme tel dans l'onglet Modèle.
 4. Les réglages restent séparés : paramètres physiques, effets relativistes, réglages visuels.
 5. L'intégrateur du shader (`src/shaders/blackhole.frag.glsl`) a un double testable (`src/modules/singularity/physics/geodesic.ts`). **Modifier l'un impose de modifier l'autre.**
 6. Tout changement de modèle met à jour `docs/SCIENCE.md` et l'onglet Modèle, en français et en anglais.
 
+## Pédagogie
+
+Lire `docs/EDUCATION.md` avant d'écrire un texte et `docs/UNITS.md` avant d'afficher un nombre.
+
+- Aucune unité, conversion ou définition dans un composant : tout vient de `src/knowledge`. Une valeur affichée est un `Measure`, rendu par `Quantity` ou `MeasureRow`.
+- Les explications s'écrivent dans l'Atlas, aux trois niveaux et dans les deux langues, jamais dans un module.
+- Le niveau Découverte n'impose aucune formule et définit chaque terme technique par un lien.
+- Ne comparer que des aspects identiques. Une figure dit si elle est à l'échelle.
+- Ouvrir une explication ou changer de niveau ne touche jamais à la scène 3D.
+
 ## Code
 
 - TypeScript strict, `strictTypeChecked`. Pas de `any`. Une règle ESLint n'est désactivée qu'avec sa raison sur la même ligne.
-- Les dépendances vont dans un seul sens : `core` ← `stores`, `hooks`, `i18n` ← `scenes`, `components` ← `modules` ← `App`. `core` n'importe aucun des autres dossiers ; seule exception, l'import différé des modules dans `registry.ts`.
+- Les dépendances vont dans un seul sens : `core`, `data` ← `knowledge`, `i18n` ← `stores`, `hooks` ← `scenes`, `components` ← `modules` ← `App`. `core` n'importe aucun des autres dossiers ; seules exceptions, dans `registry.ts`, l'import différé des modules et des types.
 - Un module n'est connu du reste que par son `ModuleBundle` (`src/core/modules/registry.ts`), chargé à la demande. Ne pas ajouter de cas particulier pour un module dans l'interface commune.
 - Ce qui change à chaque image vit hors de React (`rig`, `view`, `postSettings`). Pas de `setState` par image.
 - Toute ressource GPU est créée par `useDisposable`, ou libérée par la classe qui la crée. three.js réalloue sans prévenir une ressource dessinée après son `dispose()`.

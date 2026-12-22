@@ -3,160 +3,44 @@ import type { SingularityCopy } from './fr';
 export const en: SingularityCopy = {
   tabs: { observe: 'Observe', experiment: 'Experiment', model: 'Model' },
   intro: 'A non-rotating black hole and its disk of gas, as general relativity would make them appear.',
+  whereLabel: 'Where to look',
   frame: 'Go to the best viewpoint',
-  sourcesLabel: 'Sources',
-  phenomena: {
-    shadow: {
-      title: 'Horizon and shadow',
-      lead: 'The black region is not the horizon itself: it is its shadow, enlarged by gravity.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'The event horizon is the surface of radius r_s = 2GM/c². Nothing that crosses it can come back out, not even light.',
-          sources: ['schwarzschild1916'],
-        },
-        {
-          evidence: 'calculated',
-          text: 'Any light ray aimed closer than 2.6 r_s to the centre is captured. From far away, the shadow is therefore 2.6 times wider than the horizon.',
-          sources: ['synge1966', 'luminet1979'],
-        },
-        {
-          evidence: 'observed',
-          text: 'The Event Horizon Telescope measured a ring of 42 ± 3 microarcseconds around M87*, and 51.8 ± 2.3 around Sagittarius A*.',
-          sources: ['eht2019', 'eht2022'],
-        },
-      ],
-    },
-    ring: {
-      title: 'Photon ring',
-      lead: 'The thin bright line around the shadow is light that circled the black hole before reaching us.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'At 1.5 r_s, light can follow a circular orbit. That orbit is unstable: the slightest offset makes it fall in or escape.',
-          sources: ['bardeen1972'],
-        },
-        {
-          evidence: 'calculated',
-          text: 'The ring is a stack of ever thinner images of the disk, one for each additional half turn.',
-          sources: ['luminet1979', 'nasa2019'],
-        },
-      ],
-    },
-    lensing: {
-      title: 'Gravitational lensing',
-      lead: 'The arch above the shadow is the far side of the disk: its light passes over the black hole and bends towards us.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'A ray passing at a distance b, far from the black hole, is bent by an angle close to 2 r_s / b. Closer in, the angle grows without limit.',
-          sources: ['luminet1979', 'james2015'],
-        },
-        {
-          evidence: 'observed',
-          text: 'The bending of light by a mass was first measured on stars seen near the Sun, during the eclipse of 29 May 1919.',
-          sources: ['dyson1920'],
-        },
-        {
-          evidence: 'approximation',
-          text: 'Here, each pixel follows a ray integrated step by step in the spacetime of a non-rotating black hole. Turn lensing off under Experiment to compare.',
-          sources: [],
-        },
-      ],
-    },
-    disk: {
-      title: 'Accretion disk',
-      lead: 'Gas spiralling towards the black hole heats up through friction and shines before it disappears.',
-      statements: [
-        {
-          evidence: 'hypothesis',
-          text: 'The thin-disk model assumes turbulence that carries away the angular momentum of the gas. Temperature peaks at 1.36 times the inner radius, then falls outwards.',
-          sources: ['shakura1973'],
-        },
-        {
-          evidence: 'calculated',
-          text: 'The real temperature depends on the mass and on the inflow of matter. It often puts the peak of the emission in the ultraviolet or X-rays, invisible to the eye.',
-          sources: ['shakura1973'],
-        },
-        {
-          evidence: 'artistic',
-          text: 'The gas filaments and the orange hue are visual choices. The motion follows the real orbital speed at each radius.',
-          sources: [],
-        },
-      ],
-    },
-    doppler: {
-      title: 'Relativistic Doppler effect',
-      lead: 'One side of the disk is clearly brighter: the one where the gas is coming towards us.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'At 3 r_s, the gas orbits at half the speed of light for a local observer at rest. Its light is concentrated forwards and shifted to the blue.',
-          sources: ['bardeen1972', 'luminet1979'],
-        },
-        {
-          evidence: 'calculated',
-          text: 'The total intensity received varies as the fourth power of the frequency ratio: a small shift is enough to create a strong contrast.',
-          sources: ['luminet1979'],
-        },
-        {
-          evidence: 'artistic',
-          text: 'The team behind the film Interstellar deliberately left this asymmetry out, as it would confuse audiences. It is kept here.',
-          sources: ['james2015'],
-        },
-      ],
-    },
-    isco: {
-      title: 'Last stable orbit',
-      lead: 'Below a certain radius, no orbit holds: matter plunges in.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'For a non-rotating black hole, the innermost stable circular orbit lies at 3 r_s. The inner edge of the disk sits there by default.',
-          sources: ['bardeen1972'],
-        },
-        {
-          evidence: 'calculated',
-          text: 'On its way down to that point, matter releases 5.7% of its rest-mass energy. With maximal rotation, it would be 42%.',
-          sources: ['bardeen1972'],
-        },
-        {
-          evidence: 'hypothesis',
-          text: 'At low inflow, the thin disk is thought to stop farther out and give way to hot, tenuous gas. The inner radius control shows the effect.',
-          sources: [],
-        },
-      ],
-    },
-    time: {
-      title: 'Slowing of time',
-      lead: 'The closer a clock is to the horizon, the more it falls behind a distant one.',
-      statements: [
-        {
-          evidence: 'calculated',
-          text: 'A clock at rest at radius r ticks √(1 − r_s/r) times as fast as a distant one. Light climbing outwards is reddened by the same ratio.',
-          sources: ['schwarzschild1916'],
-        },
-        {
-          evidence: 'observed',
-          text: 'This reddening was detected in the light of the star S2 as it passed near Sagittarius A* in 2018.',
-          sources: ['gravity2018'],
-        },
-      ],
-    },
+  article: 'Read the full article in the Atlas',
+  where: {
+    eventHorizon: 'Invisible, hidden inside the shadow. The dashed circle shows the size it would have if light travelled straight.',
+    shadow: 'The large dark patch in the centre. The circle follows its computed edge.',
+    photonSphere: 'Invisible too. The dashed circle places it, between the horizon and the edge of the shadow.',
+    photonRing: 'The very thin bright line hugging the edge of the shadow. Move closer to separate it from the disk.',
+    gravitationalLensing: 'The arch above the shadow: it is the back of the disk, lifted by the bending.',
+    accretionDisk: 'All the glowing matter around the shadow.',
+    relativisticDoppler: 'Compare both sides of the disk: the left one is coming towards you.',
+    isco: 'The inner edge of the disk, outlined in blue.',
+    gravitationalRedshift: 'On the inner edge of the disk, where light starts from deepest down.',
+    timeDilation: 'Nothing in the image shows it. Move closer and watch the local clock.',
   },
   live: {
     shadowNow: 'Apparent diameter of the shadow, from here',
     horizon: 'Diameter of the horizon',
-    photonRadius: 'Radius of the photon orbit',
-    deflection: 'Bending at b = 10 r_s',
-    deflectionNote: '≈ {v}, weak field',
+    shadowFar: 'Diameter of the shadow, from very far away',
+    photonDiameter: 'Diameter of the photon sphere',
+    deflection: 'Bending of a ray passing at 10 r_s, about',
     peakTemperature: 'Real peak temperature',
     peakBand: 'Peak of the emission',
+    peakWavelength: 'Most emitted wavelength',
     innerSpeed: 'Gas speed at the inner edge',
-    iscoRadius: 'Radius of the last stable orbit',
+    iscoDiameter: 'Diameter of the last stable orbit',
     iscoPeriod: 'Duration of one orbit, seen from afar',
     clock: 'Your clock, against a distant one',
     clockIsco: 'Clock at rest at 3 r_s',
+    lag: 'How far you fall behind, for one year far away',
+    shift: 'Frequency received far away, from the edge of the disk',
+  },
+  radii: {
+    horizon: 'Horizon, 1 r_s',
+    photonSphere: 'Photon sphere, 1.5 r_s',
+    shadow: 'Shadow from afar, 2.6 r_s',
+    isco: 'Last stable orbit, 3 r_s',
+    caption: 'Radii to scale. Dashed: what cannot be seen. The shadow is not a place: it is the size of the dark patch for the eye.',
   },
   bands: { xray: 'X-rays', ultraviolet: 'Ultraviolet', visible: 'Visible', infrared: 'Infrared' },
   experiment: {
@@ -167,7 +51,10 @@ export const en: SingularityCopy = {
     overlays: 'Guides',
     visual: 'Visual settings',
     visualNote: 'No physical value: they change the image, not the model.',
+    size: 'The size of this black hole',
     computed: 'Computed values',
+    horizonDiameter: 'Diameter of the horizon',
+    luminosity: 'Light output',
     computedNote: 'Derived from the mass, the inflow and the inner radius.',
     reset: 'Restore initial values',
     massNote:
@@ -206,6 +93,54 @@ export const en: SingularityCopy = {
   },
   model: {
     lead: 'What this scene shows, and how far to trust it.',
+    simple: [
+      {
+        evidence: 'calculated',
+        text: 'The shape of the image is computed: for every point of the screen, the program follows a ray of light around the black hole, using Einstein’s equations.',
+        sources: ['schwarzschild1916'],
+      },
+      {
+        evidence: 'approximation',
+        text: 'The disk of gas is simplified: it is a thin, regular layer. Real disks are more turbulent and more complicated.',
+        sources: [],
+      },
+      {
+        evidence: 'artistic',
+        text: 'The orange colour, the filaments and the glow are visual choices. The Milky Way in the background is drawn, but its bright stars are in their true places.',
+        sources: ['hyg'],
+      },
+      {
+        evidence: 'approximation',
+        text: 'Some things are missing: real black holes probably spin, and some launch jets of matter.',
+        sources: [],
+      },
+    ],
+    method: {
+      title: 'Method and numerical limits',
+      items: [
+        {
+          evidence: 'approximation',
+          text: 'Fourth-order Runge–Kutta integration, step from 0.20 r to 0.08 r depending on quality, at most 72 to 220 steps. Largest measured deviation of the exit angle: 4.6 × 10⁻³ rad at low quality.',
+          sources: [],
+        },
+        {
+          evidence: 'approximation',
+          text: 'The graphics card computes in single precision, about 7 significant digits. The step error dominates.',
+          sources: [],
+        },
+        {
+          evidence: 'calculated',
+          text: 'Displayed values are computed separately, in double precision, from GM☉ and not from G × M: their precision does not depend on that of G.',
+          sources: ['prsa2016', 'codata2018'],
+        },
+        {
+          evidence: 'approximation',
+          text: 'Numbers are rounded to three significant digits, comparisons to two.',
+          sources: [],
+        },
+      ],
+    },
+    constants: 'Constants used',
     notes: {
       exact: {
         title: 'Computed in the model',
@@ -222,7 +157,7 @@ export const en: SingularityCopy = {
           },
           {
             evidence: 'observed',
-            text: 'Positions, brightness and colours of 41,487 stars, down to magnitude 8.',
+            text: 'Positions, brightness and colours of 41,487 stars, down to [[magnitude|magnitude]] 8.',
             sources: ['hyg', 'ballesteros2012'],
           },
         ],
@@ -299,6 +234,11 @@ export const en: SingularityCopy = {
     approaching: 'Gas approaching',
     receding: 'Gas receding',
     isco: 'Last stable orbit, 3 r_s',
+    horizon: 'Horizon, size without bending',
+    photonSphere: 'Photon sphere, size without bending',
+    disk: 'Accretion disk',
+    redshift: 'Reddened light: frequency −{v}%',
+    clock: 'Here, {v} min go by while 1 h passes far away',
   },
   dock: { pause: 'Pause time', resume: 'Resume time', labels: 'Annotations' },
 };

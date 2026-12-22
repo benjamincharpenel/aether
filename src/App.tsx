@@ -1,10 +1,9 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Approach } from '@/components/intro/Approach';
 import { Intro } from '@/components/intro/Intro';
 import { ErrorBoundary } from '@/components/shell/ErrorBoundary';
 import { Notice } from '@/components/shell/Notice';
-import { Shell } from '@/components/shell/Shell';
 import { detectWebGL } from '@/core/webgl';
 import { useAmbience } from '@/hooks/useAmbience';
 import { useHotkeys } from '@/hooks/useHotkeys';
@@ -19,6 +18,10 @@ import { useStage } from '@/stores/stage';
 // three.js is only downloaded once WebGL 2 is known to work.
 const Stage = lazy(() => import('@/scenes/Stage').then((m) => ({ default: m.Stage })));
 
+// The interface and the texts it explains arrive during the introduction.
+const loadShell = async (): Promise<{ default: ComponentType }> => ({ default: (await import('@/components/shell/Shell')).Shell });
+const Shell = lazy(loadShell);
+
 function Experience() {
   const copy = useCopy();
   const phase = useSession((s) => s.phase);
@@ -30,6 +33,7 @@ function Experience() {
   useAmbience();
   useSubjectShift();
   useEffect(() => void request(activeModule), [request, activeModule]);
+  useEffect(() => void loadShell(), []);
 
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
@@ -43,7 +47,7 @@ function Experience() {
           {phase === 'intro' && <Intro key="intro" />}
           {phase === 'transit' && !reduced && <Approach key="approach" />}
         </AnimatePresence>
-        {phase === 'explore' && <Shell />}
+        <Suspense>{phase === 'explore' && <Shell />}</Suspense>
         {contextLost && <Notice title={copy.errors.lost} text={copy.errors.lostText} action={copy.errors.reload} />}
       </ErrorBoundary>
     </MotionConfig>

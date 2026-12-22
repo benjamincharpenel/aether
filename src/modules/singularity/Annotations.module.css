@@ -8,6 +8,8 @@
 .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lines line { stroke: rgb(241 244 248 / 0.5); stroke-width: 1; }
 .lines circle { fill: var(--text); stroke: rgb(3 5 8 / 0.7); stroke-width: 1.5; }
+.lines .outline { fill: none; stroke: var(--accent); stroke-width: 1; }
+.button { pointer-events: auto; padding: 4px 0; }
 .label {
   position: absolute;
   top: 0;
@@ -16,6 +18,8 @@
   font-size: var(--size-small);
   line-height: 1.3;
   white-space: nowrap;
+  /* The disk can be white behind it. */
+  background: rgb(3 5 8 / 0.5);
   text-shadow: 0 0 8px rgb(3 5 8), 0 0 4px rgb(3 5 8), 0 0 1px rgb(3 5 8);
 }
 @media (max-width: 720px) {

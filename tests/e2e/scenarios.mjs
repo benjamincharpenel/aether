@@ -235,4 +235,218 @@ export const scenarios = {
       await page.screenshot({ path: `${OUTPUT}mobile.png` });
       assert(overflow.length === 0, `overflow: ${overflow.join(' | ')}`);
     }),
+
+  'understanding: explanations by mouse, keyboard and pointer': () =>
+    withApp({ width: 1280, height: 760 }, async (page) => {
+      await explore(page);
+      const popover = page.locator('body > [role=dialog]');
+      const value = page.getByRole('button', { name: '23,0 rs' });
+      await value.click();
+      await popover.getByText('Rayon de Schwarzschild').waitFor();
+      await popover.getByText(/distance de la Terre au Soleil/).waitFor();
+      await popover.getByText(/trajet pour la lumière/).waitFor();
+      // The explanation follows the value.
+      await page.evaluate(() => window.aether.rig.jump({ azimuth: 0.5, polar: 1.4, distance: 100 }));
+      await popover.getByText(/8,49/).waitFor();
+      const box = await popover.boundingBox();
+      assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= 1280 && box.y + box.height <= 760, 'explanation outside the window');
+      await page.mouse.click(700, 200);
+      await popover.waitFor({ state: 'detached' });
+
+      // Keyboard: Enter opens and moves the focus in, Escape closes and gives it back.
+      const clock = page.getByRole('button', { name: 'Horloge locale' });
+      await clock.focus();
+      await page.keyboard.press('Enter');
+      await popover.getByText('Dilatation temporelle').waitFor();
+      assert(await popover.evaluate((e) => e === document.activeElement), 'focus does not enter the explanation');
+      await page.keyboard.press('Escape');
+      await popover.waitFor({ state: 'detached' });
+      assert(await clock.evaluate((e) => e === document.activeElement), 'focus is not given back');
+      assert((await page.locator('[class*=topBar]').count()) === 1, 'Escape did more than closing the explanation');
+
+      // Pointer: a pause shows, leaving hides, and the pointer may enter the explanation.
+      await clock.hover();
+      await popover.waitFor();
+      await popover.hover();
+      await page.waitForTimeout(500);
+      assert((await popover.count()) === 1, 'the explanation vanishes under the pointer');
+      await page.mouse.move(700, 200);
+      await popover.waitFor({ state: 'detached' });
+
+      await clock.click();
+      await popover.getByRole('button', { name: 'Ouvrir dans l’Atlas' }).click();
+      await page.locator('aside').getByRole('heading', { name: /Dilatation temporelle/ }).waitFor();
+    }),
+
+  'understanding: three levels, instant, saved, without touching the scene': () =>
+    withApp(
+      {
+        width: 1100,
+        height: 700,
+        init: () => {
+          window.gpu = { textures: 0, programs: 0, targets: 0, uploads: 0 };
+          const count = (name, key) => {
+            const original = WebGL2RenderingContext.prototype[name];
+            WebGL2RenderingContext.prototype[name] = function (...args) {
+              window.gpu[key] += 1;
+              return original.apply(this, args);
+            };
+          };
+          count('createTexture', 'textures');
+          count('createProgram', 'programs');
+          count('createFramebuffer', 'targets');
+          count('texImage2D', 'uploads');
+        },
+      },
+      async (page) => {
+        await explore(page);
+        await page.keyboard.press('i');
+        const panel = page.locator('aside');
+        const level = (name) => panel.getByRole('radio', { name, exact: true });
+        assert((await level('Découverte').getAttribute('aria-checked')) === 'true', 'Discovery is not the default level');
+        await panel.getByRole('button', { name: 'Horizon des événements', exact: true }).click();
+        await panel.getByText('L’horizon est une limite invisible').waitFor();
+        assert((await panel.locator('.katex').count()) === 0, 'a formula is imposed on beginners');
+        await page.waitForTimeout(1500);
+
+        const before = await page.evaluate(() => {
+          window.canvas = document.querySelector('canvas');
+          return { ...window.gpu };
+        });
+        const start = await page.evaluate(() => performance.now());
+        await level('Passionné').click();
+        await panel.getByText('proportionnel à la masse').first().waitFor();
+        await panel.locator('.katex').first().waitFor();
+        await level('Expert').click();
+        await panel.getByText('singularité de coordonnées').waitFor();
+        await panel.getByText('Forces de marée').first().waitFor({ timeout: 100 }).catch(() => undefined);
+        await page.keyboard.press('a');
+        await panel.getByRole('searchbox').fill('kelvin');
+        await panel.getByRole('button', { name: /^Kelvin/ }).click();
+        await page.waitForTimeout(800);
+        const after = await page.evaluate(() => ({ ...window.gpu }));
+        assert(JSON.stringify(before) === JSON.stringify(after), `the scene was rebuilt: ${JSON.stringify(before)} -> ${JSON.stringify(after)} since ${start}`);
+        assert(await page.evaluate(() => window.canvas === document.querySelector('canvas')), 'the canvas was replaced');
+
+        await page.reload();
+        await page.locator('main button').first().waitFor();
+        await explore(page);
+        await page.keyboard.press('i');
+        assert((await level('Expert').getAttribute('aria-checked')) === 'true', 'the level is not saved');
+        await page.getByRole('button', { name: 'Paramètres' }).click();
+        await page.getByRole('dialog').getByRole('radio', { name: 'Découverte' }).click();
+        await page.keyboard.press('Escape');
+        assert((await level('Découverte').getAttribute('aria-checked')) === 'true', 'the settings do not change the level');
+      },
+    ),
+
+  'understanding: Atlas, search, links and scene': () =>
+    withApp({ width: 1100, height: 700 }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('a');
+      const panel = page.locator('aside');
+      await panel.getByText('Trous noirs').waitFor();
+      assert((await panel.locator('ul button').count()) === 7, 'seven categories expected');
+      const search = panel.getByRole('searchbox');
+      await search.fill('M☉');
+      await panel.locator('ul button').first().click();
+      await panel.getByRole('heading', { name: /Masse solaire/ }).waitFor();
+      // Letters typed in the search are not shortcuts.
+      const pose = await orbit(page);
+      await search.click();
+      await page.keyboard.type('horizon');
+      assert((await page.locator('[class*=topBar]').count()) === 1 && (await orbit(page)).distance === pose.distance, 'typing triggers shortcuts');
+      await panel.getByRole('button', { name: /^Horizon des événements/ }).first().click();
+      await panel.getByRole('heading', { name: /Horizon des événements/ }).waitFor();
+      await panel.getByRole('button', { name: 'ombre', exact: true }).click();
+      await panel.getByRole('heading', { name: /Ombre du trou noir/ }).waitFor();
+      await panel.getByRole('button', { name: 'Montrer dans la scène' }).click();
+      await until(page, () => Math.abs(window.aether.rig.current.distance - 17) < 0.05, 'the camera does not go to the phenomenon');
+      assert((await page.evaluate(() => window.aether.useSingularity.getState().phenomenon)) === 'shadow', 'the phenomenon is not marked');
+      await panel.getByRole('button', { name: 'Retour' }).click();
+      await panel.getByRole('heading', { name: /Horizon des événements/ }).waitFor();
+      await page.getByRole('button', { name: 'Switch to English' }).click();
+      await panel.getByRole('heading', { name: /Event horizon/ }).waitFor();
+      await panel.getByRole('link', { name: /gravitational field of a mass point/ }).waitFor();
+      await page.screenshot({ path: `${OUTPUT}atlas.png` });
+      await page.keyboard.press('a');
+      await panel.getByRole('radio', { name: 'Observe' }).waitFor();
+    }),
+
+  'understanding: comparisons and formulas follow the parameters': () =>
+    withApp({ width: 1100, height: 700 }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('i');
+      const panel = page.locator('aside');
+      await panel.getByRole('radio', { name: 'Expérimenter' }).click();
+      await panel.getByText('4,3 millions de fois la masse du Soleil').waitFor();
+      await panel.getByText('fois le diamètre du Soleil').waitFor();
+      await panel.getByRole('button', { name: 'M87*' }).click();
+      await panel.getByText('6,5 milliards de fois la masse du Soleil').waitFor();
+      await panel.getByText('fois le diamètre de l’orbite de Neptune').waitFor();
+      await panel.getByText('À l’échelle.').waitFor();
+      const slider = panel.getByRole('slider', { name: 'Masse' });
+      await slider.press('Home');
+      await panel.getByText('environ 3 fois la masse du Soleil').waitFor();
+      await panel.getByText('1 million de fois la masse de la Terre').waitFor();
+
+      await panel.getByRole('radio', { name: 'Observer' }).click();
+      await panel.getByRole('button', { name: 'Horizon des événements', exact: true }).click();
+      await panel.getByRole('button', { name: 'Voir la formule' }).click();
+      await panel.locator('.katex-display').first().waitFor();
+      const outcome = panel.getByText('8,86 km');
+      await outcome.first().waitFor(); // 3 solar masses
+      await panel.locator('.katex-display [data-symbol=c]').first().click();
+      await page.locator('body > [role=dialog]').getByText('Vitesse de la lumière dans le vide').waitFor();
+      await page.keyboard.press('Escape');
+      await page.evaluate(() => window.aether.useSingularity.getState().set({ mass: 10 }));
+      await panel.getByText('29,5 km').first().waitFor();
+      await page.screenshot({ path: `${OUTPUT}formula.png` });
+    }),
+
+  'understanding: every phenomenon is located, hidden interface stays bare': () =>
+    withApp({ width: 960, height: 560 }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('i');
+      const panel = page.locator('aside');
+      const labels = page.locator('[class*=label] button');
+      const names = await panel.locator('h3 button').allTextContents();
+      assert(names.length === 10, `ten phenomena expected, ${names.length} found`);
+      for (const name of names) {
+        await panel.getByRole('button', { name, exact: true }).click();
+        await panel.getByRole('button', { name: 'Se placer au meilleur point de vue' }).last().click();
+        await page.waitForTimeout(300);
+        await page.evaluate(() => { const { rig } = window.aether; rig.flyTo({ ...rig.current }, { duration: 0 }); });
+        await until(page, () => [...document.querySelectorAll('[class*=label]')].some((e) => e.textContent && getComputedStyle(e).visibility === 'visible'), `nothing locates "${name}"`);
+        const covered = await labels.evaluateAll((all) => all.filter((e) => getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().right > innerWidth - 400).length);
+        assert(covered === 0, `the label of "${name}" is under the panel`);
+      }
+      await labels.first().click();
+      await page.locator('body > [role=dialog]').getByText('Dilatation temporelle').waitFor();
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('h');
+      await page.locator('[class*=topBar]').waitFor({ state: 'detached' });
+      assert((await labels.count()) === 0 && (await page.locator('[class*=label]').count()) === 0, 'labels remain on the bare scene');
+    }),
+
+  'understanding: small touch screen': () =>
+    withApp({ width: 390, height: 780, hasTouch: true, isMobile: true }, async (page) => {
+      await explore(page);
+      await page.getByText('Lecture scientifique').tap();
+      const panel = page.locator('aside');
+      await panel.getByRole('radio', { name: 'Expérimenter' }).tap();
+      await panel.getByRole('button', { name: /4,3 millions de/ }).tap();
+      const popover = page.locator('body > [role=dialog]');
+      await popover.getByText('Masse solaire').waitFor();
+      const box = await popover.boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= 390 && box.y >= 0 && box.y + box.height <= 780, 'explanation outside the screen');
+      await page.screenshot({ path: `${OUTPUT}mobile-explain.png` });
+      await popover.getByRole('button', { name: 'Ouvrir dans l’Atlas' }).tap();
+      await panel.getByRole('heading', { name: /Masse solaire/ }).waitFor();
+      const overflow = await page.evaluate(() =>
+        [...document.querySelectorAll('aside *')]
+          .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && !e.closest('.katex') && (r.right > innerWidth + 1 || r.left < -1); })
+          .map((e) => e.outerHTML.slice(0, 80)));
+      assert(overflow.length === 0, `overflow: ${overflow.join(' | ')}`);
+    }),
 };

@@ -4,25 +4,27 @@
 
 AETHER est un voyage interactif à travers l'Univers, au croisement du jeu d'exploration spatiale, du musée scientifique, du documentaire et du laboratoire. On doit y ressentir l'immensité, la curiosité et l'émerveillement, sans jamais être trompé sur ce qui est su.
 
-## Trois promesses
+## Quatre promesses
 
 1. **La scène d'abord.** L'écran entier est une fenêtre. L'interface apparaît quand on en a besoin et disparaît d'une touche.
 2. **La beauté vient du modèle.** Quand la physique suffit à produire l'image, c'est elle qui la produit. Quand un choix esthétique intervient, il est annoncé.
 3. **Le doute est affiché.** Chaque affirmation dit si elle est observée, calculée, hypothétique, artistique ou approchée, avec sa source.
 
+4. **Personne n'est exclu.** On peut tout comprendre sans rien savoir au départ, et tout vérifier si l'on s'y connaît.
+
 ## Modules
 
 | Module | Sujet | État |
 | --- | --- | --- |
-| EXPLORE | Voyage dans l'Univers | À venir |
-| **SINGULARITY** | Trous noirs, étoiles à neutrons, pulsars | **Premier objet : trou noir de Schwarzschild** |
-| EXOPIA | Exoplanètes et mondes potentiellement habitables | À venir |
-| CHRONOS | Relativité, voyage temporel, paradoxes | À venir |
-| ECHO | Conséquences hypothétiques de découvertes scientifiques | À venir |
-| INFINITUM | Cosmologie, multivers, infini, univers simulé | À venir |
-| LABORATORY | Expérimentations interactives | À venir |
+| EXPLORE | Exploration libre de l'Univers | À venir |
+| **SINGULARITY** | Trous noirs et phénomènes astrophysiques extrêmes | **Premier objet : trou noir de Schwarzschild** |
+| EXOPIA | Exploration des exoplanètes | À venir |
+| CHRONOS | Histoire et évolution de l'Univers | À venir |
+| ECHO | Propagation de la lumière et observation du passé | À venir |
+| INFINITUM | Exploration des échelles de l'Univers | À venir |
+| LABORATORY | Simulations scientifiques interactives | À venir |
 
-CHRONOS, ECHO et INFINITUM traiteront surtout d'hypothèses. Les étiquettes de preuve existent dès maintenant pour cette raison.
+Tous partagent le même système pédagogique : trois niveaux, un Atlas, des unités expliquées ([EDUCATION.md](EDUCATION.md)).
 
 ## Ce qu'AETHER n'est pas
 

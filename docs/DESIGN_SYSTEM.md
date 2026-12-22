@@ -40,6 +40,13 @@ Filets plutôt que cartes, angles droits, pas d'ombre portée. Marge d'écran `-
 | `Notice` | Erreurs plein écran, avec l'action possible |
 | `Wordmark` | Logo tracé en SVG |
 
+| `Explain` | Rend un mot ou une valeur explicable. Soulignement pointillé sous l'unité ou le terme, jamais d'icône |
+| `ExplainPopover` | Fond `--surface` opaque, filet `--line-strong`, 330 px au plus. Une seule à la fois |
+| `Quantity`, `MeasureRow` | Valeur en mono, libellé en texte, comparaison dessous en `--text-dim` |
+| `Formula` | Équation, symboles, calcul. L'accent bleu relie un symbole à sa ligne |
+| `SizeFigure`, `RadiiFigure` | Filets fins sur fond noir ; pointillé pour ce que l'on ne voit pas, comme dans la scène ; légende d'échelle obligatoire |
+| `LevelPicker` | Trois mots en tête de panneau |
+
 ## Mouvement
 
 Transitions de 180 ms pour les commandes. Les mouvements longs sont réservés à la caméra. Avec le mouvement réduit : pas d'approche ni de dérive, des coupes à la place. Le disque continue de tourner, car c'est le sujet ; `Espace` l'arrête.

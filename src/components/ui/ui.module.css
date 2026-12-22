@@ -104,3 +104,9 @@
 .evidence[data-kind='artistic'] svg, .evidence[data-kind='approximation'] svg { color: var(--warm); }
 .rs { font-style: italic; }
 .rs sub { font-style: normal; font-size: 0.72em; line-height: 0; }
+.star { font-family: var(--mono); font-size: 0.8em; line-height: 0; vertical-align: -0.18em; }
+.power { font-size: 0.72em; line-height: 0; }
+
+/* Same radio group, small enough for the head of the panel. */
+.compact { border: 0; gap: 18px; }
+.compact .segment { flex: none; padding: 8px 0; margin: 0; }

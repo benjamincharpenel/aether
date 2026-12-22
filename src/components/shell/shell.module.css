@@ -46,13 +46,19 @@
   transition: color var(--quick);
 }
 .moduleButton:hover { color: var(--text); }
+.atlasButton { height: 40px; color: var(--text-dim); font-size: var(--size-small); letter-spacing: 0.1em; text-transform: uppercase; transition: color var(--quick); }
+.atlasButton:hover { color: var(--text); }
+.atlasButton[aria-pressed='true'] { color: var(--accent); }
 .moduleButton svg { width: 14px; height: 14px; stroke-width: 1.4; }
 .utilities { display: flex; align-items: center; }
 .language { display: flex; gap: 8px; padding: 0 12px; height: 40px; align-items: center; font: var(--mono-small); color: var(--text-dim); }
 .language [data-on='true'] { color: var(--text); }
 .language:hover { color: var(--accent); }
 
-.telemetry { position: absolute; left: var(--edge); bottom: 22px; width: 216px; font-variant-numeric: tabular-nums; pointer-events: none !important; }
+.telemetry { position: absolute; left: var(--edge); bottom: 22px; width: 216px; font-variant-numeric: tabular-nums; }
+/* Only what can be explained stops the pointer; the scene is reached between the lines. */
+.shell > .telemetry { pointer-events: none; }
+.telemetry button { pointer-events: auto; }
 .telemetry dl > div { padding: 2px 0; }
 
 .dock {
@@ -106,7 +112,10 @@
   border-left: 1px solid var(--line);
   border-top: 1px solid var(--line);
 }
-.panelClose { position: absolute; top: 20px; right: 16px; z-index: 1; }
+.panelBar { display: flex; justify-content: space-between; align-items: center; height: 48px; flex: none; padding: 0 14px 0 28px; border-bottom: 1px solid var(--line); }
+.panelBar > span { display: flex; }
+.panelView { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.panelView[hidden] { display: none; }
 
 .layer { position: fixed; inset: 0; }
 .backdrop { position: absolute; inset: 0; background: rgb(3 5 8 / 0.62); }
@@ -170,6 +179,8 @@
   .panelTab { top: auto; bottom: 78px; writing-mode: horizontal-tb; transform: none; padding: 10px 14px; }
   .dock { left: 0; right: 0; transform: none; justify-content: center; padding: 0 8px; bottom: 10px; }
   .ruler { flex: 1; width: auto; min-width: 70px; }
+  .panelBar { padding: 0 8px 0 20px; }
+  .atlasButton { display: none; }
   .identity { gap: 14px; }
   .home svg { width: 74px; }
   .moduleButton { padding-left: 14px; }
