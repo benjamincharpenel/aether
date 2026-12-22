@@ -30,3 +30,4 @@ La navigation en quatre mots, le logo, Hanken Grotesk pour la lecture, les étiq
 - Les premières surfaces étaient bleu nuit : à côté du disque, elles paraissaient froides. Elles ont été ramenées vers le neutre.
 - Explorer laissait voir les commandes de la scène au travers. Elles s'effacent maintenant.
 - Avec le verre dépoli, le texte secondaire tombait à 4,15:1 devant un disque blanc. Le fond est assombri davantage ; le seuil de 4,5:1 est vérifié par un test.
+- Sur téléphone, « Explorer librement » débordait de la carte d'accueil. Vu sur les captures, pas par les tests : la vérification a été ajoutée, à 320, 360 et 390 px.

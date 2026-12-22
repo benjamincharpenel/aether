@@ -526,6 +526,18 @@ export const scenarios = {
     withApp({ width: 390, height: 780, hasTouch: true, isMobile: true, firstVisit: true }, async (page) => {
       await explore(page);
       const card = page.getByRole('dialog', { name: 'Prise en main' });
+      const holds = async () => {
+        const out = await card.evaluate((c) => {
+          const r = c.getBoundingClientRect();
+          return [...c.querySelectorAll('button, p, h2')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.left < r.left || b.right > r.right + 0.5 || b.bottom > r.bottom + 0.5); }).map((e) => e.textContent);
+        });
+        assert(out.length === 0, `sticks out of the card: ${out.join(', ')}`);
+      };
+      for (const width of [320, 360, 390]) {
+        await page.setViewportSize({ width, height: 780 });
+        await card.waitFor();
+        await holds();
+      }
       await card.getByRole('button', { name: 'Prendre les commandes' }).tap();
       await card.getByText('Faites glisser un doigt').waitFor();
       const fits = async (what) => {
@@ -533,12 +545,14 @@ export const scenarios = {
         assert(b.x >= 0 && b.x + b.width <= 390 && b.y >= 0 && b.y + b.height <= 780, 'outside the screen');
       };
       await fits(card);
+      await holds();
       await page.screenshot({ path: `${OUTPUT}mobile-tour.png` });
       await card.getByRole('button', { name: 'Passer cette étape' }).tap();
       await page.getByRole('button', { name: 'Se rapprocher' }).tap();
       await card.getByRole('heading', { name: 'Mettez des noms' }).waitFor();
       await page.getByRole('button', { name: 'Nommer ce que l’on voit' }).tap();
       await card.getByRole('heading', { name: 'Changez d’endroit' }).waitFor();
+      await holds();
       await card.getByRole('button', { name: 'Quitter la visite' }).tap();
       await card.waitFor({ state: 'detached' });
       const small = await page.evaluate(() =>
