@@ -58,3 +58,24 @@ Une vingtaine de « i » aurait encombré l'écran. Un soulignement pointillé s
 
 ### 19. Dire jusqu'où une source a été vérifiée
 Le réseau de développement ne permet pas d'ouvrir les articles. Plutôt que de le taire, chaque source porte un champ `access` et l'interface l'affiche.
+
+### 20. Quatre intentions plutôt qu'un menu
+Explorer, Comprendre, Expérimenter, Contempler : des verbes que tout le monde connaît. L'existant est conservé dessous ; seuls les chemins changent.
+
+### 21. Des mots avant des icônes
+Quatre mots courts prennent moins d'attention que dix symboles à déchiffrer. Les icônes restent là où le mot ne tient pas.
+
+### 22. La visite se valide par le geste
+Appuyer sur « Suivant » n'apprend rien. Tourner la caméra apprend à tourner la caméra. « Passer cette étape » reste toujours possible.
+
+### 23. Une courbe continue pour la contemplation
+Enchaîner des vols arrête la caméra à chaque vue. Une courbe unique ne s'arrête jamais. *À revoir* si un module a besoin de plans fixes.
+
+### 24. Le voyage ne reprend pas seul
+Après que l'on a pris la main, une reprise automatique ferait croire que la commande a échappé. On le relance d'un bouton.
+
+### 25. Les mesures attendent
+Au niveau Découverte, elles se demandent. Aucune n'est supprimée, et le choix est retenu.
+
+### 26. Une seule table de raccourcis
+Le clavier l'exécute et l'aide l'affiche. Elles ne peuvent plus diverger.

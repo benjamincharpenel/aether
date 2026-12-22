@@ -4,7 +4,13 @@ import { useCopy } from '@/i18n';
 import { useModules } from '@/stores/modules';
 import { useSession } from '@/stores/session';
 import { useStage } from '@/stores/stage';
+import { Contemplation } from '@/components/contemplation/Contemplation';
+import { Guide } from '@/components/guide/Guide';
+import { Tips } from '@/components/guide/Tips';
+import { useGuide } from '@/stores/guide';
 import { CameraDock } from './CameraDock';
+import { HelpDialog } from './HelpDialog';
+import { Measurements } from './Measurements';
 import { ModuleIndex } from './ModuleIndex';
 import { SciencePanel } from './SciencePanel';
 import { SettingsDialog } from './SettingsDialog';
@@ -52,34 +58,42 @@ function HiddenInterface() {
   );
 }
 
+/** Contemplation clears the screen slowly; everything else answers at once. */
+const FADE = { shown: { opacity: 1, transition: { duration: 0.5 } }, gone: (slow: boolean) => ({ opacity: 0, transition: { duration: slow ? 1.2 : 0.4 } }) };
+
 export function Shell() {
   const copy = useCopy();
-  const { interfaceVisible, overlay, panelOpen } = useSession();
+  const { interfaceVisible, contemplating, overlay, panelOpen } = useSession();
   const bundle = useModules((s) => s.load.bundle);
   const starsMissing = useStage((s) => s.starsMissing);
+  // The first steps are offered once the scene has been seen, never before.
+  useEffect(() => useGuide.getState().offer(), []);
   return (
     <>
-      {bundle && <bundle.Annotations />}
-      <AnimatePresence>
-        {interfaceVisible ? (
-          <motion.div key="shell" className={css.shell} data-panel={panelOpen} inert={overlay !== null} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
+      {bundle && !contemplating && <bundle.Annotations />}
+      <AnimatePresence custom={contemplating}>
+        {interfaceVisible && (
+          <motion.div key="shell" className={css.shell} data-panel={panelOpen} inert={overlay !== null} variants={FADE} custom={contemplating} initial="gone" animate="shown" exit="gone">
             <TopBar />
-            <div className={css.telemetry}>{bundle && <bundle.Telemetry />}</div>
+            <Measurements />
             <CameraDock />
             <SciencePanel />
+            <Tips />
+            <Guide />
             {starsMissing && (
               <p role="status" className={css.hint}>
                 {copy.errors.starsMissing}
               </p>
             )}
           </motion.div>
-        ) : (
-          <HiddenInterface key="hidden" />
         )}
       </AnimatePresence>
+      {contemplating && <Contemplation />}
+      {!interfaceVisible && !contemplating && <HiddenInterface />}
       <AnimatePresence>
         {overlay === 'modules' && <ModuleIndex key="modules" />}
         {overlay === 'settings' && <SettingsDialog key="settings" />}
+        {overlay === 'help' && <HelpDialog key="help" />}
       </AnimatePresence>
     </>
   );

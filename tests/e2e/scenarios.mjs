@@ -225,7 +225,7 @@ export const scenarios = {
       await page.waitForTimeout(3000);
       await page.screenshot({ path: `${OUTPUT}mobile-intro.png` });
       await explore(page);
-      await page.getByText('Lecture scientifique').tap();
+      await page.getByRole('button', { name: 'Comprendre' }).tap();
       await page.locator('aside').waitFor();
       await page.waitForTimeout(2500);
       const overflow = await page.evaluate(() =>
@@ -239,6 +239,7 @@ export const scenarios = {
   'understanding: explanations by mouse, keyboard and pointer': () =>
     withApp({ width: 1280, height: 760 }, async (page) => {
       await explore(page);
+      await page.getByRole('button', { name: 'Afficher les mesures' }).click();
       const popover = page.locator('body > [role=dialog]');
       const value = page.getByRole('button', { name: '23,0 rs' });
       await value.click();
@@ -432,7 +433,7 @@ export const scenarios = {
   'understanding: small touch screen': () =>
     withApp({ width: 390, height: 780, hasTouch: true, isMobile: true }, async (page) => {
       await explore(page);
-      await page.getByText('Lecture scientifique').tap();
+      await page.getByRole('button', { name: 'Comprendre' }).tap();
       const panel = page.locator('aside');
       await panel.getByRole('radio', { name: 'Expérimenter' }).tap();
       await panel.getByRole('button', { name: /4,3 millions de/ }).tap();
@@ -449,4 +450,311 @@ export const scenarios = {
           .map((e) => e.outerHTML.slice(0, 80)));
       assert(overflow.length === 0, `overflow: ${overflow.join(' | ')}`);
     }),
+
+  'flow: first launch, the tour is done with one\'s own gestures': () =>
+    withApp({ width: 1100, height: 700, firstVisit: true }, async (page) => {
+      await explore(page);
+      const card = page.getByRole('dialog', { name: 'Prise en main' });
+      await card.getByRole('heading', { name: 'Bienvenue dans AETHER' }).waitFor();
+      const box = await card.boundingBox();
+      assert(box.width * box.height < 0.2 * 1100 * 700, 'the card hides too much of the scene');
+      await card.getByRole('button', { name: 'Prendre les commandes' }).click();
+      const step = (name) => card.getByRole('heading', { name }).waitFor();
+
+      await step('Tournez autour');
+      await page.mouse.move(500, 200);
+      await page.mouse.down();
+      await page.mouse.move(640, 215, { steps: 5 });
+      await page.mouse.up();
+      await step('Approchez-vous');
+      assert((await page.evaluate(() => document.documentElement.dataset.spot)) === 'zoom', 'the zoom is not pointed at');
+      await page.mouse.wheel(0, -300);
+      await step('Mettez des noms');
+      await page.getByRole('button', { name: 'Nommer ce que l’on voit' }).click();
+      await step('Changez d’endroit');
+      await page.getByRole('button', { name: /Choisir un module/ }).click();
+      await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
+      await page.getByRole('button', { name: 'En surplomb' }).click();
+      await step('Suivez votre curiosité');
+      await page.getByRole('button', { name: 'Comprendre' }).click();
+      await page.locator('aside').waitFor();
+      await card.getByText('C’est fait.').waitFor();
+      const [c, p] = [await card.boundingBox(), await page.locator('aside').boundingBox()];
+      assert(c.x + c.width <= p.x + 1, 'the card is under the panel');
+      await card.getByRole('button', { name: 'Continuer' }).click();
+      await step('Ou regardez, simplement');
+      await page.getByRole('button', { name: 'Contempler', exact: true }).click();
+      await page.getByText('Échap pour revenir').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('[class*=topBar]').waitFor();
+      assert((await card.count()) === 0, 'the tour does not end');
+      assert((await page.evaluate(() => JSON.parse(localStorage.getItem('aether.guide')).state.tutorial)) === 'done', 'the end is not saved');
+      await page.reload();
+      await page.locator('main button').first().waitFor();
+      await explore(page);
+      await page.waitForTimeout(2500);
+      assert((await card.count()) === 0, 'the tour is offered again');
+    }),
+
+  'flow: the tour can be declined, walked back, left and replayed': () =>
+    withApp({ width: 1000, height: 640, firstVisit: true, language: 'en' }, async (page) => {
+      await explore(page);
+      const card = page.getByRole('dialog', { name: 'First steps' });
+      await card.getByRole('button', { name: 'Explore freely' }).click();
+      await card.waitFor({ state: 'detached' });
+      const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('aether.guide')).state);
+      assert((await saved()).tutorial === 'skipped', 'declining is not saved');
+
+      await page.getByRole('button', { name: 'Settings' }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Replay the first steps' }).click();
+      await card.getByRole('heading', { name: 'Turn around it' }).waitFor();
+      await card.getByRole('button', { name: 'Skip this step' }).click();
+      await card.getByRole('heading', { name: 'Move closer' }).waitFor();
+      await card.getByRole('button', { name: 'Previous' }).click();
+      await card.getByRole('heading', { name: 'Turn around it' }).waitFor();
+      // The keyboard does it too, and the scene keeps its shortcuts meanwhile.
+      for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+      await card.getByRole('heading', { name: 'Move closer' }).waitFor();
+      await page.keyboard.press('Escape');
+      await card.waitFor({ state: 'detached' });
+      assert((await page.locator('[class*=topBar]').count()) === 1, 'Escape did more than leaving the tour');
+      assert((await page.evaluate(() => document.documentElement.dataset.spot)) === undefined, 'a highlight remains');
+    }),
+
+  'flow: tour on a small touch screen': () =>
+    withApp({ width: 390, height: 780, hasTouch: true, isMobile: true, firstVisit: true }, async (page) => {
+      await explore(page);
+      const card = page.getByRole('dialog', { name: 'Prise en main' });
+      await card.getByRole('button', { name: 'Prendre les commandes' }).tap();
+      await card.getByText('Faites glisser un doigt').waitFor();
+      const fits = async (what) => {
+        const b = await what.boundingBox();
+        assert(b.x >= 0 && b.x + b.width <= 390 && b.y >= 0 && b.y + b.height <= 780, 'outside the screen');
+      };
+      await fits(card);
+      await page.screenshot({ path: `${OUTPUT}mobile-tour.png` });
+      await card.getByRole('button', { name: 'Passer cette étape' }).tap();
+      await page.getByRole('button', { name: 'Se rapprocher' }).tap();
+      await card.getByRole('heading', { name: 'Mettez des noms' }).waitFor();
+      await page.getByRole('button', { name: 'Nommer ce que l’on voit' }).tap();
+      await card.getByRole('heading', { name: 'Changez d’endroit' }).waitFor();
+      await card.getByRole('button', { name: 'Quitter la visite' }).tap();
+      await card.waitFor({ state: 'detached' });
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll('header button, [role=group] button')]
+          .map((e) => [e.getAttribute('aria-label') ?? e.textContent, e.getBoundingClientRect()])
+          .filter(([, r]) => r.width > 0 && (r.width < 40 || r.height < 40))
+          .map(([name, r]) => `${name} ${Math.round(r.width)}x${Math.round(r.height)}`));
+      assert(small.length === 0, `targets too small for a finger: ${small.join(', ')}`);
+      await page.getByRole('button', { name: 'Contempler', exact: true }).tap();
+      await page.getByText('Touchez l’écran pour retrouver').waitFor();
+      await fits(page.getByRole('group', { name: 'Commandes de contemplation' }));
+      await page.screenshot({ path: `${OUTPUT}mobile-contemplation.png` });
+      await page.getByRole('button', { name: 'Quitter' }).tap();
+      await page.locator('[class*=topBar]').waitFor();
+    }),
+
+  'flow: four intentions, one step from anywhere': () =>
+    withApp({ width: 1100, height: 700 }, async (page) => {
+      await explore(page);
+      const panel = page.locator('aside');
+      const nav = (name) => page.getByRole('navigation').getByRole('button', { name });
+      const at = (name) => panel.getByRole('radio', { name, exact: true }).getAttribute('aria-checked');
+      await nav('Expérimenter').click();
+      await panel.getByText('Courbure de la lumière').waitFor();
+      await nav('Comprendre').click();
+      await panel.getByText('Pourquoi le centre est-il noir').waitFor();
+      assert((await at('Observer')) === 'true', 'Understand does not open the observations');
+      await panel.getByRole('radio', { name: 'Atlas', exact: true }).click();
+      await panel.getByRole('searchbox').waitFor();
+      assert((await nav('Comprendre').getAttribute('aria-pressed')) === 'true', 'the bar does not say where one is');
+      await nav('Comprendre').click(); // the same button closes
+      await panel.waitFor({ state: 'detached' });
+
+      // Keys do what buttons do, and Escape undoes one thing at a time.
+      await page.keyboard.press('e');
+      await panel.getByText('Courbure de la lumière').waitFor();
+      await page.keyboard.press('g');
+      await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog', { name: 'Explorer' }).waitFor({ state: 'detached' });
+      assert((await panel.count()) === 1, 'Escape closed two things');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({ state: 'detached' });
+
+      // Keyboard focus goes into the panel and comes back to its button.
+      await nav('Comprendre').focus();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Enter');
+      await panel.waitFor();
+      await until(page, () => document.activeElement?.tagName === 'ASIDE', 'the focus does not follow into the panel');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({ state: 'detached' });
+      await until(page, () => document.activeElement?.dataset.guide === 'understand', 'the focus is lost when the panel closes');
+
+      // A chosen view, from the index.
+      await page.keyboard.press('g');
+      await page.getByRole('button', { name: 'Le grand large' }).click();
+      await until(page, () => Math.abs(window.aether.rig.current.distance - 62) < 0.1, 'the view is not reached');
+      await page.keyboard.press('r');
+      await until(page, () => Math.abs(window.aether.rig.current.distance - 23) < 0.1, 'the camera does not come back');
+    }),
+
+  'flow: contemplation, automatic then in hand': () =>
+    withApp(
+      {
+        width: 900,
+        height: 560,
+        init: () => {
+          window.gpu = 0;
+          for (const name of ['createTexture', 'createProgram', 'createFramebuffer']) {
+            const original = WebGL2RenderingContext.prototype[name];
+            WebGL2RenderingContext.prototype[name] = function (...args) {
+              window.gpu += 1;
+              return original.apply(this, args);
+            };
+          }
+        },
+      },
+      async (page) => {
+        await explore(page);
+        await page.keyboard.press('l');
+        await page.waitForTimeout(1500);
+        const gpu = await page.evaluate(() => window.gpu);
+        await page.getByRole('button', { name: 'Contempler', exact: true }).click();
+        const controls = page.getByRole('group', { name: 'Commandes de contemplation' });
+        await controls.waitFor();
+        await page.locator('[class*=topBar]').waitFor({ state: 'detached' });
+        // The controls sleep when the mouse rests: like anyone, move it before clicking.
+        const press = async (name) => {
+          await page.mouse.move(300, 180);
+          await page.mouse.move(360, 210);
+          await controls.getByRole('button', { name }).click();
+        };
+        assert((await page.locator('[class*=label]').count()) === 0, 'labels remain in contemplation');
+
+        // Slow: it moves, but no faster than a few degrees per second.
+        const a = await orbit(page);
+        const t0 = await page.evaluate(() => performance.now());
+        await until(page, (from) => Math.abs(window.aether.rig.current.azimuth - from) > 0.004, 'the camera does not travel', 40_000, a.azimuth);
+        const speed = (await page.evaluate(([from, t]) => Math.abs(window.aether.rig.current.azimuth - from) / ((performance.now() - t) / 1000), [a.azimuth, t0]));
+        assert(speed < 0.1, `the camera rushes: ${speed.toFixed(3)} rad/s`);
+
+        // The controls leave by themselves, and return at the slightest move.
+        await until(page, () => document.documentElement.hasAttribute('data-asleep'), 'the controls stay on screen');
+        await page.mouse.move(300, 200);
+        await page.mouse.move(340, 220);
+        await until(page, () => !document.documentElement.hasAttribute('data-asleep'), 'the controls do not come back');
+
+        await press('Vue suivante');
+        await page.getByRole('status').filter({ hasText: 'Sous l’arche' }).waitFor();
+        assert((await page.evaluate(() => window.aether.rig.mode)) === 'tour', 'the next view stops the travel');
+
+        // The hand wins at once, without leaving the mode.
+        await page.mouse.move(400, 200);
+        await page.mouse.down();
+        await page.mouse.move(440, 200, { steps: 3 });
+        await page.mouse.up();
+        assert((await page.evaluate(() => window.aether.rig.mode)) === 'free', 'the camera does not obey');
+        await page.getByText('La caméra est à vous').waitFor();
+        const travel = controls.getByRole('button', { name: 'Voyage automatique' });
+        assert((await travel.getAttribute('aria-pressed')) === 'false', 'the button does not say that the travel stopped');
+        await press('Voyage automatique');
+        assert((await page.evaluate(() => window.aether.rig.mode)) === 'tour', 'the travel does not resume');
+        await press('Voyage automatique');
+        assert((await page.evaluate(() => window.aether.rig.mode)) === 'free', 'the travel cannot be turned off');
+        await press('Son');
+        assert((await controls.getByRole('button', { name: 'Son' }).getAttribute('aria-pressed')) === 'true', 'no sound switch');
+
+        await page.keyboard.press('Escape');
+        await page.locator('[class*=topBar]').waitFor();
+        assert((await controls.count()) === 0, 'Escape does not leave');
+        assert((await page.evaluate(() => window.gpu)) === gpu, 'contemplation creates GPU resources');
+
+        // Turned off once, the travel stays off; C goes in and out.
+        await page.keyboard.press('c');
+        await controls.waitFor();
+        assert((await page.evaluate(() => window.aether.rig.mode)) === 'free', 'the choice of a still camera is forgotten');
+        await page.keyboard.press('i');
+        await page.locator('aside').waitFor();
+        assert((await controls.count()) === 0, 'another intention does not leave contemplation');
+      },
+    ),
+
+  'flow: contemplation without motion': () =>
+    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('c');
+      const controls = page.getByRole('group', { name: 'Commandes de contemplation' });
+      await controls.waitFor();
+      const still = await orbit(page);
+      await page.waitForTimeout(1200);
+      assert((await orbit(page)).azimuth === still.azimuth, 'the camera moves despite reduced motion');
+      await page.mouse.move(300, 180);
+      await page.mouse.move(360, 210);
+      await controls.getByRole('button', { name: 'Vue suivante' }).click();
+      await until(page, () => window.aether.rig.current.distance !== 23 || window.aether.rig.current.polar !== 1.4311699866353502, 'no still view');
+      const view = await orbit(page);
+      await page.waitForTimeout(800);
+      assert((await orbit(page)).azimuth === view.azimuth, 'a still view moves');
+      await page.keyboard.press('Escape');
+      await page.locator('header').waitFor();
+    }),
+
+  'flow: help tells the truth, tips come once and can be silenced': () =>
+    withApp({ width: 1100, height: 700, firstVisit: true }, async (page) => {
+      await explore(page);
+      await page.getByRole('button', { name: 'Explorer librement' }).click();
+      const tip = page.getByRole('status').filter({ hasText: 'souligné de points' });
+      await page.keyboard.press('i');
+      await tip.waitFor();
+      await page.getByRole('button', { name: 'Compris' }).click();
+      await tip.waitFor({ state: 'detached' });
+      await page.keyboard.press('i');
+      await page.keyboard.press('i');
+      await page.waitForTimeout(600);
+      assert((await tip.count()) === 0, 'a tip is repeated');
+
+      await page.keyboard.press('?');
+      const help = page.getByRole('dialog', { name: 'Aide et commandes' });
+      await help.getByText('Raccourcis clavier').waitFor();
+      const keys = await help.locator('dt').allTextContents();
+      for (const key of ['G', 'I', 'E', 'C', 'A', 'R', 'O', 'F', 'S', 'H', 'L', 'Espace', 'Échap']) assert(keys.includes(key), `${key} is not in the help`);
+      await help.getByRole('switch', { name: /Conseils/ }).click();
+      await page.keyboard.press('Escape');
+      await help.waitFor({ state: 'detached' });
+      await page.keyboard.press('e');
+      await page.waitForTimeout(800);
+      assert((await page.getByText('regardez l’arche disparaître').count()) === 0, 'tips are given although turned off');
+    }),
+
+  'flow: measurements wait for those who want them': () =>
+    withApp({ width: 1200, height: 700 }, async (page) => {
+      await explore(page);
+      const rows = page.locator('dl button');
+      assert((await rows.count()) === 0, 'figures are imposed on beginners');
+      await page.getByRole('button', { name: 'Afficher les mesures' }).click();
+      await page.getByRole('button', { name: 'Horloge locale' }).waitFor();
+      await page.reload();
+      await page.locator('main button').first().waitFor();
+      await explore(page);
+      await page.getByRole('button', { name: 'Horloge locale' }).waitFor();
+    }),
+
+  'flow: without WebGL 2, a sentence instead of a black screen': () =>
+    withApp(
+      {
+        ready: false,
+        init: () => {
+          const original = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+            return type === 'webgl2' ? null : original.call(this, type, ...args);
+          };
+        },
+      },
+      async (page) => {
+        await page.getByRole('alert').getByText('AETHER a besoin de WebGL 2').waitFor();
+      },
+    ),
 };

@@ -1,3 +1,5 @@
+import type { TourPath } from './TourPath';
+
 /** Position on a sphere around the origin. Polar angle is measured from the +y axis. */
 export interface Orbit {
   azimuth: number;
@@ -13,7 +15,10 @@ export interface CameraProfile {
   maxDistance: number;
 }
 
-export type CameraMode = 'free' | 'observe' | 'flight';
+export type CameraMode = 'free' | 'observe' | 'flight' | 'tour';
+
+/** Size of a move: radians for a turn, logarithm of the distance ratio for a zoom. */
+export type InputListener = (kind: 'turn' | 'zoom', amount: number) => void;
 
 interface Flight {
   from: Orbit;
@@ -34,6 +39,8 @@ export interface FlightOptions {
 }
 
 const POLE = 0.03;
+/** Time a tour takes to pick up the camera where it is. */
+const JOIN_SECONDS = 14;
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 const damp = (from: number, to: number, rate: number, dt: number): number =>
   to + (from - to) * Math.exp(-rate * dt);
@@ -63,6 +70,14 @@ export class OrbitRig {
   /** Damping rate in 1/s; lower is smoother. */
   private readonly rate = 5;
   onModeChange: ((mode: CameraMode) => void) | null = null;
+  private readonly listeners = new Set<InputListener>();
+  private tour: { path: TourPath; time: number; blend: number; base: Orbit } | null = null;
+
+  /** Hears every move asked by the user, never the scripted ones. Returns the way to stop. */
+  listen(listener: InputListener): () => void {
+    this.listeners.add(listener);
+    return () => void this.listeners.delete(listener);
+  }
 
   get mode(): CameraMode {
     return this._mode;
@@ -85,6 +100,7 @@ export class OrbitRig {
   /** Moves instantly, without animation. */
   jump(orbit: Orbit): void {
     this.flight = null;
+    this.tour = null;
     this.current = { ...orbit };
     this.goal = { ...orbit };
     this.setMode('free');
@@ -95,6 +111,7 @@ export class OrbitRig {
     if (this._mode === 'free') return;
     const pending = this.flight?.onDone;
     this.flight = null;
+    this.tour = null;
     this.goal = { ...this.current };
     this.setMode('free');
     pending?.();
@@ -104,6 +121,7 @@ export class OrbitRig {
     this.takeControl();
     this.goal.azimuth += deltaAzimuth;
     this.goal.polar = clamp(this.goal.polar + deltaPolar, POLE, Math.PI - POLE);
+    for (const heard of this.listeners) heard('turn', Math.hypot(deltaAzimuth, deltaPolar));
   }
 
   /** factor > 1 moves away. */
@@ -113,7 +131,9 @@ export class OrbitRig {
 
   setDistance(distance: number): void {
     this.takeControl();
+    const before = this.goal.distance;
     this.goal.distance = clamp(distance, this.profile.minDistance, this.profile.maxDistance);
+    for (const heard of this.listeners) heard('zoom', Math.abs(Math.log(this.goal.distance / before)));
   }
 
   /** Turns slowly without counting as a user input (introduction). */
@@ -135,6 +155,7 @@ export class OrbitRig {
       onDone?.();
       return;
     }
+    this.tour = null;
     this.flight = { from: { ...this.current }, to, duration, elapsed: 0, ease, doneAt, onDone: onDone ?? null };
     this.setMode('flight');
   }
@@ -157,9 +178,22 @@ export class OrbitRig {
       return;
     }
     this.flight = null;
+    this.tour = null;
     this.observeTime = 0;
     this.observeBase = { ...this.current };
     this.setMode('observe');
+  }
+
+  /** Joins a tour smoothly from wherever the camera is, at the start of one of its views. */
+  startTour(path: TourPath, view = 0): void {
+    this.flight = null;
+    this.tour = { path, time: path.startOf(view), blend: 0, base: { ...this.current } };
+    this.setMode('tour');
+  }
+
+  /** Index of the view the tour is showing; -1 without a tour. */
+  get tourView(): number {
+    return this.tour ? this.tour.path.viewAt(this.tour.time) : -1;
   }
 
   update(dt: number): void {
@@ -185,6 +219,10 @@ export class OrbitRig {
       }
       return;
     }
+    if (this.tour) {
+      this.follow(this.tour, dt);
+      return;
+    }
     if (this._mode === 'observe') {
       this.observe(dt);
       return;
@@ -193,6 +231,23 @@ export class OrbitRig {
     c.azimuth = damp(c.azimuth, this.goal.azimuth, this.rate, dt);
     c.polar = damp(c.polar, this.goal.polar, this.rate, dt);
     c.distance *= (this.goal.distance / c.distance) ** (1 - Math.exp(-this.rate * dt));
+  }
+
+  private follow(tour: NonNullable<OrbitRig['tour']>, dt: number): void {
+    tour.time += dt;
+    tour.blend = Math.min(1, tour.blend + dt / JOIN_SECONDS);
+    const target = tour.path.at(tour.time);
+    const { base } = tour;
+    const turn = 2 * Math.PI;
+    const azimuth = target.azimuth - Math.round((target.azimuth - base.azimuth) / turn) * turn;
+    // Smootherstep: leaves and arrives without any jolt.
+    const k = tour.blend ** 3 * (tour.blend * (tour.blend * 6 - 15) + 10);
+    this.current = {
+      azimuth: base.azimuth + (azimuth - base.azimuth) * k,
+      polar: base.polar + (target.polar - base.polar) * k,
+      distance: base.distance * (target.distance / base.distance) ** k,
+    };
+    this.goal = { ...this.current };
   }
 
   /** Automatic observation: slow orbit crossing the equatorial plane, with a breathing distance. */

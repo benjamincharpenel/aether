@@ -218,7 +218,6 @@ export function Atlas() {
   return (
     <>
       <header className={css.atlasHead}>
-        <h2>{copy.title}</h2>
         <div className={css.search}>
           {trail.length > 1 || query ? (
             <IconButton label={copy.back} onClick={back}>

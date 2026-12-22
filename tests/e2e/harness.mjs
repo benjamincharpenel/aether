@@ -14,7 +14,7 @@ export function assert(condition, message) {
 
 /** Opens the application in its own browser and fails on any console error. */
 export async function withApp(options, scenario) {
-  const { width = 640, height = 400, quality = 'low', motion = 'full', language = 'fr', init, tolerate = [], ...context } = options;
+  const { width = 640, height = 400, quality = 'low', motion = 'full', language = 'fr', firstVisit = false, ready = true, init, tolerate = [], ...context } = options;
   const browser = await chromium.launch({
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
@@ -32,9 +32,16 @@ export async function withApp(options, scenario) {
         localStorage.setItem('aether.settings', JSON.stringify({ state, version: 1 }));
       }
     }, { language, quality, motion, volume: 0.6 });
+    // The first steps and the tips have their own scenarios.
+    if (!firstVisit) {
+      await page.addInitScript(() => {
+        const state = { tutorial: 'done', seen: ['explain', 'experiment', 'atlas', 'labels', 'contemplation'], tipsOn: true };
+        if (!localStorage.getItem('aether.guide')) localStorage.setItem('aether.guide', JSON.stringify({ state, version: 1 }));
+      });
+    }
     if (init) await page.addInitScript(init);
     await page.goto(`${BASE}#debug`);
-    await page.locator('main button').first().waitFor();
+    if (ready) await page.locator('main button').first().waitFor();
     await scenario(page, problems);
     assert(problems.length === 0, `console problems:\n${problems.join('\n').slice(0, 1500)}`);
   } finally {
@@ -50,9 +57,9 @@ export const explore = async (page) => {
 /** Target of the camera, read from the application. */
 export const orbit = (page) => page.evaluate(() => ({ ...window.aether.rig.current }));
 
-export async function until(page, predicate, message, timeout = 40_000) {
+export async function until(page, predicate, message, timeout = 40_000, arg = undefined) {
   try {
-    await page.waitForFunction(predicate, undefined, { timeout });
+    await page.waitForFunction(predicate, arg, { timeout });
   } catch {
     throw new Error(message);
   }

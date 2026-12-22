@@ -5,7 +5,17 @@ const subscribe = (notify: () => void): (() => void) => {
   return () => document.removeEventListener('fullscreenchange', notify);
 };
 
+let asked = false;
+
+/** True when full screen has just been left with the browser's own key rather than from here. */
+export const leftFullscreenByKey = (): boolean => {
+  const byKey = document.fullscreenElement === null && !asked;
+  asked = false;
+  return byKey;
+};
+
 export function toggleFullscreen(): void {
+  asked = document.fullscreenElement !== null;
   const action = document.fullscreenElement
     ? document.exitFullscreen()
     : document.documentElement.requestFullscreen();

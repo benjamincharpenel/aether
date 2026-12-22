@@ -61,6 +61,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
+  }, [reduced]);
   if (support !== 'ok') return <Notice title={copy.errors.noWebgl} text={copy.errors.noWebglText} />;
   return <Experience />;
 }

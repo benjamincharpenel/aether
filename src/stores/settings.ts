@@ -13,6 +13,10 @@ interface SettingsState {
   quality: QualitySetting;
   motion: MotionSetting;
   volume: number;
+  /** In contemplation, the camera travels by itself. */
+  travel: boolean;
+  /** Shows the live values over the scene; null follows the level (hidden for beginners). */
+  values: boolean | null;
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 }
 
@@ -28,6 +32,8 @@ export const useSettings = create<SettingsState>()(
       quality: 'auto',
       motion: 'system',
       volume: 0.6,
+      travel: true,
+      values: null,
       set: (patch) => set(patch),
     }),
     {

@@ -1,50 +1,26 @@
 import { useEffect } from 'react';
-import { rig } from '@/core/camera/OrbitRig';
+import { APP_SHORTCUTS } from '@/hooks/shortcuts';
 import { skipToExploration } from '@/stores/journey';
-import { toggleFullscreen } from '@/hooks/useFullscreen';
-import { toggleAtlas, useAtlas } from '@/stores/atlas';
+import { useAtlas } from '@/stores/atlas';
 import { useExplain } from '@/stores/explain';
+import { useGuide } from '@/stores/guide';
 import { useModules } from '@/stores/modules';
+import { closeOverlay, closePanel, leaveContemplation } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 
-const TURN = 0.09;
-const ZOOM = 1.12;
-
-const CAMERA_KEYS: Readonly<Record<string, () => void>> = {
-  arrowleft: () => rig.rotate(-TURN, 0),
-  arrowright: () => rig.rotate(TURN, 0),
-  arrowup: () => rig.rotate(0, -TURN * 0.7),
-  arrowdown: () => rig.rotate(0, TURN * 0.7),
-  '+': () => rig.zoom(1 / ZOOM),
-  '=': () => rig.zoom(1 / ZOOM),
-  '-': () => rig.zoom(ZOOM),
-  r: () => rig.reset(),
-  o: () => rig.setObserving(rig.mode !== 'observe'),
-};
-
-const SHELL_KEYS: Readonly<Record<string, () => void>> = {
-  i: () =>
-    useSession.setState((s) => ({
-      panelOpen: !(s.panelOpen && s.panelView === 'science'),
-      panelView: 'science',
-      interfaceVisible: true,
-    })),
-  a: toggleAtlas,
-  h: () => {
-    useExplain.getState().close();
-    useSession.setState((s) => ({ interfaceVisible: !s.interfaceVisible, overlay: null }));
-  },
-  s: () => useSession.setState((s) => ({ soundOn: !s.soundOn })),
-};
-
-function escape(): void {
-  const { phase, overlay, interfaceVisible, panelOpen, set } = useSession.getState();
+/** Escape undoes the last thing opened, one at a time, and ends on the scene. */
+export function escape(): void {
+  const { phase, overlay, interfaceVisible, contemplating, panelOpen, section, set } = useSession.getState();
+  const guide = useGuide.getState();
   if (phase !== 'explore') skipToExploration();
   else if (useExplain.getState().openId) useExplain.getState().close();
-  else if (overlay) set({ overlay: null });
+  else if (overlay) closeOverlay();
+  else if (contemplating) leaveContemplation();
   else if (!interfaceVisible) set({ interfaceVisible: true });
-  else if (panelOpen && useAtlas.getState().query) useAtlas.getState().setQuery('');
-  else if (panelOpen) set({ panelOpen: false });
+  else if (panelOpen && section === 'atlas' && useAtlas.getState().query) useAtlas.getState().setQuery('');
+  else if (panelOpen) closePanel();
+  else if (guide.step) guide.skip();
+  else guide.dismiss();
 }
 
 /** Keys a focused control needs for itself. */
@@ -64,15 +40,19 @@ export function useHotkeys(): void {
       const key = e.key.toLowerCase();
       if (key === 'escape') { escape(); return; }
       if (reserved(e.target, key)) return;
-      if (key === 'f' && !e.repeat) { toggleFullscreen(); return; }
       const { phase, overlay } = useSession.getState();
-      if (phase !== 'explore' || overlay) return;
-      const action =
-        CAMERA_KEYS[key] ??
-        (e.repeat ? undefined : (SHELL_KEYS[key] ?? useModules.getState().load.bundle?.hotkeys[key]));
-      if (!action) return;
+      const shortcut = APP_SHORTCUTS.find((s) => s.key === key);
+      if (phase !== 'explore' || overlay) {
+        // Full screen makes sense everywhere.
+        if (key === 'f' && !e.repeat) shortcut?.run();
+        return;
+      }
+      const run = shortcut
+        ? (!e.repeat || shortcut.repeat) && shortcut.run
+        : !e.repeat && useModules.getState().load.bundle?.shortcuts.find((s) => s.key === key)?.run;
+      if (!run) return;
       e.preventDefault();
-      action();
+      run();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

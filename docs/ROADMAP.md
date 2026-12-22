@@ -10,6 +10,10 @@ Fondations, introduction, interface, premier objet de SINGULARITY.
 
 Niveaux d'explication, registre des unités, infobulles, comparaisons, formules interactives, Atlas.
 
+## 0.2.1 FLOW (livré)
+
+Navigation par intentions, prise en main, contemplation, aide.
+
 ## 0.2.x Consolidation
 
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
@@ -17,7 +21,7 @@ Niveaux d'explication, registre des unités, infobulles, comparaisons, formules 
 - Écoute et réglage de l'ambiance sonore.
 - Audit avec un lecteur d'écran.
 - Intégration continue : `npm run check` et `npm run test:e2e` à chaque proposition.
-- Relecture de l'Atlas par une personne spécialiste du domaine, et essai du niveau Découverte par des personnes qui ne connaissent rien au sujet.
+- Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les documents cités et passer leur champ `access` à `opened`.
 
 ## 0.3 SINGULARITY, suite

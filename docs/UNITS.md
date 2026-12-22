@@ -66,14 +66,14 @@ Chaque entrée porte aussi : une définition simple, une définition scientifiqu
 
 | Où | Unités | Expliquées |
 | --- | --- | --- |
-| Télémétrie | r_s, km / ua / al, °, × | Oui, valeur et libellé |
+| Mesures (à la demande au niveau Découverte) | r_s, km / ua / al, °, × | Oui, valeur et libellé |
 | Panneau, onglet Observer | km / ua, °, K, nm, c, ms / s / min / h / jours, ×, µas, r_s | Oui |
 | Panneau, onglet Expérimenter | M☉, %, r_s, K, ×, L☉, g, km, temps | Oui |
 | Panneau, onglet Modèle | r_s, rad, ° , constantes SI | Oui ; les unités composées des constantes sont écrites, pas expliquées une à une |
 | Formules | SI, puissances de dix | Oui, symbole par symbole |
 | Annotations 3D | r_s, min, h, % | Oui, par l'article du phénomène |
-| Règle de distance | r_s | Non : c'est un curseur ; la même valeur est expliquée dans la télémétrie |
-| Approche de l'introduction | r_s | Non : l'écran dure huit secondes et ne porte aucun bouton d'aide |
+| Règle de distance (Passionné, Expert) | r_s | Non : c'est un curseur ; la même valeur est expliquée dans les mesures |
+| Approche de l'introduction (Passionné, Expert) | r_s | Non : l'écran dure huit secondes et ne porte aucun bouton d'aide |
 | Paramètres | FPS, px | Non : unités techniques d'affichage, sans contenu scientifique |
 
 `Hz`, `pc`, `rad`, `W` et `M⊕` apparaissent dans l'Atlas, les conversions ou les textes.

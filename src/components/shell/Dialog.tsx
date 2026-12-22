@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { IconButton } from '@/components/ui/Controls';
-import { useSession } from '@/stores/session';
+import { closeOverlay } from '@/stores/navigation';
 import css from './shell.module.css';
 
 interface DialogProps {
@@ -17,7 +17,7 @@ const FOCUSABLE = 'button:not(:disabled), a[href], input, [tabindex="0"]';
 /** Full-height layer over the scene. Keeps the focus inside while open and restores it after. */
 export function Dialog({ title, closeLabel, wide = false, children }: DialogProps) {
   const root = useRef<HTMLDivElement>(null);
-  const close = (): void => useSession.getState().set({ overlay: null });
+  const close = closeOverlay;
 
   useEffect(() => {
     const before = document.activeElement;
@@ -54,7 +54,7 @@ export function Dialog({ title, closeLabel, wide = false, children }: DialogProp
       >
         <div className={css.dialogHead}>
           <h2>{title}</h2>
-          <IconButton label={closeLabel} onClick={close}>
+          <IconButton label={closeLabel} tip="below-end" onClick={close}>
             <X />
           </IconButton>
         </div>

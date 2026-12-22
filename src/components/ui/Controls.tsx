@@ -8,20 +8,34 @@ interface IconButtonProps {
   children: ReactNode;
   pressed?: boolean;
   disabled?: boolean;
+  /** One word always visible under the icon. */
+  caption?: string | undefined;
+  /** Key that does the same, shown in the tooltip. */
+  shortcut?: string | undefined;
+  /** Where the tooltip opens. */
+  tip?: 'above' | 'below' | 'below-end';
+  /** Name of the part of the interface, for the guided tour. */
+  guide?: string;
 }
 
-export function IconButton({ label, onClick, children, pressed, disabled }: IconButtonProps) {
+/** An icon never stands alone: it has a tooltip, and a caption where there is room for one. */
+export function IconButton({ label, onClick, children, pressed, disabled, caption, shortcut, tip = 'below', guide }: IconButtonProps) {
   return (
     <button
       type="button"
-      className={css.iconButton}
+      className={caption ? `${css.iconButton} ${css.captioned}` : css.iconButton}
       aria-label={label}
-      title={label}
+      data-guide={guide}
       aria-pressed={pressed}
       disabled={disabled}
       onClick={onClick}
     >
       {children}
+      {caption && <span aria-hidden>{caption}</span>}
+      <span className={css.tip} data-side={tip} aria-hidden>
+        {label}
+        {shortcut && <kbd>{shortcut}</kbd>}
+      </span>
     </button>
   );
 }

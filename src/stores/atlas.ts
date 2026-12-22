@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import type { Category, EntryId } from '@/knowledge/atlas/types';
-import { useExplain } from './explain';
-import { useSession } from './session';
+import { openSection } from './navigation';
 
 export type AtlasView = { kind: 'home' } | { kind: 'category'; id: Category } | { kind: 'entry'; id: EntryId };
 
@@ -28,19 +27,11 @@ export const useAtlas = create<AtlasState>()((set) => ({
 
 /** Opens the Atlas over the scene, on an entry or where it was left. */
 export function openAtlas(entry?: EntryId): void {
-  useExplain.getState().close();
   if (entry) {
     const { trail, go } = useAtlas.getState();
     const last = trail.at(-1);
     if (last?.kind !== 'entry' || last.id !== entry) go({ kind: 'entry', id: entry });
     else useAtlas.setState({ query: '' });
   }
-  useSession.setState({ panelOpen: true, panelView: 'atlas', interfaceVisible: true });
-}
-
-/** `A` key and buttons: opens the Atlas, or goes back to the notes of the module. */
-export function toggleAtlas(): void {
-  const { panelOpen, panelView, set } = useSession.getState();
-  if (panelOpen && panelView === 'atlas') set({ panelView: 'science' });
-  else openAtlas();
+  openSection('atlas');
 }

@@ -109,9 +109,8 @@
 .figure figcaption { margin-top: 4px; font-size: 0.75rem; line-height: 1.5; color: var(--text-dim); }
 
 /* --- Atlas --- */
-.atlasHead { padding: 14px 28px 0; }
-.atlasHead h2 { font-size: 1.0625rem; font-weight: 500; letter-spacing: var(--tracking-title); text-transform: uppercase; }
-.search { display: flex; align-items: center; margin-top: 12px; border-bottom: 1px solid var(--line-strong); }
+.atlasHead { padding: 4px 28px 0; }
+.search { display: flex; align-items: center; margin-top: 4px; border-bottom: 1px solid var(--line-strong); }
 .search:focus-within { border-color: var(--accent); }
 .search > :first-child { flex: none; margin-left: -11px; }
 .search > .searchIcon { margin: 0 10px 0 0; width: 16px; height: 16px; stroke-width: 1.4; color: var(--text-dim); }
@@ -138,6 +137,7 @@
 .entryTitle { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-weight: 500; transition: color var(--quick); }
 .entrySymbol, .articleSymbol { flex: none; font: var(--mono-small); color: var(--text-dim); }
 .entryShort { display: block; margin-top: 2px; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; text-wrap: pretty; }
+.atlasBody > * { animation: appear 200ms ease-out; }
 .kicker { font-size: var(--size-small); color: var(--text-dim); }
 .kicker button { padding: 4px 0; }
 .kicker button:hover { color: var(--accent); }
@@ -156,7 +156,6 @@
 
 @media (max-width: 860px) {
   .atlasHead { padding: 8px 20px 0; }
-  .atlasHead h2 { display: none; }
   .search { margin-top: 0; }
   .atlasBody { padding: 14px 20px 32px; }
 }

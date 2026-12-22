@@ -125,6 +125,7 @@ export function ObserveTab() {
             <Plus aria-hidden />
           </button>
         </h3>
+        {!expanded && level === 'discovery' && <p className={css.question}>{copy.questions[id]}</p>}
         <AnimatePresence initial={false}>
           {expanded && (
             <motion.div

@@ -14,6 +14,20 @@ const where: Record<PhenomenonId, string> = {
   timeDilation: 'Rien ne le montre dans l’image. Approchez-vous, et regardez l’horloge locale.',
 };
 
+/** What one wonders before knowing the word. Shown to beginners under each title. */
+const questions: Record<PhenomenonId, string> = {
+  eventHorizon: 'Où commence le point de non-retour ?',
+  shadow: 'Pourquoi le centre est-il noir ?',
+  photonSphere: 'La lumière peut-elle tourner en rond ?',
+  photonRing: 'D’où vient ce fin anneau de lumière ?',
+  gravitationalLensing: 'Pourquoi voit-on une arche au-dessus ?',
+  accretionDisk: 'Qu’est-ce qui brille ainsi ?',
+  relativisticDoppler: 'Pourquoi un côté est-il plus clair ?',
+  isco: 'Pourquoi le disque s’arrête-t-il net ?',
+  gravitationalRedshift: 'La gravité change-t-elle les couleurs ?',
+  timeDilation: 'Le temps passe-t-il autrement ici ?',
+};
+
 const c = (label: string, hint?: string): Control => (hint ? { label, hint } : { label });
 
 const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { title: string; items: Statement[] }> = {
@@ -152,13 +166,13 @@ const method: { title: string; items: Statement[] } = {
 };
 
 export const fr = {
-  tabs: { observe: 'Observer', experiment: 'Expérimenter', model: 'Modèle' },
   intro:
     'Un trou noir sans rotation et son disque de gaz, tels que la relativité générale les ferait apparaître.',
   whereLabel: 'Où regarder',
   frame: 'Se placer au meilleur point de vue',
   article: 'Lire l’article complet dans l’Atlas',
   where,
+  questions,
   live: {
     shadowNow: 'Diamètre apparent de l’ombre, d’ici',
     horizon: 'Diamètre de l’horizon',
@@ -259,7 +273,7 @@ export const fr = {
     redshift: 'Lumière rougie : fréquence −{v} %',
     clock: 'Ici, {v} min s’écoulent quand il passe 1 h au loin',
   },
-  dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Annotations' },
+  dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Nommer ce que l’on voit', short: { pause: 'Pause', resume: 'Reprendre', labels: 'Repères' } },
 };
 
 export type SingularityCopy = typeof fr;

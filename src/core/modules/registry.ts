@@ -1,7 +1,9 @@
 import type { ComponentType } from 'react';
-import type { CameraProfile } from '@/core/camera/OrbitRig';
+import type { CameraProfile, Orbit } from '@/core/camera/OrbitRig';
+import type { Localized } from '@/i18n/types';
 import type { EntryId } from '@/knowledge/atlas/types';
 import type { LiveValues } from '@/knowledge/formulas';
+import type { ModuleSection } from '@/stores/session';
 
 export const MODULE_IDS = [
   'explore',
@@ -14,6 +16,20 @@ export const MODULE_IDS = [
 ] as const;
 export type ModuleId = (typeof MODULE_IDS)[number];
 
+/** A view worth stopping at: listed under Explore, linked together in contemplation. */
+export interface Vista {
+  name: Localized<string>;
+  orbit: Partial<Orbit> & Pick<Orbit, 'polar' | 'distance'>;
+}
+
+/** A keyboard shortcut, with the words the help shows for it. */
+export interface Shortcut {
+  /** Value of KeyboardEvent.key in lower case. */
+  key: string;
+  label: Localized<string>;
+  run: () => void;
+}
+
 /** Everything a module brings to the shell. Loaded on demand as one chunk. */
 export interface ModuleBundle {
   camera: CameraProfile;
@@ -23,16 +39,24 @@ export interface ModuleBundle {
   marks: readonly number[];
   /** Rendered inside the canvas. */
   Scene: ComponentType;
-  /** Content of the scientific panel. */
-  Panel: ComponentType;
+  /** Chosen views, in the order the contemplative camera links them. At least four. */
+  vistas: readonly Vista[];
+  /** Content of the side panel, for each of its sections. */
+  Panel: ComponentType<{ section: ModuleSection }>;
   /** Live values, bottom left. */
   Telemetry: ComponentType;
   /** Labels drawn over the scene. */
   Annotations: ComponentType;
   /** Extra buttons in the camera dock. */
   DockControls: ComponentType;
-  /** Extra keyboard shortcuts, by lower-case key. */
-  hotkeys: Readonly<Record<string, () => void>>;
+  /** Extra keyboard shortcuts. */
+  shortcuts: readonly Shortcut[];
+  /** Whether names are shown on the scene, for the guided tour and the tips. */
+  labels?: { subscribe: (notify: () => void) => () => void; get: () => boolean };
+  /** One line that makes one want to try something, the first time Experiment opens. */
+  experimentTip?: Localized<string>;
+  /** Removes the marks of an explanation from the scene, to leave it bare. */
+  clearMarks?: () => void;
   /** Current values of the scene, which the formulas of the Atlas are computed with. */
   live?: {
     subscribe: (notify: () => void) => () => void;

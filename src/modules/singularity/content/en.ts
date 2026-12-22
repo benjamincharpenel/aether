@@ -1,11 +1,22 @@
 import type { SingularityCopy } from './fr';
 
 export const en: SingularityCopy = {
-  tabs: { observe: 'Observe', experiment: 'Experiment', model: 'Model' },
   intro: 'A non-rotating black hole and its disk of gas, as general relativity would make them appear.',
   whereLabel: 'Where to look',
   frame: 'Go to the best viewpoint',
   article: 'Read the full article in the Atlas',
+  questions: {
+    eventHorizon: 'Where does the point of no return begin?',
+    shadow: 'Why is the centre black?',
+    photonSphere: 'Can light go round in circles?',
+    photonRing: 'Where does this thin ring of light come from?',
+    gravitationalLensing: 'Why is there an arch above?',
+    accretionDisk: 'What is glowing like this?',
+    relativisticDoppler: 'Why is one side brighter?',
+    isco: 'Why does the disk stop so sharply?',
+    gravitationalRedshift: 'Does gravity change colours?',
+    timeDilation: 'Does time run differently here?',
+  },
   where: {
     eventHorizon: 'Invisible, hidden inside the shadow. The dashed circle shows the size it would have if light travelled straight.',
     shadow: 'The large dark patch in the centre. The circle follows its computed edge.',
@@ -240,5 +251,5 @@ export const en: SingularityCopy = {
     redshift: 'Reddened light: frequency −{v}%',
     clock: 'Here, {v} min go by while 1 h passes far away',
   },
-  dock: { pause: 'Pause time', resume: 'Resume time', labels: 'Annotations' },
+  dock: { pause: 'Pause time', resume: 'Resume time', labels: 'Name what you see', short: { pause: 'Pause', resume: 'Resume', labels: 'Labels' } },
 };

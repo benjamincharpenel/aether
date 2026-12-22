@@ -11,7 +11,7 @@ import { useLevel, useSettings } from '@/stores/settings';
 import { useSingularityCopy } from '../content';
 import { derive, MASS_PRESETS } from '../derived';
 import { eddingtonLuminosity } from '../physics/disk';
-import { RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
+import { DEFAULT_PARAMS, RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
 import css from './panel.module.css';
 
 type SliderKey = keyof typeof RANGES;
@@ -81,6 +81,7 @@ export function ExperimentTab() {
       onChange={(v) => set({ [key]: v })}
     />
   );
+  const untouched = (Object.keys(DEFAULT_PARAMS) as (keyof typeof DEFAULT_PARAMS)[]).every((k) => params[k] === DEFAULT_PARAMS[k]);
   const isSgr = params.mass === MASS_PRESETS[1].mass;
   const diameter: Measure = { aspect: 'diameter', si: 2 * d.rs };
 
@@ -152,7 +153,7 @@ export function ExperimentTab() {
         <p className={css.note}>{copy.visualNote}</p>
         {slider('timeRate')}
         {VISUAL.map((key) => slider(key))}
-        <button type="button" className={css.action} onClick={params.resetParams}>
+        <button type="button" className={css.action} disabled={untouched} onClick={params.resetParams}>
           <RotateCcw aria-hidden />
           {copy.reset}
         </button>

@@ -1,6 +1,7 @@
 import { easeCinematic, rig } from '@/core/camera/OrbitRig';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import { useModules } from '@/stores/modules';
+import { leaveContemplation } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useStage } from '@/stores/stage';
 
@@ -53,6 +54,7 @@ export function skipToExploration(): void {
 export function returnToIntro(): void {
   const profile = useModules.getState().load.bundle?.camera;
   if (!profile) return;
+  leaveContemplation();
   useSession.getState().set({ phase: 'intro', overlay: null, panelOpen: false });
   cutTo(() => rig.jump(profile.far));
 }

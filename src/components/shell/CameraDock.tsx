@@ -2,11 +2,11 @@ import { LocateFixed, Minus, Orbit, Plus } from 'lucide-react';
 import { IconButton } from '@/components/ui/Controls';
 import { Rich } from '@/components/ui/Rich';
 import { rig } from '@/core/camera/OrbitRig';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useCopy } from '@/i18n';
 import { formatFixed } from '@/i18n/format';
 import { useModules } from '@/stores/modules';
-import { useSettings } from '@/stores/settings';
+import { resetCamera } from '@/stores/navigation';
+import { useLevel, useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import css from './shell.module.css';
 
@@ -16,6 +16,8 @@ const STEPS = 1000;
 function DistanceRuler() {
   const copy = useCopy();
   const lang = useSettings((s) => s.language);
+  // Beginners read "near" and "far"; the graduations are for those who know the unit.
+  const plainWords = useLevel() === 'discovery';
   const bundle = useModules((s) => s.load.bundle);
   const distance = useStage((s) => s.orbit.distance);
   if (!bundle) return null;
@@ -35,7 +37,13 @@ function DistanceRuler() {
       />
       <div className={css.scale} aria-hidden>
         <span className={css.cursor} style={{ left: `${at(distance) * 100}%` }} />
-        {bundle.marks.map((d) => (
+        {plainWords && (
+          <>
+            <span className={css.end}>{copy.near}</span>
+            <span className={css.end}>{copy.far}</span>
+          </>
+        )}
+        {!plainWords && bundle.marks.map((d) => (
           <span key={d} className={css.mark} style={{ left: `${at(d) * 100}%` }}>
             {d === bundle.marks[0] ? <Rich text={`${d} ${bundle.unit}`} /> : d}
           </span>
@@ -45,29 +53,34 @@ function DistanceRuler() {
   );
 }
 
+/** What the hands need, in words as well as in icons. Measurements and panels live elsewhere. */
 export function CameraDock() {
   const copy = useCopy().camera;
   const observing = useStage((s) => s.cameraMode === 'observe');
   const bundle = useModules((s) => s.load.bundle);
-  const reduced = useReducedMotion();
   return (
-    <div className={css.dock} role="group" aria-label={copy.group}>
+    <div className={css.dock} role="group" aria-label={copy.group} data-guide="dock">
       <IconButton
         label={observing ? copy.stopObserve : copy.observe}
+        caption={copy.short.observe}
+        shortcut="O"
+        tip="above"
         pressed={observing}
         onClick={() => rig.setObserving(!observing)}
       >
         <Orbit />
       </IconButton>
       {bundle && <bundle.DockControls />}
-      <IconButton label={copy.closer} onClick={() => rig.zoom(1 / 1.35)}>
-        <Plus />
-      </IconButton>
-      <DistanceRuler />
-      <IconButton label={copy.farther} onClick={() => rig.zoom(1.35)}>
-        <Minus />
-      </IconButton>
-      <IconButton label={copy.reset} onClick={() => rig.reset(reduced ? 0 : undefined)}>
+      <span className={css.zoom} data-guide="zoom">
+        <IconButton label={copy.closer} shortcut="+" tip="above" onClick={() => rig.zoom(1 / 1.35)}>
+          <Plus />
+        </IconButton>
+        <DistanceRuler />
+        <IconButton label={copy.farther} shortcut="−" tip="above" onClick={() => rig.zoom(1.35)}>
+          <Minus />
+        </IconButton>
+      </span>
+      <IconButton label={copy.reset} caption={copy.short.reset} shortcut="R" tip="above" onClick={resetCamera}>
         <LocateFixed />
       </IconButton>
     </div>

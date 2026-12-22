@@ -1,0 +1,36 @@
+/* Above the dock, centred in what the panel leaves free. */
+.card, .tip {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  translate: -50% 0;
+  background: rgb(7 11 17 / 0.92);
+  border: 1px solid var(--line-strong);
+}
+.card { width: min(480px, calc(100vw - 32px)); padding: 18px 22px 10px; outline: none; }
+.card h2 { padding-right: 36px; font-size: 1.125rem; font-weight: 400; line-height: 1.35; }
+.card p { margin-top: 4px; color: var(--text-soft); font-size: var(--size-body); line-height: 1.5; text-wrap: pretty; }
+.actions { display: flex; align-items: center; gap: 22px; margin-top: 4px; }
+.actions button { min-height: 44px; color: var(--text-dim); font-size: var(--size-small); transition: color var(--quick); }
+.actions button:hover { color: var(--text); }
+.actions button:disabled { visibility: hidden; }
+.actions .primary { color: var(--accent); font-size: var(--size-body); }
+.card .progress { margin: 0 0 0 auto; font: var(--mono-small); color: var(--text-dim); }
+.done { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+.done svg { width: 14px; height: 14px; stroke-width: 1.8; }
+.close { position: absolute; top: 6px; right: 6px; }
+
+.tip { display: flex; align-items: center; gap: 18px; max-width: min(560px, calc(100vw - 32px)); width: max-content; padding: 2px 16px; font-size: var(--size-small); }
+.tip p { color: var(--text); line-height: 1.45; padding: 8px 0; text-wrap: balance; }
+.tip button { flex: none; min-height: 40px; color: var(--accent); font-size: var(--size-small); }
+.tip button:hover { color: var(--text); }
+
+@media (min-width: 861px) {
+  [data-panel='true'] > .card, [data-panel='true'] > .tip { left: calc((100vw - var(--panel-width)) / 2); max-width: calc(100vw - var(--panel-width) - 32px); }
+}
+@media (max-width: 860px) {
+  .card { bottom: 128px; padding: 14px 18px 4px; }
+  .tip { bottom: 128px; }
+  [data-panel='true'] > .card, [data-panel='true'] > .tip { bottom: calc(50dvh + 68px); }
+  .card h2 { font-size: 1.0625rem; }
+}

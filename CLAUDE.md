@@ -1,5 +1,9 @@
 # AETHER — règles permanentes de développement
 
+> **« L'émerveillement précède la connaissance. »**
+>
+> Contempler, explorer, comprendre, expérimenter. AETHER ne donne jamais l'impression de suivre un cours de physique : l'apprentissage est une conséquence de la curiosité, et l'interface s'efface au profit de l'expérience. **Chaque fonctionnalité respecte cette philosophie.**
+
 Application web scientifique et immersive. « An immersive journey through existence. »
 Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi `docs/ARCHITECTURE.md` avant de toucher à la structure et `docs/SCIENCE.md` avant de toucher à un chiffre.
 
@@ -43,6 +47,14 @@ Lire `docs/EDUCATION.md` avant d'écrire un texte et `docs/UNITS.md` avant d'aff
 - Commentaires en anglais, courts, sur le pourquoi.
 
 ## Interface
+
+Lire `docs/UX_GUIDELINES.md` avant de toucher à l'interface : ses règles sont obligatoires.
+
+- Quatre intentions (Explorer, Comprendre, Expérimenter, Contempler) et quatre sections de panneau, les mêmes pour tous les modules. Pas de menu imbriqué.
+- Toute navigation passe par `src/stores/navigation.ts`, tout raccourci par `src/hooks/shortcuts.ts` : l'aide est écrite à partir de cette table.
+- Une icône ne va jamais seule. Un chiffre n'est jamais une porte d'entrée pour un débutant.
+- Rien n'est obligatoire : visite et conseils se passent, se coupent et ne se répètent pas.
+- La main de l'utilisateur gagne toujours sur la caméra automatique.
 
 - La scène 3D est l'essentiel ; l'interface s'efface. Voir `docs/DESIGN_SYSTEM.md`.
 - Tout est utilisable au clavier, avec un focus visible. `prefers-reduced-motion` est respecté.

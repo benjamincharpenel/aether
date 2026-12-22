@@ -3,6 +3,7 @@ import { Annotations } from './Annotations';
 import { BlackHoleScene } from './BlackHoleScene';
 import { DockControls } from './DockControls';
 import { live, locate } from './live';
+import { VISTAS } from './vistas';
 import { Panel } from './Panel';
 import { useSingularity } from './store';
 import { Telemetry } from './Telemetry';
@@ -12,6 +13,7 @@ const bundle: ModuleBundle = {
   camera: CAMERA,
   unit: 'r_s',
   marks: [3, 10, 30, 100],
+  vistas: VISTAS,
   Scene: BlackHoleScene,
   Panel,
   Telemetry,
@@ -19,10 +21,19 @@ const bundle: ModuleBundle = {
   DockControls,
   live,
   locate,
-  hotkeys: {
-    ' ': () => useSingularity.setState((s) => ({ paused: !s.paused })),
-    l: () => useSingularity.setState((s) => ({ labels: !s.labels })),
+  shortcuts: [
+    { key: ' ', label: { fr: 'Suspendre le temps', en: 'Pause time' }, run: () => useSingularity.setState((s) => ({ paused: !s.paused })) },
+    { key: 'l', label: { fr: 'Repères : nommer ce que l’on voit', en: 'Labels: name what you see' }, run: () => useSingularity.setState((s) => ({ labels: !s.labels })) },
+  ],
+  labels: {
+    subscribe: (notify) => useSingularity.subscribe((s, before) => s.labels !== before.labels && notify()),
+    get: () => useSingularity.getState().labels,
   },
+  experimentTip: {
+    fr: 'Coupez la courbure de la lumière, et regardez l’arche disparaître.',
+    en: 'Turn off the bending of light, and watch the arch vanish.',
+  },
+  clearMarks: () => useSingularity.setState({ phenomenon: null }),
 };
 
 export default bundle;

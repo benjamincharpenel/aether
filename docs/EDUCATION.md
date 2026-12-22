@@ -2,6 +2,10 @@
 
 Comprendre sans rien savoir au départ, approfondir sans changer d'application. Ce système est commun à tous les modules.
 
+> **« L'émerveillement précède la connaissance. »**
+
+On part d'une question (« Pourquoi le centre est-il noir ? »), jamais d'un chapitre. Au niveau Découverte, chaque phénomène porte la sienne.
+
 ## Trois niveaux
 
 | Niveau | Pour | On y trouve |

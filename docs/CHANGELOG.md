@@ -2,6 +2,31 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.2.1] FLOW, 2026-12-22
+
+### Ajouté
+
+- Quatre intentions en toutes lettres : Explorer, Comprendre, Expérimenter, Contempler. Barre basse sur petit écran.
+- Prise en main facultative, validée par les gestes, rejouable depuis l'aide et les paramètres.
+- Mode Contempler (`C`) : voyage automatique et continu à travers sept vues, ou caméra libre, son, plein écran, écran gardé allumé.
+- Aide et commandes (`?`), conseils donnés une seule fois et désactivables.
+- Sept points de vue nommés dans Explorer.
+- Une question de curiosité sous chaque phénomène au niveau Découverte.
+- Mots sous les commandes de la scène, infobulles avec la touche.
+- `docs/UX_GUIDELINES.md`, `docs/UX_AUDIT.md`, 22 tests unitaires et 9 scénarios de plus.
+
+### Modifié
+
+- L'Atlas est une section du panneau, à côté d'Observer, Expérimenter et Modèle.
+- Au niveau Découverte, les mesures et les graduations en r_s ne s'affichent que sur demande.
+- « Rotation automatique » remplace « Observation automatique ». Le bouton qui masquait l'interface laisse la place à Contempler ; la touche `H` reste.
+- Nouvelles touches : `E`, `G`, `C`, `N`, `?`.
+
+### Corrigé
+
+- La touche `R` animait la caméra malgré le mouvement réduit.
+- Le focus du clavier se perdait à la fermeture du panneau.
+
 ## [0.2.0] UNDERSTANDING, 2026-12-22
 
 ### Ajouté

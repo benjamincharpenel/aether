@@ -11,7 +11,9 @@ App
 │   ├── AdaptiveResolution  mode automatique seulement
 │   └── PostProcess ...... halo, tons, vignettage, grain, sortie écran
 ├── Intro / Approach
-└── Shell (barre, dock, télémétrie, panneau, annotations du module)
+└── Shell (intentions, dock, mesures, panneau, annotations, visite, conseils)
+    ├── Contemplation ....... remplace tout le reste quand elle est active
+    └── Explorer, Aide, Paramètres (par-dessus la scène)
 ```
 
 | Dossier | Contenu |
@@ -21,15 +23,15 @@ App
 | `src/shaders` | GLSL ES 3.00 |
 | `src/modules/<nom>` | Un module complet : scène, panneau, contenu, physique, état |
 | `src/knowledge` | Savoir, sans React : unités, mesures, comparaisons, formules, Atlas |
-| `src/components` | `ui` (briques), `knowledge` (explications), `intro`, `shell` |
-| `src/stores` | Zustand : `settings` (persisté, dont le niveau), `session`, `stage`, `modules`, `atlas`, `explain` ; `journey` enchaîne introduction, approche et exploration |
+| `src/components` | `ui` (briques), `knowledge` (explications), `guide` (visite, conseils), `contemplation`, `intro`, `shell` |
+| `src/stores` | Zustand : `settings` (persisté, dont le niveau), `session`, `stage`, `modules`, `atlas`, `explain`, `guide` (visite et conseils, persisté sous `aether.guide`) ; `navigation` porte toutes les actions de navigation et la contemplation ; `journey` enchaîne introduction, approche et exploration |
 | `src/hooks`, `src/i18n`, `src/data`, `src/styles` | Comme leur nom l'indique |
 | `scripts` | Préparation des données, hors application |
 | `tests/unit`, `tests/e2e` | Vitest ; Playwright sur le build |
 
 ## Ajouter un module
 
-1. Créer `src/modules/<nom>/index.ts` qui exporte par défaut un `ModuleBundle` : profil de caméra, unité, repères de zoom, `Scene`, `Panel`, `Telemetry`, `Annotations`, `DockControls`, `hotkeys`, et si possible `live` (valeurs pour les formules) et `locate` (montrer un concept).
+1. Créer `src/modules/<nom>/index.ts` qui exporte par défaut un `ModuleBundle` : profil de caméra, unité, repères de zoom, `Scene`, `Panel`, `Telemetry`, `Annotations`, `DockControls`, `shortcuts`, `vistas` (quatre vues au moins), et si possible `labels`, `experimentTip`, `clearMarks`, `live` (valeurs pour les formules) et `locate` (montrer un concept).
 2. Lui donner un `load` dans `src/core/modules/registry.ts`.
 
 3. Écrire ses explications dans l'Atlas : voir [EDUCATION.md](EDUCATION.md).
@@ -48,6 +50,10 @@ L'interface commune n'a rien d'autre à savoir. Le module devient un fichier Jav
 Une infobulle appartient au bouton qui l'ouvre (`Explain`) et s'affiche par un portail dans `body`. Un seul identifiant ouvert est partagé (`explain`), si bien que rien d'autre ne se redessine. Le panneau latéral montre soit le module, soit l'Atlas, à la même place : passer de l'un à l'autre ne déplace pas la scène. Le module reste monté, masqué, pour garder son onglet et son défilement.
 
 Chargement : la scène et l'interface sont des fichiers séparés, l'interface arrivant pendant l'introduction. KaTeX et ses polices ne sont téléchargés qu'à la première formule ; en attendant, ou en cas d'échec, la formule est écrite en texte.
+
+## Caméra
+
+`OrbitRig` a quatre modes : libre, vol, rotation et **voyage** (`TourPath`). Le voyage est une courbe de Catmull-Rom fermée en azimut, inclinaison et logarithme de la distance : position et vitesse sont continues. Il rejoint la caméra en 14 s depuis n'importe où. Toute action de l'utilisateur rend la main sur-le-champ ; `rig.listen` ne signale que ces actions-là, ce qui sert à la visite comme à la contemplation.
 
 ## Une image
 

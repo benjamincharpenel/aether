@@ -3,7 +3,9 @@
 *An immersive journey through existence.*
 
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
-Version actuelle : **UNDERSTANDING v0.2.0**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+> « L'émerveillement précède la connaissance. »
+
+Version actuelle : **FLOW v0.2.1**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
 
 Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 
@@ -41,14 +43,18 @@ npm run test:e2e
 | Souris, flèches | Tourner autour de l'objet |
 | Molette, `+` `-` | Se rapprocher, s'éloigner |
 | `R` | Revenir à la vue initiale |
-| `O` | Observation automatique |
+| `C` | Contempler |
+| `G` | Explorer : lieux et points de vue |
+| `E` | Expérimenter |
+| `O` | Rotation automatique |
 | `Espace` | Suspendre le temps |
-| `I` | Panneau scientifique |
+| `I` | Comprendre |
 | `A` | Atlas |
 | `L` | Annotations |
 | `H` | Masquer l'interface |
 | `F` | Plein écran |
 | `S` | Son |
+| `?` | Aide et tous les raccourcis |
 | `Échap` | Passer l'introduction, fermer |
 
 Une unité ou un mot souligné de points s'explique au survol, au clic, au toucher ou avec `Entrée`.
@@ -58,6 +64,7 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 ## Documentation
 
 - [Vision](docs/VISION.md) · [Feuille de route](docs/ROADMAP.md) · [État](docs/STATUS.md) · [Journal](docs/CHANGELOG.md)
+- [Guide de l'expérience](docs/UX_GUIDELINES.md) · [Audit de l'interface](docs/UX_AUDIT.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Règles de développement](CLAUDE.md)

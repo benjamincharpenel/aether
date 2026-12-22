@@ -32,6 +32,25 @@ a:hover { text-decoration-color: var(--accent); }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 ::selection { background: rgb(145 201 255 / 0.28); }
 
+:root[data-asleep] .stage canvas { cursor: none; }
+
+/* Part of the interface the first steps are talking about. */
+:root[data-spot~='zoom'] [data-guide='zoom'],
+:root[data-spot~='labels'] [data-guide='labels'],
+:root[data-spot~='explore'] [data-guide='explore'],
+:root[data-spot~='understand'] [data-guide='understand'],
+:root[data-spot~='settings'] [data-guide='settings'],
+:root[data-spot~='contemplate'] [data-guide='contemplate'] {
+  color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  animation: spot 1.8s ease-in-out infinite;
+}
+:root[data-spot~='zoom'] [data-guide='zoom'] { outline-offset: -1px; }
+@keyframes spot { 50% { outline-color: rgb(145 201 255 / 0.25); } }
+@media (prefers-reduced-motion: reduce) { :root[data-spot] [data-guide] { animation: none; } }
+:root[data-motion='reduced'][data-spot] [data-guide] { animation: none; }
+
 .stage { position: fixed; inset: 0; }
 .stage canvas { touch-action: none; cursor: grab; }
 .stage canvas[data-dragging] { cursor: grabbing; }

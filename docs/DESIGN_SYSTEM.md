@@ -1,6 +1,8 @@
 # Design system
 
-Source de vérité : `src/styles/tokens.css`. Ce document explique l'intention.
+Source de vérité : `src/styles/tokens.css`. Ce document explique l'apparence ; le comportement est dans [UX_GUIDELINES.md](UX_GUIDELINES.md).
+
+> **« L'émerveillement précède la connaissance. »**
 
 ## Couleurs
 
@@ -45,6 +47,10 @@ Filets plutôt que cartes, angles droits, pas d'ombre portée. Marge d'écran `-
 | `Quantity`, `MeasureRow` | Valeur en mono, libellé en texte, comparaison dessous en `--text-dim` |
 | `Formula` | Équation, symboles, calcul. L'accent bleu relie un symbole à sa ligne |
 | `SizeFigure`, `RadiiFigure` | Filets fins sur fond noir ; pointillé pour ce que l'on ne voit pas, comme dans la scène ; légende d'échelle obligatoire |
+| `IntentNav` | Les quatre intentions, en mots. Filet d'accent sous l'active ; barre basse à icônes sur petit écran |
+| `IconButton` | Icône, infobulle avec la touche, et mot dessous (`caption`) pour les commandes principales |
+| `Guide`, `Tips` | Carte et ligne au-dessus du dock, fond `rgb(7 11 17 / .92)`, filet `--line-strong`. Élément désigné : contour d'accent qui respire |
+| `Contemplation` | Cinq commandes en mots, sur un dégradé, qui s'effacent |
 | `LevelPicker` | Trois mots en tête de panneau |
 
 ## Mouvement

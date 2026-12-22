@@ -6,6 +6,42 @@
   color: var(--text-dim);
   transition: color var(--quick);
 }
+.captioned { width: auto; min-width: 58px; height: 46px; padding: 6px 6px 0; align-content: start; justify-items: center; gap: 4px; }
+.captioned > span:not(.tip) { font-size: 0.71875rem; line-height: 1.2; white-space: nowrap; }
+
+/* Tooltip: at once under the keyboard, after a pause under the pointer, never under a finger. */
+.iconButton { position: relative; }
+.tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms, visibility 0s 120ms;
+}
+.tip kbd { font: var(--mono-tiny); color: var(--accent); }
+.tip[data-side='below'] { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+.tip[data-side='below-end'] { top: calc(100% + 4px); right: 0; }
+.tip[data-side='above'] { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.iconButton:focus-visible > .tip { opacity: 1; visibility: visible; transition: none; }
+@media (hover: hover) {
+  .iconButton:hover > .tip { opacity: 1; visibility: visible; transition: opacity 120ms 420ms, visibility 0s 420ms; }
+}
+@media (hover: none) { .tip { display: none; } }
+@media (pointer: coarse) {
+  .iconButton:not(.captioned) { width: 44px; height: 44px; }
+}
 .iconButton:hover { color: var(--text); }
 .iconButton[aria-pressed='true'] { color: var(--accent); }
 .iconButton:disabled { opacity: 0.35; cursor: default; }

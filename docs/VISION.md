@@ -2,14 +2,24 @@
 
 > An immersive journey through existence.
 
+> **« L'émerveillement précède la connaissance. »**
+
 AETHER est un voyage interactif à travers l'Univers, au croisement du jeu d'exploration spatiale, du musée scientifique, du documentaire et du laboratoire. On doit y ressentir l'immensité, la curiosité et l'émerveillement, sans jamais être trompé sur ce qui est su.
+
+## Quatre piliers
+
+- **Contempler.** La scène se suffit à elle-même.
+- **Explorer.** On y circule sans mode d'emploi.
+- **Comprendre.** La réponse est là quand la question vient.
+- **Expérimenter.** On touche, on change, on voit.
+
+AETHER ne doit jamais donner l'impression de suivre un cours de physique. L'apprentissage est une conséquence naturelle de la curiosité. L'interface s'efface au profit de l'expérience. Chaque fonctionnalité future respecte cette philosophie, détaillée dans [UX_GUIDELINES.md](UX_GUIDELINES.md).
 
 ## Quatre promesses
 
 1. **La scène d'abord.** L'écran entier est une fenêtre. L'interface apparaît quand on en a besoin et disparaît d'une touche.
 2. **La beauté vient du modèle.** Quand la physique suffit à produire l'image, c'est elle qui la produit. Quand un choix esthétique intervient, il est annoncé.
 3. **Le doute est affiché.** Chaque affirmation dit si elle est observée, calculée, hypothétique, artistique ou approchée, avec sa source.
-
 4. **Personne n'est exclu.** On peut tout comprendre sans rien savoir au départ, et tout vérifier si l'on s'y connaît.
 
 ## Modules

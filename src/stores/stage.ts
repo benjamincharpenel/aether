@@ -18,6 +18,11 @@ interface StageState {
   fps: number;
   resolution: readonly [number, number];
   cameraMode: CameraMode;
+  /** The camera travels by itself (contemplation), and which chosen view it shows. */
+  travelling: boolean;
+  /** How many times the hand has taken over from the automatic travel. */
+  handovers: number;
+  tourView: number;
   orbit: Orbit;
   set: (patch: Partial<Omit<StageState, 'set'>>) => void;
 }
@@ -33,6 +38,9 @@ export const useStage = create<StageState>()((set) => ({
   fps: 0,
   resolution: [0, 0],
   cameraMode: 'free',
+  travelling: false,
+  handovers: 0,
+  tourView: 0,
   orbit: { azimuth: 0, polar: Math.PI / 2, distance: 30 },
   set: (patch) => set(patch),
 }));
