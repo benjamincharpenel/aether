@@ -4,11 +4,11 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 ## [0.2.4] RESONANCE, 2026-12-22
 
-*Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **En attente de l'écoute du fondateur.**
+*Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **Musique choisie par le fondateur ; version en attente de validation.**
 
 ### Ajouté
 
-- **« Beyond the Horizon »**, pièce originale de 6 min 32 s pour SINGULARITY, jouée par des instruments enregistrés. Deux versions : la première, gardée pour comparer, et une **variation en apesanteur**, plus douce, que l'application joue.
+- **« Beyond the Horizon »**, pièce originale de 6 min 32 s pour SINGULARITY, jouée par des instruments enregistrés. Deux versions : la première, gardée pour comparer, et une **variation en apesanteur**, plus douce, choisie par le fondateur et jouée par l'application.
 - **Le son commence en entrant dans AETHER.** L'introduction le dit avant et propose d'entrer en silence. Le dernier choix est retenu.
 - Deux ambiances et huit sons d'interaction, tirés des mêmes instruments et du même motif.
 - Moteur audio à trois familles et un volume général. Rien n'est chargé avant que le visiteur active le son.

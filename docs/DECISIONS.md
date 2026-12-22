@@ -165,3 +165,6 @@ La variation est une partition à part. La première version reste identique à 
 
 ### 54. La patience des tests se compte en temps de la scène
 La scène n'avance jamais de plus d'un dixième de seconde par image. Attendre à l'horloge faisait échouer les machines lentes ; allonger les délais aurait caché de vraies pannes. Une attente dure donc autant de temps *de la scène* partout, et une mesure se fait sur une image au repos.
+
+### 55. La variation douce est la musique de SINGULARITY
+Choix du fondateur après écoute, 22 décembre 2026. La première version reste dans le dépôt, hors de l'application.

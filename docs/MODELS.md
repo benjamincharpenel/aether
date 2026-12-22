@@ -254,4 +254,4 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.
 - **Tests** : aucun
 - **Ce que les tests ne disent pas**
-  - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : la musique attend l’écoute du fondateur.
+  - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté. Le fondateur a choisi la musique à l’écoute ; les ambiances attendent la sienne.

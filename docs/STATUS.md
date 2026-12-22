@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **Première écoute du fondateur favorable ; une variation plus douce attend la sienne.** `main` contient INTEGRITY (0.2.3).
+Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **Musique choisie par le fondateur : la variation douce.** La version attend encore sa validation d'ensemble. `main` contient INTEGRITY (0.2.3).
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
@@ -51,7 +51,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 
 - **Fréquence d'images sur un vrai GPU.** L'environnement de développement n'a qu'un rendu logiciel (environ 2 images par seconde en 960 × 560, qualité Moyenne), ce qui ne dit rien d'une carte graphique. L'objectif de 60 images par seconde n'est donc **ni atteint ni démenti**. L'application affiche la valeur mesurée dans Paramètres.
 - Firefox, Safari, Edge et téléphones réels. Le petit écran n'est testé que par émulation dans Chromium.
-- **Le son n'a eu qu'une première écoute**, celle de la musique dans sa première version. La variation douce, les ambiances, les sons d'interaction et la fatigue restent à juger : [LISTENING.md](LISTENING.md).
+- **Seule la musique a été écoutée et choisie.** Les ambiances, les sons d'interaction et la fatigue d'une longue séance restent à juger : [LISTENING.md](LISTENING.md).
 - Le plein écran n'est pas couvert par les tests automatiques.
 - Aucun essai avec un lecteur d'écran.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.

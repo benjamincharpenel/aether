@@ -90,7 +90,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
 - **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
-- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Validation artistique** : Version choisie par le fondateur après écoute, le 22 décembre 2026.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**
@@ -107,7 +107,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
 - **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
-- **Validation artistique** : Écoutée par le fondateur le 22 décembre 2026 : appréciée, mais il lui manquait de la douceur.
+- **Validation artistique** : Écoutée par le fondateur le 22 décembre 2026 : appréciée, mais il lui manquait de la douceur. La variation lui a été préférée.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**

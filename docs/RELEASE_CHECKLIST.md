@@ -29,7 +29,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 21 | Performances sur de vraies cartes graphiques | Non réalisé | Protocole prêt : [PERFORMANCE.md](PERFORMANCE.md) |
 | 22 | Stabilité sur plusieurs heures | Non réalisé | Endurance courte seulement |
 | 23 | Essais avec de vraies personnes | Non réalisé | |
-| 24 | Musique, ambiances et interactions écoutées | Non réalisé | Protocole prêt : [LISTENING.md](LISTENING.md) |
+| 24 | Musique, ambiances et interactions écoutées | Non réalisé | Musique choisie par le fondateur ; le reste du protocole est à faire : [LISTENING.md](LISTENING.md) |
 | 24 bis | Musique sans ressemblance avec une œuvre existante | Non réalisé | Oreille d'un musicien : E-20 |
 | 25 | Adresse pour les signalements | Bloqué | À choisir par le fondateur |
 | 26 | Documentation à jour | Réussi | Quatre documents écrits depuis les registres |

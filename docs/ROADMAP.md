@@ -22,7 +22,7 @@ Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale
 
 *Trust through transparency.* Registres des sources, des modèles, des corrections et des ressources ; Open Knowledge ; avis de licence livrés ; signalement local ; réinitialisation des préférences ; audits et protocoles. Aucun nouveau phénomène.
 
-## 0.2.4 RESONANCE (développée, en attente d'écoute et de validation)
+## 0.2.4 RESONANCE (développée, musique choisie, en attente de validation)
 
 L'identité sonore : une pièce originale, deux ambiances, huit sons d'interaction, volumes séparés ([AUDIO.md](AUDIO.md)). La vitesse de la contemplation, de 0,25× à 2×. **La validation artistique appartient au fondateur** ([LISTENING.md](LISTENING.md)).
 

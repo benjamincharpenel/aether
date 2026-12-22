@@ -1,6 +1,6 @@
 # Protocole d'écoute
 
-Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. Le reste du protocole est à faire, avec la variation en apesanteur. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
+Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. **La variation en apesanteur a été choisie après écoute, le même jour.** Restent à faire : ambiances, sons d'interaction, appareils et séances prolongées. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
 
 ## Avant
 
@@ -21,7 +21,7 @@ Elles ont la même durée et le même niveau : on peut passer de l'une à l'autr
 | 4:12 | Le sommet, devenu éclaircie : y perd-on de l'émotion ? |
 | 5:36 | La fin |
 
-À dire ensuite : laquelle garder, ou ce que l'une devrait prendre à l'autre.
+**Choix du fondateur, 22 décembre 2026 : la variation.** La première version reste dans le dépôt.
 
 ## Séances
 

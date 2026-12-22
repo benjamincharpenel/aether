@@ -2,7 +2,7 @@
 
 Ce qui existe depuis RESONANCE (v0.2.4). Les principes et leur raison sont dans [AUDIO_VISION.md](AUDIO_VISION.md), les essais à faire dans [LISTENING.md](LISTENING.md).
 
-> **La première version de la musique a été écoutée par le fondateur le 22 décembre 2026** : appréciée, elle manquait encore de douceur. Une variation plus douce la remplace dans l'application et **attend son écoute**. Les ambiances et les sons d'interaction n'ont pas encore reçu d'avis. Tout est écrit et mesuré par un assistant qui n'entend pas : **la validation artistique appartient au fondateur.**
+> **La première version de la musique a été écoutée par le fondateur le 22 décembre 2026** : appréciée, elle manquait encore de douceur. Une variation plus douce a été écrite, et **le fondateur l'a choisie après écoute, le même jour**. Les ambiances et les sons d'interaction n'ont pas encore reçu d'avis. Tout est écrit et mesuré par un assistant qui n'entend pas : **la validation artistique appartient au fondateur.**
 
 ## Ce que l'on entend
 
@@ -186,7 +186,7 @@ Rien de ce qui suit n'est développé.
 
 ## Limites
 
-- Une seule écoute humaine, de la première version de la musique.
+- Seule la musique a été écoutée, par le fondateur. Ni ambiances, ni sons d'interaction, ni séance prolongée.
 - Safari, Firefox et les téléphones non essayés. Safari sur iPhone peut refuser le second lecteur d'une ambiance ; elle reprend alors depuis son début, avec un court silence.
 - Une seule pièce : son retour, après une minute d'ambiance seule, peut finir par se remarquer.
 - Les cordes sont des sections enregistrées note à note : pas de vrai legato.
