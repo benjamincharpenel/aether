@@ -1,6 +1,6 @@
 import { temperatureFromBV } from '@/core/physics/blackbody';
 
-/** Star catalogue decoded from public/assets/stars.bin (see scripts/build-star-catalog.mjs). */
+/** Star catalogue decoded from public/assets/stars.txt (see scripts/build-star-catalog.mjs). */
 export interface StarCatalog {
   count: number;
   /** Unit vectors, equatorial J2000. */
@@ -11,7 +11,9 @@ export interface StarCatalog {
 
 const FIELDS = 5;
 
-export function decodeStars(buffer: ArrayBuffer): StarCatalog {
+/** The records are in base64: some hosts refuse to serve files of an unknown binary type. */
+export function decodeStars(base64: string): StarCatalog {
+  const { buffer } = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
   const view = new DataView(buffer);
   const count = Math.floor(buffer.byteLength / (FIELDS * 2));
   const directions = new Float32Array(count * 3);
@@ -25,8 +27,8 @@ export function decodeStars(buffer: ArrayBuffer): StarCatalog {
 }
 
 export async function loadStars(signal?: AbortSignal): Promise<StarCatalog> {
-  const url = `${import.meta.env.BASE_URL}assets/stars.bin`;
+  const url = `${import.meta.env.BASE_URL}assets/stars.txt`;
   const response = await fetch(url, signal ? { signal } : undefined);
   if (!response.ok) throw new Error(`Star catalogue: HTTP ${response.status}`);
-  return decodeStars(await response.arrayBuffer());
+  return decodeStars(await response.text());
 }

@@ -97,8 +97,8 @@ describe('content', () => {
 });
 
 describe('star catalogue', () => {
-  const file = readFileSync('public/assets/stars.bin');
-  const stars = decodeStars(new Uint8Array(file).buffer);
+  const file = readFileSync('public/assets/stars.txt', 'utf8');
+  const stars = decodeStars(file);
 
   it('holds the number of stars quoted in the interface', () => {
     expect(stars.count).toBe(41487);

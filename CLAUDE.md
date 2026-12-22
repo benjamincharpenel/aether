@@ -10,7 +10,7 @@ Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi 
 | `npm run dev` | Serveur de développement, port 5173 |
 | `npm run check` | Types, ESLint, tests unitaires, build : doit passer avant tout commit |
 | `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom |
-| `npm run data:stars` | Régénère `public/assets/stars.bin` |
+| `npm run data:stars` | Régénère `public/assets/stars.txt` |
 
 ## Science : non négociable
 

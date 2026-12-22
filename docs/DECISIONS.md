@@ -15,7 +15,7 @@ La scène est en unités de r_s. L'image ne dépend donc pas de la masse, et l'a
 La vraie température placerait souvent le maximum dans l'ultraviolet ou les rayons X. La teinte affichée est un réglage visuel ; la vraie valeur est calculée à côté.
 
 ### 5. Vraies étoiles, Voie lactée procédurale
-Le catalogue HYG (415 ko après conversion, magnitude 8) donne un ciel reconnaissable. Une image de la Voie lactée aurait pesé plusieurs mégaoctets. Elle est générée et étiquetée artistique.
+Le catalogue HYG (415 ko de données, magnitude 8) donne un ciel reconnaissable. Une image de la Voie lactée aurait pesé plusieurs mégaoctets. Elle est générée et étiquetée artistique. Le fichier est encodé en base64 dans un `.txt` : certains hébergeurs refusent un type binaire inconnu, et la compression HTTP annule presque le surcoût.
 
 ### 6. Caméra maison (`OrbitRig`)
 Zoom logarithmique, vols interruptibles, observation automatique et reprise en main demandaient de contourner OrbitControls. Sans React ni three.js, elle se teste directement.

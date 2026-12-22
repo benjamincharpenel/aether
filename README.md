@@ -59,4 +59,4 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 
 ## Licences des données
 
-`public/assets/stars.bin` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. La licence du code reste à choisir par le propriétaire du projet.
+`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. La licence du code reste à choisir par le propriétaire du projet.

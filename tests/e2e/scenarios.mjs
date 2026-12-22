@@ -143,7 +143,7 @@ export const scenarios = {
       await page.waitForTimeout(6000);
       const { v, m } = await page.evaluate(() => ({ v: { ...window.aether.view }, m: [...window.aether.skyRotation] }));
       const at = await luminance(page, await page.screenshot({ path: `${OUTPUT}sky.png` }));
-      const file = readFileSync(new URL('../../public/assets/stars.bin', import.meta.url));
+      const file = Buffer.from(readFileSync(new URL('../../public/assets/stars.txt', import.meta.url), 'utf8'), 'base64');
       const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
       let checked = 0;
       for (let i = 0; checked < 12; i++) {

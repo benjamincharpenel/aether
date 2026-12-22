@@ -1,4 +1,4 @@
-// Builds public/assets/stars.bin from the HYG v4.1 catalogue.
+// Builds public/assets/stars.txt from the HYG v4.1 catalogue.
 //
 //   npm run data:stars                 downloads the catalogue
 //   npm run data:stars -- path/to.csv  uses a local copy
@@ -6,7 +6,7 @@
 // HYG Database v4.1, David Nash (astronexus), CC BY-SA 4.0.
 // The generated file is a derivative of HYG and stays under CC BY-SA 4.0.
 //
-// Layout: little-endian Int16 records of 5 values per star, brightest first
+// Layout: base64 of little-endian Int16 records of 5 values per star, brightest first
 //   x, y, z   unit vector, equatorial J2000, scaled by 32767
 //   mag       apparent visual magnitude x 1000
 //   ci        B-V colour index x 1000 (0.65, solar, when the catalogue has none)
@@ -15,7 +15,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const URL_HYG =
   'https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v41.csv';
 const MAG_LIMIT = 8;
-const OUT = new URL('../public/assets/stars.bin', import.meta.url);
+const OUT = new URL('../public/assets/stars.txt', import.meta.url);
 
 const local = process.argv[2];
 let csv;
@@ -53,5 +53,5 @@ stars.forEach(([x, y, z, mag, ci], i) => {
     out.writeInt16LE(Math.round(v), i * 10 + k * 2),
   );
 });
-await writeFile(OUT, out);
+await writeFile(OUT, out.toString('base64'));
 console.log(`${stars.length} stars to magnitude ${MAG_LIMIT}, ${missingColour} without B-V, ${out.length} bytes`);
