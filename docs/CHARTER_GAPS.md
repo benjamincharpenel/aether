@@ -21,7 +21,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-11 | 19 | Aucune liste avant publication | Moyenne | 0.2.3 | Corrigé et vérifié |
 | E-12 | 09 | Accessibilité non auditée | Haute | 0.2.3, puis essais humains | En cours |
 | E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Consolidation | Bloqué |
-| E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
+| E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.4 | Corrigé et vérifié |
 | E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé, vérification complémentaire nécessaire |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert |
@@ -96,9 +96,18 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-14. Pas d'intégration continue
 
 - **Preuve** : `.github/workflows/quality.yml`.
-- **Première exécution, 22 décembre 2026, sur `main` : échec.** Types, règles, tests unitaires, build et audit ont réussi. 19 scénarios sur 39 ont échoué, presque tous par dépassement de délai : la machine de GitHub, sans carte graphique, en menait trois de front.
-- **Fait** : un scénario à la fois, répartis en trois lots. Aucun test n'est affaibli.
-- **Reste** : une exécution réussie. Elle consomme des minutes GitHub et attend l'accord du fondateur.
+- **Preuve d'exécution** : réussie le 22 décembre 2026 sur `resonance-v0.2.4` (commit `696846b`), 49 scénarios sur 49.
+- **Histoire** : 19 échecs sur 39 à la première exécution, puis 5, 2, 3 et 0. Aucun ne venait de l'application. Les machines de GitHub n'ont pas de carte graphique et leur vitesse varie du simple au double.
+
+| Cause | Échecs de la première exécution | Correction |
+| --- | --- | --- |
+| Trois scènes calculées de front : captures et rechargements sans fin | 10 | Un scénario à la fois, en trois lots ; image lue dans le canevas |
+| Temps de la scène : un dixième de seconde au plus par image, donc un vol de 5 s en prend 50 à une image par seconde | 5 | La patience se compte en temps de la scène |
+| Interface mesurée encore en mouvement | 3 | Attendre le repos, image par image |
+| Un texte présent deux fois pendant un fondu | 1 | Désigner le bon élément |
+
+- **Aucun test retiré ni affaibli.** `E2E_FRAME_MS=1000 npm run test:e2e` reproduit une machine lente sur n'importe quel ordinateur.
+- `main` porte encore l'ancienne configuration : elle y restera en échec jusqu'à la fusion de RESONANCE.
 
 ### E-15. Ambiance sonore provisoire, aucun son d'interaction
 
@@ -146,7 +155,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
 | 11 Performances | E-13 bloqué |
-| 12 Qualité | E-14 corrigé, première exécution en échec |
+| 12 Qualité | E-14 corrigé et vérifié |
 | 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert |
 | 14 Conformité juridique | E-09 et E-19 bloqués |
 | 15 Confidentialité | E-07 et E-08 corrigés |

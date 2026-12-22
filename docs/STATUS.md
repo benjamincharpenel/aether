@@ -33,6 +33,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 | Sources | 37 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
+| Intégration continue, GitHub | Réussie le 22 décembre 2026 sur `resonance-v0.2.4` : types, règles, tests, build, audit et 49 scénarios. `main` garde l'ancienne configuration, en échec, jusqu'à la fusion |
 | Vulnérabilités connues | 0 (`npm audit`) |
 | Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur quatorze états. **Ce n'est pas une conformité** |
 | Requêtes externes, cookies | Aucun, relevé pendant une visite |
@@ -58,8 +59,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (quatre demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
-- **Intégration continue : première exécution en échec**, le 22 décembre 2026, sur `main`. Types, règles, tests unitaires, build et audit ont réussi ; 19 scénarios ont échoué sur une machine trop lente pour en mener trois de front. Correction écrite dans RESONANCE, **pas encore exécutée**.
+- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (trois demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues

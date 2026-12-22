@@ -44,4 +44,4 @@ Le canal public de réception reste à définir.
 
 ## Intégration continue
 
-`.github/workflows/quality.yml` lance les mêmes commandes qu'en local, sur les demandes de fusion, sur `main` et à la main. Droits en lecture seule, aucun secret, aucune publication, actions figées sur un commit. **Sa première exécution a échoué** ([CHARTER_GAPS.md](CHARTER_GAPS.md), E-14). Le dépôt est privé et GitHub décompte des minutes au-delà d'un quota gratuit : elle ne se déclenche donc pas à chaque envoi sur une branche de travail.
+`.github/workflows/quality.yml` lance les mêmes commandes qu'en local, sur les demandes de fusion, sur `main` et à la main. Droits en lecture seule, aucun secret, aucune publication, actions figées sur un commit. **Elle a réussi pour la première fois le 22 décembre 2026**, sur `resonance-v0.2.4` ([CHARTER_GAPS.md](CHARTER_GAPS.md), E-14). Une exécution prend une vingtaine de minutes et en consomme environ cinquante. Le dépôt est privé et GitHub décompte des minutes au-delà d'un quota gratuit : elle ne se déclenche donc pas à chaque envoi sur une branche de travail.

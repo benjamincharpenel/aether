@@ -162,3 +162,6 @@ Décision du fondateur. Le bouton d'entrée active le son, l'écran l'annonce, e
 
 ### 53. Adoucir par le jeu, pas par le volume
 La variation est une partition à part. La première version reste identique à l'octet près, pour comparer deux choses justes. Les deux ont le même niveau général : une version plus faible paraîtrait plus douce sans l'être.
+
+### 54. La patience des tests se compte en temps de la scène
+La scène n'avance jamais de plus d'un dixième de seconde par image. Attendre à l'horloge faisait échouer les machines lentes ; allonger les délais aurait caché de vraies pannes. Une attente dure donc autant de temps *de la scène* partout, et une mesure se fait sur une image au repos.

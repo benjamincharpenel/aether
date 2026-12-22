@@ -33,7 +33,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 24 bis | Musique sans ressemblance avec une œuvre existante | Non réalisé | Oreille d'un musicien : E-20 |
 | 25 | Adresse pour les signalements | Bloqué | À choisir par le fondateur |
 | 26 | Documentation à jour | Réussi | Quatre documents écrits depuis les registres |
-| 27 | Intégration continue réussie | Échoué | Première exécution en échec, correction à exécuter : E-14 |
+| 27 | Intégration continue réussie | Réussi | 49 scénarios sur 49, 22 décembre 2026 : E-14. À refaire sur la version publiée |
 | 28 | Déploiement répété sur une adresse d'essai | Bloqué | Hébergement non choisi |
 | 29 | Retour arrière | Non réalisé | Prévoir : garder la version précédente en ligne, prête à être rétablie |
 | 30 | Accès `#debug` retiré ou assumé | Non réalisé | Décision du fondateur |

@@ -21,7 +21,7 @@ La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à
 | --- | --- |
 | `npm run dev` | Serveur de développement, port 5173 |
 | `npm run check` | Types, ESLint, tests unitaires, build : doit passer avant tout commit |
-| `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom |
+| `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom ; `E2E_FRAME_MS=1000` imite une machine lente |
 | `npm run data:stars` | Régénère `public/assets/stars.txt` |
 | `npm run docs` | Réécrit `SOURCES`, `MODELS`, `SCIENTIFIC_CORRECTIONS` et `ASSETS` depuis les registres |
 | `npm run notices` | Met à jour les avis de licence après un changement de dépendance, puis **lire la différence** |

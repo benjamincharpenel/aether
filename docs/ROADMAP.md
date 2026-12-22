@@ -31,7 +31,6 @@ L'identité sonore : une pièce originale, deux ambiances, huit sons d'interacti
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
 - Essais sur Firefox, Safari, et vrais téléphones.
 - Essais avec des lecteurs d'écran et des personnes concernées ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
-- Une exécution réussie de l'intégration continue : la première a échoué.
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
