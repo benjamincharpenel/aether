@@ -1,6 +1,8 @@
 # État du projet
 
-Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **Musique choisie par le fondateur : la variation douce.** La version attend encore sa validation d'ensemble. `main` contient INTEGRITY (0.2.3).
+Version **0.2.4 RESONANCE**, sur la branche `resonance-v0.2.4`. **Définitivement validée par le fondateur le 22 décembre 2026.** `main` contient encore INTEGRITY (0.2.3) : la fusion attend son autorisation explicite.
+
+**RESONANCE : critères artistiques approuvés** : « Beyond the Horizon » dans sa variation douce, ambiances, sons d'interaction, confort d'écoute prolongée, immersion sonore au lancement, cohérence audiovisuelle. Cette validation est artistique : elle n'est ni une autorisation de publication, ni un avis juridique, ni une vérification sur tous les appareils. Les écarts ouverts le restent : [CHARTER_GAPS.md](CHARTER_GAPS.md).
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
@@ -51,7 +53,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 
 - **Fréquence d'images sur un vrai GPU.** L'environnement de développement n'a qu'un rendu logiciel (environ 2 images par seconde en 960 × 560, qualité Moyenne), ce qui ne dit rien d'une carte graphique. L'objectif de 60 images par seconde n'est donc **ni atteint ni démenti**. L'application affiche la valeur mesurée dans Paramètres.
 - Firefox, Safari, Edge et téléphones réels. Le petit écran n'est testé que par émulation dans Chromium.
-- **Seule la musique a été écoutée et choisie.** Les ambiances, les sons d'interaction et la fatigue d'une longue séance restent à juger : [LISTENING.md](LISTENING.md).
+- **Le son sur Safari, Firefox et de vrais téléphones** : aucun essai consigné. La validation artistique du fondateur n'en tient pas lieu.
 - Le plein écran n'est pas couvert par les tests automatiques.
 - Aucun essai avec un lecteur d'écran.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.
@@ -59,7 +61,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (trois demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -75,4 +77,4 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 
 ## Prochaine étape conseillée
 
-Écoute de RESONANCE par le fondateur ([LISTENING.md](LISTENING.md)), retouches éventuelles, puis validation. SINGULARITY II (0.3.0) n'est pas commencée. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Fusion de RESONANCE dans `main`, sur demande explicite du fondateur. SINGULARITY II (0.3.0) **n'est pas commencée** : son brief sera préparé avec ChatGPT et transmis séparément. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

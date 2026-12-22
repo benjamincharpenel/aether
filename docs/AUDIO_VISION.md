@@ -56,4 +56,4 @@ Aucune ressource n'entre dans le dépôt sans une fiche complète, et sans véri
 
 ## Conditions de réussite
 
-**Pas encore remplies.** Une première écoute de la musique a eu lieu, le protocole complet reste à faire. Protocole : [LISTENING.md](LISTENING.md). Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test ; accord avec l'image jugé à 1×, puis contrôlé à 0,25× et 2×.
+**Validation artistique donnée par le fondateur le 22 décembre 2026.** Protocole : [LISTENING.md](LISTENING.md). Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test ; accord avec l'image jugé à 1×, puis contrôlé à 0,25× et 2×.

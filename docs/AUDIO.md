@@ -2,7 +2,7 @@
 
 Ce qui existe depuis RESONANCE (v0.2.4). Les principes et leur raison sont dans [AUDIO_VISION.md](AUDIO_VISION.md), les essais à faire dans [LISTENING.md](LISTENING.md).
 
-> **La première version de la musique a été écoutée par le fondateur le 22 décembre 2026** : appréciée, elle manquait encore de douceur. Une variation plus douce a été écrite, et **le fondateur l'a choisie après écoute, le même jour**. Les ambiances et les sons d'interaction n'ont pas encore reçu d'avis. Tout est écrit et mesuré par un assistant qui n'entend pas : **la validation artistique appartient au fondateur.**
+> **La première version de la musique a été écoutée par le fondateur le 22 décembre 2026** : appréciée, elle manquait encore de douceur. Une variation plus douce a été écrite, et **le fondateur l'a choisie après écoute, le même jour**. **L'ensemble du son a été validé par le fondateur le 22 décembre 2026** : musique, ambiances, interactions, écoute prolongée, entrée, accord avec l'image. Tout reste écrit et mesuré par un assistant qui n'entend pas : une retouche future devra être écoutée de nouveau.
 
 ## Ce que l'on entend
 
@@ -139,7 +139,7 @@ Décision du fondateur, 22 décembre 2026 : l'immersion sonore commence en entra
 | Ambiances | 70 | Environ 12 décibels sous la musique |
 | Interactions | 70 | Audibles sans surprendre |
 
-Ces valeurs viennent de mesures et non d'une écoute : **à ajuster par le fondateur.** L'échelle suit une puissance 1,5, pour que chaque pas s'entende à peu près autant.
+Ces valeurs viennent de mesures ; le fondateur les a approuvées à l'écoute. L'échelle suit une puissance 1,5, pour que chaque pas s'entende à peu près autant.
 
 ### Niveaux mesurés
 
@@ -186,7 +186,7 @@ Rien de ce qui suit n'est développé.
 
 ## Limites
 
-- Seule la musique a été écoutée, par le fondateur. Ni ambiances, ni sons d'interaction, ni séance prolongée.
+- Écouté par une seule personne, le fondateur. Les appareils utilisés ne sont pas consignés.
 - Safari, Firefox et les téléphones non essayés. Safari sur iPhone peut refuser le second lecteur d'une ambiance ; elle reprend alors depuis son début, avec un court silence.
 - Une seule pièce : son retour, après une minute d'ambiance seule, peut finir par se remarquer.
 - Les cordes sont des sections enregistrées note à note : pas de vrai legato.

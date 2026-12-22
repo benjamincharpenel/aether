@@ -89,7 +89,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fichiers** : `src/assets/audio/beyond-the-horizon-weightless.{webm,mp3}`
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
-- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.
 - **Validation artistique** : Version choisie par le fondateur après écoute, le 22 décembre 2026.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
@@ -106,7 +106,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fichiers** : `src/assets/audio/beyond-the-horizon.{webm,mp3}`
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
-- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.
 - **Validation artistique** : Écoutée par le fondateur le 22 décembre 2026 : appréciée, mais il lui manquait de la douceur. La variation lui a été préférée.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
@@ -123,8 +123,8 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fichiers** : `src/assets/audio/horizon-air.{webm,mp3}, src/assets/audio/horizon-depth.{webm,mp3}`
 - **Fabrication** : Mêmes instruments et même méthode que la musique, sur les seules notes ré, la et mi. Le souffle est du bruit filtré par calcul.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
-- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
-- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.
+- **Validation artistique** : Approuvé par le fondateur après écoute, le 22 décembre 2026.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**
@@ -139,8 +139,8 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Fichiers** : `src/assets/audio/signs/*.{webm,mp3}`
 - **Fabrication** : Même méthode que la musique.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
-- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
-- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.
+- **Validation artistique** : Approuvé par le fondateur après écoute, le 22 décembre 2026.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**

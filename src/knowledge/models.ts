@@ -337,7 +337,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       t('Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Coupés par défaut.', 'An original piece, two layers of ambience and interaction sounds, played by recorded instruments. Off by default.'),
       t('Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.', 'Written for contemplation at 1×: ten bars per view. The pace of the camera never changes the tempo nor the pitch.'),
     ],
-    tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté. Le fondateur a choisi la musique à l’écoute ; les ambiances attendent la sienne.', 'Tests check silence, levels and transitions, not beauty. The founder chose the music by listening; the ambience awaits theirs.')],
+    tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : elle a été jugée à l’écoute par le fondateur.', 'Tests check silence, levels and transitions, not beauty: the founder judged it by listening.')],
     since: '0.1.0', changed: '0.2.4',
   },
 };

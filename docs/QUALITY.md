@@ -41,4 +41,4 @@ Violation majeure de la charte : aucune constatée par l'assistant.
 
 ## Revue de RESONANCE v0.2.4
 
-Non notée. La qualité artistique, l'accord avec l'image et la fatigue ne se jugent qu'à l'oreille, et personne n'a encore écouté. La grille sera remplie après [LISTENING.md](LISTENING.md). Violation majeure de la charte : aucune constatée par l'assistant.
+Critères artistiques approuvés par le fondateur le 22 décembre 2026. Aucune note chiffrée n'est donnée : ergonomie avec de vraies personnes et performances sur de vraies machines ne sont pas évaluées. Violation majeure de la charte : aucune constatée par l'assistant.

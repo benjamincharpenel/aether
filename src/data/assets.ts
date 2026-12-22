@@ -49,8 +49,8 @@ const DECLARED = t('Les droits sont ceux que l’éditeur de la banque déclare.
 const INSTRUMENTS = t('Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.', 'Instruments under CC0: see the two libraries, credited out of courtesy. The encoder and the tools claim nothing on the result.');
 const LIKENESS = t('Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.', 'No search for likeness with existing works could be made: to be entrusted to a musician’s ear before publication.');
 const SOUND_TOOLS = 'Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score';
-const MEASURED = t('22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.', '22 December 2026: licences read; length, level, peaks, clicks and harmonic clashes measured. No listening.');
-const UNHEARD = t('En attente de l’écoute du fondateur.', 'Awaiting the founder’s listening.');
+const MEASURED = t('22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.', '22 December 2026: licences read; length, level, peaks, clicks and harmonic clashes measured.');
+const APPROVED = t('Approuvé par le fondateur après écoute, le 22 décembre 2026.', 'Approved by the founder after listening, on 22 December 2026.');
 
 export const ASSETS: readonly Asset[] = [
   {
@@ -117,13 +117,13 @@ export const ASSETS: readonly Asset[] = [
     id: 'ambience', kind: 'sound', shipped: true, title: t('Ambiances de SINGULARITY', 'Ambience of SINGULARITY'), author: 'AETHER',
     origin: t('Deux couches originales : l’air et les métaux frottés, 3 min 24 s ; les cordes graves et un gong ralenti, 2 min 50 s.', 'Two original layers: air and bowed metal, 3 min 24 s; low strings and a slowed gong, 2 min 50 s.'), version: null, license: OWN, changes: NONE,
     duties: [INSTRUMENTS], open: [AI],
-    making: { files: 'src/assets/audio/horizon-air.{webm,mp3}, src/assets/audio/horizon-depth.{webm,mp3}', method: t('Mêmes instruments et même méthode que la musique, sur les seules notes ré, la et mi. Le souffle est du bruit filtré par calcul.', 'Same instruments and same method as the music, on the notes D, A and E alone. The breath is noise filtered by computation.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+    making: { files: 'src/assets/audio/horizon-air.{webm,mp3}, src/assets/audio/horizon-depth.{webm,mp3}', method: t('Mêmes instruments et même méthode que la musique, sur les seules notes ré, la et mi. Le souffle est du bruit filtré par calcul.', 'Same instruments and same method as the music, on the notes D, A and E alone. The breath is noise filtered by computation.'), tools: SOUND_TOOLS, checked: MEASURED, validation: APPROVED },
   },
   {
     id: 'signs', kind: 'sound', shipped: true, title: t('Huit sons d’interaction', 'Eight interaction sounds'), author: 'AETHER',
     origin: t('Une à quatre notes de harpe, de vibraphone et de carillon à main, tirées du motif de la musique.', 'One to four notes of harp, vibraphone and hand chimes, taken from the motif of the music.'), version: null, license: OWN, changes: NONE,
     duties: [INSTRUMENTS], open: [AI],
-    making: { files: 'src/assets/audio/signs/*.{webm,mp3}', method: t('Même méthode que la musique.', 'Same method as the music.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+    making: { files: 'src/assets/audio/signs/*.{webm,mp3}', method: t('Même méthode que la musique.', 'Same method as the music.'), tools: SOUND_TOOLS, checked: MEASURED, validation: APPROVED },
   },
   {
     id: 'vsco', kind: 'sound', shipped: true, title: t('Instruments d’orchestre, VSCO 2 Community Edition', 'Orchestral instruments, VSCO 2 Community Edition'), author: 'Versilian Studios LLC, Sam Gossner',

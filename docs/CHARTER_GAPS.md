@@ -22,7 +22,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-12 | 09 | Accessibilité non auditée | Haute | 0.2.3, puis essais humains | En cours |
 | E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Consolidation | Bloqué |
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.4 | Corrigé et vérifié |
-| E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé, vérification complémentaire nécessaire |
+| E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert |
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
@@ -114,8 +114,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Fait** : une composition originale, deux ambiances, huit sons d'interaction, joués par des instruments enregistrés aux droits vérifiés. Volumes indépendants, silence immédiat, rien d'imposé. Voir [AUDIO.md](AUDIO.md).
 - **Preuve** : tests sur le signal produit, niveaux mesurés, production refaite à l'identique.
 - **Première écoute du fondateur, 22 décembre 2026** : la musique est appréciée ; il lui manquait de la douceur. Une variation plus douce a été écrite.
-- **Le fondateur a choisi cette variation après écoute, le même jour.**
-- **Reste** : l'écoute des ambiances et des sons d'interaction, et une séance prolongée, selon [LISTENING.md](LISTENING.md), puis la validation du fondateur.
+- **Clos le 22 décembre 2026 par la validation artistique du fondateur** : variation douce, ambiances, sons d'interaction, confort d'écoute prolongée, immersion au lancement, cohérence audiovisuelle.
+- **Ce que cette clôture ne couvre pas** : les droits et la ressemblance (E-18, E-20), et les appareils non essayés (E-13).
 
 ### E-16. Vitesse de contemplation fixe
 
@@ -141,7 +141,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-20. Ressemblance de la musique avec une œuvre existante (nouveau)
 
 - **Constat** : la partition a été écrite sans copier d'œuvre, avec une assistance par IA. Aucune recherche de ressemblance n'a pu être faite.
-- **Reste** : l'oreille du fondateur, puis d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
+- **La validation artistique du fondateur ne tranche pas cette question.** Il n'a signalé aucune ressemblance, et ne l'a pas exclue.
+- **Reste** : l'oreille d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
 
 ## Les vingt articles
 
@@ -150,7 +151,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | Article | État |
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
-| 04 Immersion | E-16 corrigé ; E-15 corrigé, sans écoute humaine |
+| 04 Immersion | E-15 et E-16 corrigés et vérifiés |
 | 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours |
 | 08 Ergonomie | E-07 corrigé |

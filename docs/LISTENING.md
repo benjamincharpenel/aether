@@ -1,6 +1,6 @@
 # Protocole d'écoute
 
-Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. **La variation en apesanteur a été choisie après écoute, le même jour.** Restent à faire : ambiances, sons d'interaction, appareils et séances prolongées. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
+Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. **La variation en apesanteur a été choisie après écoute, le même jour.** **Ensemble du son validé par le fondateur, le même jour.** Les notes et les appareils n'ont pas été transmis : les tableaux restent vides, et serviront à la prochaine retouche. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
 
 ## Avant
 
@@ -60,4 +60,4 @@ De 1 (à refaire) à 5 (à garder), avec le minutage quand quelque chose gêne.
 
 - **Dire ce qui ne va pas suffit.** La partition est écrite en code : une note, un instrument, un niveau ou une section se corrigent sans tout refaire.
 - Une ressemblance avec une œuvre existante arrête l'intégration de la pièce jusqu'à sa réécriture.
-- L'écart E-15 ne se ferme qu'après les séances 1 à 5 et une validation écrite du fondateur.
+- L'écart E-15 a été clos par la validation du fondateur, le 22 décembre 2026.

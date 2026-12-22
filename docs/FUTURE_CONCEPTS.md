@@ -43,7 +43,7 @@ Raconter l'Univers, et pas seulement le montrer. ODYSSEY relie une voix, une cam
 
 ### Dépendances
 
-RESONANCE d'abord, livrée en v0.2.4 : mixage par famille, et place prévue pour la voix ([AUDIO.md](AUDIO.md), « Pour la suite »). Elle attend l'écoute du fondateur. **D'ici là, ni service de synthèse vocale, ni service externe, ni dépendance propre à ODYSSEY.**
+RESONANCE d'abord, livrée en v0.2.4 : mixage par famille, et place prévue pour la voix ([AUDIO.md](AUDIO.md), « Pour la suite »). Elle est validée. **Sans demande du fondateur, ni service de synthèse vocale, ni service externe, ni dépendance propre à ODYSSEY.**
 
 ## AETHER STUDIO
 

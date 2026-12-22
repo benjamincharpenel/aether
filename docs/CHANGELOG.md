@@ -4,7 +4,7 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 ## [0.2.4] RESONANCE, 2026-12-22
 
-*Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **Musique choisie par le fondateur ; version en attente de validation.**
+*Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **Version et critères artistiques validés par le fondateur le 22 décembre 2026.**
 
 ### Ajouté
 
