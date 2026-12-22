@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 export const BASE = 'http://localhost:4183/';
@@ -144,37 +144,51 @@ export const settled = (page, frames = 30) =>
   );
 
 /**
- * A screenshot of a picture that has settled, with the scene held for the time of the shot: on a
- * machine without a graphics card, frames that keep coming can delay the capture past any limit.
- * What is photographed is then exactly what was measured.
+ * The rendered picture itself, once it has settled, in the size of the window. It is read from the
+ * canvas in the very frame that drew it: a screenshot of the page has to wait for the compositor,
+ * which a machine without a graphics card can keep busy past any limit.
  */
 export async function photograph(page, name) {
   await settled(page);
-  await page.evaluate(() => {
-    const [real, held] = [window.requestAnimationFrame, []];
-    window.requestAnimationFrame = (run) => held.push(run);
-    window.thaw = () => {
-      window.requestAnimationFrame = real;
-      held.forEach((run) => real.call(window, run));
-    };
-  });
-  const view = await page.evaluate(() => ({ ...window.aether.view }));
-  const picture = await page.screenshot({ path: `${OUTPUT}${name}.png` });
-  await page.evaluate(() => window.thaw());
+  const { view, base64 } = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        // The scene asked for its next frame before this one does: it has just been drawn when this runs.
+        requestAnimationFrame(async () => {
+          const paper = new OffscreenCanvas(innerWidth, innerHeight);
+          paper.getContext('2d').drawImage(document.querySelector('canvas'), 0, 0, innerWidth, innerHeight);
+          const view = { ...window.aether.view };
+          const bytes = new Uint8Array(await (await paper.convertToBlob()).arrayBuffer());
+          let text = '';
+          for (const b of bytes) text += String.fromCharCode(b);
+          resolve({ view, base64: btoa(text) });
+        });
+      }),
+  );
+  const picture = Buffer.from(base64, 'base64');
+  writeFileSync(`${OUTPUT}${name}.png`, picture);
   return { view, picture };
 }
 
-/** Waits until what is found by `selector` has stopped moving, or is gone. */
+/** Waits until what is found by `selector` has kept its place for five frames in a row, no animation being left. */
 export const steady = (page, selector) =>
-  page.waitForFunction(
-    (s) => {
-      const box = JSON.stringify([...document.querySelectorAll(s)].map((e) => [Object.values(e.getBoundingClientRect().toJSON()), getComputedStyle(e).opacity]));
-      const same = window.lastBox === box;
-      window.lastBox = box;
-      return same;
-    },
+  page.evaluate(
+    (s) =>
+      new Promise((resolve, reject) => {
+        let [still, last] = [0, ''];
+        const start = performance.now();
+        const look = () => {
+          const now = JSON.stringify([...document.querySelectorAll(s)].map((e) => [Object.values(e.getBoundingClientRect().toJSON()), getComputedStyle(e).opacity]));
+          const moving = document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity);
+          still = now === last && !moving ? still + 1 : 0;
+          last = now;
+          if (still >= 5) resolve();
+          else if (performance.now() - start > 60_000) reject(new Error('the layout never comes to rest'));
+          else requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      }),
     selector,
-    { polling: 120 },
   );
 
 /** Decodes a screenshot into luminance, inside the page to avoid an image dependency. */
