@@ -136,3 +136,21 @@ Revenir en arrière redonne le focus à la carte ouverte ; fermer un dialogue, �
 
 ### 45. Le profil relativiste du disque attend la 0.3.0
 Retenu par le fondateur, préparé dans [DISK_PROFILE.md](DISK_PROFILE.md), non implémenté. Le profil et le rendement changeront ensemble : orientation confirmée, sous réserve de validation scientifique et technique.
+
+### 46. Une partition en code, jouée par de vrais instruments
+La synthèse en direct donnait un bourdon. Une musique générée par IA aurait des droits incertains. La partition est écrite en code et jouée par des enregistrements CC0 : timbres réels, droits lisibles, correction à la note près.
+
+### 47. Dix mesures par vue
+Le tempo vient de la caméra : 42 secondes par vue, donc 57,14 battements par minute. L'accord tient à la forme, pas à une horloge : la musique n'est jamais coupée ni étirée pour suivre l'image.
+
+### 48. Le son est dans la visite, pas dans les préférences
+Les volumes sont gardés, l'activation ne l'est pas. Une page qui se recharge est muette, comme le navigateur et la courtoisie le demandent.
+
+### 49. Le son ne suit plus la caméra
+L'ancienne ambiance s'ouvrait en s'approchant. Elle changeait à chaque geste et suggérait un signal. Seule l'entrée en contemplation avance les cordes graves, en plusieurs secondes.
+
+### 50. Lire en flux, en deux formats
+Décodée d'un bloc, la musique occuperait 150 Mo. Opus d'abord, MP3 pour les navigateurs qui ne le lisent pas. Un visiteur n'en télécharge qu'un.
+
+### 51. La limite de confort ralentit, elle ne coupe pas
+Au-delà de 3 degrés par seconde, la caméra garde son trajet et le parcourt moins vite. L'interface le dit quand cela arrive.

@@ -325,6 +325,15 @@ function AssetSheet({ id }: { id: string }) {
           [copy.license, a.license[lang]],
           [copy.use, a.shipped ? copy.shipped : copy.notShipped],
           [copy.changes, a.changes[lang]],
+          ...(a.making
+            ? ([
+                [copy.files, <span key="f" className={css.path}>{a.making.files}</span>],
+                [copy.method, a.making.method[lang]],
+                [copy.tools, <span key="t" lang="en">{a.making.tools}</span>],
+                [copy.checked, a.making.checked[lang]],
+                [copy.validation, a.making.validation[lang]],
+              ] as const)
+            : []),
         ]}
       />
       {/* What the project makes has the version of the application: nothing is missing. */}

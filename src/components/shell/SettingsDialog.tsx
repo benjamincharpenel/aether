@@ -1,25 +1,26 @@
 import { CircleHelp } from 'lucide-react';
+import { Pace } from '@/components/contemplation/Pace';
 import { KnowledgeLinks } from '@/components/knowledge/Atlas';
 import { LevelPicker } from '@/components/knowledge/LevelPicker';
 import { Button } from '@/components/ui/Button';
-import { DataRow, Segmented, Slider, Toggle } from '@/components/ui/Controls';
+import { DataRow, Segmented, Toggle } from '@/components/ui/Controls';
 import { useCopy } from '@/i18n';
 import { formatFixed } from '@/i18n/format';
-import { useSession } from '@/stores/session';
 import { REST_DELAYS, useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import { openOverlay } from '@/stores/navigation';
 import { Dialog } from './Dialog';
 import { GuideSettings } from './HelpDialog';
 import { ResetPreferences } from './ResetPreferences';
+import { SoundSettings } from './SoundSettings';
 import css from './shell.module.css';
 
 const QUALITIES = ['auto', 'low', 'medium', 'high', 'ultra'] as const;
 const MOTIONS = ['system', 'full', 'reduced'] as const;
 
 export function SettingsDialog() {
-  const { settings: copy, level: levels, help } = useCopy();
-  const { quality, motion, language, level, volume, material, rest, set } = useSettings();
+  const { settings: copy, level: levels, help, contemplation } = useCopy();
+  const { quality, motion, language, level, material, rest, set } = useSettings();
   const fps = useStage((s) => s.fps);
   const [w, h] = useStage((s) => s.resolution);
   return (
@@ -83,18 +84,10 @@ export function SettingsDialog() {
             onChange={(value) => set({ language: value })}
           />
         </section>
+        <SoundSettings />
         <section>
-          <Slider
-            label={copy.sound}
-            hint={copy.soundNote}
-            value={volume}
-            range={[0, 1]}
-            display={`${Math.round(volume * 100)}`}
-            onChange={(value) => {
-              set({ volume: value });
-              if (value > 0) useSession.getState().set({ soundOn: true });
-            }}
-          />
+          <h3>{contemplation.pace.title}</h3>
+          <Pace note />
         </section>
         <section>
           <div className={css.actions}>

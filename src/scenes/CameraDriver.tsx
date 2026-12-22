@@ -123,7 +123,7 @@ export function CameraDriver() {
       sinceTelemetry.current = 0;
       const { orbit } = stage;
       if (orbit.azimuth !== azimuth || orbit.polar !== polar || orbit.distance !== distance) {
-        stage.set({ orbit: { azimuth, polar, distance } });
+        stage.set({ orbit: { azimuth, polar, distance }, paceHeld: rig.paceHeld });
       }
     }
   });

@@ -42,6 +42,12 @@ export const fr = {
       touch: 'Touchez l’écran pour retrouver ces commandes.',
     },
     manual: 'La caméra est à vous.',
+    pace: {
+      title: 'Contemplation', label: 'Vitesse', reset: 'revenir à 1×',
+      note: 'Le rythme de la caméra, jamais celui du disque ni de la musique. 1× est celui pour lequel la musique a été écrite.',
+      still: 'Animations réduites : la vitesse change la durée de chaque vue fixe.',
+      held: 'Pour votre confort, la caméra ne dépasse pas 3° par seconde.',
+    },
   },
   guide: {
     label: 'Prise en main',
@@ -235,11 +241,15 @@ export const fr = {
     motion: 'Animations',
     motions: { system: 'Système', full: 'Complètes', reduced: 'Réduites' },
     language: 'Langue',
-    sound: 'Volume',
-    soundNote: 'Ambiance synthétisée, purement artistique : le son ne se propage pas dans le vide.',
+    audio: {
+      title: 'Son',
+      note: 'Musique, ambiances et sons d’interaction composés pour AETHER. Une œuvre, pas un signal : le son ne se propage pas dans le vide.',
+      volume: 'Volume général', music: 'Musique', ambience: 'Ambiances', signs: 'Sons d’interaction', none: 'Muet',
+      fault: 'Un son n’a pas pu être chargé. Le reste fonctionne normalement.',
+    },
     credits: 'Crédits',
     creditsText:
-      'Étoiles : HYG Database v4.1, David Nash, CC BY-SA 4.0, données transformées. Polices : Newsreader, Hanken Grotesk, IBM Plex Mono et KaTeX, SIL OFL 1.1. Le détail est dans Open Knowledge.',
+      'Étoiles : HYG Database v4.1, David Nash, CC BY-SA 4.0, données transformées. Instruments : VSCO 2 CE et VCSL, Versilian Studios, CC0. Polices : Newsreader, Hanken Grotesk, IBM Plex Mono et KaTeX, SIL OFL 1.1. Le détail est dans Open Knowledge.',
     reset: {
       title: 'Réinitialiser les préférences',
       note: 'Langue, niveau, qualité, animations, verre, effacement, volume, voyage, mesures, conseils et prise en main reviennent à leur valeur d’origine. Ce qui est enregistré par AETHER dans ce navigateur est effacé. Les paramètres du trou noir ne sont pas enregistrés.',
@@ -303,7 +313,7 @@ export const fr = {
       tests: 'Tests', testLimits: 'Ce que les tests ne disent pas', history: 'Introduit en {since}, revu en {changed}.', sources: 'Sources', relies: 'Textes qui s’appuient dessus', noTest: 'Aucun test.',
     },
     correction: { before: 'Avant', after: 'Après', why: 'Pourquoi', impact: 'Ce que cela change', sources: 'Références', tests: 'Tests associés', none: 'Aucun test associé.' },
-    asset: { author: 'Auteur', origin: 'Origine', version: 'Version', license: 'Licence', changes: 'Modifications', duties: 'Obligations', open: 'Questions ouvertes', use: 'Utilisation par AETHER', shipped: 'Livrée avec l’application', notShipped: 'Utilisée par les tests, pas livrée avec l’application', none: 'Aucune.' },
+    asset: { author: 'Auteur', origin: 'Origine', version: 'Version', license: 'Licence', changes: 'Modifications', files: 'Fichiers', method: 'Fabrication', tools: 'Outils', checked: 'Vérification', validation: 'Validation artistique', duties: 'Obligations', open: 'Questions ouvertes', use: 'Utilisation par AETHER', shipped: 'Livrée avec l’application', notShipped: 'Utilisée par les tests, pas livrée avec l’application', none: 'Aucune.' },
     packages: 'Bibliothèques livrées',
     packagesNote: 'Relevées dans l’application elle-même. Le texte complet des licences est livré avec elle.',
     notices: 'Lire tous les avis de licence',

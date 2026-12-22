@@ -430,7 +430,7 @@ describe('preferences', () => {
     const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
     const code = files.map((f) => [f, readFileSync(`src/${f}`, 'utf8')] as const);
     expect(code.filter(([, s]) => /document\.cookie|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket|serviceWorker/.test(s)).map(([f]) => f)).toEqual([]);
-    expect(code.filter(([, s]) => /\bfetch\(/.test(s)).map(([f]) => f)).toEqual(['data/stars.ts']);
+    expect(code.filter(([, s]) => /\bfetch\(/.test(s)).map(([f]) => f).toSorted()).toEqual(['core/audio/SignPlayer.ts', 'data/stars.ts']);
     // KaTeX only, on templates of the application: nothing typed by a visitor gets there.
     expect(code.filter(([, s]) => /dangerouslySetInnerHTML|innerHTML|\beval\(|new Function/.test(s)).map(([f]) => f)).toEqual(['components/knowledge/Tex.tsx']);
   });

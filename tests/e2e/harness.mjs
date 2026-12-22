@@ -71,6 +71,54 @@ export async function until(page, predicate, message, timeout = 40_000, arg = un
   }
 }
 
+/**
+ * Listens to what really leaves the application: every audio context is counted, and an analyser is
+ * put on whatever reaches the output. To be injected before the page runs.
+ */
+export function listen() {
+  const heard = { contexts: [], media: [], sources: 0, taps: [] };
+  window.heard = heard;
+  const Real = window.AudioContext;
+  window.AudioContext = class extends Real {
+    constructor(...args) {
+      super(...args);
+      heard.contexts.push(this);
+    }
+  };
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...rest) {
+    if (to instanceof AudioDestinationNode) {
+      const tap = new AnalyserNode(this.context, { fftSize: 8192 });
+      heard.taps.push(tap);
+      connect.call(this, tap);
+    }
+    return connect.call(this, to, ...rest);
+  };
+  const RealAudio = window.Audio;
+  window.Audio = function (...args) {
+    const media = new RealAudio(...args);
+    heard.media.push(media);
+    return media;
+  };
+  const start = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    heard.sources++;
+    return start.apply(this, args);
+  };
+  /** Level at this instant, in decibels under full scale. */
+  heard.level = () => {
+    let sum = 0;
+    for (const tap of heard.taps) {
+      const data = new Float32Array(tap.fftSize);
+      if (tap.context.state === 'running') tap.getFloatTimeDomainData(data);
+      sum += data.reduce((s, v) => s + v * v, 0) / data.length;
+    }
+    return Math.max(-120, 10 * Math.log10(sum + 1e-12));
+  };
+  heard.peak = () => Math.max(0, ...heard.taps.map((tap) => { const d = new Float32Array(tap.fftSize); tap.getFloatTimeDomainData(d); return Math.max(...d.map(Math.abs)); }));
+  heard.playing = () => heard.media.filter((m) => !m.paused).map((m) => m.currentSrc.replace(/.*\/|-[\w-]{8}\.\w+$/g, ''));
+}
+
 /** Decodes a screenshot into luminance, inside the page to avoid an image dependency. */
 export async function luminance(page, png) {
   const { width, data } = await page.evaluate(async (base64) => {

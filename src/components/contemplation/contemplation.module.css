@@ -2,10 +2,11 @@
 .foot { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: var(--s-4); padding: 70px var(--edge) calc(var(--edge) + var(--safe-bottom)); opacity: 0; transition: opacity 1.1s ease; }
 .root[data-awake='true'] .foot { opacity: 1; transition-duration: var(--t-2); }
 /* Comes once the interface has gone, so that the two never overlap. */
-.bar, .hint { animation: arrive 600ms 900ms ease-out backwards; }
+.controls, .hint { animation: arrive 600ms 900ms ease-out backwards; }
 @keyframes arrive { from { opacity: 0; } }
 /* Asleep, a control can still be reached with Tab, which wakes it. */
-.root[data-awake='true'] .bar { pointer-events: auto; }
+.root[data-awake='true'] .controls { pointer-events: auto; }
+.controls { display: grid; justify-items: center; gap: 10px; }
 .hint { font: var(--voice); color: var(--text); text-align: center; text-shadow: 0 0 18px var(--void), 0 0 6px var(--void); text-wrap: balance; }
 .bar { display: flex; gap: 2px; padding: 5px; border-radius: 27px; background: var(--float-fill); backdrop-filter: var(--glass); box-shadow: var(--lift-1); }
 .control { display: inline-flex; align-items: center; gap: 9px; min-height: var(--control); padding: 0 16px; border-radius: 22px; color: var(--text-over-scene); font-size: var(--size-small); font-weight: var(--w-label); line-height: 1.25; transition: color var(--quick), background-color var(--quick); }
@@ -13,10 +14,23 @@
 .control[aria-pressed='true'] { color: var(--text); background: var(--plate); }
 .control svg { flex: none; width: 17px; height: 17px; stroke-width: 1.5; }
 .control[aria-pressed='true'] svg { color: var(--ember); }
+/* The slider of the settings, on one line over the scene. */
+.controls .pace { width: min(340px, 100%); padding: 0 20px; border-radius: 22px; background: var(--float-fill); backdrop-filter: var(--glass); box-shadow: var(--lift-1); }
+.controls .pace > div { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 5px 0; }
+.controls .pace > div > div:first-child { display: contents; }
+.controls .pace > div > div > :last-child { order: 1; }
+.controls .paceNote { margin: 0; padding: 0 0 9px; text-align: center; }
+.paceNote { margin-top: 6px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); text-wrap: pretty; }
+.controls .paceNote { color: var(--text-over-scene); }
+.paceNote:empty { display: none; }
+.nominal { min-width: 48px; margin-right: -6px; min-height: 32px; padding: 0 6px; border-radius: 16px; color: var(--accent); font: var(--figure); font-variant-numeric: tabular-nums; text-align: right; transition: background-color var(--quick); }
+.nominal:not(:disabled):hover { background: var(--hover); }
+.nominal:disabled { cursor: default; }
 .caption { position: absolute; top: calc(10vh + var(--safe-top)); left: 0; right: 0; text-align: center; font: var(--w-question) clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem) / 1.3 var(--serif); text-shadow: 0 0 24px var(--void), 0 0 8px var(--void); }
 @media (max-width: 720px) {
   .foot { padding-inline: 10px; padding-bottom: calc(10px + var(--safe-bottom)); }
   .hint { font-size: 1.125rem; }
+  .controls { width: 100%; }
   .bar { width: 100%; justify-content: space-between; border-radius: 24px; }
   .control { flex-direction: column; gap: 4px; justify-content: center; flex: 1 1 0; min-height: 56px; padding: 4px 2px; border-radius: 19px; font-size: var(--size-caption); }
 }

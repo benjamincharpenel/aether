@@ -44,6 +44,12 @@ export const en: Copy = {
       touch: 'Tap the screen to bring these controls back.',
     },
     manual: 'The camera is yours.',
+    pace: {
+      title: 'Contemplation', label: 'Speed', reset: 'back to 1×',
+      note: 'The pace of the camera, never that of the disk nor of the music. 1× is the one the music was written for.',
+      still: 'Reduced motion: the speed changes how long each still view stays.',
+      held: 'For your comfort, the camera stays under 3° per second.',
+    },
   },
   guide: {
     label: 'First steps',
@@ -237,11 +243,15 @@ export const en: Copy = {
     motion: 'Animations',
     motions: { system: 'System', full: 'Full', reduced: 'Reduced' },
     language: 'Language',
-    sound: 'Volume',
-    soundNote: 'Synthesised ambience, purely artistic: sound does not travel through a vacuum.',
+    audio: {
+      title: 'Sound',
+      note: 'Music, ambience and interaction sounds composed for AETHER. A work, not a signal: sound does not travel through a vacuum.',
+      volume: 'Overall volume', music: 'Music', ambience: 'Ambience', signs: 'Interaction sounds', none: 'Silent',
+      fault: 'A sound could not be loaded. Everything else works normally.',
+    },
     credits: 'Credits',
     creditsText:
-      'Stars: HYG Database v4.1, David Nash, CC BY-SA 4.0, transformed data. Typefaces: Newsreader, Hanken Grotesk, IBM Plex Mono and KaTeX, SIL OFL 1.1. Details are in Open Knowledge.',
+      'Stars: HYG Database v4.1, David Nash, CC BY-SA 4.0, transformed data. Instruments: VSCO 2 CE and VCSL, Versilian Studios, CC0. Typefaces: Newsreader, Hanken Grotesk, IBM Plex Mono and KaTeX, SIL OFL 1.1. Details are in Open Knowledge.',
     reset: {
       title: 'Reset preferences',
       note: 'Language, level, quality, animations, glass, fading, volume, travel, measurements, tips and first steps go back to their original value. What AETHER stored in this browser is erased. The parameters of the black hole are not stored.',
@@ -305,7 +315,7 @@ export const en: Copy = {
       tests: 'Tests', testLimits: 'What the tests do not say', history: 'Introduced in {since}, reviewed in {changed}.', sources: 'Sources', relies: 'Texts that rest on it', noTest: 'No test.',
     },
     correction: { before: 'Before', after: 'After', why: 'Why', impact: 'What it changes', sources: 'References', tests: 'Related tests', none: 'No related test.' },
-    asset: { author: 'Author', origin: 'Origin', version: 'Version', license: 'Licence', changes: 'Changes', duties: 'Duties', open: 'Open questions', use: 'Use by AETHER', shipped: 'Shipped with the application', notShipped: 'Used by the tests, not shipped with the application', none: 'None.' },
+    asset: { author: 'Author', origin: 'Origin', version: 'Version', license: 'Licence', changes: 'Changes', files: 'Files', method: 'Making', tools: 'Tools', checked: 'Checking', validation: 'Artistic approval', duties: 'Duties', open: 'Open questions', use: 'Use by AETHER', shipped: 'Shipped with the application', notShipped: 'Used by the tests, not shipped with the application', none: 'None.' },
     packages: 'Libraries shipped',
     packagesNote: 'Listed from the application itself. The full text of the licences is shipped with it.',
     notices: 'Read all the licence notices',

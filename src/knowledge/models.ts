@@ -327,15 +327,18 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.2.0', changed: '0.2.1',
   },
   ambience: {
-    module: 'common', nature: 'artistic',
-    title: t('Ambiance sonore', 'Sound ambience'),
-    represents: t('Rien de physique : une présence.', 'Nothing physical: a presence.'),
+    module: 'singularity', nature: 'artistic',
+    title: t('Musique et ambiances', 'Music and ambience'),
+    represents: t('Rien de physique : une présence, une émotion.', 'Nothing physical: a presence, an emotion.'),
     equations: [], formulas: [], sources: [],
     assumptions: [], validity: [], simplifications: [], uncertainties: [],
-    absent: [t('Tout signal réel. Le son ne se propage pas dans le vide.', 'Any real signal. Sound does not travel through a vacuum.')],
-    artistic: [t('Son de synthèse, calculé dans le navigateur, plus ouvert quand on s’approche. Coupé par défaut.', 'Synthetic sound, computed in the browser, opening up as one gets closer. Off by default.')],
-    tests: [], testLimits: [t('Il démarre et s’arrête sans erreur, mais n’a pas été écouté pendant le développement.', 'It starts and stops without error, but was not listened to during development.')],
-    since: '0.1.0', changed: '0.1.0',
+    absent: [t('Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.', 'Any real signal. Sound does not travel through a vacuum, and no data is turned into sound.')],
+    artistic: [
+      t('Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Coupés par défaut.', 'An original piece, two layers of ambience and interaction sounds, played by recorded instruments. Off by default.'),
+      t('Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.', 'Written for contemplation at 1×: ten bars per view. The pace of the camera never changes the tempo nor the pitch.'),
+    ],
+    tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : la musique attend l’écoute du fondateur.', 'Tests check silence, levels and transitions, not beauty: the music awaits the founder’s listening.')],
+    since: '0.1.0', changed: '0.2.4',
   },
 };
 

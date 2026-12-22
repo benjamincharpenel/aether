@@ -23,6 +23,10 @@ interface StageState {
   /** How many times the hand has taken over from the automatic travel. */
   handovers: number;
   tourView: number;
+  /** The comfort limit keeps the camera under the pace asked for. */
+  paceHeld: boolean;
+  /** A sound could not be loaded; the rest goes on. */
+  soundFault: boolean;
   orbit: Orbit;
   set: (patch: Partial<Omit<StageState, 'set'>>) => void;
 }
@@ -41,6 +45,8 @@ export const useStage = create<StageState>()((set) => ({
   travelling: false,
   handovers: 0,
   tourView: 0,
+  paceHeld: false,
+  soundFault: false,
   orbit: { azimuth: 0, polar: Math.PI / 2, distance: 30 },
   set: (patch) => set(patch),
 }));

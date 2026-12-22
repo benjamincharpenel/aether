@@ -93,6 +93,10 @@ Un seul triangle plein écran. Pour chaque pixel : passage du repère local de l
 - **Savoir** : registre complet, conversions, comparaisons, proportions, valeurs extrêmes, formules évaluées et comparées à la physique, liens de l'Atlas, recherche, persistance du niveau.
 - L'adresse `#debug` expose `window.aether` (caméra, vue, paramètres). C'est ce qu'utilisent ces tests.
 
+## Son
+
+`src/core/audio` ne connaît ni React ni les réglages ; `src/hooks/useSound.ts` l'y relie. Un module déclare ce que l'on y entend dans `soundscape` (`ModuleBundle`), avec des adresses de `src/data/recordings.ts`. L'interface annonce ses gestes par `sign('open')`, sans savoir si quelqu'un écoute. Détail dans [AUDIO.md](AUDIO.md) ; production dans `tools/score`.
+
 ## Traçabilité et Open Knowledge
 
 `src/knowledge/trace.ts` lit les liens dans les textes, les formules, les unités, les modèles et les corrections, et répond à deux questions : qui cite cette source, et qui s'appuie sur ce modèle. Il ne garde rien en double. Un module déclare ses propres affirmations dans `claims` (`ModuleBundle`) : Open Knowledge n'a pas de cas particulier.

@@ -24,6 +24,14 @@ export interface Asset {
   /** False for what only serves development and never reaches the build. */
   shipped: boolean;
   source?: SourceId;
+  /** For what is heard: which files, how they were made, what was checked, and who still has to approve. */
+  making?: {
+    files: string;
+    method: Localized<string>;
+    tools: string;
+    checked: Localized<string>;
+    validation: Localized<string>;
+  };
 }
 
 const t = (fr: string, en: string): Localized<string> => ({ fr, en });
@@ -33,6 +41,16 @@ const OFL = t('SIL Open Font License 1.1', 'SIL Open Font License 1.1');
 const FONT_DUTY = t('Texte de la licence livré avec l’application. La police n’est ni vendue seule, ni renommée, ni modifiée.', 'Text of the licence shipped with the application. The font is neither sold on its own, nor renamed, nor modified.');
 const SUBSET = t('Aucune ici. Fontsource distribue la police découpée par alphabets.', 'None here. Fontsource distributes the font split by alphabets.');
 const AI = t('Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.', 'The status of content made with AI assistance, and what the founder can claim on it, call for legal advice.');
+
+const CC0 = t('CC0 1.0, lue dans le fichier LICENSE du dépôt le 22 décembre 2026. L’auteur renonce à ses droits, voisins compris, autant que la loi le permet.', 'CC0 1.0, read in the LICENSE file of the repository on 22 December 2026. The author waives their rights, related ones included, as far as the law allows.');
+const PLAYED = t('Notes recadrées, accordées, transposées, fondues et mélangées dans les pièces. Aucun enregistrement n’est livré seul.', 'Notes trimmed, tuned, transposed, faded and mixed into the pieces. No recording is shipped on its own.');
+const CREDIT = t('Aucune obligation légale. La banque demande à être citée : c’est fait ici et dans les avis livrés.', 'No legal duty. The library asks to be credited: done here and in the shipped notices.');
+const DECLARED = t('Les droits sont ceux que l’éditeur de la banque déclare. L’accord de chaque interprète n’a pas été vérifié séparément.', 'The rights are those the publisher of the library states. The agreement of each performer was not checked separately.');
+const INSTRUMENTS = t('Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.', 'Instruments under CC0: see the two libraries, credited out of courtesy. The encoder and the tools claim nothing on the result.');
+const LIKENESS = t('Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.', 'No search for likeness with existing works could be made: to be entrusted to a musician’s ear before publication.');
+const SOUND_TOOLS = 'Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score';
+const MEASURED = t('22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.', '22 December 2026: licences read; length, level, peaks, clicks and harmonic clashes measured. No listening.');
+const UNHEARD = t('En attente de l’écoute du fondateur.', 'Awaiting the founder’s listening.');
 
 export const ASSETS: readonly Asset[] = [
   {
@@ -84,8 +102,32 @@ export const ASSETS: readonly Asset[] = [
     origin: t('Écrits pour le projet avec une assistance par IA. Aucun code tiers copié n’est signalé dans le dépôt.', 'Written for the project with AI assistance. No copied third-party code is reported in the repository.'), version: null, license: OWN, changes: NONE, duties: [], open: [AI],
   },
   {
-    id: 'ambience', kind: 'sound', shipped: true, title: t('Ambiance sonore', 'Sound ambience'), author: 'AETHER',
-    origin: t('Calculée dans le navigateur. Aucun enregistrement, aucune banque de sons.', 'Computed in the browser. No recording, no sound library.'), version: null, license: OWN, changes: NONE, duties: [], open: [],
+    id: 'beyondTheHorizon', kind: 'sound', shipped: true, title: t('Musique « Beyond the Horizon »', 'Music, “Beyond the Horizon”'), author: 'AETHER',
+    origin: t('Pièce originale de 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Aucune mélodie, aucun arrangement ni enregistrement d’une œuvre existante n’a été utilisé.', 'Original piece of 6 min 32 s, written for SINGULARITY with AI assistance. No melody, arrangement or recording of an existing work was used.'), version: null, license: OWN, changes: NONE,
+    duties: [INSTRUMENTS], open: [AI, LIKENESS],
+    making: { files: 'src/assets/audio/beyond-the-horizon.{webm,mp3}', method: t('Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.', 'Score written in code, played by recorded instruments, mixed and given its room by computation. Made again identically by the commands of the repository.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+  },
+  {
+    id: 'ambience', kind: 'sound', shipped: true, title: t('Ambiances de SINGULARITY', 'Ambience of SINGULARITY'), author: 'AETHER',
+    origin: t('Deux couches originales : l’air et les métaux frottés, 3 min 24 s ; les cordes graves et un gong ralenti, 2 min 50 s.', 'Two original layers: air and bowed metal, 3 min 24 s; low strings and a slowed gong, 2 min 50 s.'), version: null, license: OWN, changes: NONE,
+    duties: [INSTRUMENTS], open: [AI],
+    making: { files: 'src/assets/audio/horizon-air.{webm,mp3}, src/assets/audio/horizon-depth.{webm,mp3}', method: t('Mêmes instruments et même méthode que la musique, sur les seules notes ré, la et mi. Le souffle est du bruit filtré par calcul.', 'Same instruments and same method as the music, on the notes D, A and E alone. The breath is noise filtered by computation.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+  },
+  {
+    id: 'signs', kind: 'sound', shipped: true, title: t('Huit sons d’interaction', 'Eight interaction sounds'), author: 'AETHER',
+    origin: t('Une à quatre notes de harpe, de vibraphone et de carillon à main, tirées du motif de la musique.', 'One to four notes of harp, vibraphone and hand chimes, taken from the motif of the music.'), version: null, license: OWN, changes: NONE,
+    duties: [INSTRUMENTS], open: [AI],
+    making: { files: 'src/assets/audio/signs/*.{webm,mp3}', method: t('Même méthode que la musique.', 'Same method as the music.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+  },
+  {
+    id: 'vsco', kind: 'sound', shipped: true, title: t('Instruments d’orchestre, VSCO 2 Community Edition', 'Orchestral instruments, VSCO 2 Community Edition'), author: 'Versilian Studios LLC, Sam Gossner',
+    origin: t('github.com/sgossner/VSCO-2-CE, révision 4403009. Violons, altos, violoncelles, contrebasse, cor et flûte.', 'github.com/sgossner/VSCO-2-CE, revision 4403009. Violins, violas, cellos, double bass, horn and flute.'), version: '4403009',
+    license: CC0, changes: PLAYED, duties: [CREDIT], open: [DECLARED],
+  },
+  {
+    id: 'vcsl', kind: 'sound', shipped: true, title: t('Piano, harpe et percussions, Versilian Community Sample Library', 'Piano, harp and percussion, Versilian Community Sample Library'), author: 'Versilian Studios LLC, Sam Gossner',
+    origin: t('github.com/sgossner/VCSL, révision c1ea7bc. Piano Steinway B, harpe de concert, vibraphone, carillon à main, verres frottés et gong.', 'github.com/sgossner/VCSL, revision c1ea7bc. Steinway B piano, concert harp, vibraphone, hand chimes, rubbed glasses and gong.'), version: 'c1ea7bc',
+    license: CC0, changes: PLAYED, duties: [CREDIT], open: [DECLARED],
   },
   {
     id: 'texts', kind: 'text', shipped: true, title: t('Textes, Atlas et traductions', 'Texts, Atlas and translations'), author: 'AETHER',

@@ -43,27 +43,7 @@ Raconter l'Univers, et pas seulement le montrer. ODYSSEY relie une voix, une cam
 
 ### Dépendances
 
-RESONANCE d'abord : mixage par famille et place prévue pour la voix ([AUDIO_VISION.md](AUDIO_VISION.md)). **D'ici là, ni service de synthèse vocale, ni service externe, ni dépendance propre à ODYSSEY.**
-
-## Vitesse de la contemplation
-
-**Rattachée à RESONANCE (v0.2.4). Non développée.** Répond à l'article 04 de la [charte](../AETHER_CHARTER.md). Spécification arrêtée par le fondateur :
-
-| Point | Décision |
-| --- | --- |
-| Portée | La caméra automatique du mode Contempler. **Pas le mouvement du disque**, qui garde son réglage « Vitesse du temps » |
-| Plage | 0,25× à 2×, nominal à 1× |
-| Mémoire | Préférence gardée, réinitialisable, comprise dans « Réinitialiser les préférences » |
-| Changement | Progressif, sans saut de caméra |
-| Plafond | 3 degrés par seconde. La vitesse effective peut donc rester sous la vitesse demandée |
-| Animations réduites | Le réglage agit sur la durée des vues fixes, sans remettre de mouvement |
-| Priorité | La main de l'utilisateur, toujours |
-| Science | Aucun effet sur les calculs ni sur « Vitesse du temps » |
-| Musique | Tempo et hauteur inchangés. Accord conçu et jugé à 1× |
-
-Points d'appui dans le code : `TourPath` sépare le tracé et le temps, donc la vitesse ne change pas le trajet ; `VIEW_SECONDS` et `STILL_SECONDS` portent les durées ; un test vérifie déjà le plafond à 1×.
-
-À prévoir : dire simplement à l'utilisateur quand le plafond limite la vitesse demandée.
+RESONANCE d'abord, livrée en v0.2.4 : mixage par famille, et place prévue pour la voix ([AUDIO.md](AUDIO.md), « Pour la suite »). Elle attend l'écoute du fondateur. **D'ici là, ni service de synthèse vocale, ni service externe, ni dépendance propre à ODYSSEY.**
 
 ## AETHER STUDIO
 

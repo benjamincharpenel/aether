@@ -1,8 +1,8 @@
 # État du projet
 
-Version **0.2.3 INTEGRITY**, 22 décembre 2026. **Définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande.
+Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **En attente de l'écoute et de la validation du fondateur.** `main` contient INTEGRITY (0.2.3).
 
-Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. **Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.** Les écarts ouverts le restent, avec leurs conditions : [CHARTER_GAPS.md](CHARTER_GAPS.md).
+**INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
 ## Fonctionne
 
@@ -13,6 +13,8 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - **Open Knowledge** : 41 sources, 12 modèles, 8 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
+- **Son** : une pièce originale, deux ambiances, huit sons d'interaction, quatre volumes. Éteint par défaut. Voir [AUDIO.md](AUDIO.md).
+- **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
 ## Vérifié
@@ -20,9 +22,12 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 262 sur 262 |
-| Build de production | Réussi. 595 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 39 sur 39 |
+| Tests unitaires | 285 sur 285 |
+| Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
+| Scénarios de bout en bout, Chromium | 47 sur 47 |
+| Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
+| Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
+| Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
 | Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
 | Image comparée à AURA, trois vues | Écart moyen de 1,2 à 1,4 sur 255 ; deux prises de la même version diffèrent de 1,2 (grain) |
 | Sources | 37 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
@@ -34,9 +39,9 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 | Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires, en verre et Open Knowledge |
 | Équations des modèles | 19, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
-| Shaders, moteur, physique | Aucun fichier modifié par AURA ni par INTEGRITY |
-| Performances | Même outil, rendu logiciel : identiques à AURA. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
-| Téléchargement ajouté par INTEGRITY | 35 ko compressés, dont 15 à la première ouverture d'Open Knowledge |
+| Shaders, moteur, physique | Aucun fichier modifié par AURA, INTEGRITY ni RESONANCE, hors déclaration du son et version |
+| Performances | Même outil, rendu logiciel : identiques à AURA, son éteint ou allumé. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
+| Téléchargement ajouté par RESONANCE | 11 ko compressés. **Aucun son avant de l'activer** ; ensuite jusqu'à 9,2 Mo, lus en flux |
 | Rendu 3D comparé à la v0.1, trois points de vue (mesuré en v0.2.1) | Écart moyen de 1,0 à 1,3 sur 255, égal à celui du grain d'image entre deux captures de la v0.1. Shaders inchangés |
 | Niveau, infobulles, Atlas | Aucune ressource GPU créée |
 | Taille de l'ombre rendue | Moins de 3 % d'écart avec la théorie à 12 et 23 r_s |
@@ -45,7 +50,7 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 
 - **Fréquence d'images sur un vrai GPU.** L'environnement de développement n'a qu'un rendu logiciel (environ 2 images par seconde en 960 × 560, qualité Moyenne), ce qui ne dit rien d'une carte graphique. L'objectif de 60 images par seconde n'est donc **ni atteint ni démenti**. L'application affiche la valeur mesurée dans Paramètres.
 - Firefox, Safari, Edge et téléphones réels. Le petit écran n'est testé que par émulation dans Chromium.
-- L'ambiance sonore démarre et s'arrête sans erreur, mais n'a pas été écoutée.
+- **Le son n'a été écouté par personne.** Qualité, équilibre et fatigue restent à juger : [LISTENING.md](LISTENING.md).
 - Le plein écran n'est pas couvert par les tests automatiques.
 - Aucun essai avec un lecteur d'écran.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.
@@ -53,8 +58,8 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : dix-neuf écarts suivis, dont neuf corrigés (trois demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
-- **Intégration continue écrite, jamais exécutée** : elle ne prouve rien à ce jour.
+- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (quatre demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Intégration continue : première exécution en échec**, le 22 décembre 2026, sur `main`. Types, règles, tests unitaires, build et audit ont réussi ; 19 scénarios ont échoué sur une machine trop lente pour en mener trois de front. Correction écrite dans RESONANCE, **pas encore exécutée**.
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -70,4 +75,4 @@ Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navi
 
 ## Prochaine étape conseillée
 
-RESONANCE (0.2.4), **après son brief définitif**, préparé avec ChatGPT et validé par le fondateur. Rien n'en est commencé. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Écoute de RESONANCE par le fondateur ([LISTENING.md](LISTENING.md)), retouches éventuelles, puis validation. SINGULARITY II (0.3.0) n'est pas commencée. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

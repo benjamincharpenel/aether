@@ -44,4 +44,4 @@ Le canal public de réception reste à définir.
 
 ## Intégration continue
 
-`.github/workflows/quality.yml` lance les mêmes commandes qu'en local, sur les demandes de fusion, sur `main` et à la main. Droits en lecture seule, aucun secret, aucune publication, actions figées sur un commit. **Elle n'a pas encore été exécutée** : le dépôt est privé et GitHub décompte des minutes au-delà d'un quota gratuit. Elle ne se déclenche donc pas à chaque envoi sur une branche de travail. Au fondateur de vérifier son quota et la limite de dépense avant la première demande de fusion.
+`.github/workflows/quality.yml` lance les mêmes commandes qu'en local, sur les demandes de fusion, sur `main` et à la main. Droits en lecture seule, aucun secret, aucune publication, actions figées sur un commit. **Sa première exécution a échoué** ([CHARTER_GAPS.md](CHARTER_GAPS.md), E-14). Le dépôt est privé et GitHub décompte des minutes au-delà d'un quota gratuit : elle ne se déclenche donc pas à chaque envoi sur une branche de travail.

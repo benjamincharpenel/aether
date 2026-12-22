@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize, Minimize, Navigation, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { sign } from '@/core/audio/signs';
 import { leftFullscreenByKey, toggleFullscreen, useFullscreen } from '@/hooks/useFullscreen';
 import { usePointerKind } from '@/hooks/usePointerKind';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -12,6 +13,7 @@ import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import css from './contemplation.module.css';
+import { Pace } from './Pace';
 
 const IDLE_MS = 3200;
 /** Longer the first time: there is a sentence to read. */
@@ -112,6 +114,7 @@ export function Contemplation() {
   }, [caption]);
 
   const nextView = (): void => {
+    sign('select');
     startTravel();
     setCaption(vistas[useStage.getState().tourView]?.name[lang] ?? null);
   };
@@ -131,7 +134,9 @@ export function Contemplation() {
             {copy.hint[kind]}
           </p>
         )}
-        <div ref={bar} className={css.bar} role="group" aria-label={copy.label}>
+        <div ref={bar} className={css.controls} role="group" aria-label={copy.label}>
+          <Pace />
+          <div className={css.bar}>
           <Control
             label={copy.travel}
             icon={<Navigation aria-hidden />}
@@ -148,6 +153,7 @@ export function Contemplation() {
             <Control label={copy.fullscreen} icon={fullscreen.active ? <Minimize aria-hidden /> : <Maximize aria-hidden />} pressed={fullscreen.active} onClick={toggleFullscreen} />
           )}
           <Control label={copy.leave} icon={<X aria-hidden />} onClick={leaveContemplation} />
+          </div>
         </div>
       </div>
     </div>

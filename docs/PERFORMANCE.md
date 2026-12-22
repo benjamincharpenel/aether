@@ -25,6 +25,21 @@
 
 **Lecture.** Les deux versions coûtent la même chose. Le calcul des rayons domine tout : ces durées ne disent rien d'une carte graphique, et l'écart de 16 ms avec le verre est celui d'une seule image d'écran.
 
+### Son
+
+Même machine, 22 décembre 2026, réglages d'origine.
+
+| Mesure | Résultat |
+| --- | --- |
+| Entre le geste et le son | 0,4 seconde, fichiers servis en local |
+| Processeur, tous les fils du son | 3,5 % d'un cœur |
+| Mémoire du navigateur | 94 Mo de plus ; mémoire JavaScript inchangée |
+| Image | Mêmes durées, son éteint ou allumé, sur cinq vues |
+| Crête en sortie, début de la pièce | −21 décibels |
+| Code ajouté | 11 ko compressés |
+
+Le délai réel dépendra du réseau. **Aucune mesure sur téléphone ni sur machine modeste.**
+
 ### Endurance
 
 Dix minutes de contemplation, caméra en mouvement, rendu logiciel, 480 × 270, qualité Basse, 22 décembre 2026.
@@ -56,6 +71,8 @@ npm ci && npx playwright install chromium && npm run build
 ```bash
 npm run measure
 ```
+
+Ajouter `-- --sound` pour mesurer avec le son.
 
 Une fenêtre s'ouvre et travaille seule cinq minutes environ. Ne pas la masquer. Le résultat est écrit dans `measures/`, avec la carte graphique, le navigateur, la résolution, le chargement, la mémoire et, pour chaque qualité, trois points de vue, le panneau ouvert et le verre dépoli.
 

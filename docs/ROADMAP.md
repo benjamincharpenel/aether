@@ -22,20 +22,16 @@ Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale
 
 *Trust through transparency.* Registres des sources, des modèles, des corrections et des ressources ; Open Knowledge ; avis de licence livrés ; signalement local ; réinitialisation des préférences ; audits et protocoles. Aucun nouveau phénomène.
 
-## 0.2.4 RESONANCE
+## 0.2.4 RESONANCE (développée, en attente d'écoute et de validation)
 
-L'identité sonore : musiques originales, ambiances par module, sons d'interaction, mixage séparé. Orientations dans [AUDIO_VISION.md](AUDIO_VISION.md).
-
-La vitesse de la contemplation, de 0,25× à 2×. Spécification dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md).
-
-Non commencée.
+L'identité sonore : une pièce originale, deux ambiances, huit sons d'interaction, volumes séparés ([AUDIO.md](AUDIO.md)). La vitesse de la contemplation, de 0,25× à 2×. **La validation artistique appartient au fondateur** ([LISTENING.md](LISTENING.md)).
 
 ## 0.2.x Consolidation
 
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
 - Essais sur Firefox, Safari, et vrais téléphones.
 - Essais avec des lecteurs d'écran et des personnes concernées ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
-- Première exécution de l'intégration continue.
+- Une exécution réussie de l'intégration continue : la première a échoué.
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 

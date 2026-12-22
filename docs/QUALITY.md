@@ -38,3 +38,7 @@ Proposition à discuter. Le fondateur et ChatGPT peuvent la corriger.
 **53 points sur 65 évalués. 35 points ne sont pas évalués : aucune note sur 100 n'est donnée.**
 
 Violation majeure de la charte : aucune constatée par l'assistant.
+
+## Revue de RESONANCE v0.2.4
+
+Non notée. La qualité artistique, l'accord avec l'image et la fatigue ne se jugent qu'à l'oreille, et personne n'a encore écouté. La grille sera remplie après [LISTENING.md](LISTENING.md). Violation majeure de la charte : aucune constatée par l'assistant.

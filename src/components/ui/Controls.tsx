@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useId, type ReactNode } from 'react';
+import { sign } from '@/core/audio/signs';
 import { plain, Rich } from './Rich';
 import css from './ui.module.css';
 
@@ -105,7 +106,7 @@ interface ToggleProps {
 
 export function Toggle({ label, hint, checked, onChange }: ToggleProps) {
   return (
-    <button type="button" role="switch" aria-checked={checked} className={css.switchRow} onClick={() => onChange(!checked)}>
+    <button type="button" role="switch" aria-checked={checked} className={css.switchRow} onClick={() => { sign(checked ? 'off' : 'on'); onChange(!checked); }}>
       <span>
         <span className={css.fieldLabel}>{label}</span>
         {hint && (

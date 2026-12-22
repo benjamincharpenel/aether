@@ -55,6 +55,13 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - Fermer ramène exactement où l'on était. Retour ramène à la carte ouverte, avec le focus.
 - Retour est un bouton à part, avec son mot, jamais une icône dans le champ de recherche. Échap efface d'abord la recherche, puis ferme.
 
+## Son et vitesse
+
+- **Jamais de son sans geste, jamais de fenêtre pour en proposer.** Le bouton et la touche `S` suffisent.
+- Un son accompagne un geste qui ouvre, choisit ou change de mode. Survoler, déplacer, régler ou taper reste silencieux. Aucune information n'existe seulement par le son.
+- Un interrupteur, un volume, puis trois pour qui veut. Pas de table de mixage, pas de visualiseur.
+- La vitesse de contemplation se règle là où l'on contemple. Sa valeur est un bouton qui ramène à 1×. Quand le confort limite la caméra, une phrase le dit.
+
 ## Interface au repos
 
 - Après 12 secondes sans geste, les barres passent à 30 % d'opacité. Le délai se règle dans les paramètres (12, 30, 60 secondes) ou se coupe (« Jamais »). Elles restent utilisables et reviennent au premier geste, quel qu'il soit.

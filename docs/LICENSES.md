@@ -17,6 +17,7 @@ Le build relève lui-même les paquets npm dont du code, un style ou une police 
 | Bibliothèques MIT et ISC | Garder l'avis de copyright et le texte de la licence | `THIRD_PARTY_NOTICES` |
 | Quatre familles de polices, OFL 1.1 | Joindre la licence ; ne pas vendre la police seule ; ne pas réutiliser un nom réservé pour une version modifiée | `THIRD_PARTY_NOTICES`, crédits de l'application |
 | Catalogue HYG v4.1, CC BY-SA 4.0 | Citer l'auteur, la licence, un lien, les modifications (section 3.a) ; partager l'adaptation sous la même licence (section 3.b) ; aucune restriction technique ajoutée | `THIRD_PARTY_NOTICES`, crédits, [ASSETS.md](ASSETS.md) |
+| Instruments enregistrés, CC0 1.0 | Aucune. Cités parce que leurs auteurs le demandent | `THIRD_PARTY_NOTICES`, crédits, [AUDIO.md](AUDIO.md) |
 
 **Deux découvertes de cet inventaire.** Newsreader n'était pas créditée dans l'application. Les polices mathématiques livrées par KaTeX portent dans leurs fichiers une licence OFL 1.1, alors que le paquet annonce MIT : les deux textes sont maintenant livrés.
 
@@ -33,11 +34,12 @@ Lu dans le texte officiel de la licence le 22 décembre 2026.
 
 ## Contenus produits avec une IA
 
-Le code, les textes, les traductions et les dessins ont été produits avec des assistants d'IA, sous la direction du fondateur. Ce que l'on peut revendiquer dessus, et l'information à donner au public, relèvent d'un juriste.
+Le code, les textes, les traductions, les dessins et la partition musicale ont été produits avec des assistants d'IA, sous la direction du fondateur. Ce que l'on peut revendiquer dessus, et l'information à donner au public, relèvent d'un juriste.
 
 ## Questions à trancher avant publication
 
 1. Portée de CC BY-SA 4.0 sur les captures et le rendu.
 2. Statut et protection des contenus produits avec une IA.
 3. Licence du code, si le fondateur souhaite en choisir une.
-4. Disponibilité du nom : voir [LEGAL.md](LEGAL.md).
+4. Ressemblance éventuelle de la musique avec une œuvre existante.
+5. Disponibilité du nom : voir [LEGAL.md](LEGAL.md).

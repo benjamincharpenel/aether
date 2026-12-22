@@ -5,6 +5,7 @@ import { CLAIMS } from './content';
 import { DockControls } from './DockControls';
 import { live, locate } from './live';
 import { PICTURES } from './pictures';
+import { SOUNDSCAPE } from './soundscape';
 import { VISTAS } from './vistas';
 import { Panel } from './Panel';
 import { useSingularity } from './store';
@@ -17,6 +18,7 @@ const bundle: ModuleBundle = {
   marks: [3, 10, 30, 100],
   vistas: VISTAS,
   pictures: PICTURES,
+  soundscape: SOUNDSCAPE,
   Scene: BlackHoleScene,
   Panel,
   Telemetry,

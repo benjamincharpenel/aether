@@ -106,6 +106,7 @@ const assets = (): string =>
       `## ${a.title.fr}`, '',
       `- **Auteur** : ${a.author} ; **version** : ${a.version ?? (a.author === 'AETHER' ? 'celle de l’application' : 'non renseignée')} ; **livrée** : ${a.shipped ? 'oui' : 'non, tests seulement'}`,
       `- **Origine** : ${a.origin.fr}`, `- **Licence** : ${a.license.fr}`, `- **Modifications** : ${a.changes.fr}`,
+      ...(a.making ? [`- **Fichiers** : \`${a.making.files}\``, `- **Fabrication** : ${a.making.method.fr}`, `- **Outils** : ${a.making.tools}`, `- **Vérification** : ${a.making.checked.fr}`, `- **Validation artistique** : ${a.making.validation.fr}`] : []),
       ...list('Obligations', a.duties), ...list('Questions ouvertes', a.open), '',
     ]),
     '## Bibliothèques livrées', '',

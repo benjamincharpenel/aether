@@ -1,7 +1,7 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",
   "engines": {

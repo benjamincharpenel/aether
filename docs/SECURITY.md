@@ -28,7 +28,7 @@ Aucune mise à jour forcée. Quatre paquets de développement ont une version pl
 
 | En-tête | But |
 | --- | --- |
-| `Content-Security-Policy` | N'autoriser que les fichiers d'AETHER |
+| `Content-Security-Policy` | N'autoriser que les fichiers d'AETHER, sons compris (`media-src 'self'`) |
 | `X-Content-Type-Options: nosniff` | Interdire l'interprétation d'un fichier dans un autre format |
 | `Referrer-Policy: no-referrer` | Ne pas dire d'où l'on vient |
 | `Permissions-Policy` | Refuser caméra, micro, position, paiement, USB |

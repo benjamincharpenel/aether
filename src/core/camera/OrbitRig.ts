@@ -38,6 +38,10 @@ export interface FlightOptions {
   doneAt?: number;
 }
 
+/** No automatic turn goes faster, whatever the pace asked for: 3 degrees per second. */
+export const COMFORT = (3 * Math.PI) / 180;
+/** Seconds in which a new pace is reached, about. */
+const PACE_SECONDS = 1.6;
 const POLE = 0.03;
 /** Time a tour takes to pick up the camera where it is. */
 const JOIN_SECONDS = 14;
@@ -71,12 +75,27 @@ export class OrbitRig {
   private readonly rate = 5;
   onModeChange: ((mode: CameraMode) => void) | null = null;
   private readonly listeners = new Set<InputListener>();
-  private tour: { path: TourPath; time: number; blend: number; base: Orbit } | null = null;
+  private tour: { path: TourPath; time: number; blend: number; base: Orbit; turns: number } | null = null;
+  /** Pace asked for on a tour, and the one the camera has reached. */
+  private asked = 1;
+  private reached = 1;
+  private held = 0;
 
   /** Hears every move asked by the user, never the scripted ones. Returns the way to stop. */
   listen(listener: InputListener): () => void {
     this.listeners.add(listener);
     return () => void this.listeners.delete(listener);
+  }
+
+  /** Pace of the tour: 1 is the one it was composed for. Reached little by little. */
+  setPace(pace: number): void {
+    this.asked = pace;
+    if (!this.tour) this.reached = pace;
+  }
+
+  /** The comfort limit has been holding the tour back for a moment. */
+  get paceHeld(): boolean {
+    return this.tour !== null && this.held > 0.5;
   }
 
   get mode(): CameraMode {
@@ -187,7 +206,12 @@ export class OrbitRig {
   /** Joins a tour smoothly from wherever the camera is, at the start of one of its views. */
   startTour(path: TourPath, view = 0): void {
     this.flight = null;
-    this.tour = { path, time: path.startOf(view), blend: 0, base: { ...this.current } };
+    this.reached = this.asked;
+    this.held = 0;
+    const time = path.startOf(view);
+    // The shortest way round, chosen once: choosing again on the way would make the camera leap.
+    const turns = Math.round((path.at(time).azimuth - this.current.azimuth) / (2 * Math.PI));
+    this.tour = { path, time, blend: 0, base: { ...this.current }, turns };
     this.setMode('tour');
   }
 
@@ -234,20 +258,37 @@ export class OrbitRig {
   }
 
   private follow(tour: NonNullable<OrbitRig['tour']>, dt: number): void {
-    tour.time += dt;
-    tour.blend = Math.min(1, tour.blend + dt / JOIN_SECONDS);
-    const target = tour.path.at(tour.time);
+    this.reached = damp(this.reached, this.asked, 3 / PACE_SECONDS, dt);
+    let step = this.reached * dt;
+    let next = this.along(tour, step);
+    // Shortens the step until the turn is comfortable: the path stays the same, only slower.
+    for (let i = 0; i < 4; i++) {
+      const turn = Math.hypot(next.azimuth - this.current.azimuth, next.polar - this.current.polar);
+      if (turn <= COMFORT * dt * 1.001) break;
+      step *= (COMFORT * dt) / turn;
+      next = this.along(tour, step);
+    }
+    const short = step < this.reached * dt * 0.97;
+    this.held = damp(this.held, short ? 1 : 0, 1.2, dt);
+    tour.time += step;
+    tour.blend = Math.min(1, tour.blend + step / JOIN_SECONDS);
+    this.current = next;
+    this.goal = { ...next };
+  }
+
+  /** Where the tour stands a little later. */
+  private along(tour: NonNullable<OrbitRig['tour']>, step: number): Orbit {
+    const target = tour.path.at(tour.time + step);
     const { base } = tour;
-    const turn = 2 * Math.PI;
-    const azimuth = target.azimuth - Math.round((target.azimuth - base.azimuth) / turn) * turn;
+    const blend = Math.min(1, tour.blend + step / JOIN_SECONDS);
+    const azimuth = target.azimuth - tour.turns * 2 * Math.PI;
     // Smootherstep: leaves and arrives without any jolt.
-    const k = tour.blend ** 3 * (tour.blend * (tour.blend * 6 - 15) + 10);
-    this.current = {
+    const k = blend ** 3 * (blend * (blend * 6 - 15) + 10);
+    return {
       azimuth: base.azimuth + (azimuth - base.azimuth) * k,
       polar: base.polar + (target.polar - base.polar) * k,
       distance: base.distance * (target.distance / base.distance) ** k,
     };
-    this.goal = { ...this.current };
   }
 
   /** Automatic observation: slow orbit crossing the equatorial plane, with a breathing distance. */

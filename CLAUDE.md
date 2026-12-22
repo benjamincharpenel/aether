@@ -71,7 +71,8 @@ Lire `docs/UX_GUIDELINES.md`, `docs/ART_DIRECTION.md` et `docs/DESIGN_SYSTEM.md`
 
 - La scène 3D est l'essentiel ; l'interface s'efface. Voir `docs/DESIGN_SYSTEM.md`.
 - Tout est utilisable au clavier, avec un focus visible. `prefers-reduced-motion` est respecté.
-- RESONANCE et ODYSSEY sont des orientations écrites (`docs/AUDIO_VISION.md`, `docs/FUTURE_CONCEPTS.md`). Ne rien en développer, et n'ajouter aucun son provisoire, sans demande du fondateur.
+- Lire `docs/AUDIO.md` avant de toucher au son. Tout passe par `SoundEngine` ; rien ne se charge ni ne s'entend avant un geste explicite ; aucun son provisoire, aucune ressource sans fiche. Un assistant n'entend pas : il mesure, et le fondateur juge.
+- ODYSSEY et les autres concepts de `docs/FUTURE_CONCEPTS.md` ne se développent pas sans demande du fondateur.
 - **Aucune fonctionnalité factice** : un module absent est affiché comme indisponible, et dessiné, jamais montré par une fausse capture.
 
 ## Performance

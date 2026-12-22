@@ -1,6 +1,7 @@
 import { Copy, Download } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { sign } from '@/core/audio/signs';
 import { MODULES } from '@/core/modules/registry';
 import { VERSION } from '@/core/version';
 import { useCopy } from '@/i18n';
@@ -33,6 +34,7 @@ export function ReportForm({ about: initial }: { about: string }) {
     try {
       await navigator.clipboard.writeText(text);
       setOutcome(copy.copied);
+      sign('confirm');
     } catch {
       preview.current?.select();
       setOutcome(copy.copyFailed);
@@ -46,6 +48,7 @@ export function ReportForm({ about: initial }: { about: string }) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setOutcome(copy.saved);
+    sign('confirm');
   };
   return (
     <form className={css.form} onSubmit={(e) => e.preventDefault()}>

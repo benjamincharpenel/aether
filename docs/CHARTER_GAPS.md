@@ -22,11 +22,12 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-12 | 09 | Accessibilité non auditée | Haute | 0.2.3, puis essais humains | En cours |
 | E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Consolidation | Bloqué |
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
-| E-15 | 04 | Ambiance sonore provisoire | Moyenne | 0.2.4 RESONANCE | Reporté |
-| E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Reporté |
+| E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé, vérification complémentaire nécessaire |
+| E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert |
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
+| E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
 
 ## Détail
 
@@ -95,11 +96,19 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-14. Pas d'intégration continue
 
 - **Preuve** : `.github/workflows/quality.yml`.
-- **Reste** : une première exécution, qui attend une demande de fusion et la vérification du quota GitHub.
+- **Première exécution, 22 décembre 2026, sur `main` : échec.** Types, règles, tests unitaires, build et audit ont réussi. 19 scénarios sur 39 ont échoué, presque tous par dépassement de délai : la machine de GitHub, sans carte graphique, en menait trois de front.
+- **Fait** : un scénario à la fois, répartis en trois lots. Aucun test n'est affaibli.
+- **Reste** : une exécution réussie. Elle consomme des minutes GitHub et attend l'accord du fondateur.
 
-### E-15 et E-16. Ambiance sonore et vitesse de contemplation
+### E-15. Ambiance sonore provisoire, aucun son d'interaction
 
-- Rattachés à RESONANCE. Spécifications dans [AUDIO_VISION.md](AUDIO_VISION.md) et [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md).
+- **Fait** : une composition originale, deux ambiances, huit sons d'interaction, joués par des instruments enregistrés aux droits vérifiés. Volumes indépendants, silence immédiat, rien d'imposé. Voir [AUDIO.md](AUDIO.md).
+- **Preuve** : tests sur le signal produit, niveaux mesurés, production refaite à l'identique.
+- **Reste** : **aucune écoute humaine.** L'écart ne se ferme qu'après les séances de [LISTENING.md](LISTENING.md) et la validation du fondateur.
+
+### E-16. Vitesse de contemplation fixe
+
+- **Preuve** : réglage de 0,25× à 2×, gardé, réinitialisable, progressif. Jamais plus de 3 degrés par seconde ; sans mouvement, il change la durée des vues. Ni la physique ni la musique n'en dépendent. Tests unitaires et deux scénarios.
 
 ### E-17. Température du disque 23 % trop haute (nouveau)
 
@@ -118,6 +127,11 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Constat** : au moins deux enregistrements américains signalés par des sites tiers. Registres officiels non consultables ici.
 - **Reste** : une recherche officielle d'antériorités, **obligatoire avant le lancement**, par un professionnel. Aucun changement de nom, dépôt ni achat n'est autorisé.
 
+### E-20. Ressemblance de la musique avec une œuvre existante (nouveau)
+
+- **Constat** : la partition a été écrite sans copier d'œuvre, avec une assistance par IA. Aucune recherche de ressemblance n'a pu être faite.
+- **Reste** : l'oreille du fondateur, puis d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -125,14 +139,14 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | Article | État |
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
-| 04 Immersion | E-15, E-16 reportés |
+| 04 Immersion | E-16 corrigé ; E-15 corrigé, sans écoute humaine |
 | 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
 | 11 Performances | E-13 bloqué |
-| 12 Qualité | E-14 corrigé, à exécuter |
-| 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués |
+| 12 Qualité | E-14 corrigé, première exécution en échec |
+| 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert |
 | 14 Conformité juridique | E-09 et E-19 bloqués |
 | 15 Confidentialité | E-07 et E-08 corrigés |
 | 16 Intégrité | E-10 corrigé, sans adresse de réception |

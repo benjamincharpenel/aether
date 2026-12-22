@@ -80,12 +80,76 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Questions ouvertes**
   - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
 
-## Ambiance sonore
+## Musique « Beyond the Horizon »
 
 - **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
-- **Origine** : Calculée dans le navigateur. Aucun enregistrement, aucune banque de sons.
+- **Origine** : Pièce originale de 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Aucune mélodie, aucun arrangement ni enregistrement d’une œuvre existante n’a été utilisé.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
+- **Fichiers** : `src/assets/audio/beyond-the-horizon.{webm,mp3}`
+- **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.
+- **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Obligations**
+  - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
+- **Questions ouvertes**
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+  - Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.
+
+## Ambiances de SINGULARITY
+
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
+- **Origine** : Deux couches originales : l’air et les métaux frottés, 3 min 24 s ; les cordes graves et un gong ralenti, 2 min 50 s.
+- **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
+- **Modifications** : Aucune.
+- **Fichiers** : `src/assets/audio/horizon-air.{webm,mp3}, src/assets/audio/horizon-depth.{webm,mp3}`
+- **Fabrication** : Mêmes instruments et même méthode que la musique, sur les seules notes ré, la et mi. Le souffle est du bruit filtré par calcul.
+- **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Obligations**
+  - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
+- **Questions ouvertes**
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+
+## Huit sons d’interaction
+
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
+- **Origine** : Une à quatre notes de harpe, de vibraphone et de carillon à main, tirées du motif de la musique.
+- **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
+- **Modifications** : Aucune.
+- **Fichiers** : `src/assets/audio/signs/*.{webm,mp3}`
+- **Fabrication** : Même méthode que la musique.
+- **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Validation artistique** : En attente de l’écoute du fondateur.
+- **Obligations**
+  - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
+- **Questions ouvertes**
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+
+## Instruments d’orchestre, VSCO 2 Community Edition
+
+- **Auteur** : Versilian Studios LLC, Sam Gossner ; **version** : 4403009 ; **livrée** : oui
+- **Origine** : github.com/sgossner/VSCO-2-CE, révision 4403009. Violons, altos, violoncelles, contrebasse, cor et flûte.
+- **Licence** : CC0 1.0, lue dans le fichier LICENSE du dépôt le 22 décembre 2026. L’auteur renonce à ses droits, voisins compris, autant que la loi le permet.
+- **Modifications** : Notes recadrées, accordées, transposées, fondues et mélangées dans les pièces. Aucun enregistrement n’est livré seul.
+- **Obligations**
+  - Aucune obligation légale. La banque demande à être citée : c’est fait ici et dans les avis livrés.
+- **Questions ouvertes**
+  - Les droits sont ceux que l’éditeur de la banque déclare. L’accord de chaque interprète n’a pas été vérifié séparément.
+
+## Piano, harpe et percussions, Versilian Community Sample Library
+
+- **Auteur** : Versilian Studios LLC, Sam Gossner ; **version** : c1ea7bc ; **livrée** : oui
+- **Origine** : github.com/sgossner/VCSL, révision c1ea7bc. Piano Steinway B, harpe de concert, vibraphone, carillon à main, verres frottés et gong.
+- **Licence** : CC0 1.0, lue dans le fichier LICENSE du dépôt le 22 décembre 2026. L’auteur renonce à ses droits, voisins compris, autant que la loi le permet.
+- **Modifications** : Notes recadrées, accordées, transposées, fondues et mélangées dans les pièces. Aucun enregistrement n’est livré seul.
+- **Obligations**
+  - Aucune obligation légale. La banque demande à être citée : c’est fait ici et dans les avis livrés.
+- **Questions ouvertes**
+  - Les droits sont ceux que l’éditeur de la banque déclare. L’accord de chaque interprète n’a pas été vérifié séparément.
 
 ## Textes, Atlas et traductions
 

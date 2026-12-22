@@ -6,7 +6,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 
 | # | Contrôle | État au 22 décembre 2026 | Preuve ou manque |
 | --- | --- | --- | --- |
-| 1 | Validation du fondateur pour cette version | Réussi | INTEGRITY v0.2.3 approuvée le 22 décembre 2026, dans son périmètre de développement. N'autorise pas la publication |
+| 1 | Validation du fondateur pour cette version | Bloqué | RESONANCE v0.2.4 attend son écoute. INTEGRITY v0.2.3 a été approuvée le 22 décembre 2026 |
 | 2 | Autorisation explicite de publier | Bloqué | AETHER reste privé |
 | 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
 | 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |
@@ -29,10 +29,11 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 21 | Performances sur de vraies cartes graphiques | Non réalisé | Protocole prêt : [PERFORMANCE.md](PERFORMANCE.md) |
 | 22 | Stabilité sur plusieurs heures | Non réalisé | Endurance courte seulement |
 | 23 | Essais avec de vraies personnes | Non réalisé | |
-| 24 | Ambiance sonore écoutée | Non réalisé | Remplacée ou validée avec RESONANCE |
+| 24 | Musique, ambiances et interactions écoutées | Non réalisé | Protocole prêt : [LISTENING.md](LISTENING.md) |
+| 24 bis | Musique sans ressemblance avec une œuvre existante | Non réalisé | Oreille d'un musicien : E-20 |
 | 25 | Adresse pour les signalements | Bloqué | À choisir par le fondateur |
 | 26 | Documentation à jour | Réussi | Quatre documents écrits depuis les registres |
-| 27 | Intégration continue exécutée | Non réalisé | Attend une demande de fusion |
+| 27 | Intégration continue réussie | Échoué | Première exécution en échec, correction à exécuter : E-14 |
 | 28 | Déploiement répété sur une adresse d'essai | Bloqué | Hébergement non choisi |
 | 29 | Retour arrière | Non réalisé | Prévoir : garder la version précédente en ligne, prête à être rétablie |
 | 30 | Accès `#debug` retiré ou assumé | Non réalisé | Décision du fondateur |

@@ -51,6 +51,7 @@
 .facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 20px; padding: 7px 0; font-size: var(--size-body); line-height: 1.5; }
 .facts dt { color: var(--text-dim); }
 .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.path { font: var(--figure); overflow-wrap: anywhere; }
 .note { display: block; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; text-wrap: pretty; }
 .kind { margin-bottom: var(--s-3); }
 .points { display: grid; gap: 8px; }

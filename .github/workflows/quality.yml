@@ -37,5 +37,29 @@ jobs:
       # Fails when a licence notice is missing.
       - run: npm run build
       - run: npm audit --omit=dev --audit-level=high
+
+  # Hosted machines have no graphics card: the scene is drawn by the processor, several times slower
+  # than on a developer's machine. One scenario at a time, in three parts side by side.
+  scenarios:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          E2E_WORKERS: 1
+          E2E_SHARD: ${{ matrix.part }}/3

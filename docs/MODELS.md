@@ -243,14 +243,15 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - `tests/unit/compare.test.ts` : never crosses aspects: no mass against a volume, no radius against a diameter
   - `tests/unit/integrity.test.ts` : has the same dimensions on both sides
 
-## Ambiance sonore (`ambience`)
+## Musique et ambiances (`ambience`)
 
-**Nature : choix artistique.** Rien de physique : une présence. Module : `common`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : choix artistique.** Rien de physique : une présence, une émotion. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.4.
 
 - **Absent**
-  - Tout signal réel. Le son ne se propage pas dans le vide.
+  - Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.
 - **Choix artistiques**
-  - Son de synthèse, calculé dans le navigateur, plus ouvert quand on s’approche. Coupé par défaut.
+  - Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Coupés par défaut.
+  - Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.
 - **Tests** : aucun
 - **Ce que les tests ne disent pas**
-  - Il démarre et s’arrête sans erreur, mais n’a pas été écouté pendant le développement.
+  - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : la musique attend l’écoute du fondateur.

@@ -2,6 +2,7 @@
 //
 //   npm run build && npm run measure                 opens a real browser window, uses the graphics card
 //   npm run measure -- --seconds 10 --quality high   options: seconds, quality, width, height, soak
+//   npm run measure -- --sound                      the same with music, ambience and interface sounds on
 //   npm run measure -- --software                    no window, software rendering: compares, never represents
 //
 // Writes measures/<date>.json. Nothing is sent anywhere.
@@ -17,6 +18,7 @@ const option = (name, fallback) => {
 };
 const software = process.argv.includes('--software');
 const seconds = Number(option('seconds', 8));
+const sound = process.argv.includes('--sound');
 const soak = Number(option('soak', 0)); // minutes of contemplation at the end
 const [width, height] = [Number(option('width', 1920)), Number(option('height', 1080))];
 const qualities = option('quality', null) ? [option('quality')] : software ? ['low'] : ['low', 'medium', 'high', 'ultra'];
@@ -67,6 +69,7 @@ async function open(quality, material = 'light', motion = 'reduced') {
   const loadMs = Date.now() - start;
   await page.keyboard.press('Escape');
   await page.locator('header').first().waitFor({ timeout: 60_000 });
+  if (sound) await page.keyboard.press('s');
   await page.waitForTimeout(1500);
   return { page, context, loadMs };
 }
@@ -124,6 +127,7 @@ const report = {
   rendering: software ? 'SOFTWARE: says nothing of a graphics card' : 'browser window',
   machine: { ...machine, system: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model ?? 'unknown', cores: cpus().length, memoryGB: Math.round(totalmem() / 1e9) },
   window: { width, height },
+  sound,
   secondsPerMeasure: seconds,
   results,
   stability,

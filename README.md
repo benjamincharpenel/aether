@@ -5,7 +5,7 @@
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
 > « L'émerveillement précède la connaissance. »
 
-Version actuelle : **INTEGRITY v0.2.3**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+Version actuelle : **RESONANCE v0.2.4**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
 
 Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 
@@ -69,6 +69,7 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Charte fondatrice](AETHER_CHARTER.md) · [Écarts avec la charte](docs/CHARTER_GAPS.md)
 - [Sources](docs/SOURCES.md) · [Modèles](docs/MODELS.md) · [Corrections scientifiques](docs/SCIENTIFIC_CORRECTIONS.md) · [Profil du disque, 0.3.0](docs/DISK_PROFILE.md) · [Ressources](docs/ASSETS.md) · [Licences](docs/LICENSES.md)
+- [Son](docs/AUDIO.md) · [Principes sonores](docs/AUDIO_VISION.md) · [Protocole d'écoute](docs/LISTENING.md) · [Refaire la musique](tools/score/README.md)
 - [Gouvernance](docs/GOVERNANCE.md) · [Qualité](docs/QUALITY.md) · [Avant de publier](docs/RELEASE_CHECKLIST.md)
 - [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Accessibilité](docs/ACCESSIBILITY.md) · [Performances](docs/PERFORMANCE.md) · [Base juridique](docs/LEGAL.md)
 - [Règles de développement](CLAUDE.md)

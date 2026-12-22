@@ -2,6 +2,7 @@
  * Every way of moving between the parts of the interface. Buttons, keys, guided tour and links all
  * call these, so that the same intention always has the same effect.
  */
+import { sign } from '@/core/audio/signs';
 import { rig } from '@/core/camera/OrbitRig';
 import { TourPath } from '@/core/camera/TourPath';
 import type { ModuleBundle } from '@/core/modules/registry';
@@ -75,7 +76,7 @@ const STILL_SECONDS = 45;
 const CUT_MS = 700;
 
 let tour: { bundle: ModuleBundle; path: TourPath } | null = null;
-let still: { timer: ReturnType<typeof setTimeout>; view: number } | null = null;
+let still: { timer: ReturnType<typeof setTimeout>; view: number; since: number; seconds: number; next: () => void } | null = null;
 
 function pathOf(bundle: ModuleBundle): TourPath {
   if (tour?.bundle !== bundle) {
@@ -100,11 +101,27 @@ function showStill(bundle: ModuleBundle, view: number, immediate = false): void 
   const arrive = (): void => {
     rig.jump({ ...bundle.camera.home, ...vista.orbit });
     useStage.getState().set({ veil: false, tourView: view % bundle.vistas.length });
-    still = { view, timer: setTimeout(next, STILL_SECONDS * 1000) };
+    const seconds = STILL_SECONDS / useSettings.getState().pace;
+    still = { view, timer: setTimeout(next, seconds * 1000), since: performance.now(), seconds, next };
   };
   useStage.getState().set({ veil: true });
-  still = { view, timer: setTimeout(arrive, immediate ? 0 : CUT_MS) };
+  still = { view, timer: setTimeout(arrive, immediate ? 0 : CUT_MS), since: 0, seconds: 0, next };
 }
+
+/**
+ * Pace of the contemplation. The camera speeds up or slows down little by little; without motion, the
+ * view being shown stays for the share of its time that was left. Physics and music never hear of it.
+ */
+function followPace(pace: number): void {
+  rig.setPace(pace);
+  if (!still?.since) return;
+  const left = Math.max(0, 1 - (performance.now() - still.since) / 1000 / still.seconds);
+  const seconds = STILL_SECONDS / pace;
+  clearTimeout(still.timer);
+  still = { ...still, timer: setTimeout(still.next, left * seconds * 1000), since: performance.now() - (1 - left) * seconds * 1000, seconds };
+}
+followPace(useSettings.getState().pace);
+useSettings.subscribe((s, before) => s.pace !== before.pace && followPace(s.pace));
 
 /** Whether the camera travels by itself, moving or from still view to still view. */
 export const travelling = (): boolean => still !== null || rig.mode === 'tour';
@@ -155,6 +172,7 @@ export const toggleContemplation = (): void =>
 export function goToVista(view: number): void {
   const vista = useModules.getState().load.bundle?.vistas[view];
   if (!vista) return;
+  sign('select');
   closeOverlay();
   rig.flyTo(vista.orbit, { duration: prefersReducedMotion() ? 0 : 5 });
 }

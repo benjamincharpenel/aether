@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { Soundscape } from '@/core/audio/types';
 import type { CameraProfile, Orbit } from '@/core/camera/OrbitRig';
 import type { Localized } from '@/i18n/types';
 import type { EntryId } from '@/knowledge/atlas/types';
@@ -66,6 +67,8 @@ export interface ModuleBundle {
     /** Must return the same object as long as nothing changed. */
     get: () => LiveValues;
   };
+  /** What the destination sounds like. Artistic, always. */
+  soundscape?: Soundscape;
   /** What the module states outside the Atlas, with its sources, for Open Knowledge. */
   claims?: readonly Claim[];
   /** Shows a concept in the scene; null when the scene has nothing to show for it. */

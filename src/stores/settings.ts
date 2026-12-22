@@ -14,7 +14,13 @@ interface SettingsState {
   level: Level;
   quality: QualitySetting;
   motion: MotionSetting;
+  /** Volumes from 0 to 1: everything, then each family of sound. */
   volume: number;
+  music: number;
+  ambience: number;
+  signs: number;
+  /** Pace of the contemplative camera, from 0.25 to 2. Never touches the physics nor the music. */
+  pace: number;
   /** Matter of the floating surfaces: `glass` blurs the scene behind them, which costs. */
   material: 'light' | 'glass';
   /** Seconds without a gesture before the controls step back. */
@@ -29,14 +35,21 @@ interface SettingsState {
 const browserLanguage = (): Language =>
   typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 
+export const PACES = [0.25, 2] as const;
+
 const oneOf = (...allowed: readonly unknown[]) => (v: unknown): boolean => allowed.includes(v);
+const between = (min: number, max: number) => (v: unknown): boolean => typeof v === 'number' && v >= min && v <= max;
 /** What each stored field may hold. */
 const VALID = {
   language: oneOf(...LANGUAGES),
   level: oneOf(...LEVELS),
   quality: oneOf('auto', ...Object.keys(QUALITY_PRESETS)),
   motion: oneOf('system', 'full', 'reduced'),
-  volume: (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1,
+  volume: between(0, 1),
+  music: between(0, 1),
+  ambience: between(0, 1),
+  signs: between(0, 1),
+  pace: between(...PACES),
   material: oneOf('light', 'glass'),
   rest: oneOf(...REST_DELAYS),
   travel: oneOf(true, false),
@@ -52,6 +65,10 @@ export const useSettings = create<SettingsState>()(
       quality: 'auto',
       motion: 'system',
       volume: 0.6,
+      music: 0.8,
+      ambience: 0.7,
+      signs: 0.7,
+      pace: 1,
       material: 'light',
       rest: '12',
       travel: true,
@@ -69,6 +86,7 @@ export const useSettings = create<SettingsState>()(
         return {
           ...current,
           language: pick('language'), level: pick('level'), quality: pick('quality'), motion: pick('motion'), volume: pick('volume'),
+          music: pick('music'), ambience: pick('ambience'), signs: pick('signs'), pace: pick('pace'),
           material: pick('material'), rest: pick('rest'), travel: pick('travel'), values: pick('values'),
         };
       },

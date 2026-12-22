@@ -2,6 +2,30 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.2.4] RESONANCE, 2026-12-22
+
+*Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **En attente de l'écoute du fondateur.**
+
+### Ajouté
+
+- **« Beyond the Horizon »**, pièce originale de 6 min 32 s pour SINGULARITY, jouée par des instruments enregistrés.
+- Deux ambiances et huit sons d'interaction, tirés des mêmes instruments et du même motif.
+- Moteur audio à trois familles et un volume général. Rien n'est chargé avant que le visiteur active le son.
+- Réglages : son, volume général, musique, ambiances, interactions. La réinitialisation les rétablit et coupe le son.
+- **Vitesse de la contemplation**, de 0,25× à 2×, dans la contemplation et dans Paramètres. Jamais plus de 3 degrés par seconde.
+- Partition, rendu et contrôle du son dans `tools/score`, refaits par trois commandes.
+- 23 tests unitaires et 8 scénarios de plus, qui mesurent le signal réellement produit.
+
+### Modifié
+
+- L'ambiance de synthèse provisoire est retirée, et avec elle sa variation selon la distance : le son ne réagit plus à chaque mouvement de caméra.
+- Une page cachée se tait.
+- Les scénarios de l'intégration continue passent un par un, en trois lots.
+
+### Corrigé
+
+- Au début d'un voyage automatique, la caméra pouvait sauter d'un tour complet si elle partait de l'opposé de la première vue.
+
 ## [0.2.3] INTEGRITY, 2026-12-22
 
 *Trust through transparency.* Aucun changement de shader, de moteur physique ni d'identité visuelle.
