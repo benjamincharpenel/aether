@@ -1,0 +1,87 @@
+import { DataRow, Segmented, Slider } from '@/components/ui/Controls';
+import { useCopy } from '@/i18n';
+import { formatFixed } from '@/i18n/format';
+import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
+import { useStage } from '@/stores/stage';
+import { Dialog } from './Dialog';
+import css from './shell.module.css';
+
+const QUALITIES = ['auto', 'low', 'medium', 'high', 'ultra'] as const;
+const MOTIONS = ['system', 'full', 'reduced'] as const;
+
+export function SettingsDialog() {
+  const copy = useCopy().settings;
+  const { quality, motion, language, volume, set } = useSettings();
+  const fps = useStage((s) => s.fps);
+  const [w, h] = useStage((s) => s.resolution);
+  return (
+    <Dialog title={copy.title} closeLabel={copy.close}>
+      <div className={css.settings} data-scroll>
+        <section>
+          <h3>{copy.graphics}</h3>
+          <Segmented
+            label={copy.graphics}
+            value={quality}
+            options={QUALITIES.map((value) => ({ value, label: copy.quality[value] }))}
+            onChange={(value) => set({ quality: value })}
+          />
+          {quality === 'auto' && <p className={css.note}>{copy.autoNote}</p>}
+          <dl>
+            <DataRow label={copy.measured} value={`${formatFixed(fps, language, 0)} FPS`} />
+            <DataRow label={copy.render} value={`${w} × ${h} px`} />
+          </dl>
+        </section>
+        <section>
+          <h3>{copy.motion}</h3>
+          <Segmented
+            label={copy.motion}
+            value={motion}
+            options={MOTIONS.map((value) => ({ value, label: copy.motions[value] }))}
+            onChange={(value) => set({ motion: value })}
+          />
+        </section>
+        <section>
+          <h3>{copy.language}</h3>
+          <Segmented
+            label={copy.language}
+            value={language}
+            options={[
+              { value: 'fr', label: 'Français' },
+              { value: 'en', label: 'English' },
+            ]}
+            onChange={(value) => set({ language: value })}
+          />
+        </section>
+        <section>
+          <Slider
+            label={copy.sound}
+            hint={copy.soundNote}
+            value={volume}
+            range={[0, 1]}
+            display={`${Math.round(volume * 100)}`}
+            onChange={(value) => {
+              set({ volume: value });
+              if (value > 0) useSession.getState().set({ soundOn: true });
+            }}
+          />
+        </section>
+        <section>
+          <h3>{copy.keyboard}</h3>
+          <dl className={css.keys}>
+            {copy.keys.map(([key, action]) => (
+              <div key={key}>
+                <dt>{key}</dt>
+                <dd>{action}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section>
+          <h3>{copy.credits}</h3>
+          <p className={css.note}>{copy.creditsText}</p>
+        </section>
+      </div>
+    </Dialog>
+  );
+}

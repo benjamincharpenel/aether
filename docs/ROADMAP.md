@@ -1,0 +1,36 @@
+# Feuille de route
+
+Un ordre conseillé, pas des dates. Un module n'entre dans l'interface qu'une fois réellement utilisable.
+
+## 0.1 GENESIS (livré)
+
+Fondations, introduction, interface, premier objet de SINGULARITY.
+
+## 0.1.x Consolidation
+
+- Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
+- Essais sur Firefox, Safari, et vrais téléphones.
+- Écoute et réglage de l'ambiance sonore.
+- Audit avec un lecteur d'écran.
+- Intégration continue : `npm run check` et `npm run test:e2e` à chaque proposition.
+- Relecture du contenu par une personne spécialiste du domaine.
+
+## 0.2 SINGULARITY, suite
+
+- Trou noir en rotation (métrique de Kerr) : ombre décalée, dernière orbite stable selon le spin.
+- Retard de la lumière dans le disque.
+- Aberration et effet Doppler dus au mouvement de la caméra ; chute libre jusqu'à l'horizon.
+- Étoiles traitées comme des points, avec magnification.
+- Étoiles à neutrons et pulsars.
+
+## 0.3 EXPLORE
+
+Navigation dans le voisinage solaire à partir de catalogues (HYG déjà intégré, Gaia à étudier). Demande un changement d'échelle continu et une précision numérique adaptée.
+
+## 0.4 EXOPIA
+
+Systèmes planétaires issus de la NASA Exoplanet Archive, intégrés au build comme les étoiles. L'aspect des planètes sera étiqueté artistique.
+
+## Ensuite
+
+LABORATORY (l'onglet Expérimenter en est l'amorce), CHRONOS, INFINITUM, ECHO.

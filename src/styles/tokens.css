@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+
+  --background: #030508;
+  --surface: #0b1018;
+  --surface-veil: rgb(7 11 17 / 0.9);
+  --text: #f1f4f8;
+  --text-dim: #8290a3;
+  /* Secondary text straight over the scene, which may be bright. */
+  --text-over-scene: #b4c0ce;
+  --text-soft: #c3ccd8;
+  --text-off: #66717f;
+  --accent: #91c9ff;
+  /* Light of the disk; marks what is artistic or approximate. */
+  --warm: #e5b98a;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.22);
+
+  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --size-body: 0.9375rem;
+  --size-small: 0.8125rem;
+  --mono-small: 400 0.8125rem/1.5 var(--mono);
+  --mono-tiny: 400 0.71875rem/1.4 var(--mono);
+  --tracking-title: 0.14em;
+
+  --edge: clamp(16px, 2.4vw, 32px);
+  --panel-width: 400px;
+
+  --quick: 180ms ease-out;
+}

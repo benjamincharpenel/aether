@@ -1,0 +1,75 @@
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+export const BASE = 'http://localhost:4183/';
+export const OUTPUT = new URL('./output/', import.meta.url).pathname;
+mkdirSync(OUTPUT, { recursive: true });
+
+/** Messages that say nothing about the application. */
+const IGNORED = [/GPU stall due to ReadPixels/, /THREE\.Clock/, /Automatic fallback to software WebGL/];
+
+export function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+/** Opens the application in its own browser and fails on any console error. */
+export async function withApp(options, scenario) {
+  const { width = 640, height = 400, quality = 'low', motion = 'full', language = 'fr', init, tolerate = [], ...context } = options;
+  const browser = await chromium.launch({
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width, height }, ...context });
+    page.setDefaultTimeout(45_000);
+    const problems = [];
+    page.on('pageerror', (e) => problems.push(e.message));
+    page.on('console', (m) => {
+      if (['error', 'warning'].includes(m.type()) && ![...IGNORED, ...tolerate].some((r) => r.test(m.text()))) problems.push(m.text());
+    });
+    await page.addInitScript((state) => {
+      // Only on the first load, so that tests can check persistence.
+      if (!localStorage.getItem('aether.settings')) {
+        localStorage.setItem('aether.settings', JSON.stringify({ state, version: 1 }));
+      }
+    }, { language, quality, motion, volume: 0.6 });
+    if (init) await page.addInitScript(init);
+    await page.goto(`${BASE}#debug`);
+    await page.locator('main button').first().waitFor();
+    await scenario(page, problems);
+    assert(problems.length === 0, `console problems:\n${problems.join('\n').slice(0, 1500)}`);
+  } finally {
+    await browser.close();
+  }
+}
+
+export const explore = async (page) => {
+  await page.keyboard.press('Escape');
+  await page.locator('header').waitFor();
+};
+
+/** Target of the camera, read from the application. */
+export const orbit = (page) => page.evaluate(() => ({ ...window.aether.rig.current }));
+
+export async function until(page, predicate, message, timeout = 40_000) {
+  try {
+    await page.waitForFunction(predicate, undefined, { timeout });
+  } catch {
+    throw new Error(message);
+  }
+}
+
+/** Decodes a screenshot into luminance, inside the page to avoid an image dependency. */
+export async function luminance(page, png) {
+  const { width, data } = await page.evaluate(async (base64) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${base64}`)).blob());
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    const rgba = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    const out = new Array(rgba.length / 4);
+    for (let i = 0; i < out.length; i++) {
+      out[i] = Math.round(0.2126 * rgba[i * 4] + 0.7152 * rgba[i * 4 + 1] + 0.0722 * rgba[i * 4 + 2]);
+    }
+    return { width: bitmap.width, data: out };
+  }, png.toString('base64'));
+  return (x, y) => data[Math.round(y) * width + Math.round(x)] ?? 0;
+}

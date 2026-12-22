@@ -1,1 +1,62 @@
-# aether
+# AETHER
+
+*An immersive journey through existence.*
+
+Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
+Version actuelle : **GENESIS v0.1.0**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+
+## Démarrer
+
+Il faut Node.js 22.12 ou plus récent, et un navigateur avec WebGL 2.
+
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:5173. Aucune clé, aucun compte, aucun serveur : après l'installation, l'application fonctionne hors ligne.
+
+Version de production, à déposer sur n'importe quel hébergement statique (`dist/`) :
+
+```bash
+npm run build
+npm run preview
+```
+
+## Vérifier
+
+```bash
+npm run check
+npm run test:e2e
+```
+
+`check` enchaîne types, ESLint, tests unitaires et build. `test:e2e` pilote le build dans Chromium ; s'il manque : `npx playwright install chromium`.
+
+## Commandes de l'application
+
+| Touche | Action |
+| --- | --- |
+| Souris, flèches | Tourner autour de l'objet |
+| Molette, `+` `-` | Se rapprocher, s'éloigner |
+| `R` | Revenir à la vue initiale |
+| `O` | Observation automatique |
+| `Espace` | Suspendre le temps |
+| `I` | Panneau scientifique |
+| `L` | Annotations |
+| `H` | Masquer l'interface |
+| `F` | Plein écran |
+| `S` | Son |
+| `Échap` | Passer l'introduction, fermer |
+
+Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images mesurée y est affichée.
+
+## Documentation
+
+- [Vision](docs/VISION.md) · [Feuille de route](docs/ROADMAP.md) · [État](docs/STATUS.md) · [Journal](docs/CHANGELOG.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
+- [Science : modèle, approximations, sources](docs/SCIENCE.md)
+- [Règles de développement](CLAUDE.md)
+
+## Licences des données
+
+`public/assets/stars.bin` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. La licence du code reste à choisir par le propriétaire du projet.

@@ -1,0 +1,39 @@
+# Décisions
+
+Chaque entrée : le choix, la raison, ce qui ferait changer d'avis.
+
+### 1. Intégrer les géodésiques plutôt que déformer l'écran
+Une déformation d'écran est rapide mais ne sait montrer ni l'arrière du disque, ni l'anneau de photons. L'équation x″ = −(3/2) h² x / r⁵ donne la forme exacte des rayons pour un coût par pas très faible. *À revoir* avec Kerr, qui demande d'autres équations.
+
+### 2. Schwarzschild avant Kerr
+Un modèle simple, entièrement testé, plutôt qu'un modèle plus riche invérifiable à ce stade. L'absence de rotation est annoncée dans l'application.
+
+### 3. Échelle sans dimension
+La scène est en unités de r_s. L'image ne dépend donc pas de la masse, et l'application le dit au lieu de simuler un changement.
+
+### 4. Teinte du disque artistique
+La vraie température placerait souvent le maximum dans l'ultraviolet ou les rayons X. La teinte affichée est un réglage visuel ; la vraie valeur est calculée à côté.
+
+### 5. Vraies étoiles, Voie lactée procédurale
+Le catalogue HYG (415 ko après conversion, magnitude 8) donne un ciel reconnaissable. Une image de la Voie lactée aurait pesé plusieurs mégaoctets. Elle est générée et étiquetée artistique.
+
+### 6. Caméra maison (`OrbitRig`)
+Zoom logarithmique, vols interruptibles, observation automatique et reprise en main demandaient de contourner OrbitControls. Sans React ni three.js, elle se teste directement.
+
+### 7. Post-traitement maison
+Une seule chaîne (scène, halo, composition), avec échelle de rendu variable, au lieu d'une dépendance supplémentaire. Drei reste utilisé pour la mesure de performance.
+
+### 8. TypeScript 6.0
+typescript-eslint 8 exige une version inférieure à 6.1. *À revoir* dès qu'il accepte TypeScript 7.
+
+### 9. Contenu dans le module, sources communes
+Les textes de SINGULARITY voyagent avec lui et ne sont chargés qu'avec lui. Les références sont centralisées pour être vérifiées une fois.
+
+### 10. Pas de bibliothèque de traduction
+Deux langues et un objet typé suffisent : une clé manquante est une erreur de compilation.
+
+### 11. Son coupé par défaut, synthétisé
+Les navigateurs exigent un geste, et un son imprévu dérange. Ambiance artistique : elle ne prétend représenter aucun signal réel.
+
+### 12. Tests de bout en bout sans cadre
+Un petit exécuteur sur Playwright suffit pour neuf scénarios. *À revoir* si leur nombre double.

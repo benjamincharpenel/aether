@@ -1,0 +1,76 @@
+# Architecture
+
+## Vue d'ensemble
+
+```
+App
+├── Stage (une seule toile WebGL, conservée quand on change de module)
+│   ├── SkyLoader ........ étoiles + Voie lactée → carte cubique HDR
+│   ├── CameraDriver ..... lit OrbitRig, écrit la caméra et `view`
+│   ├── <bundle.Scene/> .. la scène du module actif
+│   ├── AdaptiveResolution  mode automatique seulement
+│   └── PostProcess ...... halo, tons, vignettage, grain, sortie écran
+├── Intro / Approach
+└── Shell (barre, dock, télémétrie, panneau, annotations du module)
+```
+
+| Dossier | Contenu |
+| --- | --- |
+| `src/core` | Logique sans React : caméra, qualité, post-traitement, audio, physique commune, registre des modules |
+| `src/scenes` | Composants R3F communs à tous les modules |
+| `src/shaders` | GLSL ES 3.00 |
+| `src/modules/<nom>` | Un module complet : scène, panneau, contenu, physique, état |
+| `src/components` | `ui` (briques), `intro`, `shell` |
+| `src/stores` | Zustand : `settings` (persisté), `session`, `stage`, `modules` |
+| `src/hooks`, `src/i18n`, `src/data`, `src/styles` | Comme leur nom l'indique |
+| `scripts` | Préparation des données, hors application |
+| `tests/unit`, `tests/e2e` | Vitest ; Playwright sur le build |
+
+## Ajouter un module
+
+1. Créer `src/modules/<nom>/index.ts` qui exporte par défaut un `ModuleBundle` : profil de caméra, unité, repères de zoom, `Scene`, `Panel`, `Telemetry`, `Annotations`, `DockControls`, `hotkeys`.
+2. Lui donner un `load` dans `src/core/modules/registry.ts`.
+
+L'interface commune n'a rien d'autre à savoir. Le module devient un fichier JavaScript séparé, téléchargé à la première ouverture.
+
+## Où vit l'état
+
+- **Préférences** (langue, qualité, mouvement, volume) : `settings`, dans `localStorage` sous `aether.settings`, versionné.
+- **Session** (phase, panneau, son, interface visible) : `session`.
+- **Paramètres du module** : son propre store.
+- **Ce qui change à chaque image** : objets simples hors de React (`rig`, `view`, `postSettings`). La télémétrie et les annotations lisent `view` et écrivent directement dans le DOM.
+
+## Une image
+
+1. `CameraDriver` avance `OrbitRig` et publie la projection dans `view`.
+2. La scène dessine en HDR (demi-flottants) dans une cible à résolution variable.
+3. `PostPipeline` : lissage des bords, pyramide de halo, tons ACES, vignettage, grain, sortie sRGB.
+
+### Tracé de rayons
+
+Un seul triangle plein écran. Pour chaque pixel : passage du repère local de l'observateur aux coordonnées, saut analytique jusqu'à une sphère englobante, intégration RK4 à pas proportionnel au rayon, accumulation du disque, puis lecture du ciel dans la direction de sortie. Près de l'anneau de photons, plus fin qu'un pixel, sept rayons supplémentaires sont tracés. Le détail physique est dans [SCIENCE.md](SCIENCE.md).
+
+### Qualité
+
+| | Basse | Moyenne | Haute | Ultra |
+| --- | --- | --- | --- | --- |
+| Densité de pixels maximale | 1 | 1,25 | 1,5 | 2 |
+| Échelle de rendu | 0,6 | 0,8 | 1 | 1 |
+| Pas du rayon (fraction de r) | 0,20 | 0,15 | 0,11 | 0,08 |
+| Pas maximaux | 72 | 110 | 150 | 220 |
+| Face du ciel (texels) | 1024 | 1024 | 1536 | 2048 |
+
+« Automatique » prend le niveau Haute et fait varier l'échelle de rendu entre 0,4 et 1 selon la fréquence mesurée.
+
+## Robustesse
+
+- `detectWebGL` vérifie WebGL 2 et les cibles flottantes avant de charger la scène.
+- Contexte perdu : message, puis nouvelle toile et nouveau ciel à la restauration.
+- `ErrorBoundary` autour de l'application : un message et un bouton de rechargement plutôt qu'un écran noir.
+- `useDisposable` lie chaque ressource GPU à la vie d'un composant. Le test de bout en bout compte textures et programmes après plusieurs changements de qualité.
+
+## Tests
+
+- **Unitaires** : physique contre valeurs connues, intégrateur contre la solution exacte, placement des annotations, caméra, formats, parité français-anglais, sources.
+- **De bout en bout** : parcours complet, clavier et souris, mouvement réduit, taille de l'ombre rendue contre la théorie, position des étoiles, fuites GPU, perte de contexte, petit écran tactile.
+- L'adresse `#debug` expose `window.aether` (caméra, vue, paramètres). C'est ce qu'utilisent ces tests.

@@ -1,0 +1,48 @@
+# AETHER — règles permanentes de développement
+
+Application web scientifique et immersive. « An immersive journey through existence. »
+Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi `docs/ARCHITECTURE.md` avant de toucher à la structure et `docs/SCIENCE.md` avant de toucher à un chiffre.
+
+## Commandes
+
+| Commande | Effet |
+| --- | --- |
+| `npm run dev` | Serveur de développement, port 5173 |
+| `npm run check` | Types, ESLint, tests unitaires, build : doit passer avant tout commit |
+| `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom |
+| `npm run data:stars` | Régénère `public/assets/stars.bin` |
+
+## Science : non négociable
+
+1. **Ne jamais inventer** une source, une mesure ou une référence. Une source s'ajoute dans `src/data/sources.ts` après ouverture de sa page (ADS, arXiv, éditeur, NASA, ESA).
+2. Chaque affirmation affichée porte une étiquette : `observed`, `calculated`, `hypothesis`, `artistic`, `approximation`. Une affirmation `observed` a au moins une source (vérifié par test).
+3. Une approximation n'est jamais présentée comme exacte. Un choix visuel est annoncé comme tel dans l'onglet Modèle.
+4. Les réglages restent séparés : paramètres physiques, effets relativistes, réglages visuels.
+5. L'intégrateur du shader (`src/shaders/blackhole.frag.glsl`) a un double testable (`src/modules/singularity/physics/geodesic.ts`). **Modifier l'un impose de modifier l'autre.**
+6. Tout changement de modèle met à jour `docs/SCIENCE.md` et l'onglet Modèle, en français et en anglais.
+
+## Code
+
+- TypeScript strict, `strictTypeChecked`. Pas de `any`. Une règle ESLint n'est désactivée qu'avec sa raison sur la même ligne.
+- Les dépendances vont dans un seul sens : `core` ← `stores`, `hooks`, `i18n` ← `scenes`, `components` ← `modules` ← `App`. `core` n'importe aucun des autres dossiers ; seule exception, l'import différé des modules dans `registry.ts`.
+- Un module n'est connu du reste que par son `ModuleBundle` (`src/core/modules/registry.ts`), chargé à la demande. Ne pas ajouter de cas particulier pour un module dans l'interface commune.
+- Ce qui change à chaque image vit hors de React (`rig`, `view`, `postSettings`). Pas de `setState` par image.
+- Toute ressource GPU est créée par `useDisposable`, ou libérée par la classe qui la crée. three.js réalloue sans prévenir une ressource dessinée après son `dispose()`.
+- Tout texte visible existe en français et en anglais. Les espaces insécables françaises sont ajoutées par `frenchSpacing`.
+- Couleurs, tailles et graisses viennent de `src/styles/tokens.css`.
+- Commentaires en anglais, courts, sur le pourquoi.
+
+## Interface
+
+- La scène 3D est l'essentiel ; l'interface s'efface. Voir `docs/DESIGN_SYSTEM.md`.
+- Tout est utilisable au clavier, avec un focus visible. `prefers-reduced-motion` est respecté.
+- **Aucune fonctionnalité factice** : un module absent est affiché comme indisponible.
+
+## Performance
+
+- Ne jamais annoncer un chiffre qui n'a pas été mesuré, ni sans préciser le matériel.
+- Un effet coûteux dépend du préréglage de qualité (`src/core/quality.ts`).
+
+## Avant de conclure un travail
+
+`npm run check`, puis `npm run test:e2e` si le rendu ou l'interface change. Mettre à jour `docs/STATUS.md` et `docs/CHANGELOG.md`, et `docs/DECISIONS.md` pour un choix structurant.
