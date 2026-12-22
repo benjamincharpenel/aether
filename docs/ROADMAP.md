@@ -41,7 +41,7 @@ Non commencée.
 
 ## 0.3.0 SINGULARITY II
 
-- **Profil relativiste du disque** (Page et Thorne), retenu par le fondateur. Ferme l'écart E-17. Préparation : [DISK_PROFILE.md](DISK_PROFILE.md).
+- **Profil relativiste du disque** (Page et Thorne) **et rendement énergétique, traités ensemble**. Orientation confirmée par le fondateur, sous réserve de validation scientifique et technique. Doit fermer l'écart E-17. Préparation : [DISK_PROFILE.md](DISK_PROFILE.md).
 - Trou noir en rotation (métrique de Kerr) : ombre décalée, dernière orbite stable selon le spin.
 - Retard de la lumière dans le disque.
 - Aberration et effet Doppler dus au mouvement de la caméra ; chute libre jusqu'à l'horizon.

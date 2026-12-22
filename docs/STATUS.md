@@ -1,6 +1,8 @@
 # État du projet
 
-Version **0.2.3 INTEGRITY**, 22 décembre 2026. **Validée par le fondateur le 22 décembre 2026.** Fusionnée dans `main` à sa demande. Cela n'autorise pas la publication.
+Version **0.2.3 INTEGRITY**, 22 décembre 2026. **Définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande.
+
+Sont validés : les finitions d'Open Knowledge, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. **Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.** Les écarts ouverts le restent, avec leurs conditions : [CHARTER_GAPS.md](CHARTER_GAPS.md).
 
 ## Fonctionne
 
@@ -68,4 +70,4 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. **Validée par le fondateur le 2
 
 ## Prochaine étape conseillée
 
-RESONANCE (0.2.4), après le brief du fondateur. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+RESONANCE (0.2.4), **après son brief définitif**, préparé avec ChatGPT et validé par le fondateur. Rien n'en est commencé. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

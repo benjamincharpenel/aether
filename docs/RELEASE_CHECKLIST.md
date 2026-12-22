@@ -6,7 +6,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 
 | # | Contrôle | État au 22 décembre 2026 | Preuve ou manque |
 | --- | --- | --- | --- |
-| 1 | Validation du fondateur pour cette version | Réussi | INTEGRITY v0.2.3 validée le 22 décembre 2026 |
+| 1 | Validation du fondateur pour cette version | Réussi | INTEGRITY v0.2.3 approuvée le 22 décembre 2026, dans son périmètre de développement. N'autorise pas la publication |
 | 2 | Autorisation explicite de publier | Bloqué | AETHER reste privé |
 | 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
 | 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |

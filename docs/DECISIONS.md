@@ -135,4 +135,4 @@ Chaque équation existe en texte, pour la recherche et les documents, et en TeX,
 Revenir en arrière redonne le focus à la carte ouverte ; fermer un dialogue, à ce qui l'avait ouvert. L'élément est noté à l'ouverture : ensuite, l'interface est inerte et l'a déjà perdu.
 
 ### 45. Le profil relativiste du disque attend la 0.3.0
-Retenu par le fondateur, préparé dans [DISK_PROFILE.md](DISK_PROFILE.md), non implémenté. Le profil et le rendement devront changer ensemble.
+Retenu par le fondateur, préparé dans [DISK_PROFILE.md](DISK_PROFILE.md), non implémenté. Le profil et le rendement changeront ensemble : orientation confirmée, sous réserve de validation scientifique et technique.

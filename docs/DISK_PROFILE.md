@@ -1,6 +1,6 @@
 # Profil relativiste du disque : préparation
 
-> **Orientation retenue par le fondateur pour SINGULARITY II (v0.3.0). Rien n'est implémenté.** Ce document prépare le travail et répond à l'écart E-17, qui reste ouvert jusqu'à la réalisation et à la validation de la correction.
+> **Orientation confirmée par le fondateur pour SINGULARITY II (v0.3.0) : profil thermique et rendement énergétique seront traités ensemble, sous réserve de validation scientifique et technique. Rien n'est implémenté.** Ce document prépare le travail et répond à l'écart E-17, qui reste ouvert jusqu'à la réalisation et à la validation de la correction.
 
 Rayons en rayons de Schwarzschild, r_s = 2GM/c². Trou noir sans rotation. Chiffres recalculés le 22 décembre 2026.
 
@@ -70,7 +70,7 @@ Le débit est déduit de la luminosité demandée : Ṁ = λ L_Edd / (η c²), a
 | 6 r_s | 3,78 % | −7 % |
 | 9 r_s | 2,63 % | −17 % |
 
-L'erreur change donc de signe avec le réglage. **Recommandation : changer ensemble le profil et le rendement.** Changer un seul des deux laisserait une incohérence. La luminosité ainsi définie compte toute l'énergie émise ; la part avalée par le trou noir reste négligée.
+L'erreur change donc de signe avec le réglage. **Orientation confirmée : changer ensemble le profil et le rendement.** Changer un seul des deux laisserait une incohérence. La luminosité ainsi définie compte toute l'énergie émise ; la part avalée par le trou noir reste négligée.
 
 ## Conséquences sur l'image
 

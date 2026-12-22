@@ -64,3 +64,30 @@ RESONANCE d'abord : mixage par famille et place prévue pour la voix ([AUDIO_VIS
 Points d'appui dans le code : `TourPath` sépare le tracé et le temps, donc la vitesse ne change pas le trajet ; `VIEW_SECONDS` et `STILL_SECONDS` portent les durées ; un test vérifie déjà le plafond à 1×.
 
 À prévoir : dire simplement à l'utilisateur quand le plafond limite la vitesse demandée.
+
+## AETHER STUDIO
+
+**Au stade de concept. Non développé, sans date.** Production audiovisuelle et présentation cinématographique du projet.
+
+Limites déjà fixées par les règles du projet :
+
+- une image du moteur est annoncée comme calculée, jamais comme une photographie ;
+- un choix de mise en scène est dit artistique, et une fonction absente n'est pas montrée comme existante ;
+- les droits des musiques, des voix et des images sont vérifiés avant usage ;
+- les images où apparaît le ciel dépendent de la question ouverte E-03 (CC BY-SA 4.0).
+
+À préciser par le fondateur : formats, publics, moyens de production, budget, et part de ce qui se ferait dans l'application ou en dehors.
+
+## Partenariat potentiel avec Zebroloss
+
+**Au stade de concept uniquement.** Autour d'ODYSSEY et du lancement. **Rien n'est convenu** : ni contact, ni accord, ni engagement ne sont consignés ici, et ce nom ne doit apparaître ni dans l'application ni dans une communication sans accord écrit des deux parties.
+
+À préciser par le fondateur : rôle envisagé, contenus, droits, rémunération éventuelle, relecture scientifique et calendrier. Une collaboration rémunérée devrait être annoncée comme telle au public ; à vérifier avec un juriste.
+
+## « Sous le capot d'AETHER »
+
+**À préparer avant la v1.0. Non commencée.** Une documentation technologique publique : comment AETHER calcule, dessine et vérifie ce qu'il montre.
+
+Matière existante : [ARCHITECTURE.md](ARCHITECTURE.md), [SCIENCE.md](SCIENCE.md), [MODELS.md](MODELS.md), [SOURCES.md](SOURCES.md), [PERFORMANCE.md](PERFORMANCE.md). Ces documents sont internes : ils devront être réécrits pour le public, pas seulement publiés.
+
+À décider par le fondateur : ce qui reste privé, la langue, le support, et la licence des extraits de code. **Aucune licence publique n'est choisie à ce jour.** Les performances n'y figureront que mesurées sur de vraies machines.

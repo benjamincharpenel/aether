@@ -104,7 +104,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-17. Température du disque 23 % trop haute (nouveau)
 
 - **Constat** : à débit égal et bord interne à 3 r_s, le profil newtonien donne une température maximale 23 % plus haute que la solution relativiste, et la place à 4,1 r_s au lieu de 4,8. L'écart dépend de ces conditions.
-- **Décision du fondateur, 22 décembre 2026** : passer à un profil relativiste dans SINGULARITY II (v0.3.0). Rien n'est implémenté.
+- **Décision du fondateur, 22 décembre 2026** : traiter ensemble le profil relativiste et le rendement énergétique dans SINGULARITY II (v0.3.0), sous réserve de validation scientifique et technique. Rien n'est implémenté.
 - **Fait** : préparation complète dans [DISK_PROFILE.md](DISK_PROFILE.md) ; écart écrit dans l'Atlas et dans la fiche du modèle.
 - **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
 
