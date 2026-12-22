@@ -119,7 +119,11 @@ describe('texts', () => {
 
 describe('contrast', () => {
   const css = readFileSync('src/styles/tokens.css', 'utf8');
-  const token = (name: string): string => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(css)?.[1] ?? '';
+  /** A role points to a colour of the palette: follow it. */
+  const token = (name: string): string => {
+    const [, hex, alias] = new RegExp(`--${name}: (?:(#[0-9a-f]{6})|var\\(--([a-z-]+)\\))`).exec(css) ?? [];
+    return hex ?? (alias ? token(alias) : '');
+  };
   const luminance = (hex: string): number => {
     const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
       const c = parseInt(hex.slice(i, i + 2), 16) / 255;

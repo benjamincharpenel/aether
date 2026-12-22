@@ -1,7 +1,7 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",
   "engines": {
@@ -16,10 +16,12 @@
     "test": "vitest run",
     "test:e2e": "node tests/e2e/run.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "capture:destinations": "node scripts/capture-destinations.mjs",
     "data:stars": "node scripts/build-star-catalog.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",

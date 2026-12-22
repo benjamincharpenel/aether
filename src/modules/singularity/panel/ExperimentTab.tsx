@@ -3,6 +3,7 @@ import { SizeFigure } from '@/components/knowledge/Figures';
 import { Comparisons, MeasureRow, Quantity } from '@/components/knowledge/Quantity';
 import { Explain } from '@/components/knowledge/Explain';
 import { EvidenceMark } from '@/components/ui/EvidenceMark';
+import { Button } from '@/components/ui/Button';
 import { Slider, Toggle } from '@/components/ui/Controls';
 import { G, G_STANDARD, GM_SUN } from '@/core/physics/constants';
 import type { EntryId } from '@/knowledge/atlas/types';
@@ -153,10 +154,10 @@ export function ExperimentTab() {
         <p className={css.note}>{copy.visualNote}</p>
         {slider('timeRate')}
         {VISUAL.map((key) => slider(key))}
-        <button type="button" className={css.action} disabled={untouched} onClick={params.resetParams}>
+        <Button disabled={untouched} onClick={params.resetParams}>
           <RotateCcw aria-hidden />
           {copy.reset}
-        </button>
+        </Button>
       </section>
     </>
   );

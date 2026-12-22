@@ -37,8 +37,20 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 | 5 | L'avancé (mesures, réglages fins, raccourcis) | À une étape, jamais imposé |
 
 - Une icône ne va jamais seule : un mot dessous si c'est une commande principale, une infobulle sinon.
+- Au niveau Découverte, **la question est le titre**, le terme technique vient dessous.
 - Un nombre n'est pas une porte d'entrée. Au niveau Découverte, les mesures attendent qu'on les demande.
 - On n'affiche pas deux chemins identiques côte à côte.
+
+## Catalogue (Explorer)
+
+- Trois parties, dans cet ordre : la destination ouverte, ses points de vue, les voyages à venir.
+- **Une image est une capture du moteur, ou ce n'est pas une image.** Un module absent est dessiné, jamais simulé, avec les mots « Pas encore développé ».
+- Un point de vue s'atteint d'une touche et d'un clic.
+
+## Interface au repos
+
+- Après 12 secondes sans geste, les barres passent à 30 % d'opacité. Elles restent utilisables et reviennent au premier geste, quel qu'il soit.
+- Jamais pendant une lecture, la visite ou un conseil, ni sous le focus du clavier, ni si le système demande plus de contraste.
 
 ## Prise en main (visite)
 
@@ -72,20 +84,20 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 ## Animations
 
 - Elles disent d'où vient une chose et où elle va. Rien d'autre.
-- 120 à 350 ms pour l'interface. Les mouvements longs appartiennent à la caméra.
+- 140 à 420 ms pour l'interface, sans rebond. Les mouvements longs appartiennent à la caméra.
 - Aucun délai avant d'obéir. Exceptions voulues : l'offre de visite attend une seconde que la scène soit vue, et une étape réussie reste affichée 1,3 s pour que l'on voie l'effet de son geste.
 
 ## Accessibilité
 
 - Tout se fait au clavier, avec un focus visible. Le focus entre dans ce que l'on ouvre et revient d'où il vient.
-- Cibles tactiles de 44 px, 40 px au minimum. Textes au contraste AA (4,5:1, vérifié sur les couleurs de base).
+- Cibles tactiles de 44 px, 40 px au minimum. Textes au contraste AA (4,5:1, vérifié avec un disque blanc derrière la surface).
 - Un texte posé sur la scène a une ombre ou un fond : le disque peut être blanc derrière.
 - Rien ne repose sur la couleur, le survol ou le son seuls.
 - Le mouvement réduit, du système ou des paramètres, est respecté partout.
 
 ## Ce qu'un nouveau module doit fournir
 
-1. **Quatre vues au moins** (`vistas`), choisies à l'œil et nommées simplement : elles servent à Explorer et à Contempler.
+1. **Quatre vues au moins** (`vistas`), choisies à l'œil et nommées simplement : elles servent à Explorer et à Contempler. Leurs images (`pictures`) sont prises par `scripts/capture-destinations.mjs`.
 2. Les trois sections du panneau (`Panel`), dans le même ordre et avec le même sens.
 3. Une question de curiosité pour chaque sujet, au niveau Découverte.
 4. Un conseil d'expérience (`experimentTip`) qui donne envie d'essayer.

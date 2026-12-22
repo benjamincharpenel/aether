@@ -41,6 +41,8 @@ export interface ModuleBundle {
   Scene: ComponentType;
   /** Chosen views, in the order the contemplative camera links them. At least four. */
   vistas: readonly Vista[];
+  /** Real pictures of the module, taken by scripts/capture-destinations.mjs. */
+  pictures: { cover: string; vistas: readonly string[] };
   /** Content of the side panel, for each of its sections. */
   Panel: ComponentType<{ section: ModuleSection }>;
   /** Live values, bottom left. */

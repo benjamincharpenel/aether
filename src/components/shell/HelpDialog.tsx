@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 import { Toggle } from '@/components/ui/Controls';
 import { APP_SHORTCUTS, keyName } from '@/hooks/shortcuts';
 import { usePointerKind } from '@/hooks/usePointerKind';
@@ -17,9 +18,7 @@ export function GuideSettings() {
   const { setTips, replay } = useGuide.getState();
   return (
     <>
-      <button
-        type="button"
-        className={css.textAction}
+      <Button
         onClick={() => {
           closeOverlay();
           replay();
@@ -27,18 +26,18 @@ export function GuideSettings() {
       >
         <RotateCcw aria-hidden />
         {copy.replay}
-      </button>
+      </Button>
       <Toggle label={copy.tips} hint={copy.tipsHint} checked={tipsOn} onChange={setTips} />
     </>
   );
 }
 
-function Rows({ rows }: { rows: readonly (readonly string[])[] }) {
+function Rows({ rows, keys = false }: { rows: readonly (readonly string[])[]; keys?: boolean }) {
   return (
     <dl className={css.keys}>
       {rows.map(([key, action]) => (
         <div key={key}>
-          <dt>{key}</dt>
+          <dt>{keys ? <kbd>{key}</kbd> : key}</dt>
           <dd>{action}</dd>
         </div>
       ))}
@@ -66,11 +65,11 @@ export function HelpDialog() {
         </section>
         <section>
           <h3>{copy.keyboard}</h3>
-          <Rows rows={[copy.escape]} />
+          <Rows rows={[copy.escape]} keys />
           {groups.map(({ group, rows }) => (
             <div key={group}>
               <h4>{copy.groups[group]}</h4>
-              <Rows rows={rows} />
+              <Rows rows={rows} keys />
             </div>
           ))}
         </section>

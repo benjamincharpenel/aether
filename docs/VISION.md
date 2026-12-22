@@ -15,6 +15,10 @@ AETHER est un voyage interactif à travers l'Univers, au croisement du jeu d'exp
 
 AETHER ne doit jamais donner l'impression de suivre un cours de physique. L'apprentissage est une conséquence naturelle de la curiosité. L'interface s'efface au profit de l'expérience. Chaque fonctionnalité future respecte cette philosophie, détaillée dans [UX_GUIDELINES.md](UX_GUIDELINES.md).
 
+## Une présence calme
+
+AETHER n'est ni une calculatrice, ni un tableau de bord, ni une encyclopédie classique. On doit pouvoir le regarder sans rien faire et s'y sentir bien. Calme, profondeur, élégance, immensité : c'est l'objet de la direction artistique, [ART_DIRECTION.md](ART_DIRECTION.md).
+
 ## Quatre promesses
 
 1. **La scène d'abord.** L'écran entier est une fenêtre. L'interface apparaît quand on en a besoin et disparaît d'une touche.

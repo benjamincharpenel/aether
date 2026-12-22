@@ -120,7 +120,13 @@ export const fr = {
     tips: 'Conseils à la première utilisation',
     tipsHint: 'Chaque conseil n’apparaît qu’une fois.',
   },
-  places: { here: 'Points de vue', modules: 'Modules' },
+  places: {
+    open: 'Destinations ouvertes',
+    here: 'Points de vue',
+    hereNote: 'Changez d’angle sans quitter la scène.',
+    coming: 'Voyages à venir',
+    comingNote: 'Ces destinations n’existent pas encore. Les dessins sont des évocations, pas des images de ce qu’elles seront.',
+  },
   camera: {
     group: 'Commandes de caméra',
     observe: 'Rotation automatique',
@@ -196,7 +202,11 @@ export const fr = {
   },
   modules: {
     title: 'Modules',
-    current: 'En cours',
+    current: 'Vous êtes ici',
+    available: 'À découvrir',
+    back: 'Revenir à la scène',
+    go: 'Y aller',
+    evoke: { singularity: 'Un astre si dense que la lumière tourne autour de lui.' } as Partial<Record<string, string>>,
     unavailable: 'Pas encore développé',
     close: 'Fermer',
     items: {
@@ -217,6 +227,8 @@ export const fr = {
     autoNote: 'La résolution du rendu suit la fréquence d’images mesurée.',
     measured: 'Mesuré',
     render: 'Rendu 3D',
+    glass: 'Surfaces en verre',
+    glassNote: 'Floute la scène derrière les panneaux. Plus doux, mais plus lourd pour la carte graphique.',
     motion: 'Animations',
     motions: { system: 'Système', full: 'Complètes', reduced: 'Réduites' },
     language: 'Langue',

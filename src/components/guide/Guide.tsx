@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/Controls';
 import { rig } from '@/core/camera/OrbitRig';
 import { usePointerKind } from '@/hooks/usePointerKind';
@@ -103,6 +104,8 @@ export function Guide() {
 
   const welcome = step === 'welcome';
   const last = step === 'contemplate';
+  const position = step ? STEPS.indexOf(step) : 0;
+  const where = copy.step.replace('{n}', String(position)).replace('{m}', String(STEPS.length - 1));
   return (
     <AnimatePresence mode="wait">
       {step && (
@@ -115,8 +118,8 @@ export function Guide() {
           tabIndex={-1}
           className={css.card}
           data-welcome={welcome}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: welcome ? 1.2 : 0 } }}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 0.8, 0.24, 1], delay: welcome ? 1.2 : 0 } }}
           exit={{ opacity: 0, transition: { duration: 0.18 } }}
         >
           <div id="guide-text">
@@ -126,30 +129,30 @@ export function Guide() {
           <div className={css.actions}>
             {welcome ? (
               <>
-                <button type="button" className={css.primary} onClick={next}>
+                <Button tone="main" onClick={next}>
                   {copy.start}
-                </button>
-                <button type="button" onClick={skip}>
+                </Button>
+                <Button tone="quiet" onClick={skip}>
                   {copy.free}
-                </button>
+                </Button>
               </>
             ) : (
               <>
-                <button type="button" onClick={back} disabled={step === 'turn'}>
+                <Button tone="quiet" onClick={back} disabled={step === 'turn'}>
                   {copy.back}
-                </button>
-                <button type="button" className={achieved ? css.primary : undefined} onClick={next}>
+                </Button>
+                <Button tone={achieved ? 'main' : 'quiet'} onClick={next}>
                   {last ? copy.finish : achieved ? copy.next : copy.pass}
-                </button>
-                <p className={css.progress} role="status">
+                </Button>
+                <p className={css.progress} role="status" aria-label={achieved ? copy.done : where}>
                   {achieved ? (
                     <span className={css.done}>
                       <Check aria-hidden /> {copy.done}
                     </span>
                   ) : (
-                    <span aria-label={copy.step.replace('{n}', String(STEPS.indexOf(step))).replace('{m}', String(STEPS.length - 1))}>
-                      {STEPS.indexOf(step)} / {STEPS.length - 1}
-                    </span>
+                    STEPS.slice(1).map((s, i) => (
+                      <span key={s} className={css.dot} data-state={i + 1 < position ? 'past' : i + 1 === position ? 'now' : 'next'} />
+                    ))
                   )}
                 </p>
               </>

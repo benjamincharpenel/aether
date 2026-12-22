@@ -3,6 +3,7 @@ import { Annotations } from './Annotations';
 import { BlackHoleScene } from './BlackHoleScene';
 import { DockControls } from './DockControls';
 import { live, locate } from './live';
+import { PICTURES } from './pictures';
 import { VISTAS } from './vistas';
 import { Panel } from './Panel';
 import { useSingularity } from './store';
@@ -14,6 +15,7 @@ const bundle: ModuleBundle = {
   unit: 'r_s',
   marks: [3, 10, 30, 100],
   vistas: VISTAS,
+  pictures: PICTURES,
   Scene: BlackHoleScene,
   Panel,
   Telemetry,

@@ -1,6 +1,7 @@
 import { CircleHelp } from 'lucide-react';
 import { LevelPicker } from '@/components/knowledge/LevelPicker';
-import { DataRow, Segmented, Slider } from '@/components/ui/Controls';
+import { Button } from '@/components/ui/Button';
+import { DataRow, Segmented, Slider, Toggle } from '@/components/ui/Controls';
 import { useCopy } from '@/i18n';
 import { formatFixed } from '@/i18n/format';
 import { useSession } from '@/stores/session';
@@ -16,7 +17,7 @@ const MOTIONS = ['system', 'full', 'reduced'] as const;
 
 export function SettingsDialog() {
   const { settings: copy, level: levels, help } = useCopy();
-  const { quality, motion, language, level, volume, set } = useSettings();
+  const { quality, motion, language, level, volume, material, set } = useSettings();
   const fps = useStage((s) => s.fps);
   const [w, h] = useStage((s) => s.resolution);
   return (
@@ -40,6 +41,14 @@ export function SettingsDialog() {
             <DataRow label={copy.measured} value={`${formatFixed(fps, language, 0)} FPS`} />
             <DataRow label={copy.render} value={`${w} × ${h} px`} />
           </dl>
+        </section>
+        <section>
+          <Toggle
+            label={copy.glass}
+            hint={copy.glassNote}
+            checked={material === 'glass'}
+            onChange={(on) => set({ material: on ? 'glass' : 'light' })}
+          />
         </section>
         <section>
           <h3>{copy.motion}</h3>
@@ -76,11 +85,12 @@ export function SettingsDialog() {
           />
         </section>
         <section>
-          <h3>{help.title}</h3>
-          <button type="button" className={css.textAction} onClick={() => openOverlay('help')}>
-            <CircleHelp aria-hidden />
-            {help.open}
-          </button>
+          <div className={css.actions}>
+            <Button onClick={() => openOverlay('help')}>
+              <CircleHelp aria-hidden />
+              {help.open}
+            </Button>
+          </div>
           <GuideSettings />
         </section>
         <section>

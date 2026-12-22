@@ -1,5 +1,6 @@
 import { ArrowLeft, Focus, Search, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/Controls';
 import { Rich } from '@/components/ui/Rich';
 import { SOURCES } from '@/data/sources';
@@ -150,10 +151,10 @@ function Article({ id }: { id: EntryId }) {
         </p>
       )}
       {show && (
-        <button type="button" className={css.action} onClick={show}>
+        <Button className={css.action} onClick={show}>
           <Focus aria-hidden />
           {copy.locate}
-        </button>
+        </Button>
       )}
       <Passages items={entry.levels[level]} inAtlas />
       {isUnitId(id) && <UnitTable id={id} />}

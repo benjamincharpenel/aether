@@ -14,6 +14,14 @@ Niveaux d'explication, registre des unités, infobulles, comparaisons, formules 
 
 Navigation par intentions, prise en main, contemplation, aide.
 
+## 0.2.2 AURA (livré, identité à valider)
+
+Nouvelle identité visuelle, catalogue des destinations, interface au repos. Aucun changement scientifique.
+
+## 0.2.3 INTEGRITY
+
+Reportée après AURA par le fondateur. Contenu à préciser avec lui.
+
 ## 0.2.x Consolidation
 
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.

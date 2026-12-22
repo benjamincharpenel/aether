@@ -122,7 +122,13 @@ export const en: Copy = {
     tips: 'Tips on first use',
     tipsHint: 'Each tip appears only once.',
   },
-  places: { here: 'Viewpoints', modules: 'Modules' },
+  places: {
+    open: 'Open destinations',
+    here: 'Viewpoints',
+    hereNote: 'Change your angle without leaving the scene.',
+    coming: 'Journeys to come',
+    comingNote: 'These destinations do not exist yet. The drawings are evocations, not pictures of what they will be.',
+  },
   camera: {
     group: 'Camera controls',
     observe: 'Automatic rotation',
@@ -198,7 +204,11 @@ export const en: Copy = {
   },
   modules: {
     title: 'Modules',
-    current: 'Active',
+    current: 'You are here',
+    available: 'Ready to explore',
+    back: 'Back to the scene',
+    go: 'Go there',
+    evoke: { singularity: 'A body so dense that light circles around it.' },
     unavailable: 'Not developed yet',
     close: 'Close',
     items: {
@@ -219,6 +229,8 @@ export const en: Copy = {
     autoNote: 'Render resolution follows the measured frame rate.',
     measured: 'Measured',
     render: '3D render',
+    glass: 'Glass surfaces',
+    glassNote: 'Blurs the scene behind the panels. Softer, but heavier for the graphics card.',
     motion: 'Animations',
     motions: { system: 'System', full: 'Full', reduced: 'Reduced' },
     language: 'Language',

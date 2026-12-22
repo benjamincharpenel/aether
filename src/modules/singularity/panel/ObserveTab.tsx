@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Focus, Plus } from 'lucide-react';
+import { BookOpen, ChevronDown, Focus } from 'lucide-react';
 import { RadiiFigure } from '@/components/knowledge/Figures';
 import { Formulas } from '@/components/knowledge/Formula';
 import { Passages } from '@/components/knowledge/Passages';
 import { MeasureRow } from '@/components/knowledge/Quantity';
+import { Button } from '@/components/ui/Button';
 import { C, WIEN_B, YEAR } from '@/core/physics/constants';
 import { ATLAS } from '@/knowledge/atlas';
 import type { EntryId } from '@/knowledge/atlas/types';
@@ -113,7 +114,7 @@ export function ObserveTab() {
     const entry = ATLAS[id];
     const expanded = open === id;
     return (
-      <section key={id} className={css.phenomenon}>
+      <section key={id} className={css.phenomenon} data-open={expanded}>
         <h3>
           <button
             type="button"
@@ -121,11 +122,14 @@ export function ObserveTab() {
             aria-expanded={expanded}
             onClick={() => set({ phenomenon: expanded ? null : id })}
           >
-            {entry.title[lang]}
-            <Plus aria-hidden />
+            {/* The space separates the two in the name read aloud. */}
+            {level === 'discovery' && <span className={css.question}>{copy.questions[id]} </span>}
+            <span className={css.term} data-alone={level !== 'discovery'}>
+              {entry.title[lang]}
+            </span>
+            <ChevronDown aria-hidden />
           </button>
         </h3>
-        {!expanded && level === 'discovery' && <p className={css.question}>{copy.questions[id]}</p>}
         <AnimatePresence initial={false}>
           {expanded && (
             <motion.div
@@ -138,20 +142,25 @@ export function ObserveTab() {
               <div className={css.contentInner}>
                 <p className={css.lead}>{entry.short[lang]}</p>
                 <p className={css.where}>
-                  <span>{copy.whereLabel}</span> {copy.where[id]}
+                  <span>{copy.whereLabel}</span>
+                  {copy.where[id]}
                 </p>
-                <button type="button" className={css.action} onClick={() => showPhenomenon(id)}>
-                  <Focus aria-hidden />
-                  {copy.frame}
-                </button>
+                <div className={css.actions}>
+                  <Button onClick={() => showPhenomenon(id)}>
+                    <Focus aria-hidden />
+                    {copy.frame}
+                  </Button>
+                </div>
                 <Passages items={entry.levels[level]} />
                 <Radii id={id} />
                 <LiveValues id={id} />
                 <Formulas key={level} {...entry.formulas} />
-                <button type="button" className={css.action} onClick={() => openAtlas(id)}>
-                  <BookOpen aria-hidden />
-                  {copy.article}
-                </button>
+                <div className={css.actions}>
+                  <Button onClick={() => openAtlas(id)}>
+                    <BookOpen aria-hidden />
+                    {copy.article}
+                  </Button>
+                </div>
               </div>
             </motion.div>
           )}

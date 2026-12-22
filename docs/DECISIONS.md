@@ -79,3 +79,18 @@ Au niveau Découverte, elles se demandent. Aucune n'est supprimée, et le choix 
 
 ### 26. Une seule table de raccourcis
 Le clavier l'exécute et l'aide l'affiche. Elles ne peuvent plus diverger.
+
+### 27. Un serif pour les titres
+Six caractères ont été comparés sur la vraie scène. Cormorant devient trop fin en petit, Fraunces et Literata sont trop présents, Source Serif reste neutre. Newsreader garde du caractère à 21 px et prend peu de largeur. Coût : 132 ko de police pour les lettres courantes.
+
+### 28. Pas de verre dépoli par défaut
+Un flou placé devant une scène qui change est recalculé à chaque image. Une surface presque opaque donne la même hiérarchie. Le verre reste un réglage.
+
+### 29. L'interface se retire seule
+Demander de masquer l'interface suppose de savoir que c'est possible. Un léger retrait après 12 secondes laisse la scène respirer sans rien cacher. *À valider* par le fondateur.
+
+### 30. Des images prises par le moteur
+Un script reprend les vues du module. Elles ne peuvent pas mentir sur ce que l'on trouvera, et se refont en une commande.
+
+### 31. Le niveau au pied du panneau
+On le choisit une fois. En tête, il repoussait la lecture et ajoutait une troisième rangée de commandes.

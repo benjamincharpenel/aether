@@ -7,6 +7,14 @@
 Application web scientifique et immersive. « An immersive journey through existence. »
 Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi `docs/ARCHITECTURE.md` avant de toucher à la structure et `docs/SCIENCE.md` avant de toucher à un chiffre.
 
+## Charte fondatrice
+
+La référence suprême du projet est `AETHER_CHARTER.md`, écrite par le fondateur. **Elle n'est pas encore dans le dépôt** : son texte complet reste à transmettre par le fondateur. D'ici là :
+
+- ne pas l'écrire, la résumer ni la reconstituer à sa place, et ne jamais affirmer qu'un travail lui est conforme ;
+- une fois reçue, la placer à la racine **sans aucune modification**, la lire avant tout développement, et ne la changer que sur demande explicite du fondateur ;
+- en cas de contradiction, elle l'emporte sur les autres documents.
+
 ## Commandes
 
 | Commande | Effet |
@@ -15,6 +23,7 @@ Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi 
 | `npm run check` | Types, ESLint, tests unitaires, build : doit passer avant tout commit |
 | `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom |
 | `npm run data:stars` | Régénère `public/assets/stars.txt` |
+| `npm run capture:destinations` | Refait les images d'Explorer depuis le build, si les vues d'un module changent |
 
 ## Science : non négociable
 
@@ -43,12 +52,12 @@ Lire `docs/EDUCATION.md` avant d'écrire un texte et `docs/UNITS.md` avant d'aff
 - Ce qui change à chaque image vit hors de React (`rig`, `view`, `postSettings`). Pas de `setState` par image.
 - Toute ressource GPU est créée par `useDisposable`, ou libérée par la classe qui la crée. three.js réalloue sans prévenir une ressource dessinée après son `dispose()`.
 - Tout texte visible existe en français et en anglais. Les espaces insécables françaises sont ajoutées par `frenchSpacing`.
-- Couleurs, tailles et graisses viennent de `src/styles/tokens.css`.
+- Couleurs, tailles, rayons, ombres et durées viennent de `src/styles/tokens.css`. Aucune couleur dans une autre feuille, aucun `backdrop-filter` hors du jeton `--glass` (vérifié par test).
 - Commentaires en anglais, courts, sur le pourquoi.
 
 ## Interface
 
-Lire `docs/UX_GUIDELINES.md` avant de toucher à l'interface : ses règles sont obligatoires.
+Lire `docs/UX_GUIDELINES.md`, `docs/ART_DIRECTION.md` et `docs/DESIGN_SYSTEM.md` avant de toucher à l'interface : leurs règles sont obligatoires.
 
 - Quatre intentions (Explorer, Comprendre, Expérimenter, Contempler) et quatre sections de panneau, les mêmes pour tous les modules. Pas de menu imbriqué.
 - Toute navigation passe par `src/stores/navigation.ts`, tout raccourci par `src/hooks/shortcuts.ts` : l'aide est écrite à partir de cette table.
@@ -58,7 +67,7 @@ Lire `docs/UX_GUIDELINES.md` avant de toucher à l'interface : ses règles sont 
 
 - La scène 3D est l'essentiel ; l'interface s'efface. Voir `docs/DESIGN_SYSTEM.md`.
 - Tout est utilisable au clavier, avec un focus visible. `prefers-reduced-motion` est respecté.
-- **Aucune fonctionnalité factice** : un module absent est affiché comme indisponible.
+- **Aucune fonctionnalité factice** : un module absent est affiché comme indisponible, et dessiné, jamais montré par une fausse capture.
 
 ## Performance
 

@@ -48,24 +48,21 @@ export function SciencePanel() {
           tabIndex={-1}
           className={css.panel}
           aria-label={sections[section]}
-          initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 32 }}
-          transition={{ duration: 0.34, ease: [0.2, 0.7, 0.2, 1] }}
+          initial={{ opacity: 0, x: 18, scale: 0.985 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          exit={{ opacity: 0, x: 12, transition: { duration: 0.18 } }}
+          transition={{ duration: 0.34, ease: [0.22, 0.8, 0.24, 1] }}
         >
-          <div className={css.panelBar}>
-            <LevelPicker compact />
-            <IconButton label={copy.close} tip="below-end" onClick={closePanel}>
-              <X />
-            </IconButton>
-          </div>
-          <div className={css.sections}>
+          <div className={css.panelHead}>
             <Segmented
               label={copy.sections}
               value={section}
               options={SECTIONS.map((value) => ({ value, label: sections[value] }))}
               onChange={openSection}
             />
+            <IconButton label={copy.close} tip="below-end" onClick={closePanel}>
+              <X />
+            </IconButton>
           </div>
           {/* Hidden rather than removed: its scroll position is found again. */}
           <div className={css.panelView} hidden={inAtlas}>
@@ -76,6 +73,9 @@ export function SciencePanel() {
               <Atlas />
             </div>
           )}
+          <div className={css.panelFoot}>
+            <LevelPicker compact />
+          </div>
         </motion.aside>
       )}
     </AnimatePresence>

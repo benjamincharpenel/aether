@@ -305,7 +305,7 @@ export const scenarios = {
         const panel = page.locator('aside');
         const level = (name) => panel.getByRole('radio', { name, exact: true });
         assert((await level('Découverte').getAttribute('aria-checked')) === 'true', 'Discovery is not the default level');
-        await panel.getByRole('button', { name: 'Horizon des événements', exact: true }).click();
+        await panel.getByRole('button', { name: /\? ?Horizon des événements$/ }).click();
         await panel.getByText('L’horizon est une limite invisible').waitFor();
         assert((await panel.locator('.katex').count()) === 0, 'a formula is imposed on beginners');
         await page.waitForTimeout(1500);
@@ -392,7 +392,7 @@ export const scenarios = {
       await panel.getByText('1 million de fois la masse de la Terre').waitFor();
 
       await panel.getByRole('radio', { name: 'Observer' }).click();
-      await panel.getByRole('button', { name: 'Horizon des événements', exact: true }).click();
+      await panel.getByRole('button', { name: /\? ?Horizon des événements$/ }).click();
       await panel.getByRole('button', { name: 'Voir la formule' }).click();
       await panel.locator('.katex-display').first().waitFor();
       const outcome = panel.getByText('8,86 km');
@@ -411,15 +411,16 @@ export const scenarios = {
       await page.keyboard.press('i');
       const panel = page.locator('aside');
       const labels = page.locator('[class*=label] button');
-      const names = await panel.locator('h3 button').allTextContents();
+      const topics = panel.locator('h3 button');
+      const names = await topics.allTextContents();
       assert(names.length === 10, `ten phenomena expected, ${names.length} found`);
-      for (const name of names) {
-        await panel.getByRole('button', { name, exact: true }).click();
+      for (const [i, name] of names.entries()) {
+        await topics.nth(i).click();
         await panel.getByRole('button', { name: 'Se placer au meilleur point de vue' }).last().click();
         await page.waitForTimeout(300);
         await page.evaluate(() => { const { rig } = window.aether; rig.flyTo({ ...rig.current }, { duration: 0 }); });
         await until(page, () => [...document.querySelectorAll('[class*=label]')].some((e) => e.textContent && getComputedStyle(e).visibility === 'visible'), `nothing locates "${name}"`);
-        const covered = await labels.evaluateAll((all) => all.filter((e) => getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().right > innerWidth - 400).length);
+        const covered = await labels.evaluateAll((all) => all.filter((e) => getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().right > document.querySelector('aside').getBoundingClientRect().left).length);
         assert(covered === 0, `the label of "${name}" is under the panel`);
       }
       await labels.first().click();
@@ -757,4 +758,105 @@ export const scenarios = {
         await page.getByRole('alert').getByText('AETHER a besoin de WebGL 2').waitFor();
       },
     ),
+
+  // --- AURA ---
+
+  'aura: the catalogue shows what is open, how to look at it, and what is to come': () =>
+    withApp({ width: 1280, height: 800 }, async (page) => {
+      await explore(page);
+      const catalogue = page.getByRole('dialog', { name: 'Explorer' });
+      await page.keyboard.press('g');
+      const places = catalogue.getByRole('list', { name: 'Destinations ouvertes' }).getByRole('button');
+      assert((await places.count()) === 1 && /singularity/i.test(await places.innerText()), 'SINGULARITY is not the open destination');
+      const views = catalogue.getByRole('region', { name: 'Points de vue' }).getByRole('button');
+      assert((await views.count()) === 7, 'viewpoints missing');
+      await until(page, () => [...document.querySelectorAll('[role=dialog] img')].every((i) => i.complete && i.naturalWidth > 400), 'a picture does not load');
+      const coming = catalogue.getByRole('region', { name: 'Voyages à venir' });
+      assert((await coming.getByRole('button', { disabled: true }).count()) === 6, 'a missing module looks available');
+      assert((await coming.locator('img').count()) === 0, 'a picture stands for a module that does not exist');
+      const before = await orbit(page);
+      await places.click();
+      await catalogue.waitFor({ state: 'detached' });
+      assert((await orbit(page)).distance === before.distance, 'coming back moves the camera');
+      await page.keyboard.press('g');
+      await views.nth(4).click();
+      await catalogue.waitFor({ state: 'detached' });
+      await until(page, (d) => window.aether.rig.current.distance > d + 20, 'the viewpoint is not reached', 40_000, before.distance);
+    }),
+
+  'aura: left alone, the interface steps back and a gesture brings it forward': () =>
+    withApp({ width: 1000, height: 640 }, async (page) => {
+      await explore(page);
+      await page.mouse.move(400, 300);
+      const opacity = () => page.locator('header').evaluate((e) => Number(getComputedStyle(e).opacity));
+      await until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) < 0.35, 'the interface never rests');
+      await page.mouse.move(420, 320);
+      await until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) > 0.99, 'the interface does not wake');
+      // Not while reading.
+      await page.keyboard.press('i');
+      await page.locator('aside').waitFor();
+      await page.waitForTimeout(16_000);
+      assert((await opacity()) === 1, 'the interface fades while something is being read');
+    }),
+
+  'aura: no blur unless chosen, and the choice is kept': () =>
+    withApp({ width: 1200, height: 760 }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('i');
+      const blurred = () => page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).backdropFilter.includes('blur')).length);
+      await page.locator('aside').waitFor();
+      assert((await blurred()) === 0, 'surfaces blur the scene by default');
+      await page.getByRole('button', { name: 'Paramètres' }).click();
+      await page.getByRole('switch', { name: /Surfaces en verre/ }).click();
+      await page.keyboard.press('Escape');
+      assert((await blurred()) >= 3, 'glass changes nothing');
+      await page.reload();
+      await page.locator('main button').first().waitFor();
+      await explore(page);
+      assert((await blurred()) >= 2, 'the choice is lost');
+      await page.emulateMedia({ contrast: 'more' });
+      assert((await blurred()) === 0, 'a request for more contrast is ignored');
+    }),
+
+  'aura: every screen from phone to ultrawide holds the interface': () =>
+    withApp({ width: 1440, height: 900, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      const sizes = [[320, 640], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [2560, 1080]];
+      const faults = () =>
+        page.evaluate(() => {
+          const out = [];
+          const box = (s) => document.querySelector(s)?.getBoundingClientRect();
+          const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+          const parts = { nav: 'header nav', comfort: '[class*=utilities]', dock: '[class*=dock]', panel: 'aside', measures: '[class*=telemetry]' };
+          const here = Object.entries(parts).filter(([, s]) => document.querySelector(s) && shown(document.querySelector(s)));
+          for (const [name, s] of here) {
+            const b = box(s);
+            if (b.left < -0.5 || b.top < -0.5 || b.right > innerWidth + 0.5 || b.bottom > innerHeight + 0.5) out.push(`${name} leaves the screen`);
+          }
+          for (const [i, [a, sa]] of here.entries()) {
+            for (const [b, sb] of here.slice(i + 1)) {
+              const [p, q] = [box(sa), box(sb)];
+              if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`${a} and ${b} overlap`);
+            }
+          }
+          for (const e of document.querySelectorAll('header button, [class*=dock] button, aside button')) {
+            if (shown(e) && !e.closest('p, dl, li') && Math.min(e.offsetWidth, e.offsetHeight) < 30) out.push(`target too small: ${e.textContent}`);
+          }
+          const panel = document.querySelector('aside');
+          if (panel && [...panel.querySelectorAll('*')].some((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible' && !e.closest('[class*=equation]') && getComputedStyle(e).overflowX !== 'hidden')) out.push('the panel scrolls sideways');
+          return out;
+        });
+      const problems = [];
+      for (const [width, height] of sizes) {
+        await page.setViewportSize({ width, height });
+        for (const open of [false, true]) {
+          if (open) await page.keyboard.press('i');
+          await page.waitForTimeout(500);
+          problems.push(...(await faults()).map((f) => `${width}×${height}${open ? ', panel open' : ''}: ${f}`));
+          if (open) await page.keyboard.press('i');
+          await page.waitForTimeout(400);
+        }
+      }
+      assert(problems.length === 0, problems.join('\n'));
+    }),
 };

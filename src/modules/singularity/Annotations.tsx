@@ -4,7 +4,7 @@ import { Rich } from '@/components/ui/Rich';
 import { view } from '@/core/camera/view';
 import type { EntryId } from '@/knowledge/atlas/types';
 import { formatNumber } from '@/i18n/format';
-import { PANEL_WIDTH, SHEET_HEIGHT, SHEET_WIDTH } from '@/hooks/useSubjectShift';
+import { isSheet, SHEET_HEIGHT, sideWidth } from '@/hooks/useSubjectShift';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useSingularityCopy } from './content';
@@ -144,9 +144,9 @@ function place(id: LabelId, lensing: boolean, outlined: boolean, innerRadius: nu
 function freeArea(): { right: number; top: number; bottom: number } {
   const { interfaceVisible, panelOpen } = useSession.getState();
   if (!interfaceVisible) return { right: view.width, top: 12, bottom: view.height - 12 };
-  const sheet = view.width <= SHEET_WIDTH;
+  const sheet = isSheet(view.width, view.height);
   return {
-    right: panelOpen && !sheet ? view.width - PANEL_WIDTH : view.width,
+    right: panelOpen && !sheet ? view.width - sideWidth(view.width) : view.width,
     top: 72,
     bottom: panelOpen && sheet ? view.height * (1 - SHEET_HEIGHT) : view.height - 96,
   };

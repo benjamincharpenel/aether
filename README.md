@@ -5,7 +5,7 @@
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
 > « L'émerveillement précède la connaissance. »
 
-Version actuelle : **FLOW v0.2.1**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+Version actuelle : **AURA v0.2.2**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
 
 Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 
@@ -71,4 +71,4 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 
 ## Licences des données
 
-`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk et IBM Plex Mono sont sous SIL Open Font License 1.1. KaTeX est sous licence MIT. La licence du code reste à choisir par le propriétaire du projet.
+`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk, Newsreader et IBM Plex Mono sont sous SIL Open Font License 1.1. KaTeX est sous licence MIT. La licence du code reste à choisir par le propriétaire du projet.

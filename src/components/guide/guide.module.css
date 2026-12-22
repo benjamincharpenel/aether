@@ -1,36 +1,47 @@
-/* Above the dock, centred in what the panel leaves free. */
+/* Someone beside you rather than a window in front of you. */
 .card, .tip {
   position: absolute;
-  bottom: 92px;
+  bottom: calc(var(--edge) + 76px + var(--safe-bottom));
   left: 50%;
   translate: -50% 0;
-  background: rgb(7 11 17 / 0.92);
-  border: 1px solid var(--line-strong);
+  background: var(--popover-fill);
+  box-shadow: var(--lift-2);
 }
-.card { width: min(480px, calc(100vw - 32px)); padding: 18px 22px 10px; outline: none; }
-.card h2 { padding-right: 36px; font-size: 1.125rem; font-weight: 400; line-height: 1.35; }
-.card p { margin-top: 4px; color: var(--text-soft); font-size: var(--size-body); line-height: 1.5; text-wrap: pretty; }
-.actions { display: flex; align-items: center; gap: 22px; margin-top: 4px; }
-.actions button { min-height: 44px; color: var(--text-dim); font-size: var(--size-small); transition: color var(--quick); }
-.actions button:hover { color: var(--text); }
-.actions button:disabled { visibility: hidden; }
-.actions .primary { color: var(--accent); font-size: var(--size-body); }
-.card .progress { margin: 0 0 0 auto; font: var(--mono-small); color: var(--text-dim); }
-.done { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
-.done svg { width: 14px; height: 14px; stroke-width: 1.8; }
-.close { position: absolute; top: 6px; right: 6px; }
+.card { width: min(440px, calc(100vw - 28px)); padding: 22px 24px 14px; border-radius: var(--round-xl); outline: none; }
+.card h2 { padding-right: 36px; font: 320 1.5625rem/1.22 var(--serif); text-wrap: balance; }
+.card p { margin-top: 6px; color: var(--text-soft); font-size: var(--size-body); line-height: 1.55; text-wrap: pretty; }
+.actions { display: flex; align-items: center; gap: var(--s-1); margin-top: 14px; }
+.card[data-welcome='true'] .actions { gap: var(--s-2); margin-bottom: 8px; }
+.card:not([data-welcome='true']) .actions { margin-left: -12px; }
+.actions button:disabled { display: none; }
+.actions button:disabled + button { margin-left: 0; }
 
-.tip { display: flex; align-items: center; gap: 18px; max-width: min(560px, calc(100vw - 32px)); width: max-content; padding: 2px 16px; font-size: var(--size-small); }
-.tip p { color: var(--text); line-height: 1.45; padding: 8px 0; text-wrap: balance; }
-.tip button { flex: none; min-height: 40px; color: var(--accent); font-size: var(--size-small); }
-.tip button:hover { color: var(--text); }
+/* A trail of small lights: where one is, never a score. */
+.progress { display: flex; align-items: center; gap: 7px; margin: 0 0 0 auto !important; line-height: 1 !important; }
+.dot { width: 6px; height: 6px; border-radius: 3px; background: rgb(237 239 244 / 0.2); transition: width var(--t-3) var(--ease), background-color var(--t-3); }
+.dot[data-state='past'] { background: rgb(237 239 244 / 0.5); }
+.dot[data-state='now'] { width: 20px; background: var(--ember); }
+.done { display: inline-flex; align-items: center; gap: 7px; color: var(--ember); font-size: var(--size-small); }
+.done svg { width: 15px; height: 15px; stroke-width: 2; }
+.close { position: absolute; top: 14px; right: 12px; }
+
+.tip { display: flex; align-items: center; gap: var(--s-2); width: max-content; max-width: min(560px, calc(100vw - 28px)); padding: 5px 6px 5px 20px; border-radius: 25px; font-size: var(--size-body); }
+.tip p { color: var(--text); line-height: 1.45; padding: 7px 0; text-wrap: balance; }
+.tip button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; color: var(--accent); font-size: var(--size-small); transition: background-color var(--quick), color var(--quick); }
+.tip button:hover { color: var(--text); background: var(--hover); }
 
 @media (min-width: 861px) {
-  [data-panel='true'] > .card, [data-panel='true'] > .tip { left: calc((100vw - var(--panel-width)) / 2); max-width: calc(100vw - var(--panel-width) - 32px); }
+  [data-panel='true'] > .card, [data-panel='true'] > .tip { left: calc((100vw - var(--panel-width) - var(--edge)) / 2); max-width: calc(100vw - var(--panel-width) - 3 * var(--edge)); }
 }
 @media (max-width: 860px) {
-  .card { bottom: 128px; padding: 14px 18px 4px; }
-  .tip { bottom: 128px; }
-  [data-panel='true'] > .card, [data-panel='true'] > .tip { bottom: calc(50dvh + 68px); }
-  .card h2 { font-size: 1.0625rem; }
+  .card { bottom: calc(var(--nav-height) + 86px + var(--safe-bottom)); padding: 18px 20px 10px; border-radius: 24px; }
+  .card h2 { font-size: 1.375rem; }
+  .card .actions button { padding-inline: 15px; white-space: nowrap; }
+  .tip { bottom: calc(var(--nav-height) + 86px + var(--safe-bottom)); }
+}
+@media (max-width: 860px) and (min-height: 521px) {
+  [data-panel='true'] > .card, [data-panel='true'] > .tip { bottom: calc(50dvh + var(--nav-height) + 28px + var(--safe-bottom)); }
+}
+@media (max-height: 520px) {
+  .card { bottom: auto; top: calc(8px + var(--safe-top)); left: calc(10px + var(--safe-left)); translate: 0 0; width: min(380px, 48vw); }
 }

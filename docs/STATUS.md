@@ -1,12 +1,14 @@
 # État du projet
 
-Version **0.2.1 FLOW**, 22 décembre 2026.
+Version **0.2.2 AURA**, 22 décembre 2026.
 
 ## Fonctionne
 
 - Introduction, approche, interface complète en français et en anglais.
 - SINGULARITY, premier objet : trou noir de Schwarzschild et disque d'accrétion.
 - Navigation par quatre intentions, prise en main, contemplation, aide et conseils. Voir [UX_GUIDELINES.md](UX_GUIDELINES.md) et [UX_AUDIT.md](UX_AUDIT.md).
+- Identité visuelle « Celestial Elegance », **à valider par le fondateur**. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
+- Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
@@ -15,10 +17,15 @@ Version **0.2.1 FLOW**, 22 décembre 2026.
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 182 sur 182 |
-| Build de production | Réussi, environ 470 ko de JavaScript compressé (gzip), dont 190 ko pour three.js et 54 ko pour l'Atlas. 77 ko de plus pour KaTeX, à la première formule |
-| Scénarios de bout en bout, Chromium | 24 sur 24 |
-| Rendu 3D comparé à la v0.1, trois points de vue | Écart moyen de 1,0 à 1,3 sur 255, égal à celui du grain d'image entre deux captures de la v0.1. Shaders inchangés |
+| Tests unitaires | 193 sur 193 |
+| Build de production | Réussi, environ 480 ko de JavaScript compressé (gzip), dont 190 ko pour three.js et 54 ko pour l'Atlas. 77 ko de plus pour KaTeX, à la première formule |
+| Scénarios de bout en bout, Chromium | 28 sur 28 |
+| Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires et en verre |
+| Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
+| Shaders, moteur, physique, sources, textes de l'Atlas | Aucun fichier modifié par AURA |
+| Coût de l'interface, rendu logiciel, 1280 × 720, qualité Basse | 312 à 318 ms par image, avant comme après ; 301 à 304 ms panneau ouvert. Le verre : 308 à 322 ms. Le calcul de la scène domine tout : cela ne dit rien d'une vraie carte graphique |
+| Téléchargement ajouté par AURA | Police de titre 132 ko, images d'Explorer 107 ko chargées à l'ouverture d'Explorer, environ 12 ko de code et de styles compressés |
+| Rendu 3D comparé à la v0.1, trois points de vue (mesuré en v0.2.1) | Écart moyen de 1,0 à 1,3 sur 255, égal à celui du grain d'image entre deux captures de la v0.1. Shaders inchangés |
 | Niveau, infobulles, Atlas | Aucune ressource GPU créée |
 | Taille de l'ombre rendue | Moins de 3 % d'écart avec la théorie à 12 et 23 r_s |
 
@@ -34,6 +41,9 @@ Version **0.2.1 FLOW**, 22 décembre 2026.
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - Aucune relecture scientifique externe. 24 sources sur 34 ont été ouvertes et vérifiées ; les 10 autres l'ont été par des extraits (voir SCIENCE.md, Références).
 
+- **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
+- **Conformité à la charte fondatrice** : `AETHER_CHARTER.md` n'a pas encore été transmise.
+
 ## Limites connues
 
 - Les comparaisons de durée et de distance supposent un espace plat, sauf mention contraire.
@@ -46,4 +56,4 @@ Version **0.2.1 FLOW**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-Faire essayer le niveau Découverte à quelques personnes, mesurer la fréquence d'images sur des machines réelles, puis commencer la métrique de Kerr. Voir [ROADMAP.md](ROADMAP.md).
+Recevoir la charte, faire valider l'identité par le fondateur, puis INTEGRITY (0.2.3). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).

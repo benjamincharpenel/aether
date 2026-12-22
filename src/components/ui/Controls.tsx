@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { useId, type ReactNode } from 'react';
 import { plain, Rich } from './Rich';
 import css from './ui.module.css';
@@ -114,6 +115,9 @@ export function Toggle({ label, hint, checked, onChange }: ToggleProps) {
   );
 }
 
+/** The plate glides to the chosen word: quick, damped, without any rebound. */
+export const PLATE = { type: 'tween', duration: 0.28, ease: [0.22, 0.8, 0.24, 1] } as const;
+
 interface SegmentedProps<T extends string> {
   label: string;
   value: T;
@@ -124,6 +128,7 @@ interface SegmentedProps<T extends string> {
 }
 
 export function Segmented<T extends string>({ label, value, options, onChange, compact }: SegmentedProps<T>) {
+  const id = useId();
   const index = options.findIndex((o) => o.value === value);
   return (
     <div
@@ -151,7 +156,8 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
           className={css.segment}
           onClick={() => onChange(o.value)}
         >
-          {o.label}
+          {o.value === value && <motion.span layoutId={id} className={css.plate} transition={PLATE} aria-hidden />}
+          <span>{o.label}</span>
         </button>
       ))}
     </div>

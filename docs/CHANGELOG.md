@@ -2,6 +2,28 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.2.2] AURA, 2026-12-22
+
+Version consacrée à l'identité visuelle. Aucun changement de shader, de modèle, de donnée ni d'explication scientifique.
+
+### Ajouté
+
+- Direction artistique « Celestial Elegance » et système de jetons complet : couleurs, matière, profondeur, rayons, espaces, durées, zones réservées des téléphones.
+- Newsreader pour les titres et les questions, servi par l'application.
+- Explorer devient un catalogue : grande vue de SINGULARITY, vignettes des sept points de vue prises par le moteur, dessins des six voyages à venir.
+- Interface qui se retire après 12 secondes sans geste.
+- Réglage « Surfaces en verre », éteint par défaut.
+- Mise en page propre au téléphone tenu de côté.
+- `docs/ART_DIRECTION.md`, `docs/VISUAL_AUDIT.md`, `AGENTS.md`, 11 tests unitaires et 4 scénarios de plus.
+
+### Modifié
+
+- Navigation, commandes de la scène, mesures et panneaux flottent au-dessus de la scène.
+- Au niveau Découverte, la question devient le titre de chaque phénomène.
+- Le choix du niveau passe au pied du panneau.
+- Progression de la visite en points lumineux.
+- Le mono est réservé aux constantes et aux conversions.
+
 ## [0.2.1] FLOW, 2026-12-22
 
 ### Ajouté

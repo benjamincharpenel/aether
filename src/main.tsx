@@ -1,4 +1,5 @@
 import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@/styles/global.css';
 import { StrictMode } from 'react';
@@ -14,13 +15,17 @@ createRoot(container).render(
 );
 
 if (import.meta.env.DEV || window.location.hash === '#debug') {
-  // Console access to the camera and to the parameters; also used by the end-to-end tests.
+  // Console access to the camera and to the parameters; also used by the end-to-end tests and by
+  // the script that takes the pictures of the catalogue.
   void Promise.all([
     import('@/core/camera/OrbitRig'),
     import('@/core/camera/view'),
     import('@/modules/singularity/store'),
     import('@/scenes/skyOrientation'),
-  ]).then(([{ rig }, { view }, { useSingularity }, { SKY_ROTATION }]) =>
-    Object.assign(window, { aether: { rig, view, useSingularity, skyRotation: SKY_ROTATION.elements } }),
+    import('@/modules/singularity/vistas'),
+  ]).then(([{ rig }, { view }, { useSingularity }, { SKY_ROTATION }, { VISTAS }]) =>
+    Object.assign(window, {
+      aether: { rig, view, useSingularity, skyRotation: SKY_ROTATION.elements, vistas: VISTAS.map((v) => v.orbit) },
+    }),
   );
 }

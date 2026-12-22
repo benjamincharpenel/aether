@@ -7,6 +7,7 @@ import { useStage } from '@/stores/stage';
 import { Contemplation } from '@/components/contemplation/Contemplation';
 import { Guide } from '@/components/guide/Guide';
 import { Tips } from '@/components/guide/Tips';
+import { useResting } from '@/hooks/useResting';
 import { useGuide } from '@/stores/guide';
 import { CameraDock } from './CameraDock';
 import { HelpDialog } from './HelpDialog';
@@ -66,6 +67,7 @@ export function Shell() {
   const { interfaceVisible, contemplating, overlay, panelOpen } = useSession();
   const bundle = useModules((s) => s.load.bundle);
   const starsMissing = useStage((s) => s.starsMissing);
+  useResting();
   // The first steps are offered once the scene has been seen, never before.
   useEffect(() => useGuide.getState().offer(), []);
   return (
@@ -73,7 +75,7 @@ export function Shell() {
       {bundle && !contemplating && <bundle.Annotations />}
       <AnimatePresence custom={contemplating}>
         {interfaceVisible && (
-          <motion.div key="shell" className={css.shell} data-panel={panelOpen} inert={overlay !== null} variants={FADE} custom={contemplating} initial="gone" animate="shown" exit="gone">
+          <motion.div key="shell" className={css.shell} data-panel={panelOpen} data-overlay={overlay ?? undefined} inert={overlay !== null} variants={FADE} custom={contemplating} initial="gone" animate="shown" exit="gone">
             <TopBar />
             <Measurements />
             <CameraDock />

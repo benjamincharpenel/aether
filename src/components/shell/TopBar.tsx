@@ -23,8 +23,8 @@ export function TopBar() {
           <Wordmark weight={3} />
         </button>
         <span className={css.placeTitle}>{copy.modules.items[activeModule][0]}</span>
-        <IntentNav />
       </div>
+      <IntentNav />
       <div className={css.utilities}>
         <button
           type="button"

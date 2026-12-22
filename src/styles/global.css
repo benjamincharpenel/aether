@@ -11,46 +11,69 @@ body {
   background: var(--background);
   color: var(--text);
   font: 400 1rem/1.55 var(--sans);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--round-s);
   background: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-h1, h2, h3, p, dl, ul { margin: 0; padding: 0; }
+h1, h2, h3, h4, h5, p, dl, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, h5 { font-size: inherit; font-weight: inherit; }
 ul { list-style: none; }
-a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--quick); }
 a:hover { text-decoration-color: var(--accent); }
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--plate);
+  color: var(--text-soft);
+  font: 500 var(--size-tiny) / 1.5 var(--sans);
+  text-align: center;
+}
 
-:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-::selection { background: rgb(145 201 255 / 0.28); }
+/* A ring of light just outside the shape, on any background. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: rgb(184 213 245 / 0.28); }
 
+/* Thin, round, and only as visible as needed. */
+* { scrollbar-width: thin; scrollbar-color: rgb(237 239 244 / 0.16) transparent; }
+@supports selector(::-webkit-scrollbar) {
+  * { scrollbar-width: auto; scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 6px; background: rgb(237 239 244 / 0.16) content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgb(237 239 244 / 0.32); }
+}
+
+.stage { position: fixed; inset: 0; }
+.stage canvas { touch-action: none; cursor: grab; }
+.stage canvas[data-dragging] { cursor: grabbing; }
 :root[data-asleep] .stage canvas { cursor: none; }
 
-/* Part of the interface the first steps are talking about. */
+/* Part of the interface the first steps are talking about: a halo that breathes. */
 :root[data-spot~='zoom'] [data-guide='zoom'],
 :root[data-spot~='labels'] [data-guide='labels'],
 :root[data-spot~='explore'] [data-guide='explore'],
 :root[data-spot~='understand'] [data-guide='understand'],
 :root[data-spot~='settings'] [data-guide='settings'],
 :root[data-spot~='contemplate'] [data-guide='contemplate'] {
-  color: var(--accent);
-  outline: 1px solid var(--accent);
-  outline-offset: 3px;
-  animation: spot 1.8s ease-in-out infinite;
+  color: var(--text);
+  background: rgb(235 197 159 / 0.14);
+  outline: 1.5px solid var(--ember);
+  outline-offset: 1px;
+  animation: spot 2.4s ease-in-out infinite;
 }
-:root[data-spot~='zoom'] [data-guide='zoom'] { outline-offset: -1px; }
-@keyframes spot { 50% { outline-color: rgb(145 201 255 / 0.25); } }
+@keyframes spot { 50% { outline-color: rgb(235 197 159 / 0.35); } }
 @media (prefers-reduced-motion: reduce) { :root[data-spot] [data-guide] { animation: none; } }
 :root[data-motion='reduced'][data-spot] [data-guide] { animation: none; }
-
-.stage { position: fixed; inset: 0; }
-.stage canvas { touch-action: none; cursor: grab; }
-.stage canvas[data-dragging] { cursor: grabbing; }

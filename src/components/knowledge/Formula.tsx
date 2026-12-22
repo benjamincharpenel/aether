@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/Button';
 import { EvidenceMark } from '@/components/ui/EvidenceMark';
 import { Rich } from '@/components/ui/Rich';
 import { useLiveValues } from '@/hooks/useLiveValues';
@@ -150,9 +151,9 @@ export function Formulas({ main, detailed }: { main: readonly FormulaId[]; detai
   return (
     <div className={css.formulas}>
       {level === 'discovery' && (
-        <button type="button" className={css.disclosure} aria-expanded={shown} onClick={() => setShown(!shown)}>
+        <Button aria-expanded={shown} onClick={() => setShown(!shown)}>
           {shown ? copy.hide : copy.show}
-        </button>
+        </Button>
       )}
       {open && ids.map((id) => <Formula key={id} id={id} />)}
     </div>

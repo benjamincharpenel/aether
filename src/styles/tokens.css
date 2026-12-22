@@ -1,31 +1,131 @@
+/*
+ * AURA. Every graphic decision of the interface lives here; docs/ART_DIRECTION.md gives the reasons.
+ * No component holds a colour, a radius, a shadow or a duration of its own.
+ */
 :root {
   color-scheme: dark;
 
-  --background: #030508;
-  --surface: #0b1018;
-  --surface-veil: rgb(7 11 17 / 0.9);
-  --text: #f1f4f8;
-  --text-dim: #8290a3;
-  /* Secondary text straight over the scene, which may be bright. */
-  --text-over-scene: #b4c0ce;
-  --text-soft: #c3ccd8;
-  --text-off: #66717f;
-  --accent: #91c9ff;
-  /* Light of the disk; marks what is artistic or approximate. */
-  --warm: #e5b98a;
-  --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.22);
+  /* --- Colour: a night that is never quite black, a light that is never quite white --- */
+  --void: #050609;
+  --obsidian: #11151d;
+  --starlight: #edeff4;
+  --mist: #a5abb8;
+  --celestial: #b8d5f5;
+  --white: #ffffff;
+  /* What a black hole and the ground of its pictures are made of. */
+  --black: #000000;
+  --night: #07080b;
+  /* Light of the disk. Warmth of the interface; also marks what is artistic or approximate. */
+  --ember: #ebc59f;
 
+  --background: var(--void);
+  --surface: var(--obsidian);
+  --text: var(--starlight);
+  --text-soft: #cbd0da;
+  --text-dim: var(--mist);
+  --text-off: #7d8492;
+  /* Secondary text straight over the scene, or on a surface that lets it through. */
+  --text-over-scene: #d3d8e1;
+  --accent: var(--celestial);
+  --warm: var(--ember);
+  /* Text on a light plate. */
+  --text-inverse: #14171f;
+
+  /* --- Matter: obsidian warmed by the light of the scene, or it would read as navy. `light` is the default: no blur, nothing to recompute when the scene moves --- */
+  --panel-fill: linear-gradient(168deg, rgb(30 32 39 / 0.93), rgb(17 19 24 / 0.95) 46%);
+  --float-fill: rgb(20 22 27 / 0.8);
+  --popover-fill: linear-gradient(168deg, rgb(38 40 48 / 0.98), rgb(25 27 33 / 0.985) 60%);
+  --glass: none;
+  --well: rgb(237 239 244 / 0.045);
+  --veil: rgb(5 6 9 / 0.68);
+
+  /* --- Lines: almost felt rather than seen --- */
+  --line: rgb(237 239 244 / 0.07);
+  --line-strong: rgb(237 239 244 / 0.16);
+
+  /* --- States: a plate of light, never a colour alone --- */
+  --hover: rgb(237 239 244 / 0.07);
+  --press: rgb(237 239 244 / 0.12);
+  --plate: rgb(237 239 244 / 0.12);
+
+  /* --- Depth --- */
+  --rim: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --lift-1: var(--rim), 0 6px 20px rgb(2 3 6 / 0.28);
+  --lift-2: var(--rim), 0 18px 48px rgb(2 3 6 / 0.42);
+  --z-nav: 2;
+  --z-tip: 5;
+  --z-popover: 20;
+
+  /* --- Radii: the inner one is the outer one minus the gap between them --- */
+  --round-s: 8px;
+  --round-m: 12px;
+  --round-l: 18px;
+  --round-xl: 26px;
+  --round-full: 999px;
+
+  /* --- Type --- */
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
   --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  /* Only for what must be compared digit by digit. */
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --size-body: 0.9375rem;
-  --size-small: 0.8125rem;
-  --mono-small: 400 0.8125rem/1.5 var(--mono);
-  --mono-tiny: 400 0.71875rem/1.4 var(--mono);
-  --tracking-title: 0.14em;
+  --title-xl: 300 clamp(2rem, 1.5rem + 1.6vw, 2.75rem) / 1.12 var(--serif);
+  --title-l: 300 1.75rem/1.2 var(--serif);
+  --title-m: 340 1.3125rem/1.28 var(--serif);
+  --size-body: 0.96875rem;
+  --size-small: 0.84375rem;
+  --size-tiny: 0.75rem;
+  --figure: 450 var(--size-small) / 1.5 var(--sans);
 
-  --edge: clamp(16px, 2.4vw, 32px);
-  --panel-width: 400px;
+  /* --- Space, in steps of four --- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
 
-  --quick: 180ms ease-out;
+  /* --- Sizes. The safe area of phones is part of every edge --- */
+  --control: 44px;
+  --control-s: 36px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --edge: clamp(14px, 1.7vw, 26px);
+  --panel-width: 420px;
+  --nav-height: 62px;
+
+  /* --- Time: leaves fast, arrives softly, never bounces --- */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --t-1: 140ms;
+  --t-2: 240ms;
+  --t-3: 420ms;
+  --quick: var(--t-1) ease-out;
+}
+
+/* Chosen in the settings: real glass, for machines that can afford it. */
+:root[data-material='glass'] {
+  --panel-fill: linear-gradient(168deg, rgb(30 32 39 / 0.76), rgb(17 19 24 / 0.82) 46%);
+  --float-fill: rgb(20 22 27 / 0.62);
+  /* Darkened as well as blurred: the text keeps its contrast in front of a white disk. */
+  --glass: blur(22px) brightness(0.5) saturate(1.25);
+}
+
+/* The system asks for less transparency, or more contrast. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :root[data-material='glass'] {
+    --panel-fill: var(--obsidian);
+    --float-fill: var(--obsidian);
+    --popover-fill: var(--obsidian);
+    --glass: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --text-dim: #c9ced8;
+    --text-off: #a5abb8;
+    --line: rgb(237 239 244 / 0.22);
+    --line-strong: rgb(237 239 244 / 0.5);
+  }
 }

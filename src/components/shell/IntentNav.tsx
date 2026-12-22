@@ -1,5 +1,7 @@
-import { ChevronDown, Compass, Eye, FlaskConical, Lightbulb } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Compass, Eye, FlaskConical, Lightbulb } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { PLATE } from '@/components/ui/Controls';
 import ui from '@/components/ui/ui.module.css';
 import { useCopy } from '@/i18n';
 import { enterContemplation, openOverlay, toggleSection } from '@/stores/navigation';
@@ -15,10 +17,9 @@ interface ItemProps {
   guide: string;
   active?: boolean;
   onClick: () => void;
-  children?: ReactNode;
 }
 
-function Item({ name, description, label, shortcut, icon, guide, active, onClick, children }: ItemProps) {
+function Item({ name, description, label, shortcut, icon, guide, active, onClick }: ItemProps) {
   return (
     <button
       type="button"
@@ -28,11 +29,11 @@ function Item({ name, description, label, shortcut, icon, guide, active, onClick
       data-guide={guide}
       onClick={onClick}
     >
+      {active && <motion.span layoutId="intent" className={css.intentPlate} transition={PLATE} aria-hidden />}
       <span className={css.intentIcon} aria-hidden>
         {icon}
       </span>
       <span className={css.intentName}>{name}</span>
-      {children}
       <span className={ui.tip} data-side="below" aria-hidden>
         {description}
         <kbd>{shortcut}</kbd>
@@ -61,12 +62,7 @@ export function IntentNav() {
         guide="explore"
         active={overlay === 'modules'}
         onClick={() => openOverlay('modules')}
-      >
-        <span className={css.place}>
-          {place}
-          <ChevronDown aria-hidden />
-        </span>
-      </Item>
+      />
       <Item
         name={nav.understand.name}
         description={nav.understand.hint}
