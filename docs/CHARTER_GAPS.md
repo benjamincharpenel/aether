@@ -107,7 +107,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | Un texte présent deux fois pendant un fondu | 1 | Désigner le bon élément |
 
 - **Aucun test retiré ni affaibli.** `E2E_FRAME_MS=1000 npm run test:e2e` reproduit une machine lente sur n'importe quel ordinateur.
-- `main` porte encore l'ancienne configuration : elle y restera en échec jusqu'à la fusion de RESONANCE.
+- Configuration corrigée portée sur `main` avec RESONANCE.
 
 ### E-15. Ambiance sonore provisoire, aucun son d'interaction
 

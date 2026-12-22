@@ -22,9 +22,9 @@ Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale
 
 *Trust through transparency.* Registres des sources, des modèles, des corrections et des ressources ; Open Knowledge ; avis de licence livrés ; signalement local ; réinitialisation des préférences ; audits et protocoles. Aucun nouveau phénomène.
 
-## 0.2.4 RESONANCE (validée par le fondateur)
+## 0.2.4 RESONANCE (livré, validé)
 
-L'identité sonore : une pièce originale, deux ambiances, huit sons d'interaction, volumes séparés ([AUDIO.md](AUDIO.md)). La vitesse de la contemplation, de 0,25× à 2×. **Critères artistiques approuvés par le fondateur le 22 décembre 2026.** Pas encore fusionnée dans `main`.
+L'identité sonore : une pièce originale, deux ambiances, huit sons d'interaction, volumes séparés ([AUDIO.md](AUDIO.md)). La vitesse de la contemplation, de 0,25× à 2×. **Critères artistiques approuvés par le fondateur le 22 décembre 2026.**
 
 ## 0.2.x Consolidation
 

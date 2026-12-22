@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.4 RESONANCE**, sur la branche `resonance-v0.2.4`. **Définitivement validée par le fondateur le 22 décembre 2026.** `main` contient encore INTEGRITY (0.2.3) : la fusion attend son autorisation explicite.
+Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 décembre 2026**, et fusionnée dans `main` à sa demande.
 
 **RESONANCE : critères artistiques approuvés** : « Beyond the Horizon » dans sa variation douce, ambiances, sons d'interaction, confort d'écoute prolongée, immersion sonore au lancement, cohérence audiovisuelle. Cette validation est artistique : elle n'est ni une autorisation de publication, ni un avis juridique, ni une vérification sur tous les appareils. Les écarts ouverts le restent : [CHARTER_GAPS.md](CHARTER_GAPS.md).
 
@@ -35,7 +35,7 @@ Version **0.2.4 RESONANCE**, sur la branche `resonance-v0.2.4`. **Définitivemen
 | Sources | 37 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
-| Intégration continue, GitHub | Réussie le 22 décembre 2026 sur `resonance-v0.2.4` : types, règles, tests, build, audit et 49 scénarios. `main` garde l'ancienne configuration, en échec, jusqu'à la fusion |
+| Intégration continue, GitHub | Réussie le 22 décembre 2026 sur `resonance-v0.2.4` : types, règles, tests, build, audit et 49 scénarios. |
 | Vulnérabilités connues | 0 (`npm audit`) |
 | Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur quatorze états. **Ce n'est pas une conformité** |
 | Requêtes externes, cookies | Aucun, relevé pendant une visite |
@@ -77,4 +77,4 @@ Version **0.2.4 RESONANCE**, sur la branche `resonance-v0.2.4`. **Définitivemen
 
 ## Prochaine étape conseillée
 
-Fusion de RESONANCE dans `main`, sur demande explicite du fondateur. SINGULARITY II (0.3.0) **n'est pas commencée** : son brief sera préparé avec ChatGPT et transmis séparément. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+SINGULARITY II (0.3.0), **pas commencée** : son brief sera préparé avec ChatGPT et transmis séparément. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
