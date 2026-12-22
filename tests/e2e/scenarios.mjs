@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { countGpu } from '../../tools/count-gpu.mjs';
-import { assert, BASE, explore, listen, luminance, orbit, OUTPUT, photograph, steady, until, withApp } from './harness.mjs';
+import { assert, BASE, explore, landed, listen, luminance, orbit, OUTPUT, photograph, settled, steady, until, withApp } from './harness.mjs';
 
 /** What docs/SECURITY.md recommends to the host. The application must work under it. */
 const SECURITY_HEADERS = JSON.parse(readFileSync(new URL('../../tools/security-headers.json', import.meta.url), 'utf8'));
@@ -23,7 +23,7 @@ export const scenarios = {
       await page.locator('main button', { hasText: 'Commencer' }).click();
       await page.getByText('Passer l’approche').waitFor();
       await until(page, () => window.aether.rig.current.distance < 100, 'the camera does not approach');
-      await page.locator('header').waitFor();
+      await landed(page);
       const end = await orbit(page);
       assert(start.distance > 150 && end.distance < 30, `unexpected distances ${start.distance} ${end.distance}`);
     }),
@@ -118,13 +118,16 @@ export const scenarios = {
     withApp({ width: 900, height: 700, quality: 'medium' }, async (page) => {
       await explore(page);
       await page.keyboard.press('h');
+      // The interface leaves and the subject comes back to the centre: cheaper to watch from afar.
+      await page.evaluate(() => window.aether.rig.jump({ azimuth: 0.5, polar: 0.03, distance: 240 }));
+      await settled(page);
       const report = [];
       for (const distance of [12, 23]) {
         await page.evaluate((d) => {
           window.aether.useSingularity.getState().set({ paused: true, bloom: 0, exposure: 2.5 });
           window.aether.rig.jump({ azimuth: 0.5, polar: 0.03, distance: d });
         }, distance);
-        const { view: { cx, cy, focal }, picture } = await photograph(page, `shadow-${distance}`);
+        const { view: { cx, cy, focal }, picture } = await photograph(page, `shadow-${distance}`, 8);
         const at = await luminance(page, picture);
         const sin = ((3 * Math.sqrt(3)) / 2 / distance) * Math.sqrt(1 - 1 / distance);
         const expected = focal * Math.tan(Math.asin(sin));
@@ -1332,7 +1335,7 @@ export const scenarios = {
       assert(first < 0.08, `it starts at ${first}: that is no fade`);
       assert((await page.evaluate(() => window.heard.sources)) === 0, 'a sign on top of the music');
       await until(page, () => window.heard.level() > -60, 'the music never comes');
-      await page.locator('header').waitFor();
+      await landed(page);
       await page.getByRole('button', { name: 'Couper le son' }).waitFor();
 
       // Silence is one key away, and is remembered at the next entrance.
@@ -1343,7 +1346,7 @@ export const scenarios = {
       await page.getByText('En silence, comme la dernière fois.').waitFor();
       await nothing();
       await begin.click();
-      await page.locator('header').waitFor();
+      await landed(page);
       await page.waitForTimeout(500);
       await nothing();
       assert((await quiet()) === true, 'entering forgets the silence');
@@ -1357,7 +1360,7 @@ export const scenarios = {
       await page.waitForTimeout(800);
       await nothing();
       await page.getByRole('button', { name: 'Entrer en silence' }).click();
-      await page.locator('header').waitFor();
+      await landed(page);
       await nothing();
       assert((await quiet()) === true, 'entering in silence is not kept');
     }),
@@ -1590,7 +1593,8 @@ export const scenarios = {
       const first = await orbit(page);
       await bar.getByRole('slider', { name: 'Speed' }).press('End');
       // 45 s at the nominal pace, 22.5 s at twice.
-      await until(page, (d) => Math.abs(window.aether.rig.current.distance - d) > 0.5, 'the next view does not come sooner', 27_000, first.distance);
+      // By the clock, not by the frames: this is what is being tested.
+      await page.waitForFunction((d) => Math.abs(window.aether.rig.current.distance - d) > 0.5, first.distance, { timeout: 27_000 });
       const settings = page.getByRole('dialog');
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: 'Settings' }).click();

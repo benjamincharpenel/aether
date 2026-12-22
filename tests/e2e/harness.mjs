@@ -39,6 +39,18 @@ export async function withApp(options, scenario) {
         if (!localStorage.getItem('aether.guide')) localStorage.setItem('aether.guide', JSON.stringify({ state, version: 1 }));
       });
     }
+    // E2E_FRAME_MS=1000 plays at one frame per second, as the slowest hosted machines do.
+    if (process.env.E2E_FRAME_MS) {
+      await page.addInitScript((ms) => {
+        const real = window.requestAnimationFrame.bind(window);
+        let next = 0;
+        window.requestAnimationFrame = (run) => {
+          const now = performance.now();
+          if (next <= now) next = now + ms;
+          return setTimeout(() => real(run), next - now);
+        };
+      }, Number(process.env.E2E_FRAME_MS));
+    }
     if (init) await page.addInitScript(init);
     if (headers) {
       await page.route(`${BASE}**`, async (route) => {
@@ -63,11 +75,36 @@ export const explore = async (page) => {
 /** Target of the camera, read from the application. */
 export const orbit = (page) => page.evaluate(() => ({ ...window.aether.rig.current }));
 
+/** The scene never moves by more than this in one frame, however long the frame was (CameraDriver). */
+const SCENE_STEP_MS = 100;
+/** Past this, a page that draws nothing is a fault, not slowness. */
+const PATIENCE = 6;
+
+/**
+ * Waits for something to become true. The limit is counted in time of the scene: on a machine that
+ * draws one frame per second, a flight of five seconds takes fifty. A fault is still a fault: once the
+ * scene has lived `timeout`, the wait is over, however slow the machine.
+ */
 export async function until(page, predicate, message, timeout = 40_000, arg = undefined) {
-  try {
-    await page.waitForFunction(predicate, arg, { timeout });
-  } catch {
-    throw new Error(message);
+  const frames = Math.ceil(timeout / SCENE_STEP_MS);
+  await page.evaluate(() => {
+    if (window.framesDrawn !== undefined) return;
+    window.framesDrawn = 0;
+    const count = () => { window.framesDrawn++; requestAnimationFrame(count); };
+    requestAnimationFrame(count);
+  });
+  const from = await page.evaluate(() => window.framesDrawn);
+  const start = Date.now();
+  for (;;) {
+    try {
+      await page.waitForFunction(predicate, arg, { timeout: Math.min(timeout, 10_000) });
+      return;
+    } catch (error) {
+      if (!/Timeout/.test(error.message)) throw error;
+      const lived = (await page.evaluate(() => window.framesDrawn)) - from;
+      const elapsed = Date.now() - start;
+      if ((elapsed >= timeout && lived >= frames) || elapsed >= timeout * PATIENCE) throw new Error(`${message} (${lived} frames in ${Math.round(elapsed / 1000)} s)`, { cause: error });
+    }
   }
 }
 
@@ -148,21 +185,28 @@ export const settled = (page, frames = 30) =>
  * canvas in the very frame that drew it: a screenshot of the page has to wait for the compositor,
  * which a machine without a graphics card can keep busy past any limit.
  */
-export async function photograph(page, name) {
-  await settled(page);
+export async function photograph(page, name, frames) {
+  await settled(page, frames);
   const { view, base64 } = await page.evaluate(
     () =>
-      new Promise((resolve) => {
-        // The scene asked for its next frame before this one does: it has just been drawn when this runs.
-        requestAnimationFrame(async () => {
-          const paper = new OffscreenCanvas(innerWidth, innerHeight);
-          paper.getContext('2d').drawImage(document.querySelector('canvas'), 0, 0, innerWidth, innerHeight);
+      new Promise((resolve, reject) => {
+        const paper = new OffscreenCanvas(innerWidth, innerHeight);
+        const ink = paper.getContext('2d', { willReadFrequently: true });
+        let tries = 0;
+        // Outside the frame that drew it, a canvas reads as empty: then the next frame is tried.
+        const look = () => {
+          ink.drawImage(document.querySelector('canvas'), 0, 0, innerWidth, innerHeight);
           const view = { ...window.aether.view };
-          const bytes = new Uint8Array(await (await paper.convertToBlob()).arrayBuffer());
-          let text = '';
-          for (const b of bytes) text += String.fromCharCode(b);
-          resolve({ view, base64: btoa(text) });
-        });
+          if (ink.getImageData(0, 0, innerWidth, innerHeight).data.some((v, i) => i % 4 < 3 && v > 40)) {
+            void paper.convertToBlob().then(async (blob) => {
+              let text = '';
+              for (const b of new Uint8Array(await blob.arrayBuffer())) text += String.fromCharCode(b);
+              resolve({ view, base64: btoa(text) });
+            });
+          } else if (++tries > 40) reject(new Error('the canvas stays empty'));
+          else requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
       }),
   );
   const picture = Buffer.from(base64, 'base64');
@@ -206,3 +250,6 @@ export async function luminance(page, png) {
   }, png.toString('base64'));
   return (x, y) => data[Math.round(y) * width + Math.round(x)] ?? 0;
 }
+
+/** The approach is over and the interface is there. */
+export const landed = (page) => until(page, () => document.querySelector('header') !== null, 'the approach never ends');
