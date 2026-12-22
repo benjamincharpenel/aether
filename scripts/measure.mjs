@@ -9,6 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { countGpu } from '../tools/count-gpu.mjs';
 
 const option = (name, fallback) => {
   const at = process.argv.indexOf(`--${name}`);
@@ -22,7 +23,7 @@ const qualities = option('quality', null) ? [option('quality')] : software ? ['l
 
 const server = await preview({ preview: { port: 4185, strictPort: true }, logLevel: 'error' });
 const browser = await chromium.launch(
-  software ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : { headless: false, args: ['--ignore-gpu-blocklist', '--enable-precise-memory-info'] },
+  software ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-precise-memory-info'] } : { headless: false, args: ['--ignore-gpu-blocklist', '--enable-precise-memory-info'] },
 );
 
 /** Frame times over a while: what the eye gets, not what the card could do. */
@@ -49,15 +50,16 @@ const frames = (page, ms) =>
     ms,
   );
 
-async function open(quality, material = 'light') {
+async function open(quality, material = 'light', motion = 'reduced') {
   const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
+  await page.addInitScript(countGpu);
   await page.addInitScript(
-    ([q, m]) => {
-      localStorage.setItem('aether.settings', JSON.stringify({ state: { quality: q, material: m, motion: 'reduced', language: 'fr', rest: 'never' }, version: 1 }));
+    ([q, m, motion]) => {
+      localStorage.setItem('aether.settings', JSON.stringify({ state: { quality: q, material: m, motion, language: 'fr', rest: 'never' }, version: 1 }));
       localStorage.setItem('aether.guide', JSON.stringify({ state: { tutorial: 'done', seen: [], tipsOn: false }, version: 1 }));
     },
-    [quality, material],
+    [quality, material, motion],
   );
   const start = Date.now();
   await page.goto('http://localhost:4185/#debug');
@@ -68,7 +70,7 @@ async function open(quality, material = 'light') {
   await page.waitForTimeout(1500);
   return { page, context, loadMs };
 }
-const memory = (page) => page.evaluate(() => ({ heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, gpu: { ...window.gpu } }));
+const memory = (page) => page.evaluate(() => ({ heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, gpu: Object.values(window.gpu.live).reduce((s, n) => s + n, 0) }));
 
 const results = [];
 let machine = null;
@@ -103,11 +105,12 @@ for (const quality of qualities) {
 
 let stability = null;
 if (soak > 0) {
-  const { page, context } = await open(qualities[0]);
+  // With motion: the camera must really travel.
+  const { page, context } = await open(qualities[0], 'light', 'full');
   await page.keyboard.press('c');
   const samples = [];
   for (let minute = 0; minute <= soak; minute++) {
-    samples.push({ minute, ...(await memory(page)), ...(await frames(page, 5000)) });
+    samples.push({ minute, azimuth: await page.evaluate(() => Number(window.aether.rig.current.azimuth.toFixed(2))), ...(await memory(page)), ...(await frames(page, 5000)) });
     if (minute < soak) await page.waitForTimeout(55_000);
   }
   stability = samples;
@@ -129,5 +132,6 @@ const folder = new URL('../measures/', import.meta.url);
 await mkdir(folder, { recursive: true });
 const file = new URL(`${report.date.slice(0, 19).replaceAll(':', '-')}${software ? '-software' : ''}.json`, folder);
 await writeFile(file, `${JSON.stringify(report, null, 2)}\n`);
-console.table(results.map((r) => ({ ...r, gpu: undefined })));
+console.table(results);
+if (stability) console.table(stability);
 console.log(report.machine, `\nWritten to ${file.pathname}`);

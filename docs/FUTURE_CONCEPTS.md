@@ -47,26 +47,20 @@ RESONANCE d'abord : mixage par famille et place prévue pour la voix ([AUDIO_VIS
 
 ## Vitesse de la contemplation
 
-Un curseur pour ralentir ou accélérer les animations du mode Contempler. Répond à l'article 04 de la [charte](../AETHER_CHARTER.md), qui laisse la plage aux spécifications. Version à choisir par le fondateur.
+**Rattachée à RESONANCE (v0.2.4). Non développée.** Répond à l'article 04 de la [charte](../AETHER_CHARTER.md). Spécification arrêtée par le fondateur :
 
-### Ce qui est décidé
+| Point | Décision |
+| --- | --- |
+| Portée | La caméra automatique du mode Contempler. **Pas le mouvement du disque**, qui garde son réglage « Vitesse du temps » |
+| Plage | 0,25× à 2×, nominal à 1× |
+| Mémoire | Préférence gardée, réinitialisable, comprise dans « Réinitialiser les préférences » |
+| Changement | Progressif, sans saut de caméra |
+| Plafond | 3 degrés par seconde. La vitesse effective peut donc rester sous la vitesse demandée |
+| Animations réduites | Le réglage agit sur la durée des vues fixes, sans remettre de mouvement |
+| Priorité | La main de l'utilisateur, toujours |
+| Science | Aucun effet sur les calculs ni sur « Vitesse du temps » |
+| Musique | Tempo et hauteur inchangés. Accord conçu et jugé à 1× |
 
-- De **0,25× à 2×**, avec **1×** pour vitesse nominale.
-- Le choix est mémorisé, et l'on revient à 1× d'un geste.
-- La vitesse des animations ne touche jamais au tempo de la musique ; l'accord entre les deux est décrit dans [AUDIO_VISION.md](AUDIO_VISION.md).
-- La réduction des animations l'emporte sur le curseur.
+Points d'appui dans le code : `TourPath` sépare le tracé et le temps, donc la vitesse ne change pas le trajet ; `VIEW_SECONDS` et `STILL_SECONDS` portent les durées ; un test vérifie déjà le plafond à 1×.
 
-### Ce que l'existant impose
-
-- **Le voyage de la caméra** est une courbe parcourue dans le temps (`TourPath`) : changer sa vitesse ne change pas son tracé. À 1×, elle reste sous 3 degrés par seconde, une limite de confort vérifiée par test. À 2×, cette limite serait à revoir ou à garder comme plafond.
-- **Le mouvement du disque** a déjà son réglage, « Vitesse du temps », dans Expérimenter. C'est un paramètre du modèle, affiché comme un multiple du temps réel. Deux commandes sur la même animation se contrediraient, et la valeur affichée doit rester vraie.
-- **Avec le mouvement réduit**, le voyage est une suite de vues fixes : rien ne glisse, quelle que soit la vitesse choisie.
-
-### Questions ouvertes
-
-- Le curseur règle-t-il la caméra seule, ou aussi le disque ? Dans le second cas, comment l'accorder avec « Vitesse du temps » ?
-- Avec le mouvement réduit, le curseur est-il masqué, ou change-t-il la durée de chaque vue ?
-
-## Open Knowledge
-
-Demandée par l'article 07 de la [charte](../AETHER_CHARTER.md). Sa forme reste à préciser avec le fondateur. Les composants de l'Atlas ont été écrits pour pouvoir la servir.
+À prévoir : dire simplement à l'utilisateur quand le plafond limite la vitesse demandée.

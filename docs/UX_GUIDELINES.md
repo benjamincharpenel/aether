@@ -47,6 +47,13 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - **Une image est une capture du moteur, ou ce n'est pas une image.** Un module absent est dessiné, jamais simulé, avec les mots « Pas encore développé ».
 - Un point de vue s'atteint d'une touche et d'un clic.
 
+## Open Knowledge
+
+- L'Atlas explique, Open Knowledge dit d'où l'on tient ce que l'on affirme. Les deux ne se recopient pas.
+- Un accès discret, jamais une étape : touche `K`, onglet Modèle, Atlas, crédits, ou une référence touchée.
+- Une fiche dit ce qui a été vérifié **et ce qui ne l'a pas été**. « Inconnu » s'écrit.
+- Fermer ramène exactement où l'on était.
+
 ## Interface au repos
 
 - Après 12 secondes sans geste, les barres passent à 30 % d'opacité. Le délai se règle dans les paramètres (12, 30, 60 secondes) ou se coupe (« Jamais »). Elles restent utilisables et reviennent au premier geste, quel qu'il soit.

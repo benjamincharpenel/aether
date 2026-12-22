@@ -1,9 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { countGpu } from '../../tools/count-gpu.mjs';
 import { assert, BASE, explore, luminance, orbit, OUTPUT, until, withApp } from './harness.mjs';
 
 /** What docs/SECURITY.md recommends to the host. The application must work under it. */
 const SECURITY_HEADERS = JSON.parse(readFileSync(new URL('../../tools/security-headers.json', import.meta.url), 'utf8'));
+
+/** A reference opens its sheet, which holds the link to the document, and closes back to the panel. */
+async function checkSource(page, panel, title, url) {
+  await panel.getByRole('button', { name: title }).first().click();
+  const link = page.getByRole('dialog', { name: 'Open Knowledge' }).getByRole('link', { name: /Ouvrir le document|Open the document/ });
+  assert((await link.getAttribute('href')) === url, `the sheet leads elsewhere: ${await link.getAttribute('href')}`);
+  await page.keyboard.press('Escape');
+  await link.waitFor({ state: 'detached' });
+  await panel.waitFor();
+}
 
 export const scenarios = {
   'introduction, approach and arrival': () =>
@@ -100,7 +111,7 @@ export const scenarios = {
       await panel.getByRole('button', { name: 'Rétablir' }).click();
       assert((await page.evaluate(() => window.aether.useSingularity.getState().lensing)) === true, 'parameters not restored');
       await panel.getByRole('radio', { name: 'Modèle' }).click();
-      await panel.getByRole('link', { name: /Image of a spherical black hole/ }).waitFor();
+      await checkSource(page, panel, /Image of a spherical black hole/, 'https://ui.adsabs.harvard.edu/abs/1979A%26A....75..228L/abstract');
     }),
 
   'physics: the rendered shadow has the size predicted by general relativity': () =>
@@ -372,7 +383,7 @@ export const scenarios = {
       await panel.getByRole('heading', { name: /Horizon des événements/ }).waitFor();
       await page.getByRole('button', { name: 'Switch to English' }).click();
       await panel.getByRole('heading', { name: /Event horizon/ }).waitFor();
-      await panel.getByRole('link', { name: /gravitational field of a mass point/ }).waitFor();
+      await checkSource(page, panel, /Lecture notes on general relativity/, 'https://arxiv.org/abs/gr-qc/9712019');
       await page.screenshot({ path: `${OUTPUT}atlas.png` });
       await page.keyboard.press('a');
       await panel.getByRole('radio', { name: 'Observe' }).waitFor();
@@ -924,13 +935,14 @@ export const scenarios = {
   // --- INTEGRITY ---
 
   'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>
-    withApp({ width: 1100, height: 720 }, async (page) => {
+    withApp({ width: 1100, height: 720, init: countGpu }, async (page) => {
       await explore(page);
       await page.waitForTimeout(1500);
       const before = await page.evaluate(() => {
         window.canvas = document.querySelector('canvas');
         return JSON.stringify([window.gpu, window.aether.rig.current]);
       });
+      assert(await page.evaluate(() => window.gpu.made.Texture > 0 && window.gpu.made.Program > 0), 'nothing is counted');
       await page.keyboard.press('k');
       const room = page.getByRole('dialog', { name: 'Open Knowledge' });
       await room.waitFor();
@@ -1122,7 +1134,7 @@ export const scenarios = {
   },
 
   'integrity: many changes of mode leave nothing behind': () =>
-    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+    withApp({ width: 640, height: 400, init: countGpu }, async (page) => {
       await explore(page);
       await page.waitForTimeout(1500);
       const round = async (n) => {
@@ -1131,13 +1143,14 @@ export const scenarios = {
           await page.waitForTimeout(60);
         }
       };
-      const state = () => page.evaluate(() => ({ gpu: JSON.stringify(window.gpu), nodes: document.querySelectorAll('*').length }));
+      const state = () => page.evaluate(() => ({ made: window.gpu.made.Texture, gpu: JSON.stringify(window.gpu.live), nodes: document.querySelectorAll('*').length }));
       await round(2);
       await page.waitForTimeout(1500);
       const before = await state();
       await round(15);
       await page.waitForTimeout(2500);
       const after = await state();
+      assert(before.made > 0, 'nothing is counted');
       assert(before.gpu === after.gpu, `GPU resources pile up: ${before.gpu} -> ${after.gpu}`);
       assert(after.nodes <= before.nodes + 5, `the page grows: ${before.nodes} -> ${after.nodes}`);
     }),

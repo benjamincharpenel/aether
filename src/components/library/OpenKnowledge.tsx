@@ -18,11 +18,11 @@ import { Sheet } from './Sheets';
 const STATUSES = ['verified', 'partial', 'excerpts', 'unverified', 'recheck', 'superseded'] as const satisfies readonly SourceStatus[];
 
 /** Title of a page, which takes the focus: keyboards and screen readers follow the navigation. */
-export function Heading({ children }: { children: string }) {
+export function Heading({ children, lang }: { children: string; lang?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
-    <h3 ref={ref} tabIndex={-1} className={css.heading}>
+    <h3 ref={ref} tabIndex={-1} lang={lang} className={css.heading}>
       {children}
     </h3>
   );

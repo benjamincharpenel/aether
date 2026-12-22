@@ -1,67 +1,138 @@
 # Écarts avec la charte
 
-Comparaison entre [AETHER_CHARTER.md](../AETHER_CHARTER.md) (v1.1, 22 décembre 2026) et `main` au commit `77e4572`, AURA v0.2.2. Faite par l'assistant de développement, sur le code et les documents. **Ce n'est ni un avis juridique, ni une expertise scientifique, ni une déclaration de conformité.**
+Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHARTER.md) (v1.1, validée le 22 décembre 2026). Tenu par l'assistant de développement. **Ce n'est ni un avis juridique, ni une expertise scientifique, ni une déclaration de conformité.**
 
-**Statut de la charte** : v1.1 validée par le fondateur le 22 décembre 2026, amendement sonore de l'article 04 compris.
+**Statuts** : Ouvert ; En cours ; Corrigé et vérifié ; Corrigé, vérification complémentaire nécessaire ; Reporté ; Bloqué ; Non applicable, avec justification. Un identifiant ne change jamais, et un écart résolu reste ici. Les seize premiers gardent leur numéro d'origine.
 
-## Écarts constatés
+## Vue d'ensemble
 
-Aucun n'est corrigé ici. La colonne « Où » est une proposition ; le fondateur décide.
+| Id | Articles | Écart | Priorité | Cible | Statut |
+| --- | --- | --- | --- | --- | --- |
+| E-01 | 13 | Avis de licence absents du build | Haute | 0.2.3 | Corrigé et vérifié |
+| E-02 | 13 | Newsreader non créditée | Haute | 0.2.3 | Corrigé et vérifié |
+| E-03 | 13 | Portée de CC BY-SA 4.0 sur les captures | Haute | Avant publication | Bloqué |
+| E-04 | 07 | Open Knowledge absente | Haute | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
+| E-05 | 07 | Corrections scientifiques dispersées | Moyenne | 0.2.3 | Corrigé et vérifié |
+| E-06 | 05, 07 | Sources non ouvertes, aucune relecture spécialisée | Haute | 0.2.3, puis relecture | En cours |
+| E-07 | 08, 15 | Préférences non réinitialisables | Moyenne | 0.2.3 | Corrigé et vérifié |
+| E-08 | 15 | Stockage local non documenté | Moyenne | 0.2.3 | Corrigé et vérifié |
+| E-09 | 14 | Aucune mention légale | Haute | Avant publication | Bloqué |
+| E-10 | 16 | Aucun moyen de signaler une erreur | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
+| E-11 | 19 | Aucune liste avant publication | Moyenne | 0.2.3 | Corrigé et vérifié |
+| E-12 | 09 | Accessibilité non auditée | Haute | 0.2.3, puis essais humains | En cours |
+| E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Consolidation | Bloqué |
+| E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
+| E-15 | 04 | Ambiance sonore provisoire | Moyenne | 0.2.4 RESONANCE | Reporté |
+| E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Reporté |
+| E-17 | 05 | Température du disque 23 % trop haute | Haute | Décision du fondateur | Bloqué |
+| E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
+| E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 
-| # | Article | Constat | Où |
-| --- | --- | --- | --- |
-| 1 | 13, droits | Les avis de licence des bibliothèques (MIT, ISC) ne sont pas dans le build produit, alors que ces licences demandent de les conserver. Aucun fichier ne les rassemble | INTEGRITY |
-| 2 | 13, droits | Newsreader, ajoutée avec AURA, est créditée dans le README mais **oubliée dans les crédits de l'application** | INTEGRITY |
-| 3 | 13, droits | Le ciel vient d'un catalogue sous CC BY-SA 4.0. La portée du partage à l'identique sur les captures et le rendu n'a pas été examinée | INTEGRITY, avis compétent |
-| 4 | 07, Open Knowledge | La section n'existe pas. Les références sont dans l'onglet Modèle et l'Atlas, sans licence, sans date de vérification ni identifiant séparé | INTEGRITY |
-| 5 | 07, corrections | Pas d'historique propre aux corrections scientifiques : elles sont dispersées entre `CHANGELOG.md` et `SCIENCE.md` | INTEGRITY |
-| 6 | 05 et 07, sources | 10 sources sur 34 n'ont été vérifiées que par des extraits. L'application le signale. Les coefficients de Wyman et al. (couleurs) n'ont pas pu être relus dans l'article. Aucune relecture par un spécialiste | INTEGRITY, puis relecture humaine |
-| 7 | 08 et 15, préférences | On peut rétablir les paramètres du trou noir, mais **aucune commande ne réinitialise les préférences** enregistrées | INTEGRITY |
-| 8 | 15, confidentialité | Ce que l'application enregistre n'est documenté nulle part. Constat dans le code : deux entrées locales (`aether.settings`, `aether.guide`), aucun cookie, aucun compte, aucun service tiers | INTEGRITY |
-| 9 | 14, juridique | Aucune mention légale ni information de confidentialité, même provisoire. L'éditeur et l'hébergeur sont à fournir par le fondateur | Avant publication |
-| 10 | 16, signalement | Aucun moyen de signaler une erreur | INTEGRITY ou avant publication |
-| 11 | 19, publication | Pas de liste de contrôle avant publication | INTEGRITY |
-| 12 | 09, accessibilité | Aucun essai avec un lecteur d'écran, aucun audit complet. Aucune conformité n'est revendiquée | Consolidation |
-| 13 | 11, performances | Aucune mesure sur une vraie carte graphique ; stabilité sur plusieurs heures non essayée | Consolidation |
-| 14 | 12, qualité | Les contrôles existent mais se lancent à la main : pas d'intégration continue | Consolidation |
-| 15 | 04, son | L'ambiance actuelle est une synthèse provisoire, jamais écoutée par l'équipe, loin de « véritables compositions mélodiques ». Pas de sons d'interaction | RESONANCE |
-| 16 | 04, rythme | La vitesse de contemplation est fixe. Le réglage demandé est décrit dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md), non développé | Version à choisir par le fondateur |
+## Détail
+
+### E-01. Avis de licence absents du build
+
+- **Preuve** : `THIRD_PARTY_NOTICES`, écrit par le build à partir des 21 paquets réellement livrés, et livré avec lui. Le build échoue s'il manque un avis. Tests unitaires et scénario.
+- **Reste** : rien. Découverte en chemin : les polices de KaTeX sont sous OFL et non MIT ; leur texte est livré.
+
+### E-02. Newsreader non créditée
+
+- **Preuve** : crédits de l'application, avec un test qui exige les quatre familles de polices et le catalogue d'étoiles.
+
+### E-03. Portée de CC BY-SA 4.0 sur les captures
+
+- **Établi** : `stars.txt` est une adaptation, annoncée sous la même licence, avec ses modifications.
+- **Reste** : un juriste doit dire si les images qui montrent ce ciel le sont aussi. Analyse et solutions de repli dans [LICENSES.md](LICENSES.md).
+
+### E-04. Open Knowledge absente
+
+- **Preuve** : six salles, recherche, filtre, fiches, liens dans les deux sens, français et anglais. Absence de ressource graphique créée : test réparé, à repasser.
+- **Reste** : la validation du fondateur, et l'avis de vrais visiteurs.
+
+### E-05. Corrections scientifiques dispersées
+
+- **Preuve** : `src/data/corrections.ts`, sept fiches, affichées dans l'application. L'historique antérieur à la v0.2.1 n'a pas été reconstitué.
+
+### E-06. Sources non ouvertes, aucune relecture spécialisée
+
+- **Preuve** : huit des dix documents restants ont été ouverts. 40 sources : 36 vérifiées, 2 partielles, 2 par extraits.
+- **Reste** : Hawking 1975, dont le site refuse la lecture automatique ; la page de l'UAI, introuvable ; et surtout **la relecture d'un astrophysicien**.
+
+### E-07. Préférences non réinitialisables
+
+- **Preuve** : Paramètres, avec confirmation. N'efface que les deux entrées d'AETHER. Testé en français et en anglais.
+
+### E-08. Stockage local non documenté
+
+- **Preuve** : [PRIVACY.md](PRIVACY.md), Open Knowledge, et un relevé pendant l'exécution.
+
+### E-09. Aucune mention légale
+
+- **Fait** : textes provisoires et liste de neuf informations à fournir, dans [LEGAL.md](LEGAL.md).
+- **Bloqué par** : l'identité de l'éditeur et l'hébergeur, que seul le fondateur connaît, puis une relecture juridique.
+
+### E-10. Aucun moyen de signaler une erreur
+
+- **Preuve** : signalement préparé dans la page, à copier ou à enregistrer. Il dit qu'il n'est pas envoyé.
+- **Reste** : une adresse pour le recevoir.
+
+### E-11. Aucune liste avant publication
+
+- **Preuve** : [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+### E-12. Accessibilité non auditée
+
+- **Preuve** : axe-core sur douze états à chaque passage, un défaut corrigé, [ACCESSIBILITY.md](ACCESSIBILITY.md).
+- **Reste** : lecteurs d'écran et personnes concernées. Aucune conformité revendiquée.
+
+### E-13. Aucune mesure sur du vrai matériel
+
+- **Fait** : protocole et outil, [PERFORMANCE.md](PERFORMANCE.md).
+- **Bloqué par** : l'environnement de développement n'a pas de carte graphique.
+
+### E-14. Pas d'intégration continue
+
+- **Preuve** : `.github/workflows/quality.yml`.
+- **Reste** : une première exécution, qui attend une demande de fusion et la vérification du quota GitHub.
+
+### E-15 et E-16. Ambiance sonore et vitesse de contemplation
+
+- Rattachés à RESONANCE. Spécifications dans [AUDIO_VISION.md](AUDIO_VISION.md) et [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md).
+
+### E-17. Température du disque 23 % trop haute (nouveau)
+
+- **Constat** : au même débit, le profil newtonien donne une température maximale 23 % plus haute que la solution relativiste, et la place à 4,1 r_s au lieu de 4,8. Calculé et testé en v0.2.3.
+- **Fait** : l'écart est écrit dans l'Atlas, dans la fiche du modèle et dans [SCIENCE.md](SCIENCE.md).
+- **Bloqué par** : remplacer le profil changerait l'image et les valeurs. La décision revient au fondateur.
+
+### E-18. Contenus produits avec une IA (nouveau)
+
+- **Fait** : dit dans Open Knowledge et dans [ASSETS.md](ASSETS.md).
+- **Reste** : avis juridique sur les droits et sur l'information due au public.
+
+### E-19. Disponibilité du nom AETHER (nouveau)
+
+- **Constat** : au moins deux enregistrements américains signalés par des sites tiers. Registres officiels non consultables ici.
+- **Reste** : recherche d'antériorités par un professionnel.
 
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
 
-| Article | État | Appui ou écart |
-| --- | --- | --- |
-| 01 Vision | Aucun écart relevé | Quatre intentions dans la navigation ; aucun élément commercial |
-| 02 Liberté d'exploration | Aucun écart relevé | Visite facultative, rejouable, que l'on quitte à tout moment ; ni score ni quiz |
-| 03 Identité visuelle | Aucun écart relevé | Celestial Elegance, validée par le fondateur |
-| 04 Immersion | **Écarts 15, 16** | Tenus : contemplation sans interface, son coupé par défaut, ambiance étiquetée artistique, mouvement réduit |
-| 05 Rigueur scientifique | **Écart 6** | Tenus : étiquettes de preuve, source obligatoire pour ce qui est observé, constantes et formules testées |
-| 06 Pédagogie | Aucun écart relevé | Trois niveaux libres, unités expliquées, Atlas. La clarté pour un débutant n'a pas été essayée avec de vraies personnes |
-| 07 Transparence | **Écarts 4, 5, 6** | Tenus : références affichées avec leur degré de vérification |
-| 08 Ergonomie | **Écart 7** | Tenus : reprise en main immédiate de la caméra, interface présente pendant une lecture ou un geste |
-| 09 Accessibilité | **Écart 12** | Tenus : clavier, focus visible, contraste calculé d'au moins 4,5:1, français et anglais |
-| 10 Architecture | Aucun écart relevé | Modules chargés à la demande, dépendances dans un seul sens, décisions consignées |
-| 11 Performances | **Écart 13** | Tenus : préréglages de qualité, verre dépoli en option, mesures données avec leurs conditions |
-| 12 Qualité | **Écart 14** | Tenus : 197 tests unitaires et 30 scénarios, aucun supprimé |
-| 13 Propriété intellectuelle | **Écarts 1, 2, 3** | Tenus : provenance des images et des polices écrite dans [ART_DIRECTION.md](ART_DIRECTION.md) |
-| 14 Conformité juridique | **Écart 9** | Rien d'inventé : l'éditeur et l'hébergeur ne sont pas renseignés |
-| 15 Confidentialité | **Écarts 7, 8** | Tenus : aucun compte, publicité ni suivi ; `npm audit` sans vulnérabilité connue le 22 décembre 2026 |
-| 16 Intégrité | **Écart 10** | Tenus : contrôles non faits listés dans [STATUS.md](STATUS.md), modules absents dits absents |
-| 17 Gouvernance | Aucun écart relevé | Validations du fondateur consignées |
-| 18 Discipline | Aucun écart relevé | Branche dédiée, `main` modifiée seulement sur accord |
-| 19 Publication | **Écart 11** | Tenu : application privée |
-| 20 Autorité de la charte | Aucun écart relevé | Texte à la racine, renvois dans `CLAUDE.md` et `AGENTS.md` |
+| Article | État |
+| --- | --- |
+| 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
+| 04 Immersion | E-15, E-16 reportés |
+| 05 Rigueur scientifique | E-06 en cours, E-17 bloqué |
+| 07 Transparence | E-04 et E-05 corrigés, E-06 en cours |
+| 08 Ergonomie | E-07 corrigé |
+| 09 Accessibilité | E-12 en cours |
+| 11 Performances | E-13 bloqué |
+| 12 Qualité | E-14 corrigé, à exécuter |
+| 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués |
+| 14 Conformité juridique | E-09 et E-19 bloqués |
+| 15 Confidentialité | E-07 et E-08 corrigés |
+| 16 Intégrité | E-10 corrigé, sans adresse de réception |
+| 19 Publication | E-11 corrigé ; AETHER n'est pas prêt à être publié |
 
-Huit articles sans écart relevé, douze avec au moins un.
-
-## Contradictions
-
-Aucune contradiction relevée entre la charte et les règles de `CLAUDE.md`, `AGENTS.md`, `UX_GUIDELINES.md` ou `SCIENCE.md`. La charte ajoute des obligations ; elle n'en annule aucune.
-
-À noter : la charte v1.1 indique que ses articles sont une nouvelle rédaction, et non une transcription certifiée de la v1.0. L'assistant n'a jamais eu accès à la v1.0 et ne peut pas les comparer.
-
-## Tenir ce document à jour
-
-Un écart corrigé quitte la première table, et l'article concerné mentionne la version qui l'a réglé. Un nouvel écart s'ajoute dès qu'il est constaté.
+Aucune contradiction relevée entre la charte et les règles du dépôt.

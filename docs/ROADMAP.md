@@ -18,25 +18,30 @@ Navigation par intentions, prise en main, contemplation, aide.
 
 Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale, effacement réglable. Aucun changement scientifique.
 
-## 0.2.3 INTEGRITY
+## 0.2.3 INTEGRITY (terminée, en attente de validation)
 
-Prochaine version. Contenu à préciser avec le fondateur ; les écarts relevés dans [CHARTER_GAPS.md](CHARTER_GAPS.md) en sont une base possible.
+*Trust through transparency.* Registres des sources, des modèles, des corrections et des ressources ; Open Knowledge ; avis de licence livrés ; signalement local ; réinitialisation des préférences ; audits et protocoles. Aucun nouveau phénomène.
 
 ## 0.2.4 RESONANCE
 
-L'identité sonore : musiques originales, ambiances par module, sons d'interaction, mixage séparé. Orientations dans [AUDIO_VISION.md](AUDIO_VISION.md). Non commencée.
+L'identité sonore : musiques originales, ambiances par module, sons d'interaction, mixage séparé. Orientations dans [AUDIO_VISION.md](AUDIO_VISION.md).
+
+La vitesse de la contemplation, de 0,25× à 2×. Spécification dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md).
+
+Non commencée.
 
 ## 0.2.x Consolidation
 
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
 - Essais sur Firefox, Safari, et vrais téléphones.
-- Audit avec un lecteur d'écran.
-- Intégration continue : `npm run check` et `npm run test:e2e` à chaque proposition.
+- Essais avec des lecteurs d'écran et des personnes concernées ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
+- Première exécution de l'intégration continue.
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
-- Ouvrir les documents cités et passer leur champ `access` à `opened`.
+- Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
 ## 0.3 SINGULARITY, suite
 
+- **Profil relativiste du disque** (Page et Thorne), si le fondateur l'approuve : corrige une température 23 % trop haute.
 - Trou noir en rotation (métrique de Kerr) : ombre décalée, dernière orbite stable selon le spin.
 - Retard de la lumière dans le disque.
 - Aberration et effet Doppler dus au mouvement de la caméra ; chute libre jusqu'à l'horizon.
@@ -54,10 +59,6 @@ Systèmes planétaires issus de la NASA Exoplanet Archive, intégrés au build c
 ## Ensuite
 
 LABORATORY (l'onglet Expérimenter en est l'amorce), CHRONOS, INFINITUM, ECHO.
-
-## Sans date : vitesse de la contemplation
-
-Curseur de 0,25× à 2×, nominal à 1×, mémorisé. Version à choisir par le fondateur ; l'accord avec la musique relève de RESONANCE. Décrite dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md). Non commencée.
 
 ## Sans date : ODYSSEY
 

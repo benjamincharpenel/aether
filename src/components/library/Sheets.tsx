@@ -152,7 +152,7 @@ function SourceSheet({ id }: { id: SourceId }) {
   const date = (iso: string): string => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
   return (
     <>
-      <Heading>{s.title}</Heading>
+      <Heading lang="en">{s.title}</Heading>
       <StatusMark status={s.check.status} />
       <p>
         <a className={css.external} href={s.url} target="_blank" rel="noreferrer">

@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.2 AURA**, 22 décembre 2026.
+Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du fondateur.
 
 ## Fonctionne
 
@@ -10,6 +10,7 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 - Identité visuelle « Celestial Elegance », validée par le fondateur. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
+- **Open Knowledge** : 40 sources, 12 modèles, 7 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
 ## Vérifié
@@ -17,14 +18,20 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 197 sur 197 |
-| Build de production | Réussi, environ 480 ko de JavaScript compressé (gzip), dont 190 ko pour three.js et 54 ko pour l'Atlas. 77 ko de plus pour KaTeX, à la première formule |
-| Scénarios de bout en bout, Chromium | 30 sur 30 |
+| Tests unitaires | 259 sur 259 |
+| Build de production | Réussi. 595 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
+| Scénarios de bout en bout, Chromium | 35 sur 37 au dernier passage complet ; deux sélecteurs et un compteur corrigés depuis, passage final à faire |
+| Sources | 36 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
+| Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
+| Avis de licence | Livrés avec l'application, contrôlés à chaque build |
+| Vulnérabilités connues | 0 (`npm audit`) |
+| Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur douze états. **Ce n'est pas une conformité** |
+| Requêtes externes, cookies | Aucun, relevé pendant une visite |
 | Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires et en verre |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
-| Shaders, moteur, physique, sources, textes de l'Atlas | Aucun fichier modifié par AURA |
-| Coût de l'interface, rendu logiciel, 1280 × 720, qualité Basse | 312 à 318 ms par image, avant comme après ; 301 à 304 ms panneau ouvert. Le verre : 308 à 322 ms. Le calcul de la scène domine tout : cela ne dit rien d'une vraie carte graphique |
-| Téléchargement ajouté par AURA | Police de titre 132 ko, images d'Explorer 107 ko chargées à l'ouverture d'Explorer, environ 12 ko de code et de styles compressés |
+| Shaders, moteur, physique | Aucun fichier modifié par AURA ni par INTEGRITY |
+| Performances | Même outil, rendu logiciel : identiques à AURA. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
+| Téléchargement ajouté par INTEGRITY | 35 ko compressés, dont 15 à la première ouverture d'Open Knowledge |
 | Rendu 3D comparé à la v0.1, trois points de vue (mesuré en v0.2.1) | Écart moyen de 1,0 à 1,3 sur 255, égal à celui du grain d'image entre deux captures de la v0.1. Shaders inchangés |
 | Niveau, infobulles, Atlas | Aucune ressource GPU créée |
 | Taille de l'ombre rendue | Moins de 3 % d'écart avec la théorie à 12 et 23 r_s |
@@ -39,13 +46,15 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.
 - La contemplation n'a pas été laissée des heures sur un vrai écran secondaire. Sa courbe est testée par le calcul sur trois boucles.
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
-- Aucune relecture scientifique externe. 24 sources sur 34 ont été ouvertes et vérifiées ; les 10 autres l'ont été par des extraits (voir SCIENCE.md, Références).
-
+- **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte fondatrice** : la v1.1, validée par le fondateur, est dans le dépôt. Seize écarts sont relevés dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : dix-neuf écarts suivis, dont neuf corrigés (trois demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- Intégration continue écrite, jamais exécutée.
+- Textes juridiques provisoires, non relus.
 
 ## Limites connues
 
+- **Température du disque 23 % trop haute** face à la solution relativiste, à débit égal. Décision à prendre par le fondateur.
 - Les comparaisons de durée et de distance supposent un espace plat, sauf mention contraire.
 - Les longues formules chiffrées défilent horizontalement dans le panneau.
 - Pas de rotation du trou noir ; voir la liste complète dans [SCIENCE.md](SCIENCE.md).
@@ -56,4 +65,4 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).
+Revue et validation d'INTEGRITY par le fondateur, puis RESONANCE (0.2.4). En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

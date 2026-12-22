@@ -344,6 +344,19 @@ describe('preferences', () => {
     expect([...store.entries()]).toEqual([['another-app', 'kept']]);
   });
 
+  it('survives damaged or hostile entries', async () => {
+    store.set('aether.settings', JSON.stringify({ state: { language: 'xx', level: 42, quality: '__proto__', motion: null, volume: '9', material: '<b>', rest: -1, travel: 'no', values: {}, set: 'x', extra: 1 }, version: 1 }));
+    store.set('aether.guide', JSON.stringify({ state: { tutorial: [], seen: ['atlas', 'x'], tipsOn: 'yes', next: 1 }, version: 1 }));
+    const { useSettings } = await import('@/stores/settings');
+    const { useGuide } = await import('@/stores/guide');
+    expect(useSettings.getState()).toMatchObject({ level: 'discovery', quality: 'auto', motion: 'system', volume: 0.6, material: 'light', rest: '12', travel: true, values: null });
+    expect(['fr', 'en']).toContain(useSettings.getState().language);
+    expect(typeof useSettings.getState().set).toBe('function');
+    expect(useSettings.getState()).not.toHaveProperty('extra');
+    expect(useGuide.getState()).toMatchObject({ tutorial: 'new', seen: ['atlas'], tipsOn: true });
+    expect(typeof useGuide.getState().next).toBe('function');
+  });
+
   it('writes nowhere else', () => {
     const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
     const code = files.map((f) => [f, readFileSync(`src/${f}`, 'utf8')] as const);

@@ -1,0 +1,40 @@
+# Avant de publier
+
+Liste permanente. **La réussite d'une version n'autorise pas sa publication** : seule la décision du fondateur le fait.
+
+Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Bloqué : dépend de quelqu'un ou de quelque chose. Non applicable : avec la raison.
+
+| # | Contrôle | État au 22 décembre 2026 | Preuve ou manque |
+| --- | --- | --- | --- |
+| 1 | Validation du fondateur pour cette version | Bloqué | En attente de sa revue |
+| 2 | Autorisation explicite de publier | Bloqué | AETHER reste privé |
+| 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
+| 4 | Sources vérifiées | Réussi, avec deux réserves | 38 sur 40 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |
+| 5 | Relecture scientifique externe | Non réalisé | Aucun spécialiste |
+| 6 | Température du disque | Bloqué | Décision du fondateur sur le profil relativiste |
+| 7 | Avis de licence livrés | Réussi | Contrôlé à chaque build |
+| 8 | Droits sur les captures (CC BY-SA) et sur les contenus produits avec une IA | Bloqué | Avis juridique : [LICENSES.md](LICENSES.md) |
+| 9 | Disponibilité du nom | Non réalisé | Recherche d'antériorités : [LEGAL.md](LEGAL.md) |
+| 10 | Mentions légales complètes | Bloqué | Neuf informations à fournir |
+| 11 | Relecture juridique | Non réalisé | |
+| 12 | Confidentialité documentée | Réussi pour l'application | L'hébergeur reste à décrire |
+| 13 | Réinitialisation des préférences | Réussi | Testée en français et en anglais |
+| 14 | Vulnérabilités connues | Réussi | `npm audit` : 0. À refaire le jour même |
+| 15 | En-têtes de sécurité sur l'hébergement | Bloqué | Hébergement non choisi ; testés en local |
+| 16 | Accessibilité automatique | Réussi | axe-core, douze états |
+| 17 | Lecteurs d'écran | Non réalisé | Protocole prêt : [ACCESSIBILITY.md](ACCESSIBILITY.md) |
+| 18 | Chromium | Réussi | Scénarios automatiques |
+| 19 | Firefox, Safari, Edge | Non réalisé | |
+| 20 | Téléphones réels | Non réalisé | Émulation seulement |
+| 21 | Performances sur de vraies cartes graphiques | Non réalisé | Protocole prêt : [PERFORMANCE.md](PERFORMANCE.md) |
+| 22 | Stabilité sur plusieurs heures | Non réalisé | Endurance courte seulement |
+| 23 | Essais avec de vraies personnes | Non réalisé | |
+| 24 | Ambiance sonore écoutée | Non réalisé | Remplacée ou validée avec RESONANCE |
+| 25 | Adresse pour les signalements | Bloqué | À choisir par le fondateur |
+| 26 | Documentation à jour | Réussi | Quatre documents écrits depuis les registres |
+| 27 | Intégration continue exécutée | Non réalisé | Attend une demande de fusion |
+| 28 | Déploiement répété sur une adresse d'essai | Bloqué | Hébergement non choisi |
+| 29 | Retour arrière | Non réalisé | Prévoir : garder la version précédente en ligne, prête à être rétablie |
+| 30 | Accès `#debug` retiré ou assumé | Non réalisé | Décision du fondateur |
+
+**Conclusion : AETHER n'est pas prêt à être publié.**

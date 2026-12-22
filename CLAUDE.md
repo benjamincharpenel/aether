@@ -23,16 +23,20 @@ La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à
 | `npm run check` | Types, ESLint, tests unitaires, build : doit passer avant tout commit |
 | `npm run test:e2e` | Scénarios Playwright sur le build (`npm run build` d'abord). `-- shadow` filtre par nom |
 | `npm run data:stars` | Régénère `public/assets/stars.txt` |
+| `npm run docs` | Réécrit `SOURCES`, `MODELS`, `SCIENTIFIC_CORRECTIONS` et `ASSETS` depuis les registres |
+| `npm run notices` | Met à jour les avis de licence après un changement de dépendance, puis **lire la différence** |
+| `npm run measure` | Mesure les performances sur la machine utilisée, voir `docs/PERFORMANCE.md` |
 | `npm run capture:destinations` | Refait les images d'Explorer depuis le build, si les vues d'un module changent |
 
 ## Science : non négociable
 
-1. **Ne jamais inventer** une source, une mesure ou une référence. Une source s'ajoute dans `src/data/sources.ts` après vérification. Son champ `access` dit jusqu'où : ne mettre `opened` que si le document a vraiment été ouvert et lu.
-2. Chaque affirmation affichée porte une étiquette : `observed`, `calculated`, `hypothesis`, `artistic`, `approximation`. Une affirmation `observed` a au moins une source (vérifié par test).
+1. **Ne jamais inventer** une source, une mesure ou une référence. Une source s'ajoute dans `src/data/sources.ts`. Son champ `check` dit ce qui a vraiment été fait : `verified` seulement si le document a été ouvert et si ce que l'on en tire y a été retrouvé. Une donnée inconnue reste inconnue.
+2. Chaque affirmation affichée porte une étiquette : `observed`, `calculated`, `hypothesis`, `artistic`, `approximation`. Une affirmation `observed` a au moins une source ; toute autre a une source ou un fondement, `basis` (vérifié par test).
 3. Une approximation n'est jamais présentée comme exacte. Un choix visuel est annoncé comme tel dans l'onglet Modèle.
 4. Les réglages restent séparés : paramètres physiques, effets relativistes, réglages visuels.
 5. L'intégrateur du shader (`src/shaders/blackhole.frag.glsl`) a un double testable (`src/modules/singularity/physics/geodesic.ts`). **Modifier l'un impose de modifier l'autre.**
 6. Tout changement de modèle met à jour `docs/SCIENCE.md` et l'onglet Modèle, en français et en anglais.
+7. Une correction scientifique ajoute une fiche dans `src/data/corrections.ts`. Un modèle nouveau ou modifié met à jour `src/knowledge/models.ts`. Une ressource tierce entre avec sa fiche dans `src/data/assets.ts`, droits vérifiés avant. Une correction qui change sensiblement l'image ou le modèle se soumet d'abord au fondateur.
 
 ## Pédagogie
 
@@ -77,4 +81,4 @@ Lire `docs/UX_GUIDELINES.md`, `docs/ART_DIRECTION.md` et `docs/DESIGN_SYSTEM.md`
 
 ## Avant de conclure un travail
 
-`npm run check`, puis `npm run test:e2e` si le rendu ou l'interface change. Mettre à jour `docs/STATUS.md` et `docs/CHANGELOG.md`, et `docs/DECISIONS.md` pour un choix structurant.
+`npm run check`, puis `npm run test:e2e` si le rendu ou l'interface change. Mettre à jour `docs/STATUS.md`, `docs/CHANGELOG.md`, `docs/CHARTER_GAPS.md`, et `docs/DECISIONS.md` pour un choix structurant.

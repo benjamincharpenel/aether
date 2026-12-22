@@ -28,7 +28,7 @@ Chaque famille a son propre réglage, indépendant des autres. Une quatrième, l
 ## L'image et la musique
 
 - Les compositions et les animations sont pensées **ensemble, à la vitesse nominale 1×** : c'est là que leur accord artistique et cinématographique se juge.
-- Quand le visiteur ralentit ou accélère les animations ([FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md), « Vitesse de la contemplation »), **la musique garde son tempo et sa hauteur d'origine**. Elle n'est ni étirée ni accélérée.
+- Quand le visiteur ralentit ou accélère les animations (caméra de 0,25× à 2×, même version : [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md), « Vitesse de la contemplation »), **la musique garde son tempo et sa hauteur d'origine**. Elle n'est ni étirée ni accélérée.
 - L'accord ne doit donc pas dépendre d'une synchronisation à l'image près : il doit rester agréable à 0,25× comme à 2×.
 
 ## Le respect du visiteur

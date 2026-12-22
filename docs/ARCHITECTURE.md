@@ -18,6 +18,8 @@ App
 
 | Dossier | Contenu |
 | --- | --- |
+| `src/data` | Registres : sources, corrections, ressources, paquets livrés, méthodes ; lecture du catalogue d'étoiles |
+| `tools` | Greffon des avis de licence, en-têtes de sécurité recommandés |
 | `src/core` | Logique sans React : caméra, qualité, post-traitement, audio, physique commune, registre des modules |
 | `src/scenes` | Composants R3F communs à tous les modules |
 | `src/shaders` | GLSL ES 3.00 |
@@ -25,7 +27,7 @@ App
 | `src/knowledge` | Savoir, sans React : unités, mesures, comparaisons, formules, Atlas |
 | `src/components` | `ui` (briques), `knowledge` (explications), `guide` (visite, conseils), `contemplation`, `intro`, `shell` |
 | `src/stores` | Zustand : `settings` (persisté, dont le niveau), `session`, `stage`, `modules`, `atlas`, `explain`, `guide` (visite et conseils, persisté sous `aether.guide`) ; `navigation` porte toutes les actions de navigation et la contemplation ; `journey` enchaîne introduction, approche et exploration |
-| `src/hooks`, `src/i18n`, `src/data`, `src/styles` | Comme leur nom l'indique |
+| `src/hooks`, `src/i18n`, `src/styles` | Comme leur nom l'indique |
 | `scripts` | Préparation des données, hors application |
 | `tests/unit`, `tests/e2e` | Vitest ; Playwright sur le build |
 
@@ -90,3 +92,13 @@ Un seul triangle plein écran. Pour chaque pixel : passage du repère local de l
 - **De bout en bout** : parcours complet, clavier et souris, mouvement réduit, taille de l'ombre rendue contre la théorie, position des étoiles, fuites GPU, perte de contexte, petit écran tactile.
 - **Savoir** : registre complet, conversions, comparaisons, proportions, valeurs extrêmes, formules évaluées et comparées à la physique, liens de l'Atlas, recherche, persistance du niveau.
 - L'adresse `#debug` expose `window.aether` (caméra, vue, paramètres). C'est ce qu'utilisent ces tests.
+
+## Traçabilité et Open Knowledge
+
+`src/knowledge/trace.ts` lit les liens dans les textes, les formules, les unités, les modèles et les corrections, et répond à deux questions : qui cite cette source, et qui s'appuie sur ce modèle. Il ne garde rien en double. Un module déclare ses propres affirmations dans `claims` (`ModuleBundle`) : Open Knowledge n'a pas de cas particulier.
+
+`src/components/library` est un dialogue plein écran, chargé à la première ouverture. Il ne crée aucune ressource graphique et ne touche pas à la scène.
+
+**Ajouter un module** : une entrée dans `MODULES`, ses modèles dans `src/knowledge/models.ts`, ses affirmations dans `claims`, ses sources dans `src/data/sources.ts`. Les tests signalent ce qui manque.
+
+`tools/notices.ts` est un greffon de build : il relève les paquets livrés et compare avec `THIRD_PARTY_NOTICES`.

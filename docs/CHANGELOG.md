@@ -2,11 +2,32 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
-## Non publié
+## [0.2.3] INTEGRITY, 2026-12-22
 
-- Charte fondatrice v1.1 ajoutée telle que transmise (`AETHER_CHARTER.md`), puis validée par le fondateur, et relevé des écarts, article par article (`docs/CHARTER_GAPS.md`).
-- Orientation future : vitesse de la contemplation, de 0,25× à 2× (`docs/FUTURE_CONCEPTS.md`, `docs/AUDIO_VISION.md`), non développée.
-- Aucun changement de code.
+*Trust through transparency.* Aucun changement de shader, de moteur physique ni d'identité visuelle.
+
+### Ajouté
+
+- **Open Knowledge** (touche `K`) : références, modèles, données, corrections, licences, méthodes. Recherche, filtre, fiches, en français et en anglais.
+- Registres des modèles, des corrections scientifiques et des ressources ; registre des sources enrichi. Liens dans les deux sens entre affirmations et sources.
+- Signalement d'une erreur, à copier ou à enregistrer. Rien n'est envoyé.
+- Réinitialisation des préférences, avec confirmation.
+- `THIRD_PARTY_NOTICES`, livré avec l'application et contrôlé à chaque build.
+- Intégration continue, outil de mesure (`npm run measure`), documents écrits depuis les registres (`npm run docs`).
+- Charte fondatrice v1.1, suivi des écarts, gouvernance, grille de qualité, liste avant publication, base juridique provisoire, audits de sécurité et d'accessibilité.
+- 62 tests unitaires et 7 scénarios de plus.
+
+### Modifié
+
+- Toucher une référence ouvre sa fiche, qui mène au document.
+- Huit des dix documents jamais ouverts l'ont été. Six sources ajoutées.
+
+### Corrigé
+
+- Cinq corrections scientifiques, SC-003 à SC-007 : dernière orbite stable, couleur de 112 étoiles, déviation à 10 r_s, « température maximale réelle », sources mal attribuées. Détail dans [SCIENTIFIC_CORRECTIONS.md](SCIENTIFIC_CORRECTIONS.md).
+- Newsreader et les polices de KaTeX sont créditées.
+- Le nom lu de quatre commandes contient désormais le mot affiché.
+- Des réglages abîmés dans le navigateur reprennent leur valeur d'origine.
 
 ## [0.2.2] AURA, 2026-12-22
 

@@ -100,8 +100,9 @@ Aucune graisse ni taille propre à un composant (vérifié par test).
 | `Guide`, `Tips` | Carte et ligne au-dessus des commandes ; progression en points lumineux |
 | `Contemplation` | Cinq commandes en mots, dans une barre qui s'efface |
 | `LevelPicker` | Trois mots au pied du panneau |
-
-**Pour la future section Open Knowledge**, non développée : `Atlas` fournit déjà une recherche, une grille de catégories, une liste d'entrées et un gabarit d'article, tous stylés par jetons.
+| `OpenKnowledge` | Dialogue plein écran : recherche, salles, listes, fiches. Statut d'une source : un point plein, à moitié, ou en pointillé, **et** une phrase |
+| `ReportForm` | Champs avec libellé visible et contour `--field-line`, d'un contraste d'au moins 3:1 |
+| `ResetPreferences` | Dit ce qui sera effacé, demande une fois, met la réponse sans risque sous la main |
 
 ## Ton
 

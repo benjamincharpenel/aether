@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { QualitySetting } from '@/core/quality';
-import type { Language } from '@/i18n/types';
+import { QUALITY_PRESETS, type QualitySetting } from '@/core/quality';
+import { LANGUAGES, type Language } from '@/i18n/types';
 import { LEVELS, type Level } from '@/knowledge/types';
 
 export const REST_DELAYS = ['never', '12', '30', '60'] as const;
@@ -29,6 +29,20 @@ interface SettingsState {
 const browserLanguage = (): Language =>
   typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 
+const oneOf = (...allowed: readonly unknown[]) => (v: unknown): boolean => allowed.includes(v);
+/** What each stored field may hold. */
+const VALID = {
+  language: oneOf(...LANGUAGES),
+  level: oneOf(...LEVELS),
+  quality: oneOf('auto', ...Object.keys(QUALITY_PRESETS)),
+  motion: oneOf('system', 'full', 'reduced'),
+  volume: (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1,
+  material: oneOf('light', 'glass'),
+  rest: oneOf(...REST_DELAYS),
+  travel: oneOf(true, false),
+  values: oneOf(true, false, null),
+};
+
 /** User preferences, kept in localStorage. */
 export const useSettings = create<SettingsState>()(
   persist(
@@ -47,13 +61,15 @@ export const useSettings = create<SettingsState>()(
     {
       name: 'aether.settings',
       version: 1,
-      // Settings saved before a field existed, or edited by hand, fall back to its default.
+      // What is stored may be older than a field, or damaged: anything unexpected falls back to its default.
       merge: (saved, current) => {
-        const merged = { ...current, ...(saved as Partial<SettingsState> | undefined) };
+        const stored = (saved ?? {}) as Partial<Record<keyof SettingsState, unknown>>;
+        const pick = <K extends keyof typeof VALID>(key: K): SettingsState[K] =>
+          (VALID[key](stored[key]) ? stored[key] : current[key]) as SettingsState[K];
         return {
-          ...merged,
-          level: LEVELS.includes(merged.level) ? merged.level : current.level,
-          rest: REST_DELAYS.includes(merged.rest) ? merged.rest : current.rest,
+          ...current,
+          language: pick('language'), level: pick('level'), quality: pick('quality'), motion: pick('motion'), volume: pick('volume'),
+          material: pick('material'), rest: pick('rest'), travel: pick('travel'), values: pick('values'),
         };
       },
     },

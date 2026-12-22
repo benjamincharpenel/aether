@@ -5,7 +5,7 @@
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
 > « L'émerveillement précède la connaissance. »
 
-Version actuelle : **AURA v0.2.2**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+Version actuelle : **INTEGRITY v0.2.3**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
 
 Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 
@@ -68,8 +68,11 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 - [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Charte fondatrice](AETHER_CHARTER.md) · [Écarts avec la charte](docs/CHARTER_GAPS.md)
+- [Sources](docs/SOURCES.md) · [Modèles](docs/MODELS.md) · [Corrections scientifiques](docs/SCIENTIFIC_CORRECTIONS.md) · [Ressources](docs/ASSETS.md) · [Licences](docs/LICENSES.md)
+- [Gouvernance](docs/GOVERNANCE.md) · [Qualité](docs/QUALITY.md) · [Avant de publier](docs/RELEASE_CHECKLIST.md)
+- [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Accessibilité](docs/ACCESSIBILITY.md) · [Performances](docs/PERFORMANCE.md) · [Base juridique](docs/LEGAL.md)
 - [Règles de développement](CLAUDE.md)
 
-## Licences des données
+## Licences
 
-`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les polices Hanken Grotesk, Newsreader et IBM Plex Mono sont sous SIL Open Font License 1.1. KaTeX est sous licence MIT. La licence du code reste à choisir par le propriétaire du projet.
+`public/assets/stars.txt` dérive de [HYG Database v4.1](https://codeberg.org/astronexus/hyg) (David Nash) et reste sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les autres ressources et leurs textes de licence sont dans [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES). La licence du code reste à choisir par le fondateur : tous droits réservés.

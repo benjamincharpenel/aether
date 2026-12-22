@@ -76,6 +76,16 @@ export const useGuide = create<GuideState>()(
       name: 'aether.guide',
       version: 1,
       partialize: ({ tutorial, seen, tipsOn }) => ({ tutorial, seen, tipsOn }),
+      // Damaged entries fall back to their default.
+      merge: (saved, current) => {
+        const { tutorial, seen, tipsOn } = (saved ?? {}) as Partial<Record<keyof GuideState, unknown>>;
+        return {
+          ...current,
+          ...(['new', 'skipped', 'done'].includes(tutorial as string) && { tutorial: tutorial as GuideState['tutorial'] }),
+          ...(Array.isArray(seen) && { seen: TIPS.filter((t) => seen.includes(t)) }),
+          ...(typeof tipsOn === 'boolean' && { tipsOn }),
+        };
+      },
     },
   ),
 );

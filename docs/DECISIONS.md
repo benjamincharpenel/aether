@@ -100,3 +100,24 @@ Titres à 540 et questions à 500, après comparaison de quatre combinaisons sur
 
 ### 33. Pas de musique en attendant
 L'identité sonore est une version à part entière. Un son provisoire donnerait une fausse idée d'AETHER et finirait par rester.
+
+### 34. Des registres typés, et des documents écrits à partir d'eux
+Sources, modèles, corrections et ressources vivent dans le code, où l'application et les tests les lisent. Quatre documents en sont tirés par `npm run docs`. Un écart entre ce qui est écrit et ce qui est affiché devient impossible.
+
+### 35. Une source ou un fondement, sinon rien
+Toute affirmation étiquetée renvoie à une source, à un modèle, à une formule ou à une courte dérivation. Des tests le refusent autrement. Citer un article ancien parce qu'il est célèbre n'est pas une preuve : l'article de 1916 ne parle pas d'horizon.
+
+### 36. Open Knowledge au-dessus de la scène, pas à côté
+Une cinquième intention aurait alourdi la navigation. On y entre par la touche `K`, l'onglet Modèle, l'Atlas, les crédits, ou en touchant une référence. Elle est chargée à la première ouverture.
+
+### 37. Le build refuse un avis de licence manquant
+La liste vient de ce qui est réellement livré, pas de `package.json`. On y a trouvé une licence différente de celle annoncée.
+
+### 38. Un signalement local, sans promesse
+Sans adresse pour le recevoir, un bouton « Envoyer » mentirait. L'application prépare un texte et dit qu'il n'est pas envoyé.
+
+### 39. Documenter l'écart du disque plutôt que le corriger seul
+Le profil newtonien donne une température 23 % trop haute. Le remplacer change l'image : c'est au fondateur de choisir. En attendant, l'application le dit.
+
+### 40. L'intégration continue ne tourne pas à chaque envoi
+Le dépôt est privé et les minutes sont décomptées. Elle s'exécute sur les demandes de fusion, sur `main` et à la main.
