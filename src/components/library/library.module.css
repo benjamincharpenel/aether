@@ -1,8 +1,9 @@
 /* A reading room: one quiet column over the night. */
 .library { max-width: 1180px; margin: 0 auto; padding: var(--s-5) var(--s-6) calc(var(--s-7) + var(--safe-bottom)); }
 .tools { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
-.tools > :first-child { flex: 1; max-width: 640px; }
 .tools > button { flex: none; }
+.tools > .search { flex: 1; max-width: 640px; }
+.tools > .back { min-height: 48px; border-radius: 24px; padding: 0 20px 0 16px; }
 .lead { max-width: 62ch; font: var(--voice); color: var(--text-soft); text-wrap: pretty; }
 .aside { max-width: 70ch; margin-top: 6px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); }
 .heading { max-width: 24em; margin-bottom: 10px; font: var(--title-l); outline: none; text-wrap: balance; overflow-wrap: anywhere; }
@@ -27,6 +28,11 @@
 /* A word and a shape: never the colour alone. */
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); font-size: var(--size-small); font-weight: var(--w-label); line-height: 1.4; }
 .status::before { content: ''; flex: none; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.nature { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); font-size: var(--size-small); font-weight: var(--w-label); line-height: 1.4; }
+.nature::before { content: ''; flex: none; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 2px; }
+.nature[data-nature='observation']::before { border-radius: 50%; background: var(--accent); }
+.nature[data-nature='approximation']::before { height: 4px; border-width: 1.5px 0; border-color: var(--ember); border-radius: 0; }
+.nature[data-nature='artistic']::before { width: 8px; height: 8px; margin: 0 1px; border-color: var(--ember); border-radius: 0; rotate: 45deg; }
 .status[data-status='verified']::before { background: var(--accent); }
 .status[data-status='partial']::before { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
 .status[data-status='excerpts']::before { border-color: var(--ember); border-style: dashed; }
@@ -45,10 +51,13 @@
 .facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 20px; padding: 7px 0; font-size: var(--size-body); line-height: 1.5; }
 .facts dt { color: var(--text-dim); }
 .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.note { display: block; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; text-wrap: pretty; }
+.kind { margin-bottom: var(--s-3); }
 .points { display: grid; gap: 8px; }
 .points li { position: relative; padding-left: 20px; color: var(--text-soft); line-height: var(--leading); text-wrap: pretty; }
 .points li::before { content: ''; position: absolute; left: 3px; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--ember); }
-.equations li { padding: 10px 16px; border-radius: var(--round-m); background: var(--surface); font: var(--w-label) var(--size-body) / 1.5 var(--sans); overflow-x: auto; }
+.equations li { padding: 14px 18px; border-radius: var(--round-m); background: var(--surface); font: var(--w-label) var(--size-body) / 1.5 var(--sans); overflow-x: auto; overflow-y: hidden; }
+.equations :global(.katex .base) { margin-block: 3px; }
 .equations li + li { margin-top: 6px; }
 .tests li { padding: 5px 0; color: var(--text-soft); font-size: var(--size-small); line-height: 1.5; }
 .tests span { display: block; color: var(--text-dim); font-size: var(--size-tiny); overflow-wrap: anywhere; }
@@ -81,8 +90,11 @@
 
 @media (max-width: 860px) {
   .library { padding: var(--s-3) 16px calc(var(--s-7) + var(--safe-bottom)); }
-  .tools { flex-wrap: wrap; gap: 4px; margin-bottom: var(--s-4); }
-  .tools > :first-child { flex: 1 1 100%; }
+  .tools { flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-4); }
+  .tools > .search { flex: 1 1 100%; order: 1; }
+  .tools > .back { min-height: 44px; }
+  .equations li { padding: 12px 14px; }
+  .equations :global(.katex) { font-size: 1.05em; }
   .rooms, .items { grid-template-columns: 1fr; gap: 10px; }
   .rooms button { min-height: 0; padding: 18px 20px; }
   .roomCount { top: 20px; right: 20px; }

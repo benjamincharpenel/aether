@@ -121,3 +121,18 @@ Le profil newtonien donne une température 23 % trop haute. Le remplacer change 
 
 ### 40. L'intégration continue ne tourne pas à chaque envoi
 Le dépôt est privé et les minutes sont décomptées. Elle s'exécute sur les demandes de fusion, sur `main` et à la main.
+
+### 41. La nature d'un modèle n'est pas l'étiquette d'une affirmation
+Les fiches de modèles reprenaient les cinq étiquettes, et le disque mince devenait une « hypothèse ». Elles disent maintenant ce qu'est le modèle. Les étiquettes restent pour les affirmations.
+
+### 42. Licence, droits et utilisation, trois lignes
+« Seulement citée » décrivait un usage à la place d'une licence. Une fiche sépare désormais les trois. Ce qui n'a pas été lu s'écrit une fois, en mots, sans rien déduire.
+
+### 43. L'équation affichée et l'équation écrite se contrôlent l'une l'autre
+Chaque équation existe en texte, pour la recherche et les documents, et en TeX, pour l'affichage. Un test compare les deux signe par signe.
+
+### 44. Le focus revient d'où il est parti
+Revenir en arrière redonne le focus à la carte ouverte ; fermer un dialogue, à ce qui l'avait ouvert. L'élément est noté à l'ouverture : ensuite, l'interface est inerte et l'a déjà perdu.
+
+### 45. Le profil relativiste du disque attend la 0.3.0
+Retenu par le fondateur, préparé dans [DISK_PROFILE.md](DISK_PROFILE.md), non implémenté. Le profil et le rendement devront changer ensemble.

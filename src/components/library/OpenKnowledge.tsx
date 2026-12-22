@@ -1,5 +1,5 @@
 import { ArrowLeft, Flag, Search, X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Dialog } from '@/components/shell/Dialog';
 import { Button } from '@/components/ui/Button';
 import { IconButton, Segmented } from '@/components/ui/Controls';
@@ -7,7 +7,8 @@ import { Rich } from '@/components/ui/Rich';
 import packages from '@/data/packages.json';
 import { SOURCES, type SourceStatus } from '@/data/sources';
 import { useCopy } from '@/i18n';
-import { ROOMS, useLibrary, type LibraryView, type Room } from '@/stores/library';
+import { MODELS, type Nature } from '@/knowledge/models';
+import { ROOMS, useLibrary, viewKey, type LibraryView, type Room } from '@/stores/library';
 import { useSettings } from '@/stores/settings';
 import know from '@/components/knowledge/knowledge.module.css';
 import { find, itemsIn, type Item } from './catalogue';
@@ -17,14 +18,40 @@ import { Sheet } from './Sheets';
 
 const STATUSES = ['verified', 'partial', 'excerpts', 'unverified', 'recheck', 'superseded'] as const satisfies readonly SourceStatus[];
 
-/** Title of a page, which takes the focus: keyboards and screen readers follow the navigation. */
+/** Title of a page. It takes the focus when the page opens, see `useFollowingFocus`. */
 export function Heading({ children, lang }: { children: string; lang?: string }) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
-    <h3 ref={ref} tabIndex={-1} lang={lang} className={css.heading}>
-      {children}
+    <h3 data-title tabIndex={-1} lang={lang} className={css.heading}>
+      <Rich text={children} />
     </h3>
+  );
+}
+
+/**
+ * Keyboards and screen readers follow the navigation: a new page gives the focus to its title, and
+ * going back gives it to what had been pressed. Someone typing in the search is left alone.
+ */
+function useFollowingFocus(body: RefObject<HTMLElement | null>, place: string): void {
+  useEffect(() => {
+    const root = body.current;
+    const dialog = root?.closest<HTMLElement>('[role=dialog]');
+    if (!root || !dialog) return;
+    dialog.scrollTo(0, 0);
+    if (document.activeElement instanceof HTMLInputElement && root.contains(document.activeElement)) return;
+    const { left } = useLibrary.getState();
+    const pressed = left && root.querySelector<HTMLElement>(`[data-view="${viewKey(left)}"]`);
+    if (pressed) pressed.focus();
+    else (root.querySelector<HTMLElement>('[data-title]') ?? dialog).focus({ preventScroll: true });
+  }, [body, place]);
+}
+
+/** What a model is. A word and a shape: never the colour alone. */
+export function NatureMark({ nature }: { nature: Nature }) {
+  const copy = useCopy().library;
+  return (
+    <span className={css.nature} data-nature={nature}>
+      {copy.natures[nature].name}
+    </span>
   );
 }
 
@@ -44,14 +71,15 @@ function Items({ items }: { items: readonly Item[] }) {
     <ul className={css.items}>
       {items.map((i) => (
         <li key={`${i.view.kind} ${i.view.id}`}>
-          <button type="button" onClick={() => go(i.view)}>
+          <button type="button" data-view={viewKey(i.view)} onClick={() => go(i.view)}>
             <span className={css.itemTitle} lang={i.view.kind === 'source' ? 'en' : undefined}>
-              {i.title[lang]}
+              <Rich text={i.title[lang]} />
             </span>
             <span className={css.itemSub}>
               <Rich text={i.sub[lang]} />
             </span>
             {i.view.kind === 'source' && <StatusMark status={SOURCES[i.view.id].check.status} />}
+            {i.view.kind === 'model' && <NatureMark nature={MODELS[i.view.id].nature} />}
           </button>
         </li>
       ))}
@@ -68,7 +96,7 @@ function Home() {
       <ul className={css.rooms}>
         {ROOMS.map((id) => (
           <li key={id}>
-            <button type="button" onClick={() => go({ kind: 'room', id })}>
+            <button type="button" data-view={viewKey({ kind: 'room', id })} onClick={() => go({ kind: 'room', id })}>
               <span className={css.roomName}>{copy.rooms[id].name}</span>
               <span className={css.roomHint}>{copy.rooms[id].hint}</span>
               <span className={css.roomCount} aria-hidden>
@@ -151,23 +179,23 @@ export function OpenKnowledge() {
   const view = trail.at(-1) ?? { kind: 'home' as const };
   const place = query ? 'search' : `${view.kind} ${'id' in view ? view.id : ''} ${trail.length}`;
   const body = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    body.current?.closest('[role=dialog]')?.scrollTo(0, 0);
-  }, [place]);
+  const search = useRef<HTMLInputElement>(null);
+  useFollowingFocus(body, place);
   const results = query ? find(query, lang) : [];
   return (
     <Dialog title={copy.title} closeLabel={copy.close} wide>
-      <div className={css.library} ref={body}>
+      <div className={css.library} ref={body} data-reading>
         <div className={css.tools}>
-          <div className={know.search}>
-            {trail.length > 1 || query ? (
-              <IconButton label={copy.back} onClick={back}>
-                <ArrowLeft />
-              </IconButton>
-            ) : (
-              <Search aria-hidden className={know.searchIcon} />
-            )}
+          {(trail.length > 1 || query) && (
+            <Button className={css.back} onClick={back}>
+              <ArrowLeft aria-hidden />
+              {copy.back}
+            </Button>
+          )}
+          <div className={`${know.search} ${css.search}`}>
+            <Search aria-hidden className={know.searchIcon} />
             <input
+              ref={search}
               type="search"
               value={query}
               placeholder={copy.search}
@@ -177,14 +205,20 @@ export function OpenKnowledge() {
               onChange={(e) => setQuery(e.target.value)}
             />
             {query && (
-              <IconButton label={copy.clear} onClick={() => setQuery('')}>
+              <IconButton
+                label={copy.clear}
+                onClick={() => {
+                  setQuery('');
+                  search.current?.focus();
+                }}
+              >
                 <X />
               </IconButton>
             )}
           </div>
           {/* A sheet has its own, which names what it is about. */}
           {(query || view.kind === 'home' || view.kind === 'room' || view.kind === 'method') && (
-            <Button tone="quiet" onClick={() => go({ kind: 'report', about: '' })}>
+            <Button tone="quiet" data-view="report" onClick={() => go({ kind: 'report', about: '' })}>
               <Flag aria-hidden />
               {copy.report.open}
             </Button>

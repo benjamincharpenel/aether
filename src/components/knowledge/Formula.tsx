@@ -14,34 +14,7 @@ import { Explain } from './Explain';
 import css from './knowledge.module.css';
 import { Origins } from '@/components/library/Links';
 import { Quantity } from './Quantity';
-
-type Typeset = (tex: string, display: boolean) => string;
-let engine: Typeset | null = null;
-
-function useTypeset(): Typeset | null {
-  const [typeset, setTypeset] = useState<{ run: Typeset } | null>(engine && { run: engine });
-  useEffect(() => {
-    if (typeset) return;
-    let alive = true;
-    import('./katex').then(
-      (m) => {
-        engine = m.typeset;
-        if (alive) setTypeset({ run: m.typeset });
-      },
-      (error: unknown) => console.warn('[aether] formula engine unavailable, plain text is kept', error),
-    );
-    return () => {
-      alive = false;
-    };
-  }, [typeset]);
-  return typeset?.run ?? null;
-}
-
-function Tex({ tex, plain, display = false }: { tex: string; plain: string; display?: boolean }) {
-  const typeset = useTypeset();
-  if (!typeset) return <span className={css.plainFormula}>{plain}</span>;
-  return <span dangerouslySetInnerHTML={{ __html: typeset(tex, display) }} />;
-}
+import { Tex } from './Tex';
 
 /** Value of a symbol as it enters the formula, in SI. */
 function symbolValue(id: SymbolId, values: LiveValues, lang: Language): string | null {

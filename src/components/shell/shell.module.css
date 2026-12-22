@@ -146,6 +146,8 @@
 .layer { position: fixed; inset: 0; z-index: calc(var(--z-nav) + 1); }
 .backdrop { position: absolute; inset: 0; background: var(--veil); }
 .backdrop:has(+ .dialogWide) { background: rgb(5 6 9 / 0.84); }
+/* Long texts without a panel of their own: the edge of a field stays at 3:1 over a white disk. */
+.backdrop:has(+ .dialogWide [data-reading]) { background: rgb(5 6 9 / 0.9); }
 .dialog {
   position: absolute;
   inset: calc(var(--edge) + var(--safe-top)) calc(var(--edge) + var(--safe-right)) calc(var(--edge) + var(--safe-bottom)) auto;

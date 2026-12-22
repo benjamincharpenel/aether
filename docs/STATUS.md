@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du fondateur.
+Version **0.2.3 INTEGRITY**, 22 décembre 2026. Finitions demandées par le fondateur terminées. En attente de sa validation définitive.
 
 ## Fonctionne
 
@@ -10,7 +10,7 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du f
 - Identité visuelle « Celestial Elegance », validée par le fondateur. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
-- **Open Knowledge** : 40 sources, 12 modèles, 7 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
+- **Open Knowledge** : 41 sources, 12 modèles, 8 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
 ## Vérifié
@@ -18,18 +18,19 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du f
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 259 sur 259 |
+| Tests unitaires | 262 sur 262 |
 | Build de production | Réussi. 595 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 37 sur 37 |
+| Scénarios de bout en bout, Chromium | 39 sur 39 |
 | Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
 | Image comparée à AURA, trois vues | Écart moyen de 1,2 à 1,4 sur 255 ; deux prises de la même version diffèrent de 1,2 (grain) |
-| Sources | 36 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
+| Sources | 37 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
 | Vulnérabilités connues | 0 (`npm audit`) |
-| Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur douze états. **Ce n'est pas une conformité** |
+| Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur quatorze états. **Ce n'est pas une conformité** |
 | Requêtes externes, cookies | Aucun, relevé pendant une visite |
-| Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires et en verre |
+| Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires, en verre et Open Knowledge |
+| Équations des modèles | 19, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Shaders, moteur, physique | Aucun fichier modifié par AURA ni par INTEGRITY |
 | Performances | Même outil, rendu logiciel : identiques à AURA. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
@@ -51,12 +52,12 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du f
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
 - **Conformité à la charte** : dix-neuf écarts suivis, dont neuf corrigés (trois demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
-- Intégration continue écrite, jamais exécutée.
-- Textes juridiques provisoires, non relus.
+- **Intégration continue écrite, jamais exécutée** : elle ne prouve rien à ce jour.
+- Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
 
-- **Température du disque 23 % trop haute** face à la solution relativiste, à débit égal. Décision à prendre par le fondateur.
+- **Température du disque 23 % trop haute** face à la solution relativiste, à débit égal et bord interne à 3 r_s. Correction prévue en 0.3.0 : [DISK_PROFILE.md](DISK_PROFILE.md).
 - Les comparaisons de durée et de distance supposent un espace plat, sauf mention contraire.
 - Les longues formules chiffrées défilent horizontalement dans le panneau.
 - Pas de rotation du trou noir ; voir la liste complète dans [SCIENCE.md](SCIENCE.md).

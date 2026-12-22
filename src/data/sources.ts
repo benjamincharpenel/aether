@@ -39,6 +39,12 @@ export interface SourceCheck {
   limits: readonly Localized<string>[];
 }
 
+export interface License {
+  name: Localized<string>;
+  /** What it applies to, and where it was read. */
+  covers: Localized<string>;
+}
+
 interface SourceRecord {
   type: SourceType;
   authors: string;
@@ -52,8 +58,13 @@ interface SourceRecord {
   arxiv?: string;
   /** Version of the document or of the catalogue. */
   version?: string;
-  /** Only for what is redistributed with the application; the others are merely cited. */
-  rights?: string;
+  /**
+   * Licence of the document, as stated by the document or by the site that distributes it. Absent
+   * when it was not read. What AETHER does with the document is another matter: see `useOf`.
+   */
+  license?: License;
+  /** Notice of ownership, copied from the document. Absent when none was read. */
+  owner?: string;
   check: SourceCheck;
 }
 
@@ -74,6 +85,40 @@ const checked = (status: 'verified' | 'partial', on: string, read: Localized<str
 const extracts = (found: readonly Localized<string>[], limits: readonly Localized<string>[]): SourceCheck =>
   ({ status: 'excerpts', on: null, read: both('Document jamais ouvert', 'Document never opened'), found, limits });
 const DAY = '2026-12-22';
+
+const same = (s: string): Localized<string> => ({ fr: s, en: s });
+const preprintUnder = (name: string): License => ({ name: same(name), covers: both('Pour la prépublication, d’après sa page arXiv.', 'For the preprint, according to its arXiv page.') });
+const ARXIV_ONLY: License = {
+  name: both('Licence de diffusion accordée à arXiv', 'Licence to distribute granted to arXiv'),
+  covers: both('Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.', 'For the preprint, according to its arXiv page. It lets arXiv distribute it and says nothing about reuse by others.'),
+};
+const ASSUMED: License = {
+  name: both('Licence de diffusion présumée par arXiv', 'Licence to distribute assumed by arXiv'),
+  covers: both('Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.', 'For the preprint, according to its arXiv page. It lets arXiv distribute it and says nothing about reuse by others.'),
+};
+/** Read on the page of each preprint on 22 December 2026. The published version may differ. */
+const PREPRINT_LICENSES: Readonly<Record<string, License>> = {
+  '0709.0685': ASSUMED,
+  '0911.1955': ARXIV_ONLY,
+  '1104.5499': ARXIV_ONLY,
+  '1201.1809': ARXIV_ONLY,
+  '1502.03808': preprintUnder('CC BY-NC-SA 3.0'),
+  '1510.06262': ARXIV_ONLY,
+  '1605.09788': ARXIV_ONLY,
+  '1807.09409': ARXIV_ONLY,
+  '1906.00873': ARXIV_ONLY,
+  '1906.11238': ARXIV_ONLY,
+  '2102.09091': ARXIV_ONLY,
+  '2105.07101': ARXIV_ONLY,
+  '2112.07478': preprintUnder('CC BY 4.0'),
+  '2311.08680': preprintUnder('CC BY 4.0'),
+  '2409.03787': preprintUnder('CC BY 4.0'),
+  'astro-ph/0201117': ASSUMED,
+  'astro-ph/9403052': ASSUMED,
+  'gr-qc/9712019': ASSUMED,
+  'hep-th/0409024': ASSUMED,
+  'physics/9905030': ASSUMED,
+};
 
 const LIST = {
   schwarzschild1916: {
@@ -138,6 +183,7 @@ const LIST = {
     title: 'The escape of photons from gravitationally intense stars',
     venue: 'MNRAS 131, 463',
     ...doi('10.1093/mnras/131.3.463'),
+    owner: '© Royal Astronomical Society',
     check: checked('verified', DAY, both('Article numérisé, NASA Astrophysics Data System', 'Scanned paper, NASA Astrophysics Data System'), [
       both('Équation 14, demi-angle du cône d’échappement : sin²χ = (27/4)(ρ − 1)/ρ³, avec ρ = r/r_s. C’est la formule utilisée ici pour l’ombre.', 'Equation 14, half-angle of the escape cone: sin²χ = (27/4)(ρ − 1)/ρ³, with ρ = r/r_s. This is the formula used here for the shadow.'),
       both('À plus de 1,5 r_s, tout rayon émis vers l’extérieur s’échappe.', 'Beyond 1.5 r_s, every ray sent outwards escapes.'),
@@ -165,6 +211,7 @@ const LIST = {
     title: 'Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation',
     venue: 'ApJ 178, 347',
     ...doi('10.1086/151796'),
+    owner: '© 1972. The American Astronomical Society. All rights reserved.',
     check: checked('verified', DAY, both('Article numérisé, NASA Astrophysics Data System', 'Scanned paper, NASA Astrophysics Data System'), [
       both('Sans rotation : orbite des photons en 3M, dernière orbite stable en 6M (équations 2.18 à 2.21).', 'Without rotation: photon orbit at 3M, last stable orbit at 6M (equations 2.18 to 2.21).'),
       both('À rotation maximale, énergie de la dernière orbite stable égale à 1/√3 (équation 2.23), soit 42 % libérés.', 'At maximum rotation, energy of the last stable orbit equal to 1/√3 (equation 2.23), so 42 % released.'),
@@ -182,6 +229,23 @@ const LIST = {
       both('Couple négligé sur la dernière orbite stable ; efficacité α du transport, laissée libre.', 'Torque neglected on the last stable orbit; efficiency α of the transport, left free.'),
     ], [
       both('Les auteurs renvoient eux-mêmes à Novikov et Thorne pour une théorie relativiste.', 'The authors themselves refer to Novikov and Thorne for a relativistic theory.'),
+    ]),
+  },
+  pageThorne1974: {
+    type: 'article',
+    authors: 'D. N. Page, K. S. Thorne',
+    year: 1974,
+    date: '1974-07-15',
+    title: 'Disk-accretion onto a black hole. I. Time-averaged structure of accretion disk',
+    venue: 'ApJ 191, 499',
+    url: 'https://ui.adsabs.harvard.edu/abs/1974ApJ...191..499P/abstract',
+    owner: '© 1974. The American Astronomical Society. All rights reserved.',
+    check: checked('verified', DAY, both('Article numérisé, NASA Astrophysics Data System', 'Scanned paper, NASA Astrophysics Data System'), [
+      both('Équations 11b, 12 et 15n : énergie rayonnée par chaque face d’un disque mince, relativité générale comprise.', 'Equations 11b, 12 and 15n: energy radiated by each face of a thin disk, general relativity included.'),
+      both('Sans rotation, l’équation 15n donne un coefficient √3/2 devant le logarithme. L’intégrale de l’équation 12, refaite ici, donne la même valeur.', 'Without rotation, equation 15n gives a coefficient √3/2 before the logarithm. The integral of equation 12, computed again here, gives the same value.'),
+    ], [
+      both('Les auteurs jugent eux-mêmes peu raisonnable de négliger la lumière que le disque se renvoie.', 'The authors themselves call it not very reasonable to neglect the light the disk sends back to itself.'),
+      both('AETHER ne calcule pas encore son disque ainsi : ce modèle ne sert qu’à mesurer l’écart.', 'AETHER does not compute its disk this way yet: this model only serves to measure the gap.'),
     ]),
   },
   abramowicz2013: {
@@ -240,7 +304,7 @@ const LIST = {
       both('Équation 19, décalage d’un gaz en orbite ; éclat total variant comme sa puissance quatrième.', 'Equation 19, shift of orbiting gas; total brightness varying as its fourth power.'),
       both('Disque relativiste de Page et Thorne : éclat maximal vers r = 9,55 M.', 'Relativistic disk of Page and Thorne: brightest near r = 9.55 M.'),
     ], [
-      both('L’équation 15 imprime un coefficient √3/3. Les valeurs numériques de l’article, 9,55 et 1,146 × 10⁻⁴, ne se retrouvent qu’avec √3/2, employé ici pour comparer.', 'Equation 15 prints a coefficient √3/3. The numerical values of the paper, 9.55 and 1.146 × 10⁻⁴, are only recovered with √3/2, used here to compare.'),
+      both('L’équation 15 imprime un coefficient √3/3. Les valeurs numériques de l’article, 9,55 et 1,146 × 10⁻⁴, ne se retrouvent qu’avec √3/2, qui est aussi celui de Page et Thorne 1974.', 'Equation 15 prints a coefficient √3/3. The numerical values of the paper, 9.55 and 1.146 × 10⁻⁴, are only recovered with √3/2, which is also that of Page and Thorne 1974.'),
     ]),
   },
   ballesteros2012: {
@@ -260,6 +324,7 @@ const LIST = {
     title: 'Simple analytic approximations to the CIE XYZ color matching functions',
     venue: 'Journal of Computer Graphics Techniques 2(2)',
     url: 'https://jcgt.org/published/0002/02/01/',
+    license: { name: same('CC BY-ND 3.0'), covers: both('Pour l’article, d’après sa dernière page.', 'For the paper, according to its last page.') },
     check: checked('verified', DAY, both('Article complet, site de la revue', 'Full paper, journal website'), [
       both('Tableau 1 : les sept amplitudes et les sept longueurs d’onde centrales, identiques à celles utilisées.', 'Table 1: the seven amplitudes and the seven centre wavelengths, identical to those used.'),
       both('Les quatorze largeurs y sont données par leur inverse ; celles utilisées en sont les inverses, arrondis au dixième de nanomètre.', 'The fourteen widths are given there by their inverse; those used are the inverses, rounded to a tenth of a nanometre.'),
@@ -272,6 +337,8 @@ const LIST = {
     title: 'CIE 1931 2° standard observer, colour matching functions, 1 nm table',
     venue: 'colour-science/colour',
     url: 'https://github.com/colour-science/colour',
+    license: { name: same('BSD 3-Clause'), covers: both('Pour la bibliothèque qui contient la table, d’après son fichier LICENSE. Celle de la publication de la CIE n’a pas été relevée.', 'For the library that holds the table, according to its LICENSE file. That of the CIE publication was not read.') },
+    owner: 'Copyright 2013 Colour Developers',
     check: checked('verified', DAY, both('Fichier colour/colorimetry/datasets/cmfs.py, branche develop', 'File colour/colorimetry/datasets/cmfs.py, develop branch'), [
       both('Table de 360 à 830 nm, qui sert à contrôler l’ajustement de Wyman et al.', 'Table from 360 to 830 nm, used to check the fit of Wyman et al.'),
     ], [both('Copie faite par une bibliothèque libre : la publication d’origine de la CIE n’a pas été ouverte.', 'Copy made by an open-source library: the original CIE publication was not opened.')]),
@@ -319,6 +386,7 @@ const LIST = {
     title: 'First M87 Event Horizon Telescope results. I. The shadow of the supermassive black hole',
     venue: 'ApJL 875, L1',
     ...doi('10.3847/2041-8213/ab0ec7'),
+    arxiv: '1906.11238',
     check: checked('verified', DAY, both('Article complet', 'Full paper'), [
       both('Anneau de 42 ± 3 µas, masse de (6,5 ± 0,7) × 10⁹ masses solaires, distance de 16,8 ± 0,8 Mpc, observation à 1,3 mm.', 'Ring of 42 ± 3 µas, mass of (6.5 ± 0.7) × 10⁹ solar masses, distance of 16.8 ± 0.8 Mpc, observation at 1.3 mm.'),
     ]),
@@ -378,6 +446,7 @@ const LIST = {
     venue: 'Bureau international des poids et mesures',
     ...doi('10.59161/AUEZ1291'),
     version: '9',
+    license: { name: same('CC BY 4.0'), covers: both('Pour la brochure, d’après sa mention de droits.', 'For the brochure, according to its copyright statement.') },
     check: checked('verified', DAY, both('Brochure du SI, fichier PDF', 'SI Brochure, PDF file'), [
       both('Vitesse de la lumière, définitions du SI, table des unités hors SI (unité astronomique, minute, heure, jour, degré).', 'Speed of light, SI definitions, table of non-SI units (astronomical unit, minute, hour, day, degree).'),
     ]),
@@ -502,6 +571,7 @@ const LIST = {
     title: 'Relativity in the Global Positioning System',
     venue: 'Living Rev. Relativ. 6, 1',
     ...doi('10.12942/lrr-2003-1'),
+    owner: '© The Author(s) 2003',
     check: checked('verified', DAY, both('Article complet, PubMed Central, PMC5253894', 'Full paper, PubMed Central, PMC5253894'), [
       both('Avance prévue de 446,5 × 10⁻¹², mesurée à 442,5 × 10⁻¹² sur le satellite NTS-2 : 38 microsecondes par jour.', 'Predicted gain of 446.5 × 10⁻¹², measured at 442.5 × 10⁻¹² on the satellite NTS-2: 38 microseconds a day.'),
       both('Sans ces corrections, le système ne fonctionnerait pas.', 'Without these corrections, the system would not work.'),
@@ -539,7 +609,7 @@ const LIST = {
     venue: 'astronexus',
     url: 'https://codeberg.org/astronexus/hyg',
     version: '4.1',
-    rights: 'CC BY-SA 4.0',
+    license: { name: same('CC BY-SA 4.0'), covers: both('Pour le catalogue, d’après le fichier hyg/README.md de son ancien dépôt.', 'For the catalogue, according to the file hyg/README.md of its former repository.') },
     check: checked('verified', DAY, both('Fichier hygdata_v41.csv, depuis l’ancien dépôt GitHub de l’auteur', 'File hygdata_v41.csv, from the author’s former GitHub repository'), [
       both('41 487 étoiles jusqu’à la magnitude 8, dont 112 sans indice de couleur. Le fichier livré se régénère à l’identique.', '41,487 stars down to magnitude 8, 112 of them without a colour index. The shipped file is rebuilt identically.'),
     ], [
@@ -551,6 +621,6 @@ const LIST = {
 export type SourceId = keyof typeof LIST;
 export const SOURCE_IDS = Object.keys(LIST) as SourceId[];
 export const SOURCES = Object.fromEntries(
-  Object.entries(LIST as Record<string, SourceRecord>).map(([id, s]) => [id, { ...s, access: s.check.status === 'verified' || s.check.status === 'partial' ? 'opened' : 'excerpt' }]),
+  Object.entries(LIST as Record<string, SourceRecord>).map(([id, s]) => [id, { ...s, ...(!s.license && s.arxiv && PREPRINT_LICENSES[s.arxiv] && { license: PREPRINT_LICENSES[s.arxiv] }), access: s.check.status === 'verified' || s.check.status === 'partial' ? 'opened' : 'excerpt' }]),
 ) as Readonly<Record<SourceId, Source>>;
 export type Evidence = 'observed' | 'calculated' | 'hypothesis' | 'artistic' | 'approximation';

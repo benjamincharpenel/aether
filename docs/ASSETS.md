@@ -55,7 +55,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Vues de SINGULARITY dans Explorer
 
-- **Auteur** : AETHER ; **version** : sans objet ou inconnue ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
 - **Origine** : Huit captures du moteur, faites par scripts/capture-destinations.mjs.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
@@ -64,7 +64,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Dessins des voyages à venir, logo et figures
 
-- **Auteur** : AETHER ; **version** : sans objet ou inconnue ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
 - **Origine** : Tracés dans le code, avec une assistance par IA. Aucune image extérieure.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
@@ -73,7 +73,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Shaders, moteur et interface
 
-- **Auteur** : AETHER ; **version** : sans objet ou inconnue ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
 - **Origine** : Écrits pour le projet avec une assistance par IA. Aucun code tiers copié n’est signalé dans le dépôt.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
@@ -82,14 +82,14 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Ambiance sonore
 
-- **Auteur** : AETHER ; **version** : sans objet ou inconnue ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
 - **Origine** : Calculée dans le navigateur. Aucun enregistrement, aucune banque de sons.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
 
 ## Textes, Atlas et traductions
 
-- **Auteur** : AETHER ; **version** : sans objet ou inconnue ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
 - **Origine** : Rédigés pour le projet avec une assistance par IA, sous la direction du fondateur.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
@@ -99,7 +99,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Extrait de la table CIE 1931
 
-- **Auteur** : Colour Developers ; **version** : sans objet ou inconnue ; **livrée** : non, tests seulement
+- **Auteur** : Colour Developers ; **version** : non renseignée ; **livrée** : non, tests seulement
 - **Origine** : colour-science/colour, valeurs tous les 20 nm, dans tests/unit/cie1931.ts.
 - **Licence** : BSD 3-Clause pour la bibliothèque.
 - **Modifications** : Une valeur sur vingt.

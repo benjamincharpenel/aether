@@ -9,7 +9,7 @@ Audit fait en v0.2.3, à la mesure d'une application statique, sans serveur, san
 | Vulnérabilités connues | `npm audit`, 22 décembre 2026 | 0, dépendances de développement comprises |
 | Secrets dans le dépôt | Recherche dans tous les fichiers et tout l'historique Git | Aucun trouvé |
 | Chargements externes | Relevé des requêtes pendant une visite, par test | Aucun |
-| Injection de contenu | React échappe les textes. Un seul endroit insère du HTML : les formules de KaTeX, à partir de gabarits internes | Aucune saisie du visiteur n'y arrive. Vérifié par test |
+| Injection de contenu | React échappe les textes. Un seul endroit insère du HTML (`Tex.tsx`) : les formules de KaTeX, à partir de gabarits internes | Aucune saisie du visiteur n'y arrive. Vérifié par test |
 | Saisies | Recherche et signalement, restitués comme du texte | Pas d'exécution |
 | Adresses (URL) | Le seul fragment lu est `#debug`, qui expose la caméra et les paramètres dans la console | Sans effet sur la sécurité ; à retirer si la publication l'exige |
 | Données gardées | Réglages abîmés ou malveillants dans `localStorage` | **Corrigé** : sept champs sur neuf n'étaient pas contrôlés à la lecture. Toute valeur inattendue reprend sa valeur d'origine |

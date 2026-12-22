@@ -16,6 +16,7 @@ export const METHODS: readonly Method[] = [
       t('Observé : mesuré ou détecté, avec une source. Calculé : découle d’équations établies. Hypothèse : repose sur un modèle non confirmé ou incomplet.', 'Observed: measured or detected, with a source. Calculated: follows from established equations. Hypothesis: rests on an unconfirmed or incomplete model.'),
       t('Approximation : une simplification connue. Artistique : un choix visuel ou sonore, sans valeur physique.', 'Approximation: a known simplification. Artistic: a visual or sound choice, without physical value.'),
       t('Une définition ou une convention ne porte pas d’étiquette : elle n’est ni vraie ni fausse.', 'A definition or a convention bears no label: it is neither true nor false.'),
+      t('Une fiche de modèle dit autre chose : ce qu’est le modèle. Un modèle théorique repose sur des hypothèses, listées à part, mais ce n’est pas une simple hypothèse. Ce qu’il donne est calculé ; seule une mesure est observée.', 'A model sheet tells something else: what the model is. A theoretical model rests on assumptions, listed apart, but it is not a mere hypothesis. What it gives is calculated; only a measurement is observed.'),
     ],
   },
   {

@@ -36,7 +36,7 @@ La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à
 4. Les réglages restent séparés : paramètres physiques, effets relativistes, réglages visuels.
 5. L'intégrateur du shader (`src/shaders/blackhole.frag.glsl`) a un double testable (`src/modules/singularity/physics/geodesic.ts`). **Modifier l'un impose de modifier l'autre.**
 6. Tout changement de modèle met à jour `docs/SCIENCE.md` et l'onglet Modèle, en français et en anglais.
-7. Une correction scientifique ajoute une fiche dans `src/data/corrections.ts`. Un modèle nouveau ou modifié met à jour `src/knowledge/models.ts`. Une ressource tierce entre avec sa fiche dans `src/data/assets.ts`, droits vérifiés avant. Une correction qui change sensiblement l'image ou le modèle se soumet d'abord au fondateur.
+7. Une correction scientifique ajoute une fiche dans `src/data/corrections.ts`. Un modèle nouveau ou modifié met à jour `src/knowledge/models.ts` : sa `nature` n'est pas une étiquette, et chaque équation s'y écrit en texte et en TeX. Une ressource tierce entre avec sa fiche dans `src/data/assets.ts`, droits vérifiés avant. Une correction qui change sensiblement l'image ou le modèle se soumet d'abord au fondateur.
 
 ## Pédagogie
 

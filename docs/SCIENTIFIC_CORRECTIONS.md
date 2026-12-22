@@ -64,10 +64,10 @@ Distinct du journal des versions. Seules y figurent les corrections réellement 
 2026-12-22, version 0.2.3.
 
 - **Avant** : La valeur calculée était dite réelle.
-- **Après** : Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit, est documenté.
-- **Pourquoi** : Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’une hypothèse, le disque mince newtonien.
+- **Après** : Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit pour un bord interne à 3 r_s, est documenté.
+- **Pourquoi** : Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’un modèle, le disque mince newtonien.
 - **Impact** : Texte seulement. L’image et les calculs ne changent pas.
-- **Références** : N. I. Shakura 1973 ; J.-P. Luminet 1979
+- **Références** : N. I. Shakura 1973 ; D. N. Page 1974 ; J.-P. Luminet 1979
 - **Tests** : `tests/unit/integrity.test.ts`
 
 ## SC-007 : Sources mieux attribuées
@@ -79,4 +79,15 @@ Distinct du journal des versions. Seules y figurent les corrections réellement 
 - **Pourquoi** : L’article de 1916 ne traite ni d’horizon ni de trou noir.
 - **Impact** : Références seulement.
 - **Références** : K. Schwarzschild 1916 ; S. M. Carroll 1997
+- **Tests** : `tests/unit/integrity.test.ts`
+
+## SC-008 : Un modèle n’est pas une simple hypothèse
+
+2026-12-22, version 0.2.3.
+
+- **Avant** : La fiche du disque mince et sa formule de température étaient étiquetées « Hypothèse ».
+- **Après** : Une fiche dit d’abord ce qu’est le modèle : théorie, approximation, données ou choix artistique. Le disque mince est un modèle théorique ; sa formule, newtonienne, est une approximation. Ses hypothèses restent listées à part.
+- **Pourquoi** : Un modèle publié repose sur des hypothèses, mais ne s’y réduit pas : il donne des résultats que l’on peut calculer et comparer.
+- **Impact** : Étiquettes seulement. Aucune valeur ni équation ne change.
+- **Références** : N. I. Shakura 1973 ; D. N. Page 1974
 - **Tests** : `tests/unit/integrity.test.ts`

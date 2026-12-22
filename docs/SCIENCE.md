@@ -8,11 +8,13 @@ Ce document décrit ce que SINGULARITY calcule, ce qu'il approche et ce qu'il in
 | --- | --- |
 | Observé | Mesuré ou détecté, avec une source |
 | Calculé | Découle d'équations établies |
-| Hypothèse | Repose sur un modèle non confirmé ou incomplet |
+| Hypothèse | Repose sur un modèle non confirmé ou incomplet, ou suppose un mécanisme |
 | Artistique | Choix visuel, sans valeur physique |
 | Approximation | Simplification connue du calcul |
 
-Une définition ou une convention ne porte pas d'étiquette. Le registre des unités et les règles de comparaison sont dans [UNITS.md](UNITS.md).
+Une définition ou une convention ne porte pas d'étiquette.
+
+**Une fiche de modèle porte autre chose : sa nature.** Modèle théorique, approximation, données observées ou choix artistique. Un modèle théorique repose sur des hypothèses, listées à part, sans être une simple hypothèse. Quatre fiches sont des modèles théoriques : trajets de la lumière, disque mince, décalages, horloge locale. La formule newtonienne du disque, dont on connaît l'écart, est une approximation. Le rayonnement de Hawking reste une hypothèse : il est calculé, jamais observé. Le registre des unités et les règles de comparaison sont dans [UNITS.md](UNITS.md).
 
 ## Unités
 
@@ -41,7 +43,7 @@ Contrôle sur l'image rendue, à 12 et 23 r_s : écart inférieur à 3 % (test d
 - **Mouvement** : orbites circulaires képlériennes, ω = √(1/2r³) en temps lointain, vitesse locale 1/√(2(r−1)), soit c/2 à 3 r_s.
 - **Décalages** : facteur gravitationnel √(1−1/r) / √(1−1/r_obs), facteur Doppler √(1−β²) / (1 − ω L), L étant le moment du photon selon l'axe du disque. L'intensité totale est multipliée par la puissance quatrième du produit. La couleur est celle d'un corps noir à la température décalée.
 - **Température** : profil de disque mince T ∝ r^(−3/4) (1 − √(r_in/r))^(1/4), maximum à 49/36 du rayon interne. C'est la version newtonienne de Shakura et Sunyaev, sans les corrections relativistes de structure.
-- **Température maximale, selon le modèle** : calculée avec un rendement fixe de 5,7 %, même si l'on éloigne le bord interne. Indicative hors de 1 à 30 % de la limite d'Eddington. L'ancien libellé, « maximum réel », promettait une mesure. **À débit égal, la solution relativiste (Page et Thorne, d'après Luminet 1979) donne une température maximale 19 % plus basse, à 4,8 r_s au lieu de 4,1 : la valeur affichée est 23 % trop haute.** Remplacer le profil changerait aussi l'image : décision soumise au fondateur.
+- **Température maximale, selon le modèle** : calculée avec un rendement fixe de 5,7 %, même si l'on éloigne le bord interne. Indicative hors de 1 à 30 % de la limite d'Eddington. L'ancien libellé, « maximum réel », promettait une mesure. **Bord interne à 3 r_s et débit égal, la solution relativiste (Page et Thorne, 1974) donne une température maximale 19 % plus basse, à 4,8 r_s au lieu de 4,1 : la valeur affichée est 23 % trop haute.** L'écart change avec ces conditions. Le remplacement du profil est prévu en 0.3.0 : [DISK_PROFILE.md](DISK_PROFILE.md).
 - **Approché** : couche gaussienne (H/r = 0,014), opacité réglable, aucun transfert radiatif, aucun retard de la lumière.
 - **Artistique** : filaments, contraste, luminosité absolue, température affichée. Le bruit est entraîné à la vraie vitesse angulaire, mais il est renouvelé périodiquement par fondu, pour ne pas s'enrouler sans fin.
 

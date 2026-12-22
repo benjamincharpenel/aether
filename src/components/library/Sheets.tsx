@@ -1,7 +1,6 @@
 import { ArrowUpRight, Flag } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
-import { EvidenceMark } from '@/components/ui/EvidenceMark';
 import { plain, Rich } from '@/components/ui/Rich';
 import { ASSETS } from '@/data/assets';
 import { CORRECTIONS } from '@/data/corrections';
@@ -16,12 +15,13 @@ import { MODELS, type ModelId } from '@/knowledge/models';
 import { reliesOn, usesOf, type Place } from '@/knowledge/trace';
 import { UNITS } from '@/knowledge/units';
 import { openAtlas } from '@/stores/atlas';
-import { useLibrary, type LibraryView } from '@/stores/library';
+import { useLibrary, viewKey, type LibraryView } from '@/stores/library';
 import { useModules } from '@/stores/modules';
 import { useSettings } from '@/stores/settings';
+import { Tex } from '@/components/knowledge/Tex';
 import { homeOf, shortReference } from './Links';
 import css from './library.module.css';
-import { Heading, StatusMark } from './OpenKnowledge';
+import { Heading, NatureMark, StatusMark } from './OpenKnowledge';
 
 type SheetView = Exclude<LibraryView, { kind: 'home' | 'room' | 'report' }>;
 
@@ -39,6 +39,16 @@ function Facts({ rows }: { rows: readonly (readonly [name: string, value: ReactN
       ))}
     </dl>
   );
+}
+
+/** What the registry does not hold is said once, in words: never a blank, never a guess. */
+function Unrecorded({ names }: { names: readonly (string | false | undefined)[] }) {
+  const copy = useCopy().library;
+  const lang = useLang();
+  const missing = names.filter((n): n is string => !!n);
+  if (missing.length === 0) return null;
+  const list = new Intl.ListFormat(lang, { type: 'conjunction' }).format(missing);
+  return <p className={css.aside}>{copy.unrecorded.replace('{list}', list)}</p>;
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -71,7 +81,7 @@ function ReportButton({ about }: { about: string }) {
   const go = useLibrary((s) => s.go);
   return (
     <p className={css.end}>
-      <Button tone="quiet" onClick={() => go({ kind: 'report', about })}>
+      <Button tone="quiet" data-view="report" onClick={() => go({ kind: 'report', about })}>
         <Flag aria-hidden />
         {copy.open}
       </Button>
@@ -85,7 +95,7 @@ function SourceLinks({ ids }: { ids: readonly SourceId[] }) {
     <ul className={css.links}>
       {ids.map((id) => (
         <li key={id}>
-          <button type="button" title={SOURCES[id].title} onClick={() => go({ kind: 'source', id })}>
+          <button type="button" title={SOURCES[id].title} data-view={viewKey({ kind: 'source', id })} onClick={() => go({ kind: 'source', id })}>
             {shortReference(id)}
           </button>
         </li>
@@ -128,7 +138,7 @@ function Places({ places }: { places: readonly Place[] }) {
           <li key={`${p.kind} ${p.id}`}>
             <span>{copy.places[p.kind]}</span>
             {run ? (
-              <button type="button" onClick={run}>
+              <button type="button" data-view={`${p.kind} ${p.id}`} onClick={run}>
                 <Rich text={name(p)} />
               </button>
             ) : (
@@ -142,6 +152,21 @@ function Places({ places }: { places: readonly Place[] }) {
 }
 
 const useClaims = () => useModules((s) => s.load.bundle?.claims) ?? NO_CLAIMS;
+
+/** What AETHER does with a document, which is neither its licence nor who owns it. */
+const useOf = (id: SourceId): 'shipped' | 'tests' | 'cited' => {
+  const asset = ASSETS.find((a) => a.source === id);
+  return !asset ? 'cited' : asset.shipped ? 'shipped' : 'tests';
+};
+
+function Terms({ name, note }: { name: string; note: string }) {
+  return (
+    <>
+      {name}
+      <span className={css.note}>{note}</span>
+    </>
+  );
+}
 
 function SourceSheet({ id }: { id: SourceId }) {
   const all = useCopy().library;
@@ -164,15 +189,24 @@ function SourceSheet({ id }: { id: SourceId }) {
       <Facts
         rows={[
           [copy.authors, s.authors],
-          [copy.published, s.date ? date(s.date) : (s.year ?? copy.unknown)],
+          ...(s.date ?? s.year ? [[copy.published, s.date ? date(s.date) : s.year] as const] : []),
           [copy.type, all.types[s.type]],
           [copy.where, s.venue],
-          [copy.doi, s.doi ?? copy.noneKnown],
-          [copy.arxiv, s.arxiv ?? copy.noneKnown],
-          [copy.version, s.version ?? copy.unknown],
-          [copy.rights, s.rights ?? copy.cited],
+          ...(s.doi ? [[copy.doi, s.doi] as const] : []),
+          ...(s.arxiv ? [[copy.arxiv, s.arxiv] as const] : []),
+          ...(s.version ? [[copy.version, s.version] as const] : []),
         ]}
       />
+      <Unrecorded names={[!(s.date ?? s.year) && copy.missing.date, !s.doi && copy.doi, !s.arxiv && copy.missing.arxiv, !s.version && copy.missing.version]} />
+      <Block title={all.rights.title}>
+        <Facts
+          rows={[
+            [all.rights.license, s.license ? <Terms key="l" name={s.license.name[lang]} note={s.license.covers[lang]} /> : <Terms key="l" name={all.rights.licenseUnread} note={all.rights.licenseUnreadNote} />],
+            [all.rights.owner, s.owner ? <span key="o" lang="en">{s.owner}</span> : <Terms key="o" name={all.rights.ownerUnread} note={all.rights.ownerUnreadNote} />],
+            [all.rights.use, <Terms key="u" {...all.rights.uses[useOf(id)]} />],
+          ]}
+        />
+      </Block>
       <Block title={copy.checked}>
         <Facts
           rows={[
@@ -190,21 +224,25 @@ function SourceSheet({ id }: { id: SourceId }) {
 }
 
 function ModelSheet({ id }: { id: ModelId }) {
-  const copy = useCopy().library.model;
+  const { model: copy, natures } = useCopy().library;
   const lang = useLang();
   const m = MODELS[id];
   const relies = reliesOn(id, useClaims());
   return (
     <>
       <Heading>{m.title[lang]}</Heading>
-      <EvidenceMark kind={m.evidence} />
+      <p className={css.kind}>
+        <NatureMark nature={m.nature} />
+        <span className={css.note}>{natures[m.nature].means}</span>
+      </p>
       <p className={css.lead}><Rich text={m.represents[lang]} /></p>
       {m.equations.length > 0 && (
         <Block title={copy.equations}>
           <ul className={css.equations}>
             {m.equations.map((e) => (
-              <li key={e}>
-                <Rich text={e} />
+              <li key={e.text.en}>
+                {/* Inline, so that a long line can break between its parts on a small screen. */}
+                <Tex tex={`\\displaystyle ${e.tex[lang]}`} plain={<Rich text={e.text[lang]} />} />
               </li>
             ))}
           </ul>
@@ -283,11 +321,14 @@ function AssetSheet({ id }: { id: string }) {
         rows={[
           [copy.author, a.author],
           [copy.origin, a.origin[lang]],
-          [copy.version, a.version ?? all.source.unknown],
+          ...(a.version ? [[copy.version, a.version] as const] : []),
           [copy.license, a.license[lang]],
+          [copy.use, a.shipped ? copy.shipped : copy.notShipped],
           [copy.changes, a.changes[lang]],
         ]}
       />
+      {/* What the project makes has the version of the application: nothing is missing. */}
+      <Unrecorded names={[!a.version && a.author !== 'AETHER' && all.source.missing.version]} />
       <Points title={copy.duties} items={a.duties} />
       <Points title={copy.open} items={a.open} />
       {a.source && (
@@ -295,7 +336,6 @@ function AssetSheet({ id }: { id: string }) {
           <SourceLinks ids={[a.source]} />
         </Block>
       )}
-      {!a.shipped && <p className={css.aside}>{copy.notShipped}</p>}
       <ReportButton about={a.title[lang]} />
     </>
   );

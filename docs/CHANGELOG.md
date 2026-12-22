@@ -15,19 +15,29 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 - `THIRD_PARTY_NOTICES`, livré avec l'application et contrôlé à chaque build.
 - Intégration continue, outil de mesure (`npm run measure`), documents écrits depuis les registres (`npm run docs`).
 - Charte fondatrice v1.1, suivi des écarts, gouvernance, grille de qualité, liste avant publication, base juridique provisoire, audits de sécurité et d'accessibilité.
-- 62 tests unitaires et 7 scénarios de plus.
+- 65 tests unitaires et 9 scénarios de plus.
 
 ### Modifié
 
 - Toucher une référence ouvre sa fiche, qui mène au document.
-- Huit des dix documents jamais ouverts l'ont été. Six sources ajoutées.
+- Huit des dix documents jamais ouverts l'ont été. Sept sources ajoutées.
 
 ### Corrigé
 
-- Cinq corrections scientifiques, SC-003 à SC-007 : dernière orbite stable, couleur de 112 étoiles, déviation à 10 r_s, « température maximale réelle », sources mal attribuées. Détail dans [SCIENTIFIC_CORRECTIONS.md](SCIENTIFIC_CORRECTIONS.md).
+- Six corrections scientifiques, SC-003 à SC-008 : dernière orbite stable, couleur de 112 étoiles, déviation à 10 r_s, « température maximale réelle », sources mal attribuées, modèles étiquetés « hypothèse ». Détail dans [SCIENTIFIC_CORRECTIONS.md](SCIENTIFIC_CORRECTIONS.md).
 - Newsreader et les polices de KaTeX sont créditées.
 - Le nom lu de quatre commandes contient désormais le mot affiché.
 - Des réglages abîmés dans le navigateur reprennent leur valeur d'origine.
+
+### Finitions
+
+- Équations des modèles composées par KaTeX, chargé à la première formule. Aucune équation modifiée.
+- Bouton « Retour » distinct du champ de recherche.
+- Fiches de sources : licence, droits et utilisation par AETHER séparés ; informations non renseignées dites en mots. Licences de 20 prépublications relevées sur arXiv.
+- Nature de chaque modèle : théorie, approximation, données observées ou choix artistique.
+- Le focus revient à la carte ouverte, et à la référence d'origine à la fermeture. Échap efface d'abord la recherche.
+- Fond d'Open Knowledge un peu plus dense.
+- Préparation du profil relativiste du disque pour la 0.3.0 ([DISK_PROFILE.md](DISK_PROFILE.md)), sans implémentation.
 
 ## [0.2.2] AURA, 2026-12-22
 

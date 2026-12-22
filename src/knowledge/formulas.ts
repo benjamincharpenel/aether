@@ -139,7 +139,7 @@ export const FORMULAS = {
   deflection: f('Déviation de la lumière, loin du trou noir', 'Bending of light, far from the black hole', '<delta>', '\\approx', '\\frac{2*<Rs>}{<b>}', 'α ≈ 2 r_s/b = 4GM/(c²b)', 'approximation', ['luminet1979']),
   timeDilation: f('Rythme d’une horloge immobile', 'Rate of a clock at rest', '<rate>', '=', '\\sqrt{1-\\frac{<Rs>}{<r>}}', 'Δτ/Δt = √(1 − r_s/r)', 'calculated', ['schwarzschild1916']),
   redshift: f('Décalage gravitationnel vers le rouge', 'Gravitational redshift', '1+<z>', '=', '\\frac{1}{\\sqrt{1-\\frac{<Rs>}{<rin>}}}', '1 + z = 1/√(1 − r_s/r)', 'calculated', ['schwarzschild1916']),
-  diskTemperature: f('Température maximale du disque mince', 'Peak temperature of the thin disk', '<Tmax>', '=', '\\left[\\frac{3*<G>*<M>*<Mdot>}{8\\pi*<sigma>*<rpeak>^3}*\\left(1-\\sqrt{\\frac{<rin>}{<rpeak>}}\\right)\\right]^{1/4}', 'T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^¼', 'hypothesis', ['shakura1973']),
+  diskTemperature: f('Température maximale du disque mince', 'Peak temperature of the thin disk', '<Tmax>', '=', '\\left[\\frac{3*<G>*<M>*<Mdot>}{8\\pi*<sigma>*<rpeak>^3}*\\left(1-\\sqrt{\\frac{<rin>}{<rpeak>}}\\right)\\right]^{1/4}', 'T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^¼', 'approximation', ['shakura1973']),
   eddington: f('Limite d’Eddington', 'Eddington limit', '<Ledd>', '=', '\\frac{4\\pi*<G>*<M>*<mp>*<c>}{<sigmaT>}', 'L_Edd = 4πGM m_p c/σ_T', 'calculated', ['shakura1973']),
   wien: f('Couleur la plus émise', 'Most emitted colour', '<lambdaMax>', '=', '\\frac{<bw>}{<Tmax>}', 'λ_max = b/T', 'calculated', ['codata2022']),
   stefan: f('Rayonnement d’un corps noir', 'Radiation of a blackbody', '<F>', '=', '<sigma>*<Tmax>^4', 'F = σT⁴', 'calculated', ['codata2022']),

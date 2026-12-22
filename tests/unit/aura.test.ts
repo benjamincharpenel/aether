@@ -67,6 +67,15 @@ describe('contrast in front of the brightest part of the disk', () => {
     }
   });
 
+  it('Open Knowledge stays readable over a disk that would be white', () => {
+    const css = readFileSync('src/components/shell/shell.module.css', 'utf8');
+    const [, r, g, b, a] = (/\[data-reading\]\) \{ background: rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/.exec(css) ?? []).map(Number) as [number, number, number, number, number];
+    const ground = over([r, g, b], a, WHITE);
+    for (const text of ['text', 'text-soft', 'text-dim', 'accent', 'warm']) for (const under of [ground, well(ground), plate(ground)]) expect(contrast(colour(text), under), text).toBeGreaterThan(4.5);
+    // Edge of a field, and the shape that goes with a status.
+    for (const line of ['field-line', 'accent', 'warm']) expect(contrast(colour(line), ground), line).toBeGreaterThan(3);
+  });
+
   it('dark text is readable on a light plate', () => {
     expect(contrast(colour('text-inverse'), colour('starlight'))).toBeGreaterThan(7);
     expect(contrast(colour('text-inverse'), colour('celestial'))).toBeGreaterThan(7);

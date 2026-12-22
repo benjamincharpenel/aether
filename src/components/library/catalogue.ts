@@ -37,7 +37,7 @@ export const ITEMS: readonly Item[] = [
     }),
   ...MODEL_IDS.map((id): Item => {
     const m = MODELS[id];
-    return { view: { kind: 'model', id }, rooms: ['models'], title: m.title, sub: m.represents, text: words(id, m.title, m.represents, ...m.equations, ...m.assumptions, ...m.simplifications, ...m.absent, ...m.validity) };
+    return { view: { kind: 'model', id }, rooms: ['models'], title: m.title, sub: m.represents, text: words(id, m.title, m.represents, ...m.equations.map((e) => e.text), ...m.assumptions, ...m.simplifications, ...m.absent, ...m.validity) };
   }),
   ...ASSETS.map((a): Item => ({ view: { kind: 'asset', id: a.id }, rooms: a.kind === 'data' ? ['catalogues', 'credits'] : ['credits'], title: a.title, sub: a.license, text: words(a.id, a.title, a.author, a.license, a.origin) })),
   ...CORRECTIONS.map((c): Item => ({ view: { kind: 'correction', id: c.id }, rooms: ['corrections'], title: c.title, sub: same(`${c.id}, v${c.version}`), text: words(c.id, c.title, c.before, c.after, c.why, c.version) })),

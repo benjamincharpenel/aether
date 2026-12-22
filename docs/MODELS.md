@@ -4,9 +4,11 @@
 
 Un nouveau module ajoute ses fiches au même registre. L’onglet Modèle en donne la version courte ; Open Knowledge les affiche en entier.
 
+La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hypothèses, listées à part, sans être une simple hypothèse ; ce qu’il donne est calculé, pas observé.
+
 ## Trajets de la lumière (`lightPaths`)
 
-La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : modèle théorique.** La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
 
 - **Équations** : `x″ = −(3/2) r_s h² x/|x|⁵, h = |x × x′|` ; `|x′|² = 1 + h²/r³ (r_s = 1)` ; `sin α = (3√3/2)(r_s/r)√(1 − r_s/r)`
 - **Sources** : K. Schwarzschild 1916 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; V. Perlick 2022 (vérifiée) ; J. L. Synge 1966 (vérifiée)
@@ -37,7 +39,7 @@ La déviation de la lumière, l’ombre et l’anneau de photons autour d’un t
 
 ## Déviation au loin (`farField`)
 
-La faible déviation des rayons loin du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.3.
+**Nature : approximation.** La faible déviation des rayons loin du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.3.
 
 - **Équations** : `α ≈ 2 r_s/b` ; `α = 2 r_s/b + (15π/16)(r_s/b)² + …`
 - **Sources** : V. Perlick 2022 (vérifiée) ; J.-P. Luminet 1979 (vérifiée)
@@ -55,10 +57,10 @@ La faible déviation des rayons loin du trou noir. Module : `singularity`. Intro
 
 ## Température du disque mince (`thinDisk`)
 
-La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le plus. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.3.
+**Nature : modèle théorique.** La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le plus. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.3.
 
 - **Équations** : `T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^(1/4)` ; `Ṁ = λ L_Edd/(η c²), η = 1 − √(8/9)` ; `maximum : r = (49/36) r_in`
-- **Sources** : N. I. Shakura 1973 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; J.-P. Luminet 1979 (vérifiée)
+- **Sources** : N. I. Shakura 1973 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; D. N. Page 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée)
 - **Hypothèses**
   - Disque mince, opaque et stationnaire, sans couple au bord interne.
   - Chaque anneau rayonne comme un corps noir.
@@ -66,7 +68,7 @@ La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le 
 - **Domaine de validité**
   - De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.
 - **Simplifications**
-  - Profil newtonien, sans correction relativiste de structure. Au même débit, la solution relativiste de Page et Thorne culmine à 4,8 r_s au lieu de 4,1, avec une température maximale 19 % plus basse : celle affichée est donc 23 % trop haute.
+  - Profil newtonien, sans correction relativiste de structure. Bord interne à 3 r_s et débit égal : la solution relativiste de Page et Thorne culmine à 4,8 r_s au lieu de 4,1, avec une température maximale 19 % plus basse. Celle affichée est donc 23 % trop haute. L’écart tombe à 8 % pour un bord à 4 r_s et à 1 % à 9 r_s.
   - Le débit est déduit d’un rendement relativiste fixe de 5,7 %, alors que ce profil newtonien rayonne r_s/(4 r_in) de l’énergie de masse, soit 8,3 % à 3 r_s. La puissance de ce disque dépasse donc de 46 % celle demandée.
 - **Incertitudes**
   - La température affichée est celle du modèle, pas une mesure. Elle situe un domaine (rayons X, ultraviolet, visible).
@@ -85,7 +87,7 @@ La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le 
 
 ## Matière du disque (`diskLayer`)
 
-L’épaisseur, l’opacité et le mouvement du gaz. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : approximation.** L’épaisseur, l’opacité et le mouvement du gaz. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
 
 - **Équations** : `H/r = 0,014` ; `ω = √(1/2r³) (r_s = c = 1)` ; `β = 1/√(2(r − 1))`
 - **Sources** : J. M. Bardeen 1972 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; N. I. Shakura 1973 (vérifiée)
@@ -109,7 +111,7 @@ L’épaisseur, l’opacité et le mouvement du gaz. Module : `singularity`. Int
 
 ## Décalages de la lumière (`shifts`)
 
-Le côté du disque qui paraît plus clair, et le rougissement près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : modèle théorique.** Le côté du disque qui paraît plus clair, et le rougissement près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
 
 - **Équations** : `g = √(1 − r_s/r)/√(1 − r_s/r_obs) · √(1 − β²)/(1 − ωL)` ; `I ∝ g⁴, T_obs = g T`
 - **Sources** : J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; O. James 2015 (vérifiée)
@@ -128,7 +130,7 @@ Le côté du disque qui paraît plus clair, et le rougissement près du trou noi
 
 ## Couleur d’un corps chaud (`colours`)
 
-La teinte des étoiles et du disque selon leur température. Module : `common`. Introduit en 0.1.0, revu en 0.2.3.
+**Nature : approximation.** La teinte des étoiles et du disque selon leur température. Module : `common`. Introduit en 0.1.0, revu en 0.2.3.
 
 - **Équations** : `T = 4600 [1/(0,92(B−V) + 1,7) + 1/(0,92(B−V) + 0,62)]` ; `loi de Planck × CIE 1931 → sRGB`
 - **Sources** : F. J. Ballesteros 2012 (vérifiée) ; C. Wyman 2013 (vérifiée) ; Colour Developers (vérifiée) ; P. J. Mohr 2025 (vérifiée)
@@ -151,7 +153,7 @@ La teinte des étoiles et du disque selon leur température. Module : `common`. 
 
 ## Horloge locale (`clocks`)
 
-Le temps qui s’écoule moins vite près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
+**Nature : modèle théorique.** Le temps qui s’écoule moins vite près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
 
 - **Équations** : `Δτ/Δt = √(1 − r_s/r)`
 - **Sources** : K. Schwarzschild 1916 (vérifiée) ; S. M. Carroll 1997 (vérifiée)
@@ -168,7 +170,7 @@ Le temps qui s’écoule moins vite près du trou noir. Module : `singularity`. 
 
 ## Repères posés sur l’image (`guides`)
 
-Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
+**Nature : approximation.** Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
 
 - **Équations** : `1 − cos α = (1 − cos ψ)(1 − r_s/R)`
 - **Sources** : A. M. Beloborodov 2002 (vérifiée)
@@ -187,7 +189,7 @@ Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Mod
 
 ## Ciel étoilé (`stars`)
 
-41 487 étoiles réelles, vues de la Terre, jusqu’à la magnitude 8. Module : `common`. Introduit en 0.1.0, revu en 0.2.3.
+**Nature : données observées.** 41 487 étoiles réelles, vues de la Terre, jusqu’à la magnitude 8. Module : `common`. Introduit en 0.1.0, revu en 0.2.3.
 
 - **Sources** : D. Nash (astronexus) (vérifiée) ; F. J. Ballesteros 2012 (vérifiée)
 - **Hypothèses**
@@ -209,7 +211,7 @@ Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Mod
 
 ## Voie lactée (`milkyWay`)
 
-La bande pâle qui traverse le ciel. Module : `common`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : choix artistique.** La bande pâle qui traverse le ciel. Module : `common`. Introduit en 0.1.0, revu en 0.1.0.
 
 - **Sources** : ESA (vérifiée)
 - **Domaine de validité**
@@ -224,7 +226,7 @@ La bande pâle qui traverse le ciel. Module : `common`. Introduit en 0.1.0, revu
 
 ## Valeurs et comparaisons (`figures`)
 
-Les nombres affichés, leurs conversions et ce à quoi on les compare. Module : `common`. Introduit en 0.2.0, revu en 0.2.1.
+**Nature : approximation.** Les nombres affichés, leurs conversions et ce à quoi on les compare. Module : `common`. Introduit en 0.2.0, revu en 0.2.1.
 
 - **Équations** : `r_s = 2GM/c²` ; `t = r/c`
 - **Sources** : P. J. Mohr 2025 (vérifiée) ; A. Prša et al. 2016 (vérifiée) ; BIPM 2019 (vérifiée)
@@ -243,7 +245,7 @@ Les nombres affichés, leurs conversions et ce à quoi on les compare. Module : 
 
 ## Ambiance sonore (`ambience`)
 
-Rien de physique : une présence. Module : `common`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : choix artistique.** Rien de physique : une présence. Module : `common`. Introduit en 0.1.0, revu en 0.1.0.
 
 - **Absent**
   - Tout signal réel. Le son ne se propage pas dans le vide.

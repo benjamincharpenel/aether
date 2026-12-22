@@ -52,7 +52,8 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - L'Atlas explique, Open Knowledge dit d'où l'on tient ce que l'on affirme. Les deux ne se recopient pas.
 - Un accès discret, jamais une étape : touche `K`, onglet Modèle, Atlas, crédits, ou une référence touchée.
 - Une fiche dit ce qui a été vérifié **et ce qui ne l'a pas été**. « Inconnu » s'écrit.
-- Fermer ramène exactement où l'on était.
+- Fermer ramène exactement où l'on était. Retour ramène à la carte ouverte, avec le focus.
+- Retour est un bouton à part, avec son mot, jamais une icône dans le champ de recherche. Échap efface d'abord la recherche, puis ferme.
 
 ## Interface au repos
 

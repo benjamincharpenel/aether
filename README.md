@@ -68,7 +68,7 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 - [Architecture](docs/ARCHITECTURE.md) · [Décisions](docs/DECISIONS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Charte fondatrice](AETHER_CHARTER.md) · [Écarts avec la charte](docs/CHARTER_GAPS.md)
-- [Sources](docs/SOURCES.md) · [Modèles](docs/MODELS.md) · [Corrections scientifiques](docs/SCIENTIFIC_CORRECTIONS.md) · [Ressources](docs/ASSETS.md) · [Licences](docs/LICENSES.md)
+- [Sources](docs/SOURCES.md) · [Modèles](docs/MODELS.md) · [Corrections scientifiques](docs/SCIENTIFIC_CORRECTIONS.md) · [Profil du disque, 0.3.0](docs/DISK_PROFILE.md) · [Ressources](docs/ASSETS.md) · [Licences](docs/LICENSES.md)
 - [Gouvernance](docs/GOVERNANCE.md) · [Qualité](docs/QUALITY.md) · [Avant de publier](docs/RELEASE_CHECKLIST.md)
 - [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Accessibilité](docs/ACCESSIBILITY.md) · [Performances](docs/PERFORMANCE.md) · [Base juridique](docs/LEGAL.md)
 - [Règles de développement](CLAUDE.md)

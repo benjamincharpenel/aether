@@ -21,6 +21,8 @@ export type LibraryView =
 interface LibraryState {
   /** Pages visited, the last one being shown. Never empty. */
   trail: readonly LibraryView[];
+  /** Page just left by going back: the focus returns to what had opened it. */
+  left: LibraryView | null;
   query: string;
   status: SourceStatus | 'all';
   go: (view: LibraryView) => void;
@@ -35,16 +37,20 @@ const MAX_TRAIL = 50;
 /** Place in Open Knowledge. Forgotten on reload. */
 export const useLibrary = create<LibraryState>()((set) => ({
   trail: [HOME],
+  left: null,
   query: '',
   status: 'all',
-  go: (view) => set((s) => ({ query: '', trail: view.kind === 'home' ? [HOME] : [...s.trail, view].slice(-MAX_TRAIL) })),
-  back: () => set((s) => (s.query ? { query: '' } : { trail: s.trail.length > 1 ? s.trail.slice(0, -1) : s.trail })),
-  setQuery: (query) => set({ query }),
+  go: (view) => set((s) => ({ query: '', left: null, trail: view.kind === 'home' ? [HOME] : [...s.trail, view].slice(-MAX_TRAIL) })),
+  back: () => set((s) => (s.query ? { query: '', left: null } : s.trail.length > 1 ? { trail: s.trail.slice(0, -1), left: s.trail.at(-1) ?? null } : s)),
+  setQuery: (query) => set({ query, left: null }),
   setStatus: (status) => set({ status }),
 }));
 
+/** Name of a page, to find again what leads to it. */
+export const viewKey = (view: LibraryView): string => ('id' in view ? `${view.kind} ${view.id}` : view.kind);
+
 /** Opens Open Knowledge over the scene, at its entrance or on a given sheet. */
 export function openLibrary(view: LibraryView = HOME): void {
-  useLibrary.setState({ query: '', trail: view.kind === 'home' ? [HOME] : [HOME, view] });
+  useLibrary.setState({ query: '', left: null, trail: view.kind === 'home' ? [HOME] : [HOME, view] });
   openOverlay('knowledge');
 }

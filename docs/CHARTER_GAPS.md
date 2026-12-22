@@ -24,7 +24,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
 | E-15 | 04 | Ambiance sonore provisoire | Moyenne | 0.2.4 RESONANCE | Reporté |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Reporté |
-| E-17 | 05 | Température du disque 23 % trop haute | Haute | Décision du fondateur | Bloqué |
+| E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert |
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 
@@ -51,11 +51,11 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-05. Corrections scientifiques dispersées
 
-- **Preuve** : `src/data/corrections.ts`, sept fiches, affichées dans l'application. L'historique antérieur à la v0.2.1 n'a pas été reconstitué.
+- **Preuve** : `src/data/corrections.ts`, huit fiches, affichées dans l'application. L'historique antérieur à la v0.2.1 n'a pas été reconstitué.
 
 ### E-06. Sources non ouvertes, aucune relecture spécialisée
 
-- **Preuve** : huit des dix documents restants ont été ouverts. 40 sources : 36 vérifiées, 2 partielles, 2 par extraits.
+- **Preuve** : huit des dix documents restants ont été ouverts. 41 sources : 37 vérifiées, 2 partielles, 2 par extraits.
 - **Reste** : Hawking 1975, dont le site refuse la lecture automatique ; la page de l'UAI, introuvable ; et surtout **la relecture d'un astrophysicien**.
 
 ### E-07. Préférences non réinitialisables
@@ -69,6 +69,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-09. Aucune mention légale
 
 - **Fait** : textes provisoires et liste de neuf informations à fournir, dans [LEGAL.md](LEGAL.md).
+- **État** : ces textes **ne sont pas intégrés à l'application**. Leur version définitive est un prérequis de publication.
 - **Bloqué par** : l'identité de l'éditeur et l'hébergeur, que seul le fondateur connaît, puis une relecture juridique.
 
 ### E-10. Aucun moyen de signaler une erreur
@@ -82,7 +83,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-12. Accessibilité non auditée
 
-- **Preuve** : axe-core sur douze états à chaque passage, un défaut corrigé, [ACCESSIBILITY.md](ACCESSIBILITY.md).
+- **Preuve** : axe-core sur quatorze états à chaque passage, un défaut corrigé, [ACCESSIBILITY.md](ACCESSIBILITY.md).
 - **Reste** : lecteurs d'écran et personnes concernées. Aucune conformité revendiquée.
 
 ### E-13. Aucune mesure sur du vrai matériel
@@ -101,9 +102,10 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-17. Température du disque 23 % trop haute (nouveau)
 
-- **Constat** : au même débit, le profil newtonien donne une température maximale 23 % plus haute que la solution relativiste, et la place à 4,1 r_s au lieu de 4,8. Calculé et testé en v0.2.3.
-- **Fait** : l'écart est écrit dans l'Atlas, dans la fiche du modèle et dans [SCIENCE.md](SCIENCE.md).
-- **Bloqué par** : remplacer le profil changerait l'image et les valeurs. La décision revient au fondateur.
+- **Constat** : à débit égal et bord interne à 3 r_s, le profil newtonien donne une température maximale 23 % plus haute que la solution relativiste, et la place à 4,1 r_s au lieu de 4,8. L'écart dépend de ces conditions.
+- **Décision du fondateur, 22 décembre 2026** : passer à un profil relativiste dans SINGULARITY II (v0.3.0). Rien n'est implémenté.
+- **Fait** : préparation complète dans [DISK_PROFILE.md](DISK_PROFILE.md) ; écart écrit dans l'Atlas et dans la fiche du modèle.
+- **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
 
 ### E-18. Contenus produits avec une IA (nouveau)
 
@@ -113,7 +115,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-19. Disponibilité du nom AETHER (nouveau)
 
 - **Constat** : au moins deux enregistrements américains signalés par des sites tiers. Registres officiels non consultables ici.
-- **Reste** : recherche d'antériorités par un professionnel.
+- **Reste** : une recherche officielle d'antériorités, **obligatoire avant le lancement**, par un professionnel. Aucun changement de nom, dépôt ni achat n'est autorisé.
 
 ## Les vingt articles
 
@@ -123,7 +125,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15, E-16 reportés |
-| 05 Rigueur scientifique | E-06 en cours, E-17 bloqué |
+| 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |

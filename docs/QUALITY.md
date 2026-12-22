@@ -27,10 +27,10 @@ Proposition à discuter. Le fondateur et ChatGPT peuvent la corriger.
 | Critère | Note | Preuves | Ce qui manque |
 | --- | --- | --- | --- |
 | Respect de la vision | 17 / 20 | Accès discret, quatre intentions conservées, aucune lecture imposée | Le regard du fondateur sur cette version |
-| Respect de l'utilisateur | 12 / 15 | Réinitialisation, aucune collecte (testé), un défaut d'accessibilité corrigé | Lecteur d'écran, personnes concernées |
+| Respect de l'utilisateur | 12 / 15 | Réinitialisation, aucune collecte (testé), deux défauts d'accessibilité corrigés | Lecteur d'écran, personnes concernées |
 | Qualité visuelle | Non évalué | Composants d'AURA réutilisés, captures regardées | Validation du fondateur |
 | Ergonomie | Non évalué | Scénarios automatiques seulement | Essais avec de vraies personnes |
-| Rigueur scientifique | 11 / 15 | 38 sources sur 40 ouvertes, sept corrections, contrôles indépendants | Relecture d'un spécialiste ; température du disque 23 % trop haute |
+| Rigueur scientifique | 11 / 15 | 39 sources sur 41 ouvertes, huit corrections, contrôles indépendants | Relecture d'un spécialiste ; température du disque, prévue en 0.3.0 |
 | Performances | Non évalué | Protocole et outil prêts | Toute mesure sur une vraie carte graphique |
 | Transparence | 9 / 10 | Liens dans les deux sens, registres, avis de licence contrôlés au build | Adresse de réception des signalements |
 | Maintenabilité | 4 / 5 | Documents écrits depuis les registres, tests, intégration continue décrite | Première exécution de l'intégration continue |

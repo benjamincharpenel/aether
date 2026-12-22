@@ -9,19 +9,19 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 1 | Validation du fondateur pour cette version | Bloqué | En attente de sa revue |
 | 2 | Autorisation explicite de publier | Bloqué | AETHER reste privé |
 | 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
-| 4 | Sources vérifiées | Réussi, avec deux réserves | 38 sur 40 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |
+| 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |
 | 5 | Relecture scientifique externe | Non réalisé | Aucun spécialiste |
-| 6 | Température du disque | Bloqué | Décision du fondateur sur le profil relativiste |
+| 6 | Température du disque | Non réalisé | Profil relativiste retenu pour la 0.3.0 : [DISK_PROFILE.md](DISK_PROFILE.md) |
 | 7 | Avis de licence livrés | Réussi | Contrôlé à chaque build |
 | 8 | Droits sur les captures (CC BY-SA) et sur les contenus produits avec une IA | Bloqué | Avis juridique : [LICENSES.md](LICENSES.md) |
-| 9 | Disponibilité du nom | Non réalisé | Recherche d'antériorités : [LEGAL.md](LEGAL.md) |
-| 10 | Mentions légales complètes | Bloqué | Neuf informations à fournir |
+| 9 | Disponibilité du nom | Non réalisé | Recherche officielle d'antériorités, obligatoire avant le lancement : [LEGAL.md](LEGAL.md) |
+| 10 | Pages juridiques complètes et intégrées à l'application | Bloqué | Textes provisoires, **non intégrés** ; neuf informations à fournir |
 | 11 | Relecture juridique | Non réalisé | |
 | 12 | Confidentialité documentée | Réussi pour l'application | L'hébergeur reste à décrire |
 | 13 | Réinitialisation des préférences | Réussi | Testée en français et en anglais |
 | 14 | Vulnérabilités connues | Réussi | `npm audit` : 0. À refaire le jour même |
 | 15 | En-têtes de sécurité sur l'hébergement | Bloqué | Hébergement non choisi ; testés en local |
-| 16 | Accessibilité automatique | Réussi | axe-core, douze états |
+| 16 | Accessibilité automatique | Réussi | axe-core, quatorze états |
 | 17 | Lecteurs d'écran | Non réalisé | Protocole prêt : [ACCESSIBILITY.md](ACCESSIBILITY.md) |
 | 18 | Chromium | Réussi | Scénarios automatiques |
 | 19 | Firefox, Safari, Edge | Non réalisé | |

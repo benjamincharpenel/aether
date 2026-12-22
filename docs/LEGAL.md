@@ -1,6 +1,8 @@
 # Base juridique
 
 > **Provisoire. Rien ici n'est validé par un juriste, et rien n'est affiché dans l'application comme mention légale.** AETHER est privé : ces textes préparent une éventuelle publication en France et dans l'Union européenne.
+>
+> **Les pages juridiques ne sont pas intégrées à l'application.** Leur version définitive, relue et complétée par le fondateur, est un prérequis de publication.
 
 ## Ce qui a pu être lu
 
@@ -80,4 +82,4 @@ Les extraits de la directive (UE) 2019/882 indiquent que les microentreprises de
 - un enregistrement « aether », numéro 99356547, annoncé dans les classes 9, 35, 41 et 42 par un autre site tiers, sans titulaire indiqué ;
 - aucune application d'astronomie de ce nom parmi les premiers résultats.
 
-« Aether » est un mot courant, employé par de nombreuses entreprises. **Le risque existe dans les classes 9, 41 et 42**, celles d'un logiciel éducatif. Avant publication : interroger soi-même data.inpi.fr et TMview, puis demander une recherche à un conseil en propriété industrielle. Aucun dépôt n'est fait, aucune dépense engagée.
+« Aether » est un mot courant, employé par de nombreuses entreprises. **Le risque existe dans les classes 9, 41 et 42**, celles d'un logiciel éducatif. **Une recherche officielle d'antériorités est obligatoire avant le lancement.** Avant cela : interroger soi-même data.inpi.fr et TMview, puis demander une recherche à un conseil en propriété industrielle. Aucun dépôt n'est fait, aucune dépense engagée.

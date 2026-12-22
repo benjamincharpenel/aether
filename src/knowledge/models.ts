@@ -3,7 +3,7 @@
  * model or approximation, for every module: a new module adds its own records here and nothing else
  * changes. The Model tab stays the short version; Open Knowledge and `docs/MODELS.md` read this.
  */
-import type { Evidence, SourceId } from '@/data/sources';
+import type { SourceId } from '@/data/sources';
 import type { Localized } from '@/i18n/types';
 import { frenchSpacing } from '@/i18n/typography';
 import type { FormulaId } from './formulas';
@@ -14,15 +14,27 @@ export interface ModelTest {
   title: string;
 }
 
+/** An equation as text, for the search, the documents and the time the engine loads, and as TeX. */
+export interface Equation {
+  text: Localized<string>;
+  tex: Localized<string>;
+}
+
+/**
+ * What a model is, which is not how sure one of its statements is: that is `Evidence`. A theory is
+ * not a mere hypothesis: it has assumptions, listed apart, and gives results, which are calculated.
+ */
+export type Nature = 'theory' | 'approximation' | 'observation' | 'artistic';
+
 export interface ModelRecord {
   /** Module it belongs to; `common` when several can use it. */
   module: 'singularity' | 'common';
-  evidence: Evidence;
+  nature: Nature;
   title: Localized<string>;
   /** The phenomenon it stands for. */
   represents: Localized<string>;
-  /** Equations in plain text; `formulas` links to those of the Atlas. */
-  equations: readonly string[];
+  /** `formulas` links to those of the Atlas. */
+  equations: readonly Equation[];
   formulas: readonly FormulaId[];
   sources: readonly SourceId[];
   assumptions: readonly Localized<string>[];
@@ -38,6 +50,14 @@ export interface ModelRecord {
 }
 
 const t = (fr: string, en: string): Localized<string> => ({ fr: frenchSpacing(fr), en });
+/**
+ * KaTeX breaks a line after an operator, but never inside \left and \right: a long bracket uses \biggl.
+ * Written with a decimal point and in French words; `en` holds the words that differ.
+ */
+const eq = (text: string, tex: string, en: { text: string; tex: string } = { text, tex }): Equation => ({
+  text: { fr: text.replace(/(\d)\.(\d)/g, '$1,$2'), en: en.text },
+  tex: { fr: tex.replace(/(\d)\.(\d)/g, '$1{,}$2'), en: en.tex },
+});
 const EYE = t('L’accord à l’œil avec des images publiées n’est pas une vérification.', 'Looking like published images is not a verification.');
 
 export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience'] as const;
@@ -45,10 +65,14 @@ export type ModelId = (typeof MODEL_IDS)[number];
 
 export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
   lightPaths: {
-    module: 'singularity', evidence: 'calculated',
+    module: 'singularity', nature: 'theory',
     title: t('Trajets de la lumière', 'Paths of light'),
     represents: t('La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation.', 'The bending of light, the shadow and the photon ring around a non-rotating black hole.'),
-    equations: ['x″ = −(3/2) r_s h² x/|x|⁵, h = |x × x′|', '|x′|² = 1 + h²/r³ (r_s = 1)', 'sin α = (3√3/2)(r_s/r)√(1 − r_s/r)'],
+    equations: [
+      eq('x″ = −(3/2) r_s h² x/|x|⁵, h = |x × x′|', String.raw`\mathbf{x}''=-\frac{3}{2}\,r_s\,h^2\,\frac{\mathbf{x}}{|\mathbf{x}|^5},\quad h=|\mathbf{x}\times\mathbf{x}'|`),
+      eq('|x′|² = 1 + h²/r³ (r_s = 1)', String.raw`|\mathbf{x}'|^2=1+\frac{h^2}{r^3}\quad(r_s=1)`),
+      eq('sin α = (3√3/2)(r_s/r)√(1 − r_s/r)', String.raw`\sin\alpha=\frac{3\sqrt{3}}{2}\,\frac{r_s}{r}\,\sqrt{1-\frac{r_s}{r}}`),
+    ],
     formulas: ['geodesic', 'metric', 'shadowNear', 'shadowFar', 'photonSphere'],
     sources: ['schwarzschild1916', 'carroll1997', 'perlick2022', 'synge1966'],
     assumptions: [
@@ -78,10 +102,13 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.1.0',
   },
   farField: {
-    module: 'singularity', evidence: 'approximation',
+    module: 'singularity', nature: 'approximation',
     title: t('Déviation au loin', 'Bending far away'),
     represents: t('La faible déviation des rayons loin du trou noir.', 'The slight bending of rays far from the black hole.'),
-    equations: ['α ≈ 2 r_s/b', 'α = 2 r_s/b + (15π/16)(r_s/b)² + …'],
+    equations: [
+      eq('α ≈ 2 r_s/b', String.raw`\alpha\approx\frac{2\,r_s}{b}`),
+      eq('α = 2 r_s/b + (15π/16)(r_s/b)² + …', String.raw`\alpha=\frac{2\,r_s}{b}+\frac{15\pi}{16}\left(\frac{r_s}{b}\right)^2+\dots`),
+    ],
     formulas: ['deflection'],
     sources: ['perlick2022', 'luminet1979'],
     assumptions: [t('Champ faible : b très grand devant r_s.', 'Weak field: b much larger than r_s.')],
@@ -102,12 +129,16 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.3',
   },
   thinDisk: {
-    module: 'singularity', evidence: 'hypothesis',
+    module: 'singularity', nature: 'theory',
     title: t('Température du disque mince', 'Temperature of the thin disk'),
     represents: t('La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le plus.', 'The heat of the gas nearing the black hole, and the colour where it shines most.'),
-    equations: ['T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^(1/4)', 'Ṁ = λ L_Edd/(η c²), η = 1 − √(8/9)', 'maximum : r = (49/36) r_in'],
+    equations: [
+      eq('T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^(1/4)', String.raw`T=\left[\frac{3GM\dot{M}}{8\pi\sigma r^3}\left(1-\sqrt{\frac{r_\mathrm{in}}{r}}\right)\right]^{1/4}`),
+      eq('Ṁ = λ L_Edd/(η c²), η = 1 − √(8/9)', String.raw`\dot{M}=\frac{\lambda\,L_\mathrm{Edd}}{\eta\,c^2},\quad\eta=1-\sqrt{\frac{8}{9}}`),
+      eq('maximum : r = (49/36) r_in', String.raw`\text{maximum : }r=\frac{49}{36}\,r_\mathrm{in}`, { text: 'maximum: r = (49/36) r_in', tex: String.raw`\text{maximum: }r=\frac{49}{36}\,r_\mathrm{in}` }),
+    ],
     formulas: ['diskTemperature', 'eddington', 'efficiency', 'wien', 'stefan'],
-    sources: ['shakura1973', 'abramowicz2013', 'bardeen1972', 'luminet1979'],
+    sources: ['shakura1973', 'abramowicz2013', 'bardeen1972', 'pageThorne1974', 'luminet1979'],
     assumptions: [
       t('Disque mince, opaque et stationnaire, sans couple au bord interne.', 'Thin, opaque, steady disk, without torque at the inner edge.'),
       t('Chaque anneau rayonne comme un corps noir.', 'Each ring radiates like a blackbody.'),
@@ -115,7 +146,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     validity: [t('De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.', 'From about 1 to 30 % of the Eddington limit. The upper bound rests on an opened source; the lower one is common usage, without a source checked here.')],
     simplifications: [
-      t('Profil newtonien, sans correction relativiste de structure. Au même débit, la solution relativiste de Page et Thorne culmine à 4,8 r_s au lieu de 4,1, avec une température maximale 19 % plus basse : celle affichée est donc 23 % trop haute.', 'Newtonian profile, without relativistic corrections of the structure. At the same accretion rate, the relativistic solution of Page and Thorne peaks at 4.8 r_s instead of 4.1, with a peak temperature 19 % lower: the one displayed is thus 23 % too high.'),
+      t('Profil newtonien, sans correction relativiste de structure. Bord interne à 3 r_s et débit égal : la solution relativiste de Page et Thorne culmine à 4,8 r_s au lieu de 4,1, avec une température maximale 19 % plus basse. Celle affichée est donc 23 % trop haute. L’écart tombe à 8 % pour un bord à 4 r_s et à 1 % à 9 r_s.', 'Newtonian profile, without relativistic corrections of the structure. With the inner edge at 3 r_s and the same accretion rate, the relativistic solution of Page and Thorne peaks at 4.8 r_s instead of 4.1, with a peak temperature 19 % lower. The one displayed is thus 23 % too high. The gap falls to 8 % for an edge at 4 r_s and to 1 % at 9 r_s.'),
       t('Le débit est déduit d’un rendement relativiste fixe de 5,7 %, alors que ce profil newtonien rayonne r_s/(4 r_in) de l’énergie de masse, soit 8,3 % à 3 r_s. La puissance de ce disque dépasse donc de 46 % celle demandée.', 'The accretion rate comes from a fixed relativistic efficiency of 5.7 %, while this Newtonian profile radiates r_s/(4 r_in) of the rest-mass energy, 8.3 % at 3 r_s. This disk is thus 46 % more powerful than asked.'),
     ],
     uncertainties: [t('La température affichée est celle du modèle, pas une mesure. Elle situe un domaine (rayons X, ultraviolet, visible).', 'The temperature displayed is that of the model, not a measurement. It tells a range (X-rays, ultraviolet, visible).')],
@@ -134,10 +165,14 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.3',
   },
   diskLayer: {
-    module: 'singularity', evidence: 'approximation',
+    module: 'singularity', nature: 'approximation',
     title: t('Matière du disque', 'Matter of the disk'),
     represents: t('L’épaisseur, l’opacité et le mouvement du gaz.', 'The thickness, the opacity and the motion of the gas.'),
-    equations: ['H/r = 0,014', 'ω = √(1/2r³) (r_s = c = 1)', 'β = 1/√(2(r − 1))'],
+    equations: [
+      eq('H/r = 0.014', String.raw`\frac{H}{r}=0.014`),
+      eq('ω = √(1/2r³) (r_s = c = 1)', String.raw`\omega=\sqrt{\frac{1}{2r^3}}\quad(r_s=c=1)`),
+      eq('β = 1/√(2(r − 1))', String.raw`\beta=\frac{1}{\sqrt{2(r-1)}}`),
+    ],
     formulas: ['orbitalSpeed', 'period', 'isco'],
     sources: ['bardeen1972', 'carroll1997', 'shakura1973'],
     assumptions: [t('Orbites circulaires, dans un seul plan, jusqu’au bord interne.', 'Circular orbits, in a single plane, down to the inner edge.')],
@@ -158,10 +193,13 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.1.0',
   },
   shifts: {
-    module: 'singularity', evidence: 'calculated',
+    module: 'singularity', nature: 'theory',
     title: t('Décalages de la lumière', 'Shifts of light'),
     represents: t('Le côté du disque qui paraît plus clair, et le rougissement près du trou noir.', 'The side of the disk that looks brighter, and the reddening near the black hole.'),
-    equations: ['g = √(1 − r_s/r)/√(1 − r_s/r_obs) · √(1 − β²)/(1 − ωL)', 'I ∝ g⁴, T_obs = g T'],
+    equations: [
+      eq('g = √(1 − r_s/r)/√(1 − r_s/r_obs) · √(1 − β²)/(1 − ωL)', String.raw`g=\frac{\sqrt{1-\frac{r_s}{r}}}{\sqrt{1-\frac{r_s}{r_\mathrm{obs}}}}\cdot\frac{\sqrt{1-\beta^2}}{1-\omega L}`),
+      eq('I ∝ g⁴, T_obs = g T', String.raw`I\propto g^4,\quad T_\mathrm{obs}=g\,T`),
+    ],
     formulas: ['doppler', 'redshift'],
     sources: ['luminet1979', 'bardeen1972', 'carroll1997', 'james2015'],
     assumptions: [t('Gaz en orbite circulaire, observateur immobile, émission isotrope de corps noir.', 'Gas on circular orbits, observer at rest, isotropic blackbody emission.')],
@@ -174,10 +212,13 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.1.0',
   },
   colours: {
-    module: 'common', evidence: 'approximation',
+    module: 'common', nature: 'approximation',
     title: t('Couleur d’un corps chaud', 'Colour of a hot body'),
     represents: t('La teinte des étoiles et du disque selon leur température.', 'The hue of stars and of the disk according to their temperature.'),
-    equations: ['T = 4600 [1/(0,92(B−V) + 1,7) + 1/(0,92(B−V) + 0,62)]', 'loi de Planck × CIE 1931 → sRGB'],
+    equations: [
+      eq('T = 4600 [1/(0.92(B−V) + 1.7) + 1/(0.92(B−V) + 0.62)]', String.raw`T=4600\,\biggl[\frac{1}{0.92(B-V)+1.7}+\frac{1}{0.92(B-V)+0.62}\biggr]`),
+      eq('loi de Planck × CIE 1931 → sRGB', String.raw`\text{loi de Planck}\times\text{CIE 1931}\to\text{sRGB}`, { text: 'Planck’s law × CIE 1931 → sRGB', tex: String.raw`\text{Planck’s law}\times\text{CIE 1931}\to\text{sRGB}` }),
+    ],
     formulas: ['stefan', 'wien'],
     sources: ['ballesteros2012', 'wyman2013', 'cie1931', 'codata2022'],
     assumptions: [t('Étoiles et gaz rayonnent comme des corps noirs.', 'Stars and gas radiate like blackbodies.')],
@@ -197,10 +238,12 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.3',
   },
   clocks: {
-    module: 'singularity', evidence: 'calculated',
+    module: 'singularity', nature: 'theory',
     title: t('Horloge locale', 'Local clock'),
     represents: t('Le temps qui s’écoule moins vite près du trou noir.', 'Time running slower near the black hole.'),
-    equations: ['Δτ/Δt = √(1 − r_s/r)'],
+    equations: [
+      eq('Δτ/Δt = √(1 − r_s/r)', String.raw`\frac{\Delta\tau}{\Delta t}=\sqrt{1-\frac{r_s}{r}}`),
+    ],
     formulas: ['timeDilation'],
     sources: ['schwarzschild1916', 'carroll1997'],
     assumptions: [t('Horloge immobile, comme tenue par un moteur.', 'Clock at rest, as if held by an engine.')],
@@ -212,10 +255,12 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.0',
   },
   guides: {
-    module: 'singularity', evidence: 'approximation',
+    module: 'singularity', nature: 'approximation',
     title: t('Repères posés sur l’image', 'Marks laid on the image'),
     represents: t('Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène.', 'Where places one cannot see are, and the names on the scene.'),
-    equations: ['1 − cos α = (1 − cos ψ)(1 − r_s/R)'],
+    equations: [
+      eq('1 − cos α = (1 − cos ψ)(1 − r_s/R)', String.raw`1-\cos\alpha=(1-\cos\psi)\left(1-\frac{r_s}{R}\right)`),
+    ],
     formulas: [],
     sources: ['beloborodov2002'],
     assumptions: [t('Gaz devant ou à côté du trou noir, pas juste derrière.', 'Gas in front of or beside the black hole, not right behind it.')],
@@ -228,7 +273,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.0',
   },
   stars: {
-    module: 'common', evidence: 'observed',
+    module: 'common', nature: 'observation',
     title: t('Ciel étoilé', 'Starry sky'),
     represents: t('41 487 étoiles réelles, vues de la Terre, jusqu’à la magnitude 8.', '41,487 real stars, seen from Earth, down to magnitude 8.'),
     equations: [],
@@ -248,7 +293,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.2.3',
   },
   milkyWay: {
-    module: 'common', evidence: 'artistic',
+    module: 'common', nature: 'artistic',
     title: t('Voie lactée', 'Milky Way'),
     represents: t('La bande pâle qui traverse le ciel.', 'The pale band across the sky.'),
     equations: [], formulas: [], sources: ['esaGalaxy'],
@@ -259,10 +304,13 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.1.0',
   },
   figures: {
-    module: 'common', evidence: 'approximation',
+    module: 'common', nature: 'approximation',
     title: t('Valeurs et comparaisons', 'Values and comparisons'),
     represents: t('Les nombres affichés, leurs conversions et ce à quoi on les compare.', 'The numbers displayed, their conversions and what they are compared with.'),
-    equations: ['r_s = 2GM/c²', 't = r/c'],
+    equations: [
+      eq('r_s = 2GM/c²', String.raw`r_s=\frac{2GM}{c^2}`),
+      eq('t = r/c', String.raw`t=\frac{r}{c}`),
+    ],
     formulas: ['schwarzschildRadius', 'lightTime', 'tide', 'hawking'],
     sources: ['codata2022', 'prsa2016', 'bipm2019'],
     assumptions: [t('Les durées de trajet et les distances supposent un espace plat.', 'Travel times and distances assume flat space.')],
@@ -279,7 +327,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.2.0', changed: '0.2.1',
   },
   ambience: {
-    module: 'common', evidence: 'artistic',
+    module: 'common', nature: 'artistic',
     title: t('Ambiance sonore', 'Sound ambience'),
     represents: t('Rien de physique : une présence.', 'Nothing physical: a presence.'),
     equations: [], formulas: [], sources: [],

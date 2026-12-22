@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { IconButton } from '@/components/ui/Controls';
-import { closeOverlay } from '@/stores/navigation';
+import { closeOverlay, overlayOpener } from '@/stores/navigation';
 import css from './shell.module.css';
 
 interface DialogProps {
@@ -20,10 +20,10 @@ export function Dialog({ title, closeLabel, wide = false, children }: DialogProp
   const close = closeOverlay;
 
   useEffect(() => {
-    const before = document.activeElement;
     root.current?.focus();
     return () => {
-      if (before instanceof HTMLElement) before.focus();
+      // Unless a page opened from the dialog has already taken it.
+      if (!document.activeElement || document.activeElement === document.body) overlayOpener()?.focus();
     };
   }, []);
 

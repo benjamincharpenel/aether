@@ -43,7 +43,14 @@ export function toggleAtlas(): void {
   openSection(panelOpen && interfaceVisible && section === 'atlas' ? moduleSection : 'atlas');
 }
 
+/** What had the focus when a dialog was asked for. Once it is open, the interface is inert and has lost it. */
+let opener: HTMLElement | null = null;
+export const overlayOpener = (): HTMLElement | null => opener;
+
 export function openOverlay(overlay: Exclude<Overlay, null>): void {
+  // From one dialog to another, the first opener is the one still there at the end.
+  const active = typeof HTMLElement === 'undefined' ? null : document.activeElement;
+  if (active && active instanceof HTMLElement && !active.closest('[role=dialog]')) opener = active;
   leaveContemplation();
   useExplain.getState().close();
   useSession.setState({ overlay, interfaceVisible: true });

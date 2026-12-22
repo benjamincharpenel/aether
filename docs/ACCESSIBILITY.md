@@ -6,8 +6,9 @@ Objectif de référence : WCAG 2.2, niveau AA. **Aucune conformité n'est revend
 
 | Point | Méthode | Résultat |
 | --- | --- | --- |
-| Règles automatiques A et AA, 2.0 à 2.2 | axe-core, douze états de l'application, à chaque passage des tests | Aucun défaut restant |
+| Règles automatiques A et AA, 2.0 à 2.2 | axe-core, quatorze états de l'application, à chaque passage des tests | Aucun défaut restant |
 | Contraste du texte | Calcul, avec un disque blanc derrière la surface | Au moins 4,5:1 |
+| Contraste d'Open Knowledge | Pixel le plus clair sous le texte, relevé sur quatre vues du disque (de face, de près, du dessus, au ras) | Texte 14,5:1, texte secondaire 7,2:1, bord des champs 3,5:1 au moins |
 | Clavier | Scénarios : ouverture, retour, Échap, focus rendu | Fonctionne ; pas de piège |
 | Dialogues | Focus retenu dedans, rendu à la fermeture, titre annoncé | Fonctionne |
 | Navigation dans Open Knowledge et l'Atlas | Le focus va au titre de la page ouverte | Fonctionne |
@@ -16,12 +17,14 @@ Objectif de référence : WCAG 2.2, niveau AA. **Aucune conformité n'est revend
 | Petits écrans, zoom | Huit tailles dès 320 px de large | Rien ne sort de l'écran |
 | Mouvement réduit | Scénarios | Ni approche, ni dérive, ni glissement |
 | Couleur seule | Relecture : étiquettes, statuts, états actifs | Toujours un mot ou une forme |
-| Formules | KaTeX produit du MathML ; écriture en clair en attendant | Présent, non écouté |
+| Formules | KaTeX produit du MathML, dans l'Atlas et dans les fiches de modèles ; écriture en clair en attendant | Présent, non écouté |
 | Langue des passages | Titres anglais des sources marqués `lang="en"` | Présent |
 
-## Défaut trouvé et corrigé
+## Défauts trouvés et corrigés
 
 **Nom lu et mot affiché différents** (critère 2.5.3) : « Pause », « Reprendre », « Repères » et le choix de langue n'avaient pas leur mot visible dans le nom lu. Une commande vocale ne les trouvait pas. Le défaut existait depuis FLOW.
+
+**Focus perdu en fermant Open Knowledge** (critère 2.4.3) : à la première ouverture depuis une référence, le focus repartait au début de la page. La version précédente de ce document affirmait à tort que tout fonctionnait. Il revient maintenant à la référence, et le bouton Retour redonne le focus à la carte ouverte. Testé au clavier.
 
 Les nouveaux écrans ont suivi les mêmes règles dès l'écriture : champs avec un contour visible et un libellé, listes et zones de texte dans le parcours au clavier des dialogues.
 

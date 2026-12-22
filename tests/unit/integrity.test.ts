@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { renderToString } from 'katex';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { find, ITEMS, itemsIn } from '@/components/library/catalogue';
 import { blackbodyChromaticity, cieXyz } from '@/core/physics/blackbody';
@@ -57,6 +58,12 @@ describe('sources', () => {
   });
 
   it('is used, or says that it is not', () => {
+    // A licence is that of the document; what AETHER does with it is told elsewhere.
+    for (const id of SOURCE_IDS) {
+      const s = SOURCES[id];
+      if (s.arxiv) expect(s.license, `${id}: licence stated by arXiv`).toBeDefined();
+      if (s.license) expect(`${s.license.name.fr} ${s.license.name.en}`, id).not.toMatch(/cit|livr|redistrib|shipped/i);
+    }
     const unused = SOURCE_IDS.filter((id) => usesOf(id, CLAIMS).length === 0);
     expect(unused).toEqual([]);
   });
@@ -106,7 +113,7 @@ describe('both languages', () => {
       expect(t.en.trim().length, path).toBeGreaterThan(0);
       // Same figures on both sides, whatever the decimal mark and the separators.
       const figures = (s: string, thousands: RegExp): string[] =>
-        (s.replace(/d’ordre 4/g, '').replace(thousands, '$1').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) ?? []).toSorted();
+        (s.replace(/d’ordre 4/g, '').replaceAll('{,}', ',').replace(thousands, '$1').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) ?? []).toSorted();
       expect(figures(t.fr, /(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g), `${path}\n${t.fr}\n${t.en}`).toEqual(figures(t.en, /(\d),(?=\d{3}(?!\d))/g));
     }
   });
@@ -128,13 +135,45 @@ describe('models', () => {
   it.each(MODEL_IDS)('%s is documented and its tests exist', (id) => {
     const m = MODELS[id];
     expect(m.since).toMatch(/^\d+\.\d+\.\d+$/);
-    if (m.evidence !== 'artistic') {
+    if (m.nature !== 'artistic') {
       expect(m.sources.length).toBeGreaterThan(0);
       expect(m.assumptions.length).toBeGreaterThan(0);
       expect(m.validity.length).toBeGreaterThan(0);
       expect(m.tests.length).toBeGreaterThan(0);
     } else expect(m.artistic.length).toBeGreaterThan(0);
     for (const t of m.tests) expect(readFileSync(t.file, 'utf8'), `${t.file}: ${t.title}`).toContain(t.title);
+  });
+
+  it('typesets every equation, in both languages, without changing a sign of it', () => {
+    const POWERS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '' };
+    // What is left once the grouping is set aside, fractions being written with a bar or a slash.
+    const signs = (s: string): string => s.replace(/[()[\]{}/·_^\s\u00a0\u202f]/g, '');
+    const ofText = (s: string): string => signs(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
+    const ofTex = (s: string): string =>
+      signs(
+        s.replace(/\\dot\{M\}/g, 'M˙').replace(/\\(?:mathbf|mathrm|text|frac|left|right|biggl|biggr|quad)(?![a-z])/g, '').replaceAll('\\,', ' ').replace(/\\([A-Za-z]+)/g, (_, name: string) => LETTERS[name] ?? `?${name}?`)
+          .replaceAll("'", '′').replaceAll('-', '−'),
+      );
+    let count = 0;
+    for (const id of MODEL_IDS) for (const { text, tex } of MODELS[id].equations) for (const lang of ['fr', 'en'] as const) {
+      count++;
+      expect(ofTex(tex[lang]), text[lang]).toBe(ofText(text[lang]));
+      const html = renderToString(`\\displaystyle ${tex[lang]}`, { throwOnError: true, strict: 'error' });
+      expect(html).toContain('<math');
+      expect(/\d[.,]\d/.exec(text[lang])?.[0].includes(lang === 'fr' ? '.' : ',') ?? false, text[lang]).toBe(false);
+    }
+    expect(count).toBe(38);
+  });
+
+  it('tells a theory from a hypothesis, an approximation and a measurement', () => {
+    expect(Object.fromEntries(MODEL_IDS.map((id) => [id, MODELS[id].nature]))).toEqual({
+      lightPaths: 'theory', thinDisk: 'theory', shifts: 'theory', clocks: 'theory',
+      farField: 'approximation', diskLayer: 'approximation', colours: 'approximation', guides: 'approximation', figures: 'approximation',
+      stars: 'observation', milkyWay: 'artistic', ambience: 'artistic',
+    });
+    // Known to be 23 % off: neither a guess nor an exact result.
+    expect(FORMULAS.diskTemperature.evidence).toBe('approximation');
   });
 
   it('states how far first-order bending is from the exact one', () => {
@@ -176,6 +215,36 @@ describe('models', () => {
     expect(top(relativistic) / 2).toBeCloseTo(4.8, 1);
     expect(top(newtonian) / 2).toBeCloseTo(4.1, 1);
     expect((newtonian(top(newtonian)) / relativistic(top(relativistic))) ** 0.25).toBeCloseTo(1.23, 2);
+
+    // Same law from its definition, Page and Thorne 1974, eq. 12, integrated step by step.
+    const E = (r: number): number => (1 - 2 / r) / Math.sqrt(1 - 3 / r);
+    const L = (r: number): number => Math.sqrt(r / (1 - 3 / r));
+    const omega = (r: number): number => r ** -1.5;
+    for (const r of [7, 9.55, 30]) {
+      let sum = 0;
+      const steps = 20_000;
+      for (let i = 0; i < steps; i++) {
+        const [x0, x1] = [6 + ((r - 6) * i) / steps, 6 + ((r - 6) * (i + 1)) / steps];
+        const x = (x0 + x1) / 2;
+        sum += (E(x) - omega(x) * L(x)) * (L(x1) - L(x0));
+      }
+      expect((r ** -3.5 * sum) / (E(r) - omega(r) * L(r)) ** 2 / relativistic(r)).toBeCloseTo(1, 5);
+    }
+
+    // The gap depends on where the disk starts: 8 % at 4 r_s, 1 % at 9 r_s.
+    const gap = (edge: number): number => {
+      const g = (r: number): number => Math.sqrt(r) - (a / 2) * Math.log((Math.sqrt(r) - a) / (Math.sqrt(r) + a));
+      const rel = (r: number): number => (g(r) - g(edge)) / ((r - 3) * r ** 2.5);
+      const newt = (r: number): number => (1 - Math.sqrt(edge / r)) / r ** 3;
+      const best = (f: (r: number) => number): number => Math.max(...Array.from({ length: 5000 }, (_, i) => f(edge * (1.0005 + i * 0.0004))));
+      return (best(newt) / best(rel)) ** 0.25;
+    };
+    expect(gap(6)).toBeCloseTo(1.23, 2);
+    expect(gap(8)).toBeCloseTo(1.08, 2);
+    expect(gap(18)).toBeCloseTo(1.01, 2);
+    // Other conditions, other figures: same radiated power, then same luminosity asked for with the edge far out.
+    expect(gap(6) * (ISCO_EFFICIENCY * 12) ** 0.25).toBeCloseTo(1.12, 2);
+    expect(gap(18) * ((1 - E(18)) / ISCO_EFFICIENCY) ** 0.25).toBeCloseTo(0.83, 2);
   });
 
   it('follows the CIE 1931 table', () => {
@@ -363,6 +432,6 @@ describe('preferences', () => {
     expect(code.filter(([, s]) => /document\.cookie|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket|serviceWorker/.test(s)).map(([f]) => f)).toEqual([]);
     expect(code.filter(([, s]) => /\bfetch\(/.test(s)).map(([f]) => f)).toEqual(['data/stars.ts']);
     // KaTeX only, on templates of the application: nothing typed by a visitor gets there.
-    expect(code.filter(([, s]) => /dangerouslySetInnerHTML|innerHTML|\beval\(|new Function/.test(s)).map(([f]) => f)).toEqual(['components/knowledge/Formula.tsx']);
+    expect(code.filter(([, s]) => /dangerouslySetInnerHTML|innerHTML|\beval\(|new Function/.test(s)).map(([f]) => f)).toEqual(['components/knowledge/Tex.tsx']);
   });
 });

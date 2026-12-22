@@ -70,9 +70,9 @@ export const CORRECTIONS: readonly Correction[] = [
     id: 'SC-006', date: '2026-12-22', version: '0.2.3',
     title: t('« Température maximale réelle » du disque', '“Actual peak temperature” of the disk'),
     before: t('La valeur calculée était dite réelle.', 'The computed value was called actual.'),
-    after: t('Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit, est documenté.', 'It is said to be “according to the model”. The gap with the relativistic solution, 23 % too high at the same accretion rate, is documented.'),
-    why: t('Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’une hypothèse, le disque mince newtonien.', 'The word was meant to tell it from the hue on screen, but it promised a measurement. It is the outcome of an assumption, the Newtonian thin disk.'),
-    sources: ['shakura1973', 'luminet1979'], impact: TEXT_ONLY, tests: ['tests/unit/integrity.test.ts'],
+    after: t('Elle est dite « selon le modèle ». L’écart avec la solution relativiste, 23 % de trop au même débit pour un bord interne à 3 r_s, est documenté.', 'It is said to be “according to the model”. The gap with the relativistic solution, 23 % too high at the same accretion rate with the inner edge at 3 r_s, is documented.'),
+    why: t('Le mot voulait la distinguer de la teinte à l’écran, mais il promettait une mesure. C’est le résultat d’un modèle, le disque mince newtonien.', 'The word was meant to tell it from the hue on screen, but it promised a measurement. It is the outcome of a model, the Newtonian thin disk.'),
+    sources: ['shakura1973', 'pageThorne1974', 'luminet1979'], impact: TEXT_ONLY, tests: ['tests/unit/integrity.test.ts'],
   },
   {
     id: 'SC-007', date: '2026-12-22', version: '0.2.3',
@@ -81,5 +81,13 @@ export const CORRECTIONS: readonly Correction[] = [
     after: t('Elles renvoient à un cours de relativité ouvert et vérifié. L’article de 1916 ne garde que la métrique.', 'They point to lecture notes on relativity, opened and checked. The 1916 paper only keeps the metric.'),
     why: t('L’article de 1916 ne traite ni d’horizon ni de trou noir.', 'The 1916 paper deals with neither horizons nor black holes.'),
     sources: ['schwarzschild1916', 'carroll1997'], impact: t('Références seulement.', 'References only.'), tests: ['tests/unit/integrity.test.ts'],
+  },
+  {
+    id: 'SC-008', date: '2026-12-22', version: '0.2.3',
+    title: t('Un modèle n’est pas une simple hypothèse', 'A model is not a mere hypothesis'),
+    before: t('La fiche du disque mince et sa formule de température étaient étiquetées « Hypothèse ».', 'The sheet of the thin disk and its temperature formula were labelled “Hypothesis”.'),
+    after: t('Une fiche dit d’abord ce qu’est le modèle : théorie, approximation, données ou choix artistique. Le disque mince est un modèle théorique ; sa formule, newtonienne, est une approximation. Ses hypothèses restent listées à part.', 'A sheet first says what the model is: theory, approximation, data or artistic choice. The thin disk is a theoretical model; its formula, Newtonian, is an approximation. Its assumptions stay listed apart.'),
+    why: t('Un modèle publié repose sur des hypothèses, mais ne s’y réduit pas : il donne des résultats que l’on peut calculer et comparer.', 'A published model rests on assumptions but does not come down to them: it gives results that can be computed and compared.'),
+    sources: ['shakura1973', 'pageThorne1974'], impact: t('Étiquettes seulement. Aucune valeur ni équation ne change.', 'Labels only. No value or equation changes.'), tests: ['tests/unit/integrity.test.ts'],
   },
 ];

@@ -4,6 +4,7 @@ import { skipToExploration } from '@/stores/journey';
 import { useAtlas } from '@/stores/atlas';
 import { useExplain } from '@/stores/explain';
 import { useGuide } from '@/stores/guide';
+import { useLibrary } from '@/stores/library';
 import { useModules } from '@/stores/modules';
 import { closeOverlay, closePanel, leaveContemplation } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
@@ -14,6 +15,7 @@ export function escape(): void {
   const guide = useGuide.getState();
   if (phase !== 'explore') skipToExploration();
   else if (useExplain.getState().openId) useExplain.getState().close();
+  else if (overlay === 'knowledge' && useLibrary.getState().query) useLibrary.getState().setQuery('');
   else if (overlay) closeOverlay();
   else if (contemplating) leaveContemplation();
   else if (!interfaceVisible) set({ interfaceVisible: true });

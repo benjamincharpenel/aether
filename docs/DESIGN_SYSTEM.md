@@ -100,7 +100,7 @@ Aucune graisse ni taille propre à un composant (vérifié par test).
 | `Guide`, `Tips` | Carte et ligne au-dessus des commandes ; progression en points lumineux |
 | `Contemplation` | Cinq commandes en mots, dans une barre qui s'efface |
 | `LevelPicker` | Trois mots au pied du panneau |
-| `OpenKnowledge` | Dialogue plein écran : recherche, salles, listes, fiches. Statut d'une source : un point plein, à moitié, ou en pointillé, **et** une phrase |
+| `OpenKnowledge` | Dialogue plein écran : recherche, salles, listes, fiches. Statut d'une source : un point plein, à moitié, ou en pointillé, **et** une phrase. Nature d'un modèle : un carré, deux traits, un disque ou un losange, **et** un mot. Le fond est plus dense que celui d'Explorer (0,90 au lieu de 0,84) : il porte de longs textes |
 | `ReportForm` | Champs avec libellé visible et contour `--field-line`, d'un contraste d'au moins 3:1 |
 | `ResetPreferences` | Dit ce qui sera effacé, demande une fois, met la réponse sans risque sous la main |
 

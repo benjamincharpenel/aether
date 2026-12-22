@@ -961,6 +961,10 @@ export const scenarios = {
       await room.getByRole('heading', { name: /gravitational field of a mass point/ }).waitFor();
       assert(await page.evaluate(() => document.activeElement?.tagName === 'H3'), 'the focus does not follow');
       await room.getByText('Consultée le').waitFor();
+      // Three different things: the licence, the rights, and what AETHER does with it.
+      for (const part of ['Licence', 'Droits', 'Utilisation par AETHER']) await room.getByRole('term').filter({ hasText: new RegExp(`^${part}$`) }).waitFor();
+      await room.getByText('Licence de diffusion présumée par arXiv').waitFor();
+      await room.getByText('Citée comme référence').waitFor();
       const link = room.getByRole('link', { name: /Ouvrir le document/ });
       assert((await link.getAttribute('href')) === 'https://arxiv.org/abs/physics/9905030' && (await link.getAttribute('rel')) === 'noreferrer', 'wrong link');
       const after = await page.evaluate(() => [window.canvas === document.querySelector('canvas'), JSON.stringify([window.gpu, window.aether.rig.current])]);
@@ -986,6 +990,12 @@ export const scenarios = {
       await room.getByRole('button', { name: /Models and approximations/ }).click();
       await room.getByRole('button', { name: /Temperature of the thin disk/ }).click();
       for (const part of ['Assumptions', 'Where it holds', 'Simplifications', 'What is missing', 'Artistic choices', 'Tests', 'What the tests do not say']) await room.getByRole('heading', { name: part, exact: true }).waitFor();
+      await room.getByText('Theoretical model').first().waitFor();
+      await room.locator('.katex math').first().waitFor();
+      await back();
+      await room.getByRole('button', { name: /Colour of a hot body/ }).click();
+      await room.locator('.katex', { hasText: 'Planck’s law' }).first().waitFor();
+      assert((await room.locator('.katex').first().textContent()).includes('0.92'), 'French decimals in English');
       await back();
       await back();
       await room.getByRole('button', { name: /Scientific corrections/ }).click();
@@ -1005,6 +1015,97 @@ export const scenarios = {
       for (const part of ['HYG Database v4.1', 'CC BY-SA 4.0', 'SIL OPEN FONT LICENSE', 'Newsreader', 'react-dom', 'three']) assert(notices.includes(part), `${part} is missing from the notices shipped with the build`);
       const french = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] *')].filter((e) => e.children.length === 0 && /[éèàç]|\b(les|une|des)\b/.test(e.textContent)).map((e) => e.textContent));
       assert(french.length === 0, `French in the English version: ${french.slice(0, 3).join(' | ')}`);
+    }),
+
+  'integrity: equations are typeset, and fit the smallest phone': () =>
+    withApp({ width: 390, height: 800, motion: 'reduced' }, async (page) => {
+      const engine = [];
+      page.on('request', (r) => /katex/i.test(r.url()) && engine.push(r.url()));
+      await explore(page);
+      await page.keyboard.press('k');
+      const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+      await room.getByRole('button', { name: /Modèles et approximations/ }).click();
+      const cards = room.locator('[data-view^="model "]');
+      const ids = await cards.evaluateAll((list) => list.map((e) => e.dataset.view));
+      assert(ids.length === 12, `${ids.length} models`);
+      assert(engine.length === 0, 'the formula engine loads before any formula is shown');
+      let equations = 0;
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const id of ids) {
+          await room.locator(`[data-view="${id}"]`).click();
+          await room.locator('h3').waitFor();
+          if ((await room.getByRole('heading', { name: 'Équations', exact: true }).count()) > 0) await room.locator('.katex').first().waitFor();
+          const seen = await room.evaluate((dialog) => ({
+            wide: dialog.scrollWidth > dialog.clientWidth,
+            lines: [...dialog.querySelectorAll('li:has(.katex)')].map((li) => ({ over: li.scrollWidth - li.clientWidth, read: !!li.querySelector('math'), hidden: li.querySelector('.katex-html')?.getAttribute('aria-hidden') === 'true', wrong: !!li.querySelector('.katex-error') })),
+          }));
+          assert(!seen.wide, `${id} overflows at ${width}`);
+          for (const l of seen.lines) assert(l.over <= 0 && l.read && l.hidden && !l.wrong, `${id} at ${width}: ${JSON.stringify(l)}`);
+          equations += seen.lines.length;
+          await room.getByRole('button', { name: 'Retour', exact: true }).click();
+          assert((await page.evaluate(() => document.activeElement?.dataset.view)) === id, `going back from ${id} loses the place`);
+        }
+      }
+      assert(equations === 38, `${equations} equations seen`);
+      assert(engine.length > 0, 'the engine was never asked for');
+    }),
+
+  'integrity: Open Knowledge is walked through with the keyboard': () =>
+    withApp({ width: 1000, height: 700, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+      const focused = () => page.evaluate(() => { const e = document.activeElement; return e?.dataset.view ?? (e?.matches('[data-title]') ? `title ${e.textContent}` : e?.getAttribute('aria-label') ?? e?.tagName); });
+      const back = room.getByRole('button', { name: 'Retour', exact: true });
+      const search = room.getByRole('searchbox');
+      // From a reference of the Atlas, and back to that very reference.
+      await page.keyboard.press('a');
+      const panel = page.locator('aside');
+      await panel.getByRole('searchbox').fill('ombre');
+      await panel.getByRole('button', { name: /^Ombre du trou noir/ }).click();
+      const cite = panel.getByRole('button', { name: /^J. L. Synge/ }).first();
+      await cite.focus();
+      await page.keyboard.press('Enter');
+      await room.waitFor();
+      assert((await focused()).startsWith('title The escape of photons'), `opens on ${await focused()}`);
+      await page.keyboard.press('Escape');
+      await room.waitFor({ state: 'detached' });
+      assert(await cite.evaluate((e) => e === document.activeElement), `closing gives the focus to ${await focused()}`);
+      // Down two pages and back up, by keys alone.
+      await page.keyboard.press('k');
+      await room.waitFor();
+      assert((await back.count()) === 0, 'a way back from the entrance');
+      await room.locator('[data-view="room models"]').focus();
+      await page.keyboard.press('Enter');
+      assert((await focused()) === 'title Modèles et approximations', await focused());
+      await room.locator('[data-view="model thinDisk"]').focus();
+      await page.keyboard.press('Enter');
+      assert((await focused()) === 'title Température du disque mince', await focused());
+      await back.focus();
+      await page.keyboard.press('Enter');
+      assert((await focused()) === 'model thinDisk', await focused());
+      await back.focus();
+      await page.keyboard.press('Enter');
+      assert((await focused()) === 'room models', await focused());
+      // Back is a button of its own, first in order, outside the field.
+      await room.locator('[data-view="room models"]').press('Enter');
+      const [a, b] = [await back.boundingBox(), await search.locator('..').boundingBox()];
+      assert(a.x + a.width <= b.x, 'the way back touches the search');
+      // Typing, and erasing what was typed, never takes the focus away.
+      await search.focus();
+      await page.keyboard.type('disque');
+      await room.getByRole('status').waitFor();
+      for (let i = 0; i < 6; i++) await page.keyboard.press('Backspace');
+      assert((await focused()) === 'Chercher une source, un modèle', `erasing gives the focus to ${await focused()}`);
+      // Escape clears the search first, then closes.
+      await page.keyboard.type('synge');
+      await page.keyboard.press('Escape');
+      assert((await search.inputValue()) === '' && (await room.count()) === 1, 'Escape does not clear the search first');
+      await page.keyboard.type('synge');
+      await room.getByRole('button', { name: 'Effacer la recherche' }).press('Enter');
+      assert((await focused()) === 'Chercher une source, un modèle', 'clearing loses the focus');
+      await page.keyboard.press('Escape');
+      await room.waitFor({ state: 'detached' });
     }),
 
   'integrity: a report is prepared here and sent nowhere': () =>
@@ -1108,6 +1209,17 @@ export const scenarios = {
       settings: (page) => page.getByRole('button', { name: 'Paramètres' }).click(),
       help: (page) => page.keyboard.press('?'),
       knowledge: (page) => page.keyboard.press('k'),
+      model_sheet: async (page) => {
+        await page.keyboard.press('k');
+        await page.getByRole('dialog').locator('[data-view="room models"]').click();
+        await page.getByRole('dialog').locator('[data-view="model thinDisk"]').click();
+        await page.locator('[role=dialog] .katex').first().waitFor();
+      },
+      source_sheet: async (page) => {
+        await page.keyboard.press('k');
+        await page.getByRole('dialog').locator('[data-view="room references"]').click();
+        await page.getByRole('dialog').locator('[data-view="source luminet1979"]').click();
+      },
       report: async (page) => {
         await page.keyboard.press('k');
         await page.getByRole('dialog').getByRole('button', { name: 'Signaler une erreur' }).click();
@@ -1117,7 +1229,7 @@ export const scenarios = {
     await withApp({ width: 1000, height: 640, motion: 'reduced' }, async (page) => {
       await page.evaluate(axe);
       const check = async (name) => {
-        const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`));
+        const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} (${n.any[0]?.message ?? ''})`).join(' | ')}`));
         faults.push(...found.map((f) => `${name}: ${f}`));
       };
       await check('introduction');
@@ -1125,6 +1237,8 @@ export const scenarios = {
       for (const [name, open] of Object.entries(states)) {
         await open(page);
         await page.waitForTimeout(500);
+        // A dialog still fading in has the contrast of its veil: judge it once it is there.
+        await page.waitForFunction(() => [...document.querySelectorAll('[role=dialog]')].every((d) => { for (let e = d; e; e = e.parentElement) if (getComputedStyle(e).opacity !== '1') return false; return true; }));
         await check(name);
         if (name !== 'scene') await page.keyboard.press('Escape');
         await page.waitForTimeout(350);
