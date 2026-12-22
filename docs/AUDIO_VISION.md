@@ -29,8 +29,8 @@ Chaque famille a son propre réglage, indépendant des autres. Une quatrième, l
 
 ## Le respect du visiteur
 
-- **Aucune lecture imposée.** Le son ne démarre que sur un geste explicite.
-- **Le silence est un choix, et il est respecté** : chaque visite commence sans son, et les volumes choisis sont gardés.
+- **Aucune lecture imposée.** Le son commence avec le geste d'entrée, annoncé avant lui, et l'on peut entrer en silence au même endroit.
+- **Le silence est un choix, et il est respecté** : il est retenu d'une visite à l'autre.
 - Une transition musicale ne coupe pas net et ne surprend pas.
 - Aucune information n'existe seulement par le son.
 
@@ -56,4 +56,4 @@ Aucune ressource n'entre dans le dépôt sans une fiche complète, et sans véri
 
 ## Conditions de réussite
 
-**Non remplies à ce jour, faute d'écoute humaine.** Protocole : [LISTENING.md](LISTENING.md). Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test ; accord avec l'image jugé à 1×, puis contrôlé à 0,25× et 2×.
+**Pas encore remplies.** Une première écoute de la musique a eu lieu, le protocole complet reste à faire. Protocole : [LISTENING.md](LISTENING.md). Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test ; accord avec l'image jugé à 1×, puis contrôlé à 0,25× et 2×.

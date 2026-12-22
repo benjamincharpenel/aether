@@ -144,7 +144,7 @@ La synthèse en direct donnait un bourdon. Une musique générée par IA aurait 
 Le tempo vient de la caméra : 42 secondes par vue, donc 57,14 battements par minute. L'accord tient à la forme, pas à une horloge : la musique n'est jamais coupée ni étirée pour suivre l'image.
 
 ### 48. Le son est dans la visite, pas dans les préférences
-Les volumes sont gardés, l'activation ne l'est pas. Une page qui se recharge est muette, comme le navigateur et la courtoisie le demandent.
+Les volumes sont gardés, l'activation ne l'est pas. Une page qui se recharge est muette, comme le navigateur et la courtoisie le demandent. *Précisée par la décision 52 : le choix du silence, lui, est retenu.*
 
 ### 49. Le son ne suit plus la caméra
 L'ancienne ambiance s'ouvrait en s'approchant. Elle changeait à chaque geste et suggérait un signal. Seule l'entrée en contemplation avance les cordes graves, en plusieurs secondes.
@@ -154,3 +154,11 @@ Décodée d'un bloc, la musique occuperait 150 Mo. Opus d'abord, MP3 pour les na
 
 ### 51. La limite de confort ralentit, elle ne coupe pas
 Au-delà de 3 degrés par seconde, la caméra garde son trajet et le parcourt moins vite. L'interface le dit quand cela arrive.
+
+### 52. Le son commence en entrant
+Décision du fondateur. Le bouton d'entrée active le son, l'écran l'annonce, et l'on peut entrer en silence au même endroit.
+
+**Compatibilité avec la charte : aucune contradiction relevée.** L'article 04 demande que le silence reste un choix accessible et que les préférences de silence soient respectées ; les articles 02 et 08, que l'utilisateur garde le contrôle. L'annonce avant le geste, l'autre entrée, le silence retenu et la touche `S` y répondent. Ce qui change est une règle interne plus stricte, « éteint par défaut », posée au début de RESONANCE. La charte n'est pas modifiée.
+
+### 53. Adoucir par le jeu, pas par le volume
+La variation est une partition à part. La première version reste identique à l'octet près, pour comparer deux choses justes. Les deux ont le même niveau général : une version plus faible paraîtrait plus douce sans l'être.

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { countGpu } from '../../tools/count-gpu.mjs';
-import { assert, BASE, explore, listen, luminance, orbit, OUTPUT, until, withApp } from './harness.mjs';
+import { assert, BASE, explore, listen, luminance, orbit, OUTPUT, photograph, steady, until, withApp } from './harness.mjs';
 
 /** What docs/SECURITY.md recommends to the host. The application must work under it. */
 const SECURITY_HEADERS = JSON.parse(readFileSync(new URL('../../tools/security-headers.json', import.meta.url), 'utf8'));
@@ -124,9 +124,8 @@ export const scenarios = {
           window.aether.useSingularity.getState().set({ paused: true, bloom: 0, exposure: 2.5 });
           window.aether.rig.jump({ azimuth: 0.5, polar: 0.03, distance: d });
         }, distance);
-        await page.waitForTimeout(5000);
-        const { cx, cy, focal } = await page.evaluate(() => ({ ...window.aether.view }));
-        const at = await luminance(page, await page.screenshot({ path: `${OUTPUT}shadow-${distance}.png` }));
+        const { view: { cx, cy, focal }, picture } = await photograph(page, `shadow-${distance}`);
+        const at = await luminance(page, picture);
         const sin = ((3 * Math.sqrt(3)) / 2 / distance) * Math.sqrt(1 - 1 / distance);
         const expected = focal * Math.tan(Math.asin(sin));
         // First light met from the centre outwards: the photon ring, at the edge of the shadow.
@@ -155,9 +154,9 @@ export const scenarios = {
         window.aether.useSingularity.getState().set({ lensing: false, stars: 2 });
         window.aether.rig.jump({ azimuth: 2.2, polar: 1.3, distance: 240 });
       });
-      await page.waitForTimeout(6000);
-      const { v, m } = await page.evaluate(() => ({ v: { ...window.aether.view }, m: [...window.aether.skyRotation] }));
-      const at = await luminance(page, await page.screenshot({ path: `${OUTPUT}sky.png` }));
+      const { view: v, picture } = await photograph(page, 'sky');
+      const m = await page.evaluate(() => [...window.aether.skyRotation]);
+      const at = await luminance(page, picture);
       const file = Buffer.from(readFileSync(new URL('../../public/assets/stars.txt', import.meta.url), 'utf8'), 'base64');
       const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
       let checked = 0;
@@ -502,7 +501,9 @@ export const scenarios = {
       await card.getByRole('button', { name: 'Continuer' }).click();
       await step('Ou regardez, simplement');
       await page.getByRole('button', { name: 'Contempler', exact: true }).click();
-      await page.getByText('Échap pour revenir').waitFor();
+      // The card of the tour, on its way out, holds the same words.
+      await page.getByRole('status').filter({ hasText: 'Échap pour revenir' }).waitFor();
+      await card.waitFor({ state: 'detached' });
       await page.keyboard.press('Escape');
       await page.locator('[class*=topBar]').waitFor();
       assert((await card.count()) === 0, 'the tour does not end');
@@ -582,7 +583,12 @@ export const scenarios = {
       await page.getByText('Touchez l’écran pour retrouver').waitFor();
       await fits(page.getByRole('group', { name: 'Commandes de contemplation' }));
       await page.screenshot({ path: `${OUTPUT}mobile-contemplation.png` });
-      await page.getByRole('button', { name: 'Quitter' }).tap();
+      // The controls may have left during the shot: a touch brings them back, as the hint says.
+      const leave = page.getByRole('button', { name: 'Quitter' });
+      for (let i = 0; i < 6 && (await leave.count()) > 0; i++) {
+        await page.touchscreen.tap(195, 260);
+        await leave.tap({ timeout: 6000 }).catch(() => undefined);
+      }
       await page.locator('[class*=topBar]').waitFor();
     }),
 
@@ -922,11 +928,17 @@ export const scenarios = {
       for (const [width, height] of sizes) {
         await page.setViewportSize({ width, height });
         for (const open of [false, true]) {
-          if (open) await page.keyboard.press('i');
-          await page.waitForTimeout(500);
+          if (open) {
+            await page.keyboard.press('i');
+            await page.locator('aside').waitFor();
+          }
+          await page.waitForTimeout(200);
+          await steady(page, 'aside, header nav, [class*=utilities], [class*=dock]');
           problems.push(...(await faults()).map((f) => `${width}×${height}${open ? ', panel open' : ''}: ${f}`));
-          if (open) await page.keyboard.press('i');
-          await page.waitForTimeout(400);
+          if (open) {
+            await page.keyboard.press('i');
+            await page.locator('aside').waitFor({ state: 'detached' });
+          }
         }
       }
       assert(problems.length === 0, problems.join('\n'));
@@ -1282,7 +1294,7 @@ export const scenarios = {
 
       await page.getByRole('button', { name: 'Activer le son' }).click();
       await until(page, () => window.heard.level() > -60, 'nothing is heard');
-      await until(page, () => window.heard.playing().join() === 'horizon-air,horizon-depth,beyond-the-horizon', 'the soundscape is incomplete');
+      await until(page, () => window.heard.playing().join() === 'horizon-air,horizon-depth,beyond-the-horizon-weightless', 'the soundscape is incomplete');
       assert(sounds.length > 0 && sounds.every((u) => u.endsWith('.webm') && new URL(u).origin === new URL(BASE).origin), `wrong files: ${sounds}`);
 
       await page.keyboard.press('s');
@@ -1303,6 +1315,76 @@ export const scenarios = {
       assert((await untouched()).join() === '0,0,0' && sounds.length === 0, 'a page loaded again plays by itself');
     }),
 
+  'resonance: entering brings the sound in, slowly, and says so before': () =>
+    withApp({ width: 900, height: 640, init: listen, locale: 'fr-FR' }, async (page) => {
+      const begin = page.getByRole('button', { name: 'Commencer l’exploration' });
+      const nothing = async () => assert((await page.evaluate(() => [window.heard.contexts.length, window.heard.media.length].join())) === '0,0', 'sound before the visitor enters');
+      const quiet = () => page.evaluate(() => JSON.parse(localStorage.getItem('aether.settings')).state.quiet);
+      await page.getByText('En entrant, vous activez la musique et les sons.').waitFor();
+      // Whoever listens to the page rather than looks at it is told as well.
+      assert((await begin.evaluate((b) => document.getElementById(b.getAttribute('aria-describedby'))?.textContent)) === 'En entrant, vous activez la musique et les sons.', 'the button does not say it');
+      await page.mouse.move(200, 200);
+      await page.waitForTimeout(600);
+      await nothing();
+      await begin.click();
+      await until(page, () => window.heard.playing().length === 3, 'entering brings no music');
+      const first = await page.evaluate(() => new Promise((done) => setTimeout(() => done(window.heard.peak()), 150)));
+      assert(first < 0.08, `it starts at ${first}: that is no fade`);
+      assert((await page.evaluate(() => window.heard.sources)) === 0, 'a sign on top of the music');
+      await until(page, () => window.heard.level() > -60, 'the music never comes');
+      await page.locator('header').waitFor();
+      await page.getByRole('button', { name: 'Couper le son' }).waitFor();
+
+      // Silence is one key away, and is remembered at the next entrance.
+      await page.keyboard.press('s');
+      await until(page, () => window.heard.playing().length === 0, 'silence is not obeyed');
+      assert((await quiet()) === true, 'silence is not remembered');
+      await page.reload();
+      await page.getByText('En silence, comme la dernière fois.').waitFor();
+      await nothing();
+      await begin.click();
+      await page.locator('header').waitFor();
+      await page.waitForTimeout(500);
+      await nothing();
+      assert((await quiet()) === true, 'entering forgets the silence');
+
+      // And the way back to sound is on the same screen.
+      await page.reload();
+      await page.getByRole('button', { name: 'Entrer avec le son' }).click();
+      await until(page, () => window.heard.playing().length === 3, 'the other way in brings no sound');
+      assert((await quiet()) === false, 'the change of mind is not kept');
+      await page.reload();
+      await page.waitForTimeout(800);
+      await nothing();
+      await page.getByRole('button', { name: 'Entrer en silence' }).click();
+      await page.locator('header').waitFor();
+      await nothing();
+      assert((await quiet()) === true, 'entering in silence is not kept');
+    }),
+
+  'resonance: every way in keeps its promise, on a small screen and without motion': () =>
+    withApp({ width: 320, height: 568, init: listen, language: 'en', motion: 'reduced', locale: 'en-GB' }, async (page) => {
+      const said = page.getByText('Entering turns on music and sound.');
+      await said.waitFor();
+      const wide = await page.evaluate(() => [...document.querySelectorAll('main button, main p, main p span')].filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map((e) => e.textContent));
+      assert(wide.length === 0, `out of the screen: ${wide.join(' | ')}`);
+      // By keys alone.
+      await page.getByRole('button', { name: 'Begin exploration' }).press('Enter');
+      await until(page, () => window.heard.playing().length === 3, 'the keyboard brings no music');
+      // The key that skips everything is no consent: it enters in silence, and changes no choice.
+      await page.reload();
+      await said.waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('header').waitFor();
+      await page.waitForTimeout(500);
+      assert((await page.evaluate(() => window.heard.contexts.length)) === 0, 'Escape turns the sound on');
+      assert((await page.evaluate(() => JSON.parse(localStorage.getItem('aether.settings')).state.quiet)) === false, 'Escape changes the choice');
+      // Skipping the introduction is entering: it follows what the screen says.
+      await page.reload();
+      await page.getByRole('button', { name: 'Skip introduction' }).click();
+      await until(page, () => window.heard.playing().length === 3, 'skipping brings no music');
+    }),
+
   'resonance: every family has its own volume, kept, reset, and never a barrier': () =>
     withApp({ width: 900, height: 700, init: listen, locale: 'fr-FR' }, async (page) => {
       await explore(page);
@@ -1314,12 +1396,12 @@ export const scenarios = {
       await dialog.getByRole('switch', { name: /^Son/ }).click();
       await until(page, () => window.heard.playing().length === 3, 'the switch of the settings does nothing');
       await slider('Musique').press('Home');
-      await until(page, () => !window.heard.playing().includes('beyond-the-horizon'), 'music at zero still plays');
+      await until(page, () => !window.heard.playing().includes('beyond-the-horizon-weightless'), 'music at zero still plays');
       await slider('Ambiances').press('Home');
       await until(page, () => window.heard.playing().length === 0, 'ambience at zero still plays');
       assert((await slider('Musique').getAttribute('aria-valuetext')) === 'Muet', 'zero is not said');
       await slider('Musique').press('End');
-      await until(page, () => window.heard.playing().join() === 'beyond-the-horizon', 'music does not come back alone');
+      await until(page, () => window.heard.playing().join() === 'beyond-the-horizon-weightless', 'music does not come back alone');
       await slider('Sons d’interaction').press('Home');
       const quiet = await page.evaluate(() => window.heard.sources);
       for (let i = 0; i < 3; i++) await dialog.getByRole('switch', { name: /verre/ }).click();
@@ -1430,7 +1512,7 @@ export const scenarios = {
       assert(now.players === 5, `${now.players} players`);
       // Contemplation ends the rest: the piece and the first view start together.
       await page.keyboard.press('c');
-      await until(page, () => window.heard.playing().includes('beyond-the-horizon'), 'contemplation does not bring the music back');
+      await until(page, () => window.heard.playing().includes('beyond-the-horizon-weightless'), 'contemplation does not bring the music back');
     }),
 
   'resonance: missing files never stop the rest': () =>
@@ -1451,7 +1533,7 @@ export const scenarios = {
     withApp({ width: 900, height: 600, init: listen }, async (page) => {
       await explore(page);
       await page.keyboard.press('s');
-      await until(page, () => window.heard.playing().includes('beyond-the-horizon'), 'no music');
+      await until(page, () => window.heard.playing().includes('beyond-the-horizon-weightless'), 'no music');
       await page.keyboard.press('c');
       const bar = page.getByRole('group', { name: 'Commandes de contemplation' });
       const pace = bar.getByRole('slider', { name: 'Vitesse' });
@@ -1491,7 +1573,7 @@ export const scenarios = {
       await until(page, () => window.aether.rig.mode === 'free', 'the hand does not take over');
       await page.keyboard.press('Escape');
       await page.locator('header').waitFor();
-      assert((await page.evaluate(() => window.heard.playing().includes('beyond-the-horizon'))), 'leaving stops the music');
+      assert((await page.evaluate(() => window.heard.playing().includes('beyond-the-horizon-weightless'))), 'leaving stops the music');
     }),
 
   'resonance: without motion, the pace sets how long a view stays': () =>

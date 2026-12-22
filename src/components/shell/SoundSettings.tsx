@@ -1,5 +1,6 @@
 import { Slider, Toggle } from '@/components/ui/Controls';
 import { useCopy } from '@/i18n';
+import { setSound } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
@@ -10,7 +11,7 @@ const FAMILIES = ['music', 'ambience', 'signs'] as const;
 /** One switch, one volume, and three more for those who want them. */
 export function SoundSettings() {
   const copy = useCopy().settings.audio;
-  const { soundOn, set: setSession } = useSession();
+  const soundOn = useSession((s) => s.soundOn);
   const settings = useSettings();
   const fault = useStage((s) => s.soundFault);
   const slider = (key: 'volume' | (typeof FAMILIES)[number]) => (
@@ -25,7 +26,7 @@ export function SoundSettings() {
   );
   return (
     <section>
-      <Toggle label={copy.title} hint={copy.note} checked={soundOn} onChange={(on) => setSession({ soundOn: on })} />
+      <Toggle label={copy.title} hint={copy.note} checked={soundOn} onChange={setSound} />
       {slider('volume')}
       {FAMILIES.map(slider)}
       {fault && (

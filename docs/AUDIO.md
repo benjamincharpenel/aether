@@ -2,13 +2,14 @@
 
 Ce qui existe depuis RESONANCE (v0.2.4). Les principes et leur raison sont dans [AUDIO_VISION.md](AUDIO_VISION.md), les essais à faire dans [LISTENING.md](LISTENING.md).
 
-> **Aucune oreille humaine n'a encore jugé ces sons.** Ils ont été écrits, rendus et mesurés dans un environnement sans haut-parleur, par un assistant qui n'entend pas. Ce sont des propositions. **La validation artistique appartient au fondateur.**
+> **La première version de la musique a été écoutée par le fondateur le 22 décembre 2026** : appréciée, elle manquait encore de douceur. Une variation plus douce la remplace dans l'application et **attend son écoute**. Les ambiances et les sons d'interaction n'ont pas encore reçu d'avis. Tout est écrit et mesuré par un assistant qui n'entend pas : **la validation artistique appartient au fondateur.**
 
 ## Ce que l'on entend
 
 | Pièce | Durée | Rôle |
 | --- | --- | --- |
-| **Beyond the Horizon** | 6 min 32 s | Musique de SINGULARITY |
+| **Beyond the Horizon, en apesanteur** | 6 min 32 s | Musique de SINGULARITY |
+| Beyond the Horizon, première version | 6 min 32 s | Gardée pour comparer, pas livrée |
 | Air de l'horizon | 3 min 24 s | Ambiance : air, vibraphone à l'archet, verres frottés, violons lointains |
 | Fond de l'horizon | 2 min 50 s | Ambiance : cordes graves qui montent et se retirent, gong ralenti quatre fois |
 | Huit sons d'interaction | 1,4 à 3,6 s | Ouvrir, fermer, choisir, confirmer, activer, désactiver, entrer en contemplation, en sortir |
@@ -32,6 +33,36 @@ Ré majeur, 57,14 battements par minute. La caméra met 42 secondes par vue au r
 | Au-delà | Sous l'arche | Le motif s'arrête sur sa tierce : il ne conclut pas |
 
 Le motif : une quinte qui monte, un pas de plus, une lente retombée (la, mi, fa dièse ; mi, ré, do dièse, la, si).
+
+#### La variation en apesanteur
+
+Même thème, même harmonie, mêmes dix mesures par vue. **Même niveau général : la douceur vient du jeu, pas du volume.**
+
+| | Première version | Variation |
+| --- | --- | --- |
+| Piano | Frappes moyennes dans le chant, quatre notes par mesure à la main gauche | Frappes les plus douces, bord arrondi, aigus voilés, deux notes par mesure |
+| Thème | Le piano seul | Un souffle de violons éclot derrière chaque note et la porte |
+| Cordes | Entrent en 1,3 s, sortent en 1,9 s | Entrent en 2,4 s, sortent en 3,2 s, et tiennent ce que deux accords ont en commun |
+| Harmonie | Les accords de tension se résolvent | Ils flottent sur leur quarte ou leur neuvième, puis se dissolvent |
+| Basse | Presque partout | Se tait pendant des phrases entières |
+| Harpe | Huit notes par mesure | Quatre |
+| Sommet | Six instruments en doublure | Une éclaircie : violons, violoncelles en retrait, rien qui pousse |
+| Seuil et fin | Carillons à main | Vibraphone doux |
+| Salle | 5,2 s | 6,8 s, plus sombre et plus lointaine |
+| Notes | 885 | 583 |
+
+Mesuré sur les deux fichiers, au même niveau de −20,1 LUFS :
+
+| | Première version | Variation |
+| --- | --- | --- |
+| Montées soudaines de plus de 4 dB | 25,6 par minute | 15,3 |
+| Brillance (centre du spectre) | 1 085 Hz | 889 Hz |
+| Part de 2 à 5 kHz | −16,0 dB | −21,4 dB |
+| Part sous 90 Hz | −17,3 dB | −25,9 dB |
+| Écart de dynamique | 10,3 LU | 6,6 LU |
+| Page la plus forte, face à la moyenne | +3,6 dB | +2,1 dB |
+
+Ces chiffres disent que les attaques, les aigus, les graves et les sommets sont adoucis. Ils ne disent pas si la pièce est plus belle. **Risque connu** : les violoncelles et les altos ressortent moins qu'au départ.
 
 **L'accord avec l'image est de forme, pas d'horloge.** Si l'on entre en contemplation pendant le silence entre deux passages, la pièce et la première vue partent ensemble. Sinon la musique continue : elle n'est jamais coupée ni redémarrée pour suivre la caméra. Elle garde son tempo et sa hauteur à toutes les vitesses.
 
@@ -78,7 +109,7 @@ interactions ─┘
 
 **Règles tenues par des tests**
 
-- Avant un geste explicite : ni contexte audio, ni téléchargement. Une page rechargée est muette.
+- Avant un geste explicite : ni contexte audio, ni téléchargement. Une page rechargée est muette jusqu'à l'entrée.
 - Couper le son l'éteint en 0,35 seconde, puis suspend tout. Le silence ne coûte rien.
 - Une famille à zéro est mise en pause, pas seulement inaudible.
 - Une page cachée se tait. Elle ne reprend que si le son était actif.
@@ -88,11 +119,21 @@ interactions ─┘
 
 **Mémoire.** Les longues pièces sont lues en flux : décodée d'un bloc, la musique occuperait environ 150 Mo.
 
+### L'entrée
+
+Décision du fondateur, 22 décembre 2026 : l'immersion sonore commence en entrant dans AETHER.
+
+- L'introduction le dit **avant** : « En entrant, vous activez la musique et les sons. » À côté, « Entrer en silence ».
+- C'est le geste d'entrée lui-même qui démarre le son : aucune restriction de navigateur n'est contournée. Le son monte en sept secondes, pendant l'approche.
+- **Le silence choisi est retenu**, à l'entrée comme plus tard. À la visite suivante, l'écran dit « En silence, comme la dernière fois » et propose l'inverse.
+- Échap entre en silence sans changer ce choix : cette touche ne vaut pas accord, et les navigateurs ne la comptent pas comme un geste.
+- Couper le son reste à une touche (`S`) ou un bouton, partout.
+
 ### Réglages
 
 | Réglage | Origine | Pourquoi |
 | --- | --- | --- |
-| Son | Éteint, à chaque visite | Consentement |
+| Son | Activé par l'entrée, ou silence si c'est le dernier choix | Annoncé avant, refusable au même endroit |
 | Général | 60 | Valeur d'avant RESONANCE, conservée |
 | Musique | 80 | Présente, sous la voix d'une conversation |
 | Ambiances | 70 | Environ 12 décibels sous la musique |
@@ -104,7 +145,8 @@ Ces valeurs viennent de mesures et non d'une écoute : **à ajuster par le fonda
 
 | Fichier | Niveau (LUFS) | Écart de dynamique | Crête |
 | --- | --- | --- | --- |
-| Beyond the Horizon | −20,1 | 10,3 LU | −4,0 dB |
+| Beyond the Horizon, variation | −20,1 | 6,6 LU | −4,8 dB |
+| Beyond the Horizon, première version | −20,1 | 10,3 LU | −4,0 dB |
 | Air de l'horizon | −30,1 | 5,4 LU | −16,4 dB |
 | Fond de l'horizon | −29,9 | 4,1 LU | −18,4 dB |
 | Sons d'interaction | | | −17 dB |
@@ -144,7 +186,7 @@ Rien de ce qui suit n'est développé.
 
 ## Limites
 
-- Aucune écoute humaine, sur aucun appareil.
+- Une seule écoute humaine, de la première version de la musique.
 - Safari, Firefox et les téléphones non essayés. Safari sur iPhone peut refuser le second lecteur d'une ambiance ; elle reprend alors depuis son début, avec un court silence.
 - Une seule pièce : son retour, après une minute d'ambiance seule, peut finir par se remarquer.
 - Les cordes sont des sections enregistrées note à note : pas de vrai legato.

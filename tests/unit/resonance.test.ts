@@ -318,13 +318,20 @@ describe('sound files', () => {
   const files = readdirSync('src/assets/audio', { recursive: true, encoding: 'utf8' }).filter((f) => /\.\w+$/.test(f));
 
   it('exist in both formats, and nothing else does', () => {
-    const names = [...SIGNS.map((s) => `signs/${s}`), 'beyond-the-horizon', 'horizon-air', 'horizon-depth'];
+    const names = [...SIGNS.map((s) => `signs/${s}`), 'beyond-the-horizon', 'beyond-the-horizon-weightless', 'horizon-air', 'horizon-depth'];
     expect(files.map((f) => f.replaceAll('\\', '/')).toSorted()).toEqual(names.flatMap((n) => [`${n}.mp3`, `${n}.webm`]).toSorted());
+  });
+
+  it('ships the softer version, and keeps the first one out of the build', () => {
+    const used = readFileSync('src/data/recordings.ts', 'utf8');
+    expect(used).toContain("from '@/assets/audio/beyond-the-horizon-weightless.webm'");
+    expect(used).not.toMatch(/from '@\/assets\/audio\/beyond-the-horizon\.(webm|mp3)'/);
   });
 
   it('stay within a stated weight', () => {
     const weigh = (pattern: RegExp): number => files.filter((f) => pattern.test(f)).reduce((sum, f) => sum + statSync(`src/assets/audio/${f}`).size, 0) / 1e6;
-    expect(weigh(/\.webm$/)).toBeLessThan(9.5);
+    // One version of the piece is shipped, the other is kept to be compared.
+    expect(weigh(/(?<!the-horizon)\.webm$/)).toBeLessThan(9.5);
     expect(weigh(/signs.*\.webm$/)).toBeLessThan(0.2);
   });
 });

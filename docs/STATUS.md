@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **En attente de l'écoute et de la validation du fondateur.** `main` contient INTEGRITY (0.2.3).
+Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4`. **Première écoute du fondateur favorable ; une variation plus douce attend la sienne.** `main` contient INTEGRITY (0.2.3).
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
@@ -13,7 +13,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - **Open Knowledge** : 41 sources, 12 modèles, 8 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
-- **Son** : une pièce originale, deux ambiances, huit sons d'interaction, quatre volumes. Éteint par défaut. Voir [AUDIO.md](AUDIO.md).
+- **Son** : une pièce originale en deux versions, deux ambiances, huit sons d'interaction, quatre volumes. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
 - **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
@@ -22,9 +22,9 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 285 sur 285 |
+| Tests unitaires | 286 sur 286 |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 47 sur 47 |
+| Scénarios de bout en bout, Chromium | 49 sur 49 |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
@@ -50,7 +50,7 @@ Version **0.2.4 RESONANCE**, 22 décembre 2026, sur la branche `resonance-v0.2.4
 
 - **Fréquence d'images sur un vrai GPU.** L'environnement de développement n'a qu'un rendu logiciel (environ 2 images par seconde en 960 × 560, qualité Moyenne), ce qui ne dit rien d'une carte graphique. L'objectif de 60 images par seconde n'est donc **ni atteint ni démenti**. L'application affiche la valeur mesurée dans Paramètres.
 - Firefox, Safari, Edge et téléphones réels. Le petit écran n'est testé que par émulation dans Chromium.
-- **Le son n'a été écouté par personne.** Qualité, équilibre et fatigue restent à juger : [LISTENING.md](LISTENING.md).
+- **Le son n'a eu qu'une première écoute**, celle de la musique dans sa première version. La variation douce, les ambiances, les sons d'interaction et la fatigue restent à juger : [LISTENING.md](LISTENING.md).
 - Le plein écran n'est pas couvert par les tests automatiques.
 - Aucun essai avec un lecteur d'écran.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.

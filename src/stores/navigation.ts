@@ -67,6 +67,13 @@ export function toggleInterface(): void {
 
 export const resetCamera = (): void => rig.reset(prefersReducedMotion() ? 0 : undefined);
 
+/** Sound on or off because the visitor says so. The choice is kept for the next entrance. */
+export function setSound(on: boolean): void {
+  useSettings.setState({ quiet: !on });
+  useSession.setState({ soundOn: on });
+}
+export const toggleSound = (): void => setSound(!useSession.getState().soundOn);
+
 // --- Contemplation ---
 
 const VIEW_SECONDS = 42;

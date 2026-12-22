@@ -55,9 +55,9 @@ export class SoundEngine {
   }
 
   /** Must be called from a gesture the first time. Rejects when the browser offers no sound. */
-  async start(): Promise<void> {
+  async start(fade = FADE_IN): Promise<void> {
     this.on = true;
-    await this.wake();
+    await this.wake(fade);
   }
 
   stop(): void {
@@ -113,11 +113,11 @@ export class SoundEngine {
     this.signs = null;
   }
 
-  private async wake(): Promise<void> {
+  private async wake(fade = FADE_IN): Promise<void> {
     clearTimeout(this.sleep);
     const context = this.context ?? this.build();
     this.balance(0);
-    this.master?.gain.setTargetAtTime(gainOf(this.volumes.master) * MAKEUP, context.currentTime, FADE_IN / 3);
+    this.master?.gain.setTargetAtTime(gainOf(this.volumes.master) * MAKEUP, context.currentTime, fade / 3);
     await context.resume();
     if (this.volumes.interface > 0) void this.signs?.load();
   }

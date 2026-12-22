@@ -4,12 +4,13 @@ Tout ce que l'on entend dans AETHER est écrit ici, en code, et joué par des in
 
 | Fichier | Rôle |
 | --- | --- |
-| `horizon.py` | La partition de « Beyond the Horizon » |
+| `horizon.py` | La partition de « Beyond the Horizon », première version |
+| `weightless.py` | Sa variation plus douce, celle que l'application joue |
 | `places.py` | Les ambiances et les sons d'interaction |
 | `instruments.py`, `sampler.py` | Lire les enregistrements, jouer une note |
 | `mixing.py`, `render.py` | Équilibre, salle, niveau, rendu |
 | `encode.sh` | Fichiers livrés, Opus et MP3 |
-| `analyse.py` | Niveaux, équilibre, frottements écrits, clics |
+| `analyse.py`, `compare.py` | Niveaux, équilibre, frottements écrits, clics ; deux versions face à face |
 | `recordings.json`, `fetch.py` | Les enregistrements utilisés, leur révision et leur empreinte |
 
 ## Refaire

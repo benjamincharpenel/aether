@@ -5,7 +5,7 @@
 import { rig } from '@/core/camera/OrbitRig';
 import type { Shortcut } from '@/core/modules/registry';
 import { toggleFullscreen } from '@/hooks/useFullscreen';
-import { openOverlay, resetCamera, startTravel, toggleAtlas, toggleContemplation, toggleInterface, toggleSection } from '@/stores/navigation';
+import { openOverlay, resetCamera, startTravel, toggleAtlas, toggleContemplation, toggleInterface, toggleSection, toggleSound } from '@/stores/navigation';
 import { openLibrary } from '@/stores/library';
 import { useSession } from '@/stores/session';
 
@@ -47,7 +47,7 @@ const NAVIGATE: readonly AppShortcut[] = [
 
 const COMFORT: readonly AppShortcut[] = [
   { group: 'comfort', key: 'f', label: { fr: 'Plein écran', en: 'Full screen' }, run: toggleFullscreen },
-  { group: 'comfort', key: 's', label: { fr: 'Son', en: 'Sound' }, run: () => useSession.setState((s) => ({ soundOn: !s.soundOn })) },
+  { group: 'comfort', key: 's', label: { fr: 'Son', en: 'Sound' }, run: toggleSound },
   { group: 'comfort', key: 'h', label: { fr: 'Masquer ou retrouver l’interface', en: 'Hide or show the interface' }, run: toggleInterface },
   { group: 'comfort', key: 'n', label: { fr: 'En contemplation, vue suivante', en: 'In contemplation, next view' }, run: () => { if (useSession.getState().contemplating) startTravel(); } },
   { group: 'comfort', key: '?', label: { fr: 'Cette aide', en: 'This help' }, run: () => openOverlay('help') },

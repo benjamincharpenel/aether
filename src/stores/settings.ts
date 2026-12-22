@@ -19,6 +19,8 @@ interface SettingsState {
   music: number;
   ambience: number;
   signs: number;
+  /** The visitor last chose silence: entering AETHER then stays silent. */
+  quiet: boolean;
   /** Pace of the contemplative camera, from 0.25 to 2. Never touches the physics nor the music. */
   pace: number;
   /** Matter of the floating surfaces: `glass` blurs the scene behind them, which costs. */
@@ -49,6 +51,7 @@ const VALID = {
   music: between(0, 1),
   ambience: between(0, 1),
   signs: between(0, 1),
+  quiet: oneOf(true, false),
   pace: between(...PACES),
   material: oneOf('light', 'glass'),
   rest: oneOf(...REST_DELAYS),
@@ -68,6 +71,7 @@ export const useSettings = create<SettingsState>()(
       music: 0.8,
       ambience: 0.7,
       signs: 0.7,
+      quiet: false,
       pace: 1,
       material: 'light',
       rest: '12',
@@ -86,7 +90,7 @@ export const useSettings = create<SettingsState>()(
         return {
           ...current,
           language: pick('language'), level: pick('level'), quality: pick('quality'), motion: pick('motion'), volume: pick('volume'),
-          music: pick('music'), ambience: pick('ambience'), signs: pick('signs'), pace: pick('pace'),
+          music: pick('music'), ambience: pick('ambience'), signs: pick('signs'), quiet: pick('quiet'), pace: pick('pace'),
           material: pick('material'), rest: pick('rest'), travel: pick('travel'), values: pick('values'),
         };
       },

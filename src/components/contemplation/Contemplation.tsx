@@ -8,7 +8,7 @@ import { useWakeLock } from '@/hooks/useWakeLock';
 import { useCopy } from '@/i18n';
 import { useGuide } from '@/stores/guide';
 import { useModules } from '@/stores/modules';
-import { leaveContemplation, startTravel, stopTravel } from '@/stores/navigation';
+import { leaveContemplation, startTravel, stopTravel, toggleSound } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
@@ -37,7 +37,7 @@ export function Contemplation() {
   const copy = useCopy().contemplation;
   const lang = useSettings((s) => s.language);
   const setSettings = useSettings((s) => s.set);
-  const { soundOn, set } = useSession();
+  const soundOn = useSession((s) => s.soundOn);
   const travelling = useStage((s) => s.travelling);
   const vistas = useModules((s) => s.load.bundle?.vistas ?? []);
   const fullscreen = useFullscreen();
@@ -148,7 +148,7 @@ export function Contemplation() {
             }}
           />
           <Control label={copy.next} icon={<SkipForward aria-hidden />} onClick={nextView} />
-          <Control label={copy.sound} icon={soundOn ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />} pressed={soundOn} onClick={() => set({ soundOn: !soundOn })} />
+          <Control label={copy.sound} icon={soundOn ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />} pressed={soundOn} onClick={toggleSound} />
           {fullscreen.supported && (
             <Control label={copy.fullscreen} icon={fullscreen.active ? <Minimize aria-hidden /> : <Maximize aria-hidden />} pressed={fullscreen.active} onClick={toggleFullscreen} />
           )}

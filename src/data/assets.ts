@@ -102,10 +102,16 @@ export const ASSETS: readonly Asset[] = [
     origin: t('Écrits pour le projet avec une assistance par IA. Aucun code tiers copié n’est signalé dans le dépôt.', 'Written for the project with AI assistance. No copied third-party code is reported in the repository.'), version: null, license: OWN, changes: NONE, duties: [], open: [AI],
   },
   {
-    id: 'beyondTheHorizon', kind: 'sound', shipped: true, title: t('Musique « Beyond the Horizon »', 'Music, “Beyond the Horizon”'), author: 'AETHER',
-    origin: t('Pièce originale de 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Aucune mélodie, aucun arrangement ni enregistrement d’une œuvre existante n’a été utilisé.', 'Original piece of 6 min 32 s, written for SINGULARITY with AI assistance. No melody, arrangement or recording of an existing work was used.'), version: null, license: OWN, changes: NONE,
+    id: 'beyondTheHorizonWeightless', kind: 'sound', shipped: true, title: t('Musique « Beyond the Horizon », variation en apesanteur', 'Music, “Beyond the Horizon”, weightless variation'), author: 'AETHER',
+    origin: t('Variation plus douce de la pièce originale, 6 min 32 s, écrite après la première écoute du fondateur, avec une assistance par IA. Même thème, même harmonie. Aucune mélodie, aucun arrangement ni enregistrement d’une autre œuvre n’a été utilisé.', 'Softer variation of the original piece, 6 min 32 s, written after the founder’s first listening, with AI assistance. Same theme, same harmony. No melody, arrangement or recording of another work was used.'), version: null, license: OWN, changes: NONE,
     duties: [INSTRUMENTS], open: [AI, LIKENESS],
-    making: { files: 'src/assets/audio/beyond-the-horizon.{webm,mp3}', method: t('Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.', 'Score written in code, played by recorded instruments, mixed and given its room by computation. Made again identically by the commands of the repository.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+    making: { files: 'src/assets/audio/beyond-the-horizon-weightless.{webm,mp3}', method: t('Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.', 'Score written in code, played by recorded instruments, mixed and given its room by computation. Made again identically by the commands of the repository.'), tools: SOUND_TOOLS, checked: MEASURED, validation: UNHEARD },
+  },
+  {
+    id: 'beyondTheHorizon', kind: 'sound', shipped: false, title: t('Musique « Beyond the Horizon », première version', 'Music, “Beyond the Horizon”, first version'), author: 'AETHER',
+    origin: t('La pièce originale, 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Gardée telle quelle pour être comparée.', 'The original piece, 6 min 32 s, written for SINGULARITY with AI assistance. Kept as it was, to be compared.'), version: null, license: OWN, changes: NONE,
+    duties: [INSTRUMENTS], open: [AI, LIKENESS],
+    making: { files: 'src/assets/audio/beyond-the-horizon.{webm,mp3}', method: t('Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul.', 'Score written in code, played by recorded instruments, mixed and given its room by computation.'), tools: SOUND_TOOLS, checked: MEASURED, validation: t('Écoutée par le fondateur le 22 décembre 2026 : appréciée, mais il lui manquait de la douceur.', 'Heard by the founder on 22 December 2026: liked, but missing some softness.') },
   },
   {
     id: 'ambience', kind: 'sound', shipped: true, title: t('Ambiances de SINGULARITY', 'Ambience of SINGULARITY'), author: 'AETHER',

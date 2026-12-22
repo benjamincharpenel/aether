@@ -80,17 +80,34 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Questions ouvertes**
   - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
 
-## Musique « Beyond the Horizon »
+## Musique « Beyond the Horizon », variation en apesanteur
 
 - **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
-- **Origine** : Pièce originale de 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Aucune mélodie, aucun arrangement ni enregistrement d’une œuvre existante n’a été utilisé.
+- **Origine** : Variation plus douce de la pièce originale, 6 min 32 s, écrite après la première écoute du fondateur, avec une assistance par IA. Même thème, même harmonie. Aucune mélodie, aucun arrangement ni enregistrement d’une autre œuvre n’a été utilisé.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
-- **Fichiers** : `src/assets/audio/beyond-the-horizon.{webm,mp3}`
+- **Fichiers** : `src/assets/audio/beyond-the-horizon-weightless.{webm,mp3}`
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
 - **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
 - **Validation artistique** : En attente de l’écoute du fondateur.
+- **Obligations**
+  - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
+- **Questions ouvertes**
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+  - Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.
+
+## Musique « Beyond the Horizon », première version
+
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : non, gardée dans le projet
+- **Origine** : La pièce originale, 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Gardée telle quelle pour être comparée.
+- **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
+- **Modifications** : Aucune.
+- **Fichiers** : `src/assets/audio/beyond-the-horizon.{webm,mp3}`
+- **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul.
+- **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
+- **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés. Aucune écoute.
+- **Validation artistique** : Écoutée par le fondateur le 22 décembre 2026 : appréciée, mais il lui manquait de la douceur.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**
@@ -163,7 +180,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 ## Extrait de la table CIE 1931
 
-- **Auteur** : Colour Developers ; **version** : non renseignée ; **livrée** : non, tests seulement
+- **Auteur** : Colour Developers ; **version** : non renseignée ; **livrée** : non, gardée dans le projet
 - **Origine** : colour-science/colour, valeurs tous les 20 nm, dans tests/unit/cie1931.ts.
 - **Licence** : BSD 3-Clause pour la bibliothèque.
 - **Modifications** : Une valeur sur vingt.

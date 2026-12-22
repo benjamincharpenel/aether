@@ -10,6 +10,7 @@ encode() { # name, Opus rate, MP3 rate, folder
   ffmpeg -hide_banner -loglevel error -y -i "$from/$1.wav" -map_metadata -1 -fflags +bitexact -flags:a +bitexact -c:a libmp3lame -b:a "$3" "$to/$4$1.mp3"
 }
 encode beyond-the-horizon 112k 160k ''
+encode beyond-the-horizon-weightless 112k 160k ''
 encode horizon-air 64k 96k ''
 encode horizon-depth 56k 80k ''
 for sign in open close select confirm on off enter leave; do encode "$sign" 56k 64k signs/; done

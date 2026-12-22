@@ -8,19 +8,20 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 ### Ajouté
 
-- **« Beyond the Horizon »**, pièce originale de 6 min 32 s pour SINGULARITY, jouée par des instruments enregistrés.
+- **« Beyond the Horizon »**, pièce originale de 6 min 32 s pour SINGULARITY, jouée par des instruments enregistrés. Deux versions : la première, gardée pour comparer, et une **variation en apesanteur**, plus douce, que l'application joue.
+- **Le son commence en entrant dans AETHER.** L'introduction le dit avant et propose d'entrer en silence. Le dernier choix est retenu.
 - Deux ambiances et huit sons d'interaction, tirés des mêmes instruments et du même motif.
 - Moteur audio à trois familles et un volume général. Rien n'est chargé avant que le visiteur active le son.
 - Réglages : son, volume général, musique, ambiances, interactions. La réinitialisation les rétablit et coupe le son.
 - **Vitesse de la contemplation**, de 0,25× à 2×, dans la contemplation et dans Paramètres. Jamais plus de 3 degrés par seconde.
 - Partition, rendu et contrôle du son dans `tools/score`, refaits par trois commandes.
-- 23 tests unitaires et 8 scénarios de plus, qui mesurent le signal réellement produit.
+- 24 tests unitaires et 10 scénarios de plus, qui mesurent le signal réellement produit.
 
 ### Modifié
 
 - L'ambiance de synthèse provisoire est retirée, et avec elle sa variation selon la distance : le son ne réagit plus à chaque mouvement de caméra.
 - Une page cachée se tait.
-- Les scénarios de l'intégration continue passent un par un, en trois lots.
+- Les scénarios de l'intégration continue passent un par un, en trois lots. Cinq scénarios attendent désormais que l'image ou l'interface soit au repos, au lieu d'un nombre de secondes.
 
 ### Corrigé
 

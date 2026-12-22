@@ -12,6 +12,9 @@ const volumes = (): Volumes => {
   return { master: volume, music, ambience, interface: signs };
 };
 
+/** On entering, sound comes as slowly as the approach. */
+const ENTRANCE_SECONDS = 7;
+
 /**
  * Binds the engine to the sound switch, the volumes, the destination and the visibility of the page.
  * Sound is part of the visit, not of the preferences: a page that is loaded again is silent.
@@ -22,14 +25,15 @@ export function useSound(): void {
     engine.setVolumes(volumes());
     engine.setScape(useModules.getState().load.bundle?.soundscape ?? null);
 
-    const turn = (on: boolean): void => {
+    const turn = (on: boolean, entering = false): void => {
       if (!on) {
         engine.stop();
         return;
       }
       useStage.getState().set({ soundFault: false });
-      engine.start().then(
-        () => engine.play('on'),
+      engine.start(entering ? ENTRANCE_SECONDS : undefined).then(
+        // Entering has the music for an answer; a switch has a small sound of its own.
+        () => !entering && engine.play('on'),
         (error: unknown) => {
           console.warn('[aether] sound unavailable', error);
           useStage.getState().set({ soundFault: true });
@@ -48,7 +52,7 @@ export function useSound(): void {
       }),
       useModules.subscribe((s) => engine.setScape(s.load.bundle?.soundscape ?? null)),
       useSession.subscribe((s, before) => {
-        if (s.soundOn !== before.soundOn) turn(s.soundOn);
+        if (s.soundOn !== before.soundOn) turn(s.soundOn, before.phase !== 'explore');
         if (s.contemplating !== before.contemplating) engine.setContemplating(s.contemplating);
         speak(s, before);
       }),

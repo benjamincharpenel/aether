@@ -119,6 +119,64 @@ export function listen() {
   heard.playing = () => heard.media.filter((m) => !m.paused).map((m) => m.currentSrc.replace(/.*\/|-[\w-]{8}\.\w+$/g, ''));
 }
 
+/**
+ * Waits for the picture to be the final one: enough frames for every fade to end, then a view that no
+ * longer moves. A number of seconds would mean sixty frames here and six on a slow machine.
+ */
+export const settled = (page, frames = 30) =>
+  page.evaluate(
+    (least) =>
+      new Promise((resolve, reject) => {
+        let [seen, still, last] = [0, 0, ''];
+        const start = performance.now();
+        const look = () => {
+          const { cx, cy, focal, right, up, toCamera } = window.aether.view;
+          const now = JSON.stringify([cx, cy, focal, right, up, toCamera].map((v) => (typeof v === 'number' ? v.toFixed(2) : Object.values(v).map((n) => Number(n).toFixed(4)))));
+          still = now === last ? still + 1 : 0;
+          last = now;
+          if (++seen >= least && still >= 3) resolve(seen);
+          else if (performance.now() - start > 90_000) reject(new Error(`the view still moves after ${seen} frames`));
+          else requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      }),
+    frames,
+  );
+
+/**
+ * A screenshot of a picture that has settled, with the scene held for the time of the shot: on a
+ * machine without a graphics card, frames that keep coming can delay the capture past any limit.
+ * What is photographed is then exactly what was measured.
+ */
+export async function photograph(page, name) {
+  await settled(page);
+  await page.evaluate(() => {
+    const [real, held] = [window.requestAnimationFrame, []];
+    window.requestAnimationFrame = (run) => held.push(run);
+    window.thaw = () => {
+      window.requestAnimationFrame = real;
+      held.forEach((run) => real.call(window, run));
+    };
+  });
+  const view = await page.evaluate(() => ({ ...window.aether.view }));
+  const picture = await page.screenshot({ path: `${OUTPUT}${name}.png` });
+  await page.evaluate(() => window.thaw());
+  return { view, picture };
+}
+
+/** Waits until what is found by `selector` has stopped moving, or is gone. */
+export const steady = (page, selector) =>
+  page.waitForFunction(
+    (s) => {
+      const box = JSON.stringify([...document.querySelectorAll(s)].map((e) => [Object.values(e.getBoundingClientRect().toJSON()), getComputedStyle(e).opacity]));
+      const same = window.lastBox === box;
+      window.lastBox = box;
+      return same;
+    },
+    selector,
+    { polling: 120 },
+  );
+
 /** Decodes a screenshot into luminance, inside the page to avoid an image dependency. */
 export async function luminance(page, png) {
   const { width, data } = await page.evaluate(async (base64) => {

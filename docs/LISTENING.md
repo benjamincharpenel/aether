@@ -1,12 +1,27 @@
 # Protocole d'écoute
 
-Pour le fondateur. **Rien de ce protocole n'a encore été fait.** Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
+Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. Le reste du protocole est à faire, avec la variation en apesanteur. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
 
 ## Avant
 
 - Régler l'appareil à un volume habituel pour écouter de la musique, puis ne plus y toucher.
 - Commencer par les fichiers seuls, sans l'application : la musique d'abord, en entier, sans rien faire d'autre.
 - Écrire la première impression avant de chercher les défauts.
+
+## Comparer les deux versions
+
+Elles ont la même durée et le même niveau : on peut passer de l'une à l'autre au même moment, sans toucher au volume.
+
+| Moment | Ce que l'on compare |
+| --- | --- |
+| 0:42 | Le thème au piano : l'attaque de chaque note, et ce qui la suit |
+| 1:24 | Les violoncelles : chantent-ils encore assez ? |
+| 2:06 | La descente : chaude ou sombre ? |
+| 3:30 | La montée : marée ou effort ? |
+| 4:12 | Le sommet, devenu éclaircie : y perd-on de l'émotion ? |
+| 5:36 | La fin |
+
+À dire ensuite : laquelle garder, ou ce que l'une devrait prendre à l'autre.
 
 ## Séances
 

@@ -1,7 +1,7 @@
 import { easeCinematic, rig } from '@/core/camera/OrbitRig';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import { useModules } from '@/stores/modules';
-import { leaveContemplation } from '@/stores/navigation';
+import { leaveContemplation, setSound } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useStage } from '@/stores/stage';
 
@@ -21,10 +21,14 @@ function cutTo(action: () => void): void {
   }, CUT_MS);
 }
 
-/** Leaves the introduction with the cinematic approach. */
-export function beginJourney(): void {
+/**
+ * Leaves the introduction with the cinematic approach. Sound starts here, in the gesture itself: no
+ * browser would let it start otherwise, and the introduction says what the button does.
+ */
+export function beginJourney(withSound: boolean): void {
   const profile = useModules.getState().load.bundle?.camera;
   if (!profile || useSession.getState().phase !== 'intro') return;
+  setSound(withSound);
   useSession.getState().set({ phase: 'transit' });
   if (prefersReducedMotion()) {
     cutTo(() => {

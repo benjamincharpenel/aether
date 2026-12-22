@@ -104,7 +104,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 - **Fait** : une composition originale, deux ambiances, huit sons d'interaction, joués par des instruments enregistrés aux droits vérifiés. Volumes indépendants, silence immédiat, rien d'imposé. Voir [AUDIO.md](AUDIO.md).
 - **Preuve** : tests sur le signal produit, niveaux mesurés, production refaite à l'identique.
-- **Reste** : **aucune écoute humaine.** L'écart ne se ferme qu'après les séances de [LISTENING.md](LISTENING.md) et la validation du fondateur.
+- **Première écoute du fondateur, 22 décembre 2026** : la musique est appréciée ; il lui manquait de la douceur. Une variation plus douce est proposée.
+- **Reste** : l'écoute de cette variation, des ambiances et des sons d'interaction, selon [LISTENING.md](LISTENING.md), puis la validation du fondateur.
 
 ### E-16. Vitesse de contemplation fixe
 

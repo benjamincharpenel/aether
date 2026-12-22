@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion';
+import { Volume2, VolumeX } from 'lucide-react';
+import { useId } from 'react';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { beginJourney, skipToExploration } from '@/stores/journey';
+import { setSound } from '@/stores/navigation';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useCopy } from '@/i18n';
 import { useModules } from '@/stores/modules';
+import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import css from './Intro.module.css';
 
@@ -13,6 +17,8 @@ export function Intro() {
   const copy = useCopy();
   const reduced = useReducedMotion();
   const ready = useStage((s) => s.sky !== null);
+  const quiet = useSettings((s) => s.quiet);
+  const about = useId();
   const status = useModules((s) => s.load.status);
   const available = ready && status === 'ready';
   const appear = (delay: number) =>
@@ -41,9 +47,21 @@ export function Intro() {
             {copy.errors.module}. {copy.errors.moduleText}
           </p>
         ) : available ? (
-          <button type="button" className={css.begin} onClick={beginJourney}>
-            {copy.intro.begin}
-          </button>
+          <>
+            <button type="button" className={css.begin} aria-describedby={about} onClick={() => beginJourney(!quiet)}>
+              {copy.intro.begin}
+            </button>
+            {/* Said before, not discovered after: what entering does to the ears, and the other way in. */}
+            <p className={css.sound}>
+              <span id={about}>
+                {quiet ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+                {quiet ? copy.intro.silent : copy.intro.sound}
+              </span>{' '}
+              <button type="button" onClick={() => beginJourney(quiet)}>
+                {quiet ? copy.intro.withSound : copy.intro.withoutSound}
+              </button>
+            </p>
+          </>
         ) : (
           <p role="status" className={css.status}>
             {copy.intro.loading}
@@ -51,7 +69,7 @@ export function Intro() {
         )}
       </motion.div>
       {available && (
-        <button type="button" className={css.skip} onClick={skipToExploration}>
+        <button type="button" className={css.skip} onClick={() => { setSound(!quiet); skipToExploration(); }}>
           {copy.intro.skip}
         </button>
       )}

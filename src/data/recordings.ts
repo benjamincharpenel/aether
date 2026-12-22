@@ -8,8 +8,9 @@ import airMp3 from '@/assets/audio/horizon-air.mp3';
 import airWebm from '@/assets/audio/horizon-air.webm';
 import depthMp3 from '@/assets/audio/horizon-depth.mp3';
 import depthWebm from '@/assets/audio/horizon-depth.webm';
-import horizonMp3 from '@/assets/audio/beyond-the-horizon.mp3';
-import horizonWebm from '@/assets/audio/beyond-the-horizon.webm';
+// The first version, beyond-the-horizon.*, stays in the same folder to be compared; it is not shipped.
+import horizonMp3 from '@/assets/audio/beyond-the-horizon-weightless.mp3';
+import horizonWebm from '@/assets/audio/beyond-the-horizon-weightless.webm';
 
 /** Opus first: about a third lighter at the same quality. MP3 for browsers that do not read it. */
 const both = (webm: string, mp3: string): Recording => [
