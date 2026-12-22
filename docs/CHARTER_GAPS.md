@@ -15,7 +15,7 @@ Aucun n'est corrigé ici. La colonne « Où » est une proposition ; le fondateu
 | 3 | 13, droits | Le ciel vient d'un catalogue sous CC BY-SA 4.0. La portée du partage à l'identique sur les captures et le rendu n'a pas été examinée | INTEGRITY, avis compétent |
 | 4 | 07, Open Knowledge | La section n'existe pas. Les références sont dans l'onglet Modèle et l'Atlas, sans licence, sans date de vérification ni identifiant séparé | INTEGRITY |
 | 5 | 07, corrections | Pas d'historique propre aux corrections scientifiques : elles sont dispersées entre `CHANGELOG.md` et `SCIENCE.md` | INTEGRITY |
-| 6 | 05 et 07, sources | 10 sources sur 34 n'ont été vérifiées que par des extraits. L'application le signale. Aucune relecture par un spécialiste | INTEGRITY, puis relecture humaine |
+| 6 | 05 et 07, sources | 10 sources sur 34 n'ont été vérifiées que par des extraits. L'application le signale. Les coefficients de Wyman et al. (couleurs) n'ont pas pu être relus dans l'article. Aucune relecture par un spécialiste | INTEGRITY, puis relecture humaine |
 | 7 | 08 et 15, préférences | On peut rétablir les paramètres du trou noir, mais **aucune commande ne réinitialise les préférences** enregistrées | INTEGRITY |
 | 8 | 15, confidentialité | Ce que l'application enregistre n'est documenté nulle part. Constat dans le code : deux entrées locales (`aether.settings`, `aether.guide`), aucun cookie, aucun compte, aucun service tiers | INTEGRITY |
 | 9 | 14, juridique | Aucune mention légale ni information de confidentialité, même provisoire. L'éditeur et l'hébergeur sont à fournir par le fondateur | Avant publication |
@@ -25,25 +25,36 @@ Aucun n'est corrigé ici. La colonne « Où » est une proposition ; le fondateu
 | 13 | 11, performances | Aucune mesure sur une vraie carte graphique ; stabilité sur plusieurs heures non essayée | Consolidation |
 | 14 | 12, qualité | Les contrôles existent mais se lancent à la main : pas d'intégration continue | Consolidation |
 | 15 | 04, son | L'ambiance actuelle est une synthèse provisoire, jamais écoutée par l'équipe, loin de « véritables compositions mélodiques ». Pas de sons d'interaction | RESONANCE |
-| 16 | 04, rythme | La vitesse de contemplation est fixe : ni rythme nominal « 1× », ni réglage. `AUDIO_VISION.md` n'en parle pas encore | À placer par le fondateur |
+| 16 | 04, rythme | La vitesse de contemplation est fixe. Le réglage demandé est décrit dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md), non développé | Version à choisir par le fondateur |
 
-## Points de la charte déjà tenus
+## Les vingt articles
 
-Vérifiés dans le code ou par les tests, sauf mention contraire.
+« Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
 
-| Article | Ce qui y répond |
-| --- | --- |
-| 02 | Visite facultative, rejouable, que l'on quitte à tout moment ; ni score ni quiz |
-| 03 | Celestial Elegance, validée par le fondateur |
-| 04 | Contemplation sans interface ; son coupé par défaut ; ambiance étiquetée artistique ; mouvement réduit respecté |
-| 05 | Étiquettes de preuve sur les affirmations, sources obligatoires pour ce qui est observé, constantes et formules testées |
-| 06 | Trois niveaux libres, unités expliquées, Atlas |
-| 08 | Reprise en main immédiate de la caméra ; l'interface ne s'efface ni pendant une lecture ni pendant un geste |
-| 09 | Clavier, focus visible, contraste calculé d'au moins 4,5:1, français et anglais |
-| 10 | Modules chargés à la demande, dépendances dans un seul sens, décisions consignées |
-| 12 | 197 tests unitaires et 30 scénarios, aucun supprimé |
-| 15 | Aucun compte, publicité ni suivi ; `npm audit` sans vulnérabilité connue le 22 décembre 2026 |
-| 17 à 19 | `main` modifiée seulement sur accord ; application privée |
+| Article | État | Appui ou écart |
+| --- | --- | --- |
+| 01 Vision | Aucun écart relevé | Quatre intentions dans la navigation ; aucun élément commercial |
+| 02 Liberté d'exploration | Aucun écart relevé | Visite facultative, rejouable, que l'on quitte à tout moment ; ni score ni quiz |
+| 03 Identité visuelle | Aucun écart relevé | Celestial Elegance, validée par le fondateur |
+| 04 Immersion | **Écarts 15, 16** | Tenus : contemplation sans interface, son coupé par défaut, ambiance étiquetée artistique, mouvement réduit |
+| 05 Rigueur scientifique | **Écart 6** | Tenus : étiquettes de preuve, source obligatoire pour ce qui est observé, constantes et formules testées |
+| 06 Pédagogie | Aucun écart relevé | Trois niveaux libres, unités expliquées, Atlas. La clarté pour un débutant n'a pas été essayée avec de vraies personnes |
+| 07 Transparence | **Écarts 4, 5, 6** | Tenus : références affichées avec leur degré de vérification |
+| 08 Ergonomie | **Écart 7** | Tenus : reprise en main immédiate de la caméra, interface présente pendant une lecture ou un geste |
+| 09 Accessibilité | **Écart 12** | Tenus : clavier, focus visible, contraste calculé d'au moins 4,5:1, français et anglais |
+| 10 Architecture | Aucun écart relevé | Modules chargés à la demande, dépendances dans un seul sens, décisions consignées |
+| 11 Performances | **Écart 13** | Tenus : préréglages de qualité, verre dépoli en option, mesures données avec leurs conditions |
+| 12 Qualité | **Écart 14** | Tenus : 197 tests unitaires et 30 scénarios, aucun supprimé |
+| 13 Propriété intellectuelle | **Écarts 1, 2, 3** | Tenus : provenance des images et des polices écrite dans [ART_DIRECTION.md](ART_DIRECTION.md) |
+| 14 Conformité juridique | **Écart 9** | Rien d'inventé : l'éditeur et l'hébergeur ne sont pas renseignés |
+| 15 Confidentialité | **Écarts 7, 8** | Tenus : aucun compte, publicité ni suivi ; `npm audit` sans vulnérabilité connue le 22 décembre 2026 |
+| 16 Intégrité | **Écart 10** | Tenus : contrôles non faits listés dans [STATUS.md](STATUS.md), modules absents dits absents |
+| 17 Gouvernance | Aucun écart relevé | Validations du fondateur consignées |
+| 18 Discipline | Aucun écart relevé | Branche dédiée, `main` modifiée seulement sur accord |
+| 19 Publication | **Écart 11** | Tenu : application privée |
+| 20 Autorité de la charte | Aucun écart relevé | Texte à la racine, renvois dans `CLAUDE.md` et `AGENTS.md` |
+
+Huit articles sans écart relevé, douze avec au moins un.
 
 ## Contradictions
 
@@ -53,4 +64,4 @@ Aucune contradiction relevée entre la charte et les règles de `CLAUDE.md`, `AG
 
 ## Tenir ce document à jour
 
-Une ligne corrigée est déplacée dans « déjà tenus » avec sa version. Un nouvel écart s'ajoute dès qu'il est constaté.
+Un écart corrigé quitte la première table, et l'article concerné mentionne la version qui l'a réglé. Un nouvel écart s'ajoute dès qu'il est constaté.

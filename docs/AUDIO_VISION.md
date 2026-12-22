@@ -2,7 +2,7 @@
 
 > **Document d'orientation. Rien de ce qui suit n'est développé.** Prévu pour RESONANCE (v0.2.4), après INTEGRITY.
 
-Orientations fixées par le fondateur. **L'audio doit devenir un pilier de l'expérience immersive, au même titre que le rendu visuel.**
+Ce document détaille l'article 04 de la [charte](../AETHER_CHARTER.md), qui fixe les principes et l'emporte en cas de désaccord.
 
 ## L'état actuel
 
@@ -24,6 +24,12 @@ AETHER ne contient qu'une ambiance de synthèse (`AmbientEngine`, dans `src/core
 | Interactions | Confirmer un geste | Courtes, douces, raffinées, jamais indispensables |
 
 Chaque famille a son propre réglage, indépendant des autres. Une quatrième, la **narration**, doit pouvoir s'y ajouter sans tout reprendre (voir ODYSSEY, [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md)).
+
+## L'image et la musique
+
+- Les compositions et les animations sont pensées **ensemble, à la vitesse nominale 1×** : c'est là que leur accord artistique et cinématographique se juge.
+- Quand le visiteur ralentit ou accélère les animations ([FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md), « Vitesse de la contemplation »), **la musique garde son tempo et sa hauteur d'origine**. Elle n'est ni étirée ni accélérée.
+- L'accord ne doit donc pas dépendre d'une synchronisation à l'image près : il doit rester agréable à 0,25× comme à 2×.
 
 ## Le respect du visiteur
 
@@ -64,4 +70,4 @@ Pistes pour RESONANCE, à confirmer à ce moment-là :
 
 ## Conditions de réussite
 
-Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test.
+Écoute par le fondateur sur casque, enceintes et téléphone ; écoute prolongée d'au moins une demi-heure ; aucune ressource sans fiche ; silence respecté, vérifié par test ; accord avec l'image jugé à 1×, puis contrôlé à 0,25× et 2×.

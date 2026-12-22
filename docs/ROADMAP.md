@@ -55,6 +55,10 @@ Systèmes planétaires issus de la NASA Exoplanet Archive, intégrés au build c
 
 LABORATORY (l'onglet Expérimenter en est l'amorce), CHRONOS, INFINITUM, ECHO.
 
+## Sans date : vitesse de la contemplation
+
+Curseur de 0,25× à 2×, nominal à 1×, mémorisé. Version à choisir par le fondateur ; l'accord avec la musique relève de RESONANCE. Décrite dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md). Non commencée.
+
 ## Sans date : ODYSSEY
 
 Articles lus, visites guidées, documentaires interactifs et histoires en chapitres. Dépend de RESONANCE. Décrite dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md). Non commencée.

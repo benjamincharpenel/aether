@@ -45,6 +45,28 @@ Raconter l'Univers, et pas seulement le montrer. ODYSSEY relie une voix, une cam
 
 RESONANCE d'abord : mixage par famille et place prévue pour la voix ([AUDIO_VISION.md](AUDIO_VISION.md)). **D'ici là, ni service de synthèse vocale, ni service externe, ni dépendance propre à ODYSSEY.**
 
+## Vitesse de la contemplation
+
+Un curseur pour ralentir ou accélérer les animations du mode Contempler. Répond à l'article 04 de la [charte](../AETHER_CHARTER.md), qui laisse la plage aux spécifications. Version à choisir par le fondateur.
+
+### Ce qui est décidé
+
+- De **0,25× à 2×**, avec **1×** pour vitesse nominale.
+- Le choix est mémorisé, et l'on revient à 1× d'un geste.
+- La vitesse des animations ne touche jamais au tempo de la musique ; l'accord entre les deux est décrit dans [AUDIO_VISION.md](AUDIO_VISION.md).
+- La réduction des animations l'emporte sur le curseur.
+
+### Ce que l'existant impose
+
+- **Le voyage de la caméra** est une courbe parcourue dans le temps (`TourPath`) : changer sa vitesse ne change pas son tracé. À 1×, elle reste sous 3 degrés par seconde, une limite de confort vérifiée par test. À 2×, cette limite serait à revoir ou à garder comme plafond.
+- **Le mouvement du disque** a déjà son réglage, « Vitesse du temps », dans Expérimenter. C'est un paramètre du modèle, affiché comme un multiple du temps réel. Deux commandes sur la même animation se contrediraient, et la valeur affichée doit rester vraie.
+- **Avec le mouvement réduit**, le voyage est une suite de vues fixes : rien ne glisse, quelle que soit la vitesse choisie.
+
+### Questions ouvertes
+
+- Le curseur règle-t-il la caméra seule, ou aussi le disque ? Dans le second cas, comment l'accorder avec « Vitesse du temps » ?
+- Avec le mouvement réduit, le curseur est-il masqué, ou change-t-il la durée de chaque vue ?
+
 ## Open Knowledge
 
-Section citée par le fondateur lors d'AURA. Son contenu reste à préciser avec lui. Les composants de l'Atlas ont été écrits pour pouvoir la servir.
+Demandée par l'article 07 de la [charte](../AETHER_CHARTER.md). Sa forme reste à préciser avec le fondateur. Les composants de l'Atlas ont été écrits pour pouvoir la servir.

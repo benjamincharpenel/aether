@@ -4,7 +4,9 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 ## Non publié
 
-- Charte fondatrice v1.1 ajoutée telle que transmise (`AETHER_CHARTER.md`), puis validée par le fondateur, et relevé des écarts (`docs/CHARTER_GAPS.md`). Aucun changement de code.
+- Charte fondatrice v1.1 ajoutée telle que transmise (`AETHER_CHARTER.md`), puis validée par le fondateur, et relevé des écarts, article par article (`docs/CHARTER_GAPS.md`).
+- Orientation future : vitesse de la contemplation, de 0,25× à 2× (`docs/FUTURE_CONCEPTS.md`, `docs/AUDIO_VISION.md`), non développée.
+- Aucun changement de code.
 
 ## [0.2.2] AURA, 2026-12-22
 
