@@ -167,7 +167,8 @@ export const fr = {
     sources: 'Sources',
     conversions: 'Équivalences',
     unopened:
-      'Références confirmées par des extraits de recherche. Les documents eux-mêmes n’ont pas pu être ouverts pendant le développement.',
+      '« Par extraits » : existence et chiffres confirmés par un moteur de recherche, sans avoir pu ouvrir le document.',
+    excerpt: 'par extraits',
     value: 'Valeur',
     entries: 'entrées',
     categories: {

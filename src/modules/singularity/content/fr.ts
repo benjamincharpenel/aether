@@ -155,7 +155,7 @@ const method: { title: string; items: Statement[] } = {
     {
       evidence: 'calculated',
       text: 'Les valeurs affichées sont calculées à part, en double précision, à partir de GM☉ et non de G × M : leur précision ne dépend pas de celle de G.',
-      sources: ['prsa2016', 'codata2018'],
+      sources: ['prsa2016', 'codata2022'],
     },
     {
       evidence: 'approximation',

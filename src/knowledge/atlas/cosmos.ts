@@ -50,7 +50,7 @@ export const COSMOS = {
       ],
       enthusiast: [
         definition('Limites utilisées ici, en longueur d’onde : rayons X sous 10 nm, ultraviolet de 10 à 380 nm, visible de 380 à 780 nm, infrarouge au-delà. Ces frontières sont des conventions.', 'Limits used here, in wavelength: X-rays below 10 nm, ultraviolet from 10 to 380 nm, visible from 380 to 780 nm, infrared beyond. These borders are conventions.'),
-        calculated(['codata2018'], 'Un corps deux fois plus chaud émet surtout à une longueur d’onde deux fois plus courte.', 'A body twice as hot emits mostly at a wavelength half as long.'),
+        calculated(['codata2022'], 'Un corps deux fois plus chaud émet surtout à une longueur d’onde deux fois plus courte.', 'A body twice as hot emits mostly at a wavelength half as long.'),
       ],
       expert: [
         approximation([], 'Le domaine affiché est celui du maximum de B_λ. En fréquence, le maximum de B_ν tombe ailleurs ; et un disque réel, qui additionne des anneaux de températures différentes, a un spectre plus large qu’un seul corps noir.', 'The displayed band is that of the peak of B_λ. In frequency, the peak of B_ν falls elsewhere; and a real disk, which adds rings at different temperatures, has a broader spectrum than a single blackbody.'),
@@ -70,12 +70,12 @@ export const COSMOS = {
         definition('Le nom est trompeur : un corps noir peut être éblouissant. On l’appelle ainsi parce qu’il absorbe toute la lumière qu’il reçoit.', 'The name misleads: a blackbody can be dazzling. It is so called because it absorbs all the light it receives.'),
       ],
       enthusiast: [
-        calculated(['codata2018'], 'Deux lois simples : la couleur la plus émise suit λ = b/T, et la puissance rayonnée par mètre carré suit T⁴.', 'Two simple laws: the most emitted colour follows λ = b/T, and the power radiated per square metre follows T⁴.'),
+        calculated(['codata2022'], 'Deux lois simples : la couleur la plus émise suit λ = b/T, et la puissance rayonnée par mètre carré suit T⁴.', 'Two simple laws: the most emitted colour follows λ = b/T, and the power radiated per square metre follows T⁴.'),
         observed(['hyg', 'ballesteros2012'], 'Les couleurs des étoiles du ciel d’AETHER viennent de leur indice de couleur mesuré, converti en température.', 'The colours of the stars in the sky of AETHER come from their measured colour index, converted to temperature.'),
       ],
       expert: [
         calculated(['wyman2013', 'ballesteros2012'], 'Les teintes sont obtenues en intégrant la loi de Planck avec un ajustement des fonctions colorimétriques CIE 1931, de 380 à 780 nm, puis en passant en sRGB linéaire.', 'Hues are obtained by integrating Planck’s law with a fit of the CIE 1931 colour matching functions, from 380 to 780 nm, then converting to linear sRGB.'),
-        approximation([], 'Les composantes hors du gamut sRGB sont ramenées à zéro. Les coefficients de ces deux ajustements n’ont pas pu être relus dans les articles d’origine.', 'Components outside the sRGB gamut are clipped to zero. The coefficients of these two fits could not be checked against the original papers.'),
+        approximation([], 'Les composantes hors du gamut sRGB sont ramenées à zéro. La conversion des indices de couleur a été vérifiée dans l’article d’origine ; les coefficients de l’ajustement CIE n’ont pas pu l’être.', 'Components outside the sRGB gamut are clipped to zero. The conversion of colour indices was checked against the original paper; the coefficients of the CIE fit could not be.'),
       ],
     },
     main: ['wien'],
@@ -215,7 +215,7 @@ export const COSMOS = {
         observed(['eht2022'], 'Il avale très peu de matière et n’a pas le beau disque brillant de cette scène.', 'It swallows very little matter and does not have the bright disk of this scene.'),
       ],
       enthusiast: [
-        observed(['gravity2022', 'gravity2018'], 'Le suivi de plusieurs étoiles, dont S2, donne environ 4,30 × 10⁶ masses solaires. La lumière de S2 a montré le [[gravitationalRedshift|décalage gravitationnel]] prévu.', 'Tracking several stars, including S2, gives about 4.30 × 10⁶ solar masses. The light of S2 showed the predicted [[gravitationalRedshift|gravitational redshift]].'),
+        observed(['gravity2022', 'gravity2018'], 'Le suivi de plusieurs étoiles, dont S2, donne environ 4,30 × 10⁶ masses solaires. La lumière de S2 a montré le [[gravitationalRedshift|décalage]] prévu par la relativité.', 'Tracking several stars, including S2, gives about 4.30 × 10⁶ solar masses. The light of S2 showed the [[gravitationalRedshift|shift]] predicted by relativity.'),
       ],
       expert: [
         hypothesis(['narayan1994'], 'Son éclat est très inférieur à la limite d’Eddington. On le décrit par un écoulement chaud et peu rayonnant, et non par un disque mince : la température calculée ici ne s’y applique pas.', 'Its output is far below the Eddington limit. It is described by a hot, radiatively inefficient flow, not by a thin disk: the temperature computed here does not apply to it.'),

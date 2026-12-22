@@ -16,7 +16,7 @@ Une définition ou une convention ne porte pas d'étiquette. Le registre des uni
 
 ## Unités
 
-Longueurs en rayons de Schwarzschild, r_s = 2GM/c². Temps en r_s/c. L'image ne dépend donc pas de la masse. Les valeurs en kilomètres, secondes et kelvins sont calculées à part, à partir de GM☉ nominal (UAI 2015, résolution B3) et des constantes CODATA 2018.
+Longueurs en rayons de Schwarzschild, r_s = 2GM/c². Temps en r_s/c. L'image ne dépend donc pas de la masse. Les valeurs en kilomètres, secondes et kelvins sont calculées à part, à partir de GM☉ nominal (UAI 2015, résolution B3) et des constantes CODATA 2022.
 
 ## Lumière
 
@@ -55,7 +55,7 @@ Les interrupteurs Courbure, Doppler et Décalage gravitationnel isolent chaque e
 - Le ciel est celui de la Terre, avec une orientation choisie pour la composition. Aucun trou noir réel n'est reconstitué.
 - La Voie lactée suit le vrai plan galactique ; ses nuages sont procéduraux.
 
-**Réserve.** Les coefficients de Ballesteros et de Wyman et al. ont été écrits sans pouvoir ouvrir les articles, inaccessibles depuis l'environnement de développement. Des sources secondaires confirment la formule de Ballesteros et les longueurs d'onde centrales de Wyman et al., pas les amplitudes ni les largeurs. Le tout est validé numériquement : trois points du lieu des corps noirs à 0,005 près en (x, y), et la température du Soleil à 120 K près. Une relecture sur les articles ([arXiv 1201.1809](https://arxiv.org/abs/1201.1809), [JCGT 2(2)](https://research.nvidia.com/publication/2013-07_simple-analytic-approximations-cie-xyz-color-matching-functions)) reste à faire.
+**Réserve.** La formule de Ballesteros a été vérifiée dans l'article (équation 14). Les coefficients de Wyman et al. n'ont pas pu l'être : leurs longueurs d'onde centrales sont confirmées par des extraits, pas les amplitudes ni les largeurs. Ils sont validés numériquement sur trois points du lieu des corps noirs, à 0,005 près en (x, y). Une relecture sur l'article ([JCGT 2(2)](https://research.nvidia.com/publication/2013-07_simple-analytic-approximations-cie-xyz-color-matching-functions)) reste à faire.
 
 ## Annotations
 
@@ -85,7 +85,13 @@ Elles sont calculées à partir des paramètres de la scène, en SI et en double
 
 ## Références
 
-Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. **Aucun de ces documents n'a pu être ouvert** depuis l'environnement de développement, dont le réseau bloque ces sites. Leur existence, leurs identifiants et les chiffres utilisés ont été confirmés par des extraits de moteur de recherche. Le champ `access` de chaque source le consigne, et l'application l'affiche sous les listes de références.
+Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. Le champ `access` de chaque source dit jusqu'où elle a été vérifiée, et l'application l'affiche.
+
+**Ouvertes en v0.2.1, chiffres utilisés retrouvés dans le texte (24)** : Schwarzschild, Ballesteros, James et al., Prša et al., Mamajek et al., GRAVITY 2018 et 2022, EHT 2019 et 2022, Miller-Jones et al., Gralla et al., Fixsen, Narayan et Yi, Beloborodov, CODATA 2022 (versions arXiv), brochure du SI, six pages de la NASA, ESA, catalogue HYG.
+
+**Confirmées par des extraits de recherche seulement (10)** : Dyson 1920, Synge 1966, Bardeen 1972, Shakura et Sunyaev 1973, Hawking 1975, Luminet 1979, Ashby 2003, Wyman 2013, NASA SVS 13326, page de l'UAI. Ces sites n'étaient pas accessibles.
+
+Deux corrections en sont issues : les constantes passent à CODATA 2022 (écarts inférieurs à 10⁻⁸, invisibles à l'écran), et la détection de 2018 sur l'étoile S2 est désormais décrite comme la somme du décalage gravitationnel et de l'effet Doppler transverse.
 
 | Usage | Référence |
 | --- | --- |
@@ -108,7 +114,7 @@ Liste centralisée dans `src/data/sources.ts`, affichée dans l'application. **A
 | Couleur des étoiles | Ballesteros 2012, [10.1209/0295-5075/97/34008](https://doi.org/10.1209/0295-5075/97/34008) |
 | Fonctions colorimétriques | Wyman, Sloan, Shirley 2013, [JCGT 2(2)](https://research.nvidia.com/publication/2013-07_simple-analytic-approximations-cie-xyz-color-matching-functions) |
 | Unités SI | BIPM 2019, [10.59161/AUEZ1291](https://doi.org/10.59161/AUEZ1291) |
-| Constantes | CODATA 2018, [NIST](https://www.physics.nist.gov/cuu/pdf/all_2018.pdf) |
+| Constantes | CODATA 2022, [2409.03787](https://arxiv.org/abs/2409.03787) |
 | ua, année-lumière | [UAI](https://iauarchive.eso.org/public/themes/measuring/) |
 | Parsec, magnitudes | Mamajek et al. 2015, [1510.06262](https://arxiv.org/abs/1510.06262) |
 | Lune, Neptune | NASA, [Lune](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html), [Neptune](https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html) |

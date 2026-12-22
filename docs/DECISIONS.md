@@ -57,7 +57,7 @@ Rendu fidèle et MathML pour les lecteurs d'écran, 77 ko compressés. Débutant
 Une vingtaine de « i » aurait encombré l'écran. Un soulignement pointillé sous l'unité suffit à dire que l'on peut demander.
 
 ### 19. Dire jusqu'où une source a été vérifiée
-Le réseau de développement ne permet pas d'ouvrir les articles. Plutôt que de le taire, chaque source porte un champ `access` et l'interface l'affiche.
+Certains sites d'éditeurs restent hors d'atteinte depuis l'environnement de développement. Plutôt que de le taire, chaque source porte un champ `access` et l'interface l'affiche.
 
 ### 20. Quatre intentions plutôt qu'un menu
 Explorer, Comprendre, Expérimenter, Contempler : des verbes que tout le monde connaît. L'existant est conservé dessous ; seuls les chemins changent.

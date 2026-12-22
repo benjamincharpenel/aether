@@ -32,7 +32,7 @@ Version **0.2.1 FLOW**, 22 décembre 2026.
 - **Aucun essai avec de vrais débutants** : la clarté du niveau Découverte, la durée de la visite et l'évidence de la navigation sont des intentions, pas des résultats.
 - La contemplation n'a pas été laissée des heures sur un vrai écran secondaire. Sa courbe est testée par le calcul sur trois boucles.
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
-- Aucune relecture scientifique externe. Aucun document cité n'a pu être ouvert : les références et les chiffres ont été confirmés par des extraits de recherche. Les coefficients de deux formules de couleur restent à confronter aux articles (voir SCIENCE.md, section Ciel).
+- Aucune relecture scientifique externe. 24 sources sur 34 ont été ouvertes et vérifiées ; les 10 autres l'ont été par des extraits (voir SCIENCE.md, Références).
 
 ## Limites connues
 

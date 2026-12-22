@@ -58,7 +58,7 @@ Source de vérité : `src/knowledge/units.ts`. Aucun composant ne contient un sy
 
 Chaque entrée porte aussi : une définition simple, une définition scientifique, la grandeur physique, au moins un exemple, ses sources, ses autres orthographes pour la recherche, en français et en anglais.
 
-**Valeurs CODATA.** Le registre suit l'ajustement 2018, dont les chiffres ont été confirmés par des extraits du document du NIST. L'ajustement 2022 l'a remplacé en mai 2024 ; ses nouvelles valeurs n'ont pas pu être confirmées à la source. À notre connaissance, l'écart porte sur m_p et σ_T, bien au-delà des chiffres affichés, et G est inchangé.
+**Valeurs CODATA.** Le registre suit l'ajustement 2022, vérifié dans l'article (arXiv 2409.03787).
 
 **Symboles.** `ua` en français et `au` en anglais ; la recherche accepte les deux, ainsi que `al`, `a.-l.` et `ly`.
 

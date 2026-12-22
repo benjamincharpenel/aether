@@ -141,11 +141,11 @@ export const RELATIVITY = {
     levels: {
       discovery: [
         calculated(['schwarzschild1916'], 'Un ballon lancé en l’air ralentit. La lumière, elle, ne peut pas ralentir : elle perd de l’énergie autrement, en changeant de couleur vers le rouge.', 'A ball thrown upwards slows down. Light cannot slow down: it loses energy another way, by shifting in colour towards the red.'),
-        observed(['gravity2018'], 'Cet effet a été détecté en 2018 dans la lumière d’une étoile passée tout près du trou noir central de notre galaxie.', 'This effect was detected in 2018 in the light of a star that passed very close to the central black hole of our galaxy.'),
+        observed(['gravity2018'], 'Cet effet, mêlé à celui de la vitesse, a été détecté en 2018 dans la lumière d’une étoile passée tout près du trou noir central de notre galaxie.', 'This effect, mixed with that of speed, was detected in 2018 in the light of a star that passed very close to the central black hole of our galaxy.'),
       ],
       enthusiast: [
         calculated(['schwarzschild1916'], 'La fréquence reçue au loin est celle émise multipliée par √(1 − r_s/r). Depuis le bord interne du disque, à 3 r_s, elle est réduite de 18 %.', 'The frequency received far away is the emitted one multiplied by √(1 − r_s/r). From the inner edge of the disk, at 3 r_s, it is reduced by 18%.'),
-        observed(['gravity2018'], 'Ce rougissement a été détecté dans la lumière de l’étoile S2 lors de son passage près de Sagittarius A*, en 2018.', 'This reddening was detected in the light of the star S2 as it passed near Sagittarius A* in 2018.'),
+        observed(['gravity2018'], 'Ce rougissement a été détecté dans la lumière de l’étoile S2 lors de son passage près de Sagittarius A*, en 2018. La mesure porte sur sa somme avec l’effet Doppler transverse, dû à la vitesse de l’étoile.', 'This reddening was detected in the light of the star S2 as it passed near Sagittarius A* in 2018. What is measured is its sum with the transverse Doppler effect, due to the speed of the star.'),
       ],
       expert: [
         calculated(['bardeen1972', 'luminet1979'], 'Pour le gaz en orbite, le facteur total est g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D étant le facteur [[relativisticDoppler|Doppler]]. L’intensité bolométrique varie comme g⁴.', 'For orbiting gas, the total factor is g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D being the [[relativisticDoppler|Doppler]] factor. Bolometric intensity varies as g⁴.'),

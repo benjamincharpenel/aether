@@ -4,7 +4,7 @@
  * `access` says how far a reference was checked during development:
  *   'excerpt'  its existence, identifier and the figures used were confirmed through search-engine
  *              extracts; the document itself could not be opened (network restrictions)
- *   'opened'   the document was opened and read for the figures used
+ *   'opened'   the document, or its arXiv version, was opened and the figures used were found in it
  * It defaults to 'excerpt'. The interface shows it: never raise it without opening the document.
  */
 export interface Source {
@@ -20,6 +20,7 @@ const doi = (id: string): string => `https://doi.org/${id}`;
 
 const LIST = {
   schwarzschild1916: {
+    access: 'opened',
     authors: 'K. Schwarzschild',
     year: 1916,
     title: 'On the gravitational field of a mass point according to Einstein’s theory (English translation)',
@@ -69,6 +70,7 @@ const LIST = {
     url: 'https://ui.adsabs.harvard.edu/abs/1979A%26A....75..228L/abstract',
   },
   ballesteros2012: {
+    access: 'opened',
     authors: 'F. J. Ballesteros',
     year: 2012,
     title: 'New insights into black bodies',
@@ -83,6 +85,7 @@ const LIST = {
     url: 'https://research.nvidia.com/publication/2013-07_simple-analytic-approximations-cie-xyz-color-matching-functions',
   },
   james2015: {
+    access: 'opened',
     authors: 'O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne',
     year: 2015,
     title: 'Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar',
@@ -90,6 +93,7 @@ const LIST = {
     url: doi('10.1088/0264-9381/32/6/065001'),
   },
   prsa2016: {
+    access: 'opened',
     authors: 'A. Prša et al.',
     year: 2016,
     title: 'Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3',
@@ -97,6 +101,7 @@ const LIST = {
     url: 'https://arxiv.org/abs/1605.09788',
   },
   gravity2018: {
+    access: 'opened',
     authors: 'GRAVITY Collaboration',
     year: 2018,
     title: 'Detection of the gravitational redshift in the orbit of the star S2 near the Galactic centre massive black hole',
@@ -104,6 +109,7 @@ const LIST = {
     url: doi('10.1051/0004-6361/201833718'),
   },
   eht2019: {
+    access: 'opened',
     authors: 'Event Horizon Telescope Collaboration',
     year: 2019,
     title: 'First M87 Event Horizon Telescope results. I. The shadow of the supermassive black hole',
@@ -118,6 +124,7 @@ const LIST = {
     url: 'https://svs.gsfc.nasa.gov/13326/',
   },
   millerjones2021: {
+    access: 'opened',
     authors: 'J. C. A. Miller-Jones et al.',
     year: 2021,
     title: 'Cygnus X-1 contains a 21-solar mass black hole. Implications for massive star winds',
@@ -125,6 +132,7 @@ const LIST = {
     url: doi('10.1126/science.abb3363'),
   },
   gravity2022: {
+    access: 'opened',
     authors: 'GRAVITY Collaboration',
     year: 2022,
     title: 'Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar orbits',
@@ -132,6 +140,7 @@ const LIST = {
     url: doi('10.1051/0004-6361/202142465'),
   },
   eht2022: {
+    access: 'opened',
     authors: 'Event Horizon Telescope Collaboration',
     year: 2022,
     title: 'First Sagittarius A* Event Horizon Telescope results. I. The shadow of the supermassive black hole in the center of the Milky Way',
@@ -139,18 +148,20 @@ const LIST = {
     url: doi('10.3847/2041-8213/ac6674'),
   },
   bipm2019: {
+    access: 'opened',
     authors: 'BIPM',
     year: 2019,
     title: 'The International System of Units (SI Brochure), 9th edition',
     venue: 'Bureau international des poids et mesures',
     url: doi('10.59161/AUEZ1291'),
   },
-  codata2018: {
-    authors: 'CODATA, NIST',
-    year: 2018,
-    title: 'Fundamental physical constants, complete listing (2018 adjustment)',
-    venue: 'National Institute of Standards and Technology',
-    url: 'https://www.physics.nist.gov/cuu/pdf/all_2018.pdf',
+  codata2022: {
+    access: 'opened',
+    authors: 'P. J. Mohr, D. B. Newell, B. N. Taylor, E. Tiesinga',
+    year: 2025,
+    title: 'CODATA recommended values of the fundamental physical constants: 2022',
+    venue: 'Rev. Mod. Phys. 97, 025002',
+    url: 'https://arxiv.org/abs/2409.03787',
   },
   iauMeasuring: {
     authors: 'International Astronomical Union',
@@ -159,6 +170,7 @@ const LIST = {
     url: 'https://iauarchive.eso.org/public/themes/measuring/',
   },
   mamajek2015: {
+    access: 'opened',
     authors: 'E. E. Mamajek et al.',
     year: 2015,
     title: 'IAU 2015 Resolution B2 on recommended zero points for the bolometric magnitude scales',
@@ -166,48 +178,56 @@ const LIST = {
     url: 'https://arxiv.org/abs/1510.06262',
   },
   nasaMoon: {
+    access: 'opened',
     authors: 'NASA, D. R. Williams',
     title: 'Moon fact sheet',
     venue: 'NASA Space Science Data Coordinated Archive',
     url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html',
   },
   nasaNeptune: {
+    access: 'opened',
     authors: 'NASA, D. R. Williams',
     title: 'Neptune fact sheet',
     venue: 'NASA Space Science Data Coordinated Archive',
     url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html',
   },
   nasaStation: {
+    access: 'opened',
     authors: 'NASA Johnson Space Center',
     title: 'Space Station orbit tutorial',
     venue: 'NASA',
     url: 'https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm',
   },
   nasaSun: {
+    access: 'opened',
     authors: 'NASA',
     title: 'Sun: facts',
     venue: 'NASA Science',
     url: 'https://science.nasa.gov/sun/facts',
   },
   nasaProxima: {
+    access: 'opened',
     authors: 'NASA',
     title: 'Our nearest celestial neighbor',
     venue: 'NASA Science',
     url: 'https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system',
   },
   nasaAnatomy: {
+    access: 'opened',
     authors: 'NASA',
     title: 'Black hole anatomy',
     venue: 'NASA Science',
     url: 'https://science.nasa.gov/universe/black-holes/anatomy',
   },
   esaGalaxy: {
+    access: 'opened',
     authors: 'ESA',
     title: 'Guide to our Galaxy',
     venue: 'ESA, Gaia',
     url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Guide_to_our_galaxy',
   },
   fixsen2009: {
+    access: 'opened',
     authors: 'D. J. Fixsen',
     year: 2009,
     title: 'The temperature of the cosmic microwave background',
@@ -215,6 +235,7 @@ const LIST = {
     url: doi('10.1088/0004-637X/707/2/916'),
   },
   gralla2019: {
+    access: 'opened',
     authors: 'S. E. Gralla, D. E. Holz, R. M. Wald',
     year: 2019,
     title: 'Black hole shadows, photon rings, and lensing rings',
@@ -229,6 +250,7 @@ const LIST = {
     url: doi('10.12942/lrr-2003-1'),
   },
   narayan1994: {
+    access: 'opened',
     authors: 'R. Narayan, I. Yi',
     year: 1994,
     title: 'Advection-dominated accretion: a self-similar solution',
@@ -236,6 +258,7 @@ const LIST = {
     url: doi('10.1086/187381'),
   },
   beloborodov2002: {
+    access: 'opened',
     authors: 'A. M. Beloborodov',
     year: 2002,
     title: 'Gravitational bending of light near compact objects',
@@ -243,6 +266,7 @@ const LIST = {
     url: doi('10.1086/339511'),
   },
   hyg: {
+    access: 'opened',
     authors: 'D. Nash (astronexus)',
     title: 'HYG Database v4.1: Hipparcos, Yale Bright Star and Gliese catalogues',
     venue: 'CC BY-SA 4.0',

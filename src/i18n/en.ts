@@ -169,7 +169,8 @@ export const en: Copy = {
     sources: 'Sources',
     conversions: 'Equivalents',
     unopened:
-      'References confirmed through search extracts. The documents themselves could not be opened during development.',
+      '“Through extracts”: existence and figures confirmed by a search engine; the document could not be opened.',
+    excerpt: 'through extracts',
     value: 'Value',
     entries: 'entries',
     categories: {

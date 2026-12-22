@@ -79,7 +79,7 @@ const DRAFTS: Record<UnitId, Draft> = {
     simple: t('La masse de notre Soleil, prise comme étalon. Un objet de 10 M☉ contient autant de matière que dix Soleils.', 'The mass of our Sun, used as a yardstick. An object of 10 M☉ holds as much matter as ten Suns.'),
     scientific: t('Environ 1,988 × 10³⁰ kg. Les mouvements des planètes donnent très précisément le produit GM☉ (valeur nominale UAI : 1,3271244 × 10²⁰ m³·s⁻²). La masse en kilogrammes, elle, est limitée par la précision de G.', 'About 1.988 × 10³⁰ kg. Planetary motions give the product GM☉ very precisely (IAU nominal value: 1.3271244 × 10²⁰ m³·s⁻²). The mass in kilograms is limited by the precision of G.'),
     examples: [t('Le Soleil contient environ 333 000 fois la masse de la Terre.', 'The Sun holds about 333,000 times the mass of Earth.')],
-    sources: ['prsa2016', 'codata2018'],
+    sources: ['prsa2016', 'codata2022'],
   },
   earthMass: {
     symbol: same('M⊕'), aliases: ['mearth', 'masse de la terre', 'mass of the earth'],
@@ -87,7 +87,7 @@ const DRAFTS: Record<UnitId, Draft> = {
     simple: t('La masse de la Terre, utile pour parler des planètes.', 'The mass of Earth, handy when talking about planets.'),
     scientific: t('Environ 5,972 × 10²⁴ kg, déduits de la valeur nominale GM⊕ = 3,986004 × 10¹⁴ m³·s⁻² et de G.', 'About 5.972 × 10²⁴ kg, from the nominal value GM⊕ = 3.986004 × 10¹⁴ m³·s⁻² and G.'),
     examples: [t('Jupiter a la masse de 318 Terres environ.', 'Jupiter has the mass of about 318 Earths.')],
-    sources: ['prsa2016', 'codata2018'],
+    sources: ['prsa2016', 'codata2022'],
   },
   metre: {
     symbol: same('m'), aliases: ['mètre', 'metre', 'meter'], name: t('Mètre', 'Metre'), quantity: 'length', si: 1, exact: true,
@@ -287,7 +287,7 @@ const DRAFTS: Record<UnitId, Draft> = {
     simple: t('Le nombre qui dit à quel point la matière attire la matière. Il est le même partout dans l’Univers, pour autant qu’on sache.', 'The number that tells how strongly matter attracts matter. As far as we know, it is the same everywhere in the Universe.'),
     scientific: t('G = 6,67430(15) × 10⁻¹¹ m³·kg⁻¹·s⁻². L’incertitude relative, 2,2 × 10⁻⁵, est très grande pour une constante fondamentale.', 'G = 6.67430(15) × 10⁻¹¹ m³·kg⁻¹·s⁻². Its relative uncertainty, 2.2 × 10⁻⁵, is very large for a fundamental constant.'),
     examples: [t('Deux masses de 1 kg à 1 m l’une de l’autre s’attirent avec une force de 0,000 000 000 067 newton.', 'Two 1 kg masses 1 m apart attract each other with a force of 0.000 000 000 067 newton.')],
-    sources: ['codata2018'],
+    sources: ['codata2022'],
   },
   planckConstant: {
     kind: 'constant', symbol: same('h'), aliases: ['planck', 'ħ', 'hbar'], name: t('Constante de Planck', 'Planck constant'), quantity: null, si: H_PLANCK, exact: true, siUnit: 'J·s',
@@ -308,28 +308,28 @@ const DRAFTS: Record<UnitId, Draft> = {
     simple: t('Elle dit combien de lumière émet une surface selon sa température.', 'It tells how much light a surface emits, given its temperature.'),
     scientific: t('σ = 5,670374419… × 10⁻⁸ W·m⁻²·K⁻⁴. Flux d’un corps noir : F = σT⁴.', 'σ = 5.670374419… × 10⁻⁸ W·m⁻²·K⁻⁴. Flux of a blackbody: F = σT⁴.'),
     examples: [t('Une surface deux fois plus chaude, en kelvins, rayonne 16 fois plus.', 'A surface twice as hot, in kelvins, radiates 16 times more.')],
-    sources: ['codata2018'],
+    sources: ['codata2022'],
   },
   thomsonCrossSection: {
     kind: 'constant', symbol: same('σ_T'), aliases: ['thomson', 'sigma t'], name: t('Section efficace de Thomson', 'Thomson cross-section'), quantity: null, si: SIGMA_T, exact: false, siUnit: 'm²',
     simple: t('La taille apparente d’un électron quand la lumière vient le heurter.', 'The apparent size of an electron when light runs into it.'),
     scientific: t('σ_T ≈ 6,6524587 × 10⁻²⁹ m². Elle fixe la pression que la lumière exerce sur un gaz ionisé.', 'σ_T ≈ 6.6524587 × 10⁻²⁹ m². It sets the pressure that light exerts on ionised gas.'),
     examples: [t('Elle intervient dans la limite d’Eddington.', 'It enters the Eddington limit.')],
-    sources: ['codata2018'],
+    sources: ['codata2022'],
   },
   protonMass: {
     kind: 'constant', symbol: same('m_p'), aliases: ['proton', 'mp'], name: t('Masse du proton', 'Proton mass'), quantity: 'mass', si: M_PROTON, exact: false,
     simple: t('La masse du noyau d’hydrogène, l’élément le plus courant de l’Univers.', 'The mass of the nucleus of hydrogen, the most common element in the Universe.'),
-    scientific: t('m_p = 1,67262192369(51) × 10⁻²⁷ kg (CODATA 2018).', 'm_p = 1.67262192369(51) × 10⁻²⁷ kg (CODATA 2018).'),
+    scientific: t('m_p = 1,67262192595(52) × 10⁻²⁷ kg (CODATA 2022).', 'm_p = 1.67262192595(52) × 10⁻²⁷ kg (CODATA 2022).'),
     examples: [t('Il faut environ 6 × 10²⁶ protons pour faire 1 kg.', 'It takes about 6 × 10²⁶ protons to make 1 kg.')],
-    sources: ['codata2018'],
+    sources: ['codata2022'],
   },
   wienConstant: {
     kind: 'constant', symbol: same('b'), aliases: ['wien'], name: t('Constante de Wien', 'Wien displacement constant'), quantity: null, si: WIEN_B, exact: true, siUnit: 'm·K',
     simple: t('Elle relie la température d’un corps à la couleur qu’il émet le plus.', 'It links the temperature of a body to the colour it emits most.'),
     scientific: t('b = 2,897771955… × 10⁻³ m·K. Maximum d’émission par longueur d’onde : λ_max = b/T.', 'b = 2.897771955… × 10⁻³ m·K. Peak emission per wavelength: λ_max = b/T.'),
     examples: [t('À 5 772 K, comme le Soleil, le maximum est vers 502 nm.', 'At 5,772 K, like the Sun, the peak is near 502 nm.')],
-    sources: ['codata2018'],
+    sources: ['codata2022'],
   },
 };
 

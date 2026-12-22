@@ -193,7 +193,7 @@ export function SourceList({ ids }: { ids: AtlasEntry['sources'] }) {
               <a href={s.url} target="_blank" rel="noreferrer">
                 {s.title}
               </a>
-              <span>{[s.authors, s.venue, s.year].filter(Boolean).join(', ')}</span>
+              <span>{[s.authors, s.venue, s.year, s.access !== 'opened' && copy.excerpt].filter(Boolean).join(', ')}</span>
             </li>
           );
         })}

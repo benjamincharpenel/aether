@@ -142,7 +142,7 @@ export const en: SingularityCopy = {
         {
           evidence: 'calculated',
           text: 'Displayed values are computed separately, in double precision, from GM☉ and not from G × M: their precision does not depend on that of G.',
-          sources: ['prsa2016', 'codata2018'],
+          sources: ['prsa2016', 'codata2022'],
         },
         {
           evidence: 'approximation',

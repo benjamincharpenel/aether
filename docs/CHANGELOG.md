@@ -26,6 +26,9 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 - La touche `R` animait la caméra malgré le mouvement réduit.
 - Le focus du clavier se perdait à la fermeture du panneau.
+- Constantes portées à CODATA 2022.
+- Étoile S2 : la mesure de 2018 porte sur la somme du décalage gravitationnel et de l'effet Doppler transverse.
+- 24 sources sur 34 ouvertes et vérifiées ; l'application signale les autres une par une.
 
 ## [0.2.0] UNDERSTANDING, 2026-12-22
 
