@@ -2,7 +2,7 @@
 
 Comparaison entre [AETHER_CHARTER.md](../AETHER_CHARTER.md) (v1.1, 22 décembre 2026) et `main` au commit `77e4572`, AURA v0.2.2. Faite par l'assistant de développement, sur le code et les documents. **Ce n'est ni un avis juridique, ni une expertise scientifique, ni une déclaration de conformité.**
 
-**Statut de la charte** : elle se dit elle-même « soumise à la validation du fondateur ». L'amendement sonore de l'article 04 y est donné comme approuvé. Le reste attend la validation définitive.
+**Statut de la charte** : v1.1 validée par le fondateur le 22 décembre 2026, amendement sonore de l'article 04 compris.
 
 ## Écarts constatés
 

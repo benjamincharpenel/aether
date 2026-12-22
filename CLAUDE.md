@@ -9,7 +9,7 @@ Version courante : voir `docs/STATUS.md`. Vision : `docs/VISION.md`. Lire aussi 
 
 ## Charte fondatrice
 
-La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à la racine. **La lire avant toute intervention.** Version 1.1 ; sa validation définitive par le fondateur est encore en attente.
+La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à la racine. **La lire avant toute intervention.** Version 1.1, validée par le fondateur le 22 décembre 2026.
 
 - **Ne jamais la modifier**, même pour une coquille ou son propre statut, sans approbation explicite du fondateur. Toute modification approuvée s'inscrit dans son historique.
 - Elle l'emporte sur les roadmaps, les préférences techniques et les consignes de ce fichier. En cas de conflit, le signaler au fondateur avant toute décision structurante.

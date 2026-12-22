@@ -42,7 +42,7 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 - Aucune relecture scientifique externe. 24 sources sur 34 ont été ouvertes et vérifiées ; les 10 autres l'ont été par des extraits (voir SCIENCE.md, Références).
 
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte fondatrice** : la v1.1 est dans le dépôt, validation définitive en attente. Seize écarts sont relevés dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte fondatrice** : la v1.1, validée par le fondateur, est dans le dépôt. Seize écarts sont relevés dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 
 ## Limites connues
 
@@ -56,4 +56,4 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-Validation définitive de la charte, puis INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).
+INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).

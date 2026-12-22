@@ -2,7 +2,7 @@
 
 **Version : 1.1 — Proposition consolidée**  
 **Date : 22 décembre 2026**  
-**Statut : soumise à la validation du fondateur**
+**Statut : validée par le fondateur le 22 décembre 2026**
 
 > L’émerveillement précède la connaissance.
 
@@ -161,6 +161,6 @@ Toute modification nécessite l’approbation explicite du fondateur et une insc
 ## Historique et validation
 
 - **v1.1 proposée — 22 décembre 2026 :** nouvelle rédaction consolidée à partir des orientations connues du projet ; insertion mot pour mot de l’amendement sonore approuvé dans l’article 04. Les autres articles constituent une rédaction soumise à validation, et non une transcription certifiée de la charte v1.0 originale.
-- **Validation définitive du fondateur :** en attente.
+- **Validation définitive du fondateur :** 22 décembre 2026.
 
 > AETHER doit donner envie de comprendre l’Univers.
