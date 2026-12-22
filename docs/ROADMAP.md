@@ -18,7 +18,7 @@ Navigation par intentions, prise en main, contemplation, aide.
 
 Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale, effacement réglable. Aucun changement scientifique.
 
-## 0.2.3 INTEGRITY (finitions terminées, en attente de validation définitive)
+## 0.2.3 INTEGRITY (validée par le fondateur)
 
 *Trust through transparency.* Registres des sources, des modèles, des corrections et des ressources ; Open Knowledge ; avis de licence livrés ; signalement local ; réinitialisation des préférences ; audits et protocoles. Aucun nouveau phénomène.
 

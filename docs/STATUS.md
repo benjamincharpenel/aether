@@ -1,6 +1,6 @@
 # État du projet
 
-Version **0.2.3 INTEGRITY**, 22 décembre 2026. Finitions demandées par le fondateur terminées. En attente de sa validation définitive.
+Version **0.2.3 INTEGRITY**, 22 décembre 2026. **Validée par le fondateur le 22 décembre 2026.** Cette validation n'autorise ni la fusion dans `main`, ni la publication.
 
 ## Fonctionne
 
@@ -68,4 +68,4 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. Finitions demandées par le fond
 
 ## Prochaine étape conseillée
 
-Revue et validation d'INTEGRITY par le fondateur, puis RESONANCE (0.2.4). En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Fusion d'INTEGRITY dans `main`, sur demande du fondateur, puis RESONANCE (0.2.4) après son brief. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
