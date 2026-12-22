@@ -28,6 +28,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
+| E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Ouvert |
 
 ## Détail
 
@@ -144,6 +145,11 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **La validation artistique du fondateur ne tranche pas cette question.** Il n'a signalé aucune ressemblance, et ne l'a pas exclue.
 - **Reste** : l'oreille d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
 
+### E-21. Open Knowledge dit le son « coupé par défaut » (nouveau)
+
+- **Constat** : la fiche « Musique et ambiances » (`src/knowledge/models.ts`) porte encore « Coupés par défaut ». C'est faux depuis la v0.2.4 : le son commence à l'entrée, annoncé et refusable. Le reste de l'application le dit correctement.
+- **Reste** : une phrase à corriger, dans les deux langues. Relevé pendant la phase A de SINGULARITY II, qui n'a pas le droit de toucher à l'application.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -153,7 +159,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
 | 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
-| 07 Transparence | E-04 et E-05 corrigés, E-06 en cours |
+| 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 ouvert |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
 | 11 Performances | E-13 bloqué |

@@ -1,0 +1,28 @@
+limits {'horizon_0': 2.0, 'horizon_1': 1.0, 'photon_0': 3.0, 'photon_prograde_1': 1.0000000000000004, 'photon_retrograde_1': 4.0, 'isco_0': 6.0, 'isco_prograde_1': 1.0, 'isco_retrograde_1': 9.0, 'efficiency_1': 0.42264973081037416}
+isco is the minimum of the orbital energy {'worst': 4.462452629638847e-11}
+spin 0: deflection against the exact quadrature (rad) {'worst': 6.203749203237408e-08}
+frequency ratio at spin 0, new against present {'worst': 6.661338147750939e-16}
+u.u = -1 on every circular orbit {'worst': 1.3322676295501878e-15}
+speed of a static observer seen by the ZAMO, at the equator {'rows': [{'a': 0.5, 'r': 4.0, 'speed': 0.08703882797784893, 'degrees': 4.993275723600177}, {'a': 0.5, 'r': 10.0, 'speed': 0.011162911443718952, 'degrees': 0.6396009967822047}, {'a': 0.5, 'r': 46.0, 'speed': 0.000483181273739805, 'degrees': 0.027684248802259448}, {'a': 0.998, 'r': 4.0, 'speed': 0.16637027163424278, 'degrees': 9.576845585628957}, {'a': 0.998, 'r': 10.0, 'speed': 0.02217832484987138, 'degrees': 1.2708286072161459}, {'a': 0.998, 'r': 46.0, 'speed': 0.0009642521591254017, 'degrees': 0.055247587665635686}]}
+static observer: same energy whatever the direction {'worst': 1.7763568394002505e-15}
+static observer refused inside the ergosphere {'cases': 2.0, 'refused': 2.0}
+spin 1e-6 against spin 0 {'exit_median': 1.2205441432402132e-07, 'exit_max': 3.829489210538527e-05, 'same_fate': 1.0}
+convergence, median exit error (rad) {'steps': [0.4, 0.2, 0.1, 0.05, 0.025], 'errors': [0.0005834591985546531, 3.714860796784956e-05, 2.325640647365649e-06, 1.4454389382297195e-07, 8.793389534635706e-09], 'order': [3.9732517152010405, 3.997608053896017, 4.008048622759401, 4.038944474520817]}
+invariants along the ray, step 0.1, float64 {'null_condition': 8.705671391773251e-05, 'unit_vector': 5.631258326310729e-07, 'angular_momentum': 5.722813408048921e-06}
+invariants along the ray, step 0.1, float32 {'null_condition': 8.868444960619115e-05, 'unit_vector': 9.216323855198993e-07, 'angular_momentum': 7.489574560537449e-06}
+shadow moved instead of computed, worst gap at the equator {'rows': [{'a': 0.1, 'worst': 0.00304466583061469, 'percent': 0.05859462122992823}, {'a': 0.3, 'worst': 0.030945972984401493, 'percent': 0.5955555277626362}, {'a': 0.5, 'worst': 0.09987585045601755, 'percent': 1.9221116382108179}, {'a': 0.9, 'worst': 0.5517310192304627, 'percent': 10.618068415765809}, {'a': 0.998, 'worst': 1.0892646281537974, 'percent': 20.96290754277775}]}
+mirror: spin -a is the image of spin +a {'exit_max': 0.0}
+{'stopped_at_photon_orbit': False, 'run': 'single 0.1', 'wrong': 204, 'near_axis': 78}
+from the equator, top and bottom are alike {'exit_max': 7.771561172376096e-16}
+0.5 30 0.07414645548621021 45.30119643188614 [  6.78828638 420.29860687          nan] [6.78828638        nan        nan] 0
+0.5 30 -2.6787314602315297 38.823395250880054 [  6.22359772 693.51427794          nan] [6.22359772        nan        nan] 0
+{'stopped_at_photon_orbit': False, 'run': 'double 0.1', 'wrong': 209, 'near_axis': 79}
+0.998 60 2.8460122534027605 51.76592093950998 [ 11.37351682 582.93582609          nan] [11.37351681         nan         nan] 0
+{'stopped_at_photon_orbit': False, 'run': 'double 0.02', 'wrong': 192, 'near_axis': 93}
+-0.9 30 1.8709522931260574 45.122320988465106 [  6.73633286 802.70737502          nan] [6.73633285        nan        nan] 0
+disagreements with the elliptic formula {'crossing beyond 1000': 7.0, 'other': 2.0, 'crossing within 1 % of the horizon': 3.0, 'rays': 6000.0}
+{'stopped_at_photon_orbit': True, 'run': 'single 0.1', 'wrong': 143, 'near_axis': 48}
+{'stopped_at_photon_orbit': True, 'run': 'double 0.1', 'wrong': 146, 'near_axis': 49}
+{'stopped_at_photon_orbit': True, 'run': 'double 0.02', 'wrong': 0, 'near_axis': 0}
+Boyer-Lindquist: rays given the wrong fate {'of': 2400.0, 'rows': [{'stopped_at_photon_orbit': False, 'run': 'single 0.1', 'wrong': 204, 'near_axis': 78}, {'stopped_at_photon_orbit': False, 'run': 'double 0.1', 'wrong': 209, 'near_axis': 79}, {'stopped_at_photon_orbit': False, 'run': 'double 0.02', 'wrong': 192, 'near_axis': 93}, {'stopped_at_photon_orbit': True, 'run': 'single 0.1', 'wrong': 143, 'near_axis': 48}, {'stopped_at_photon_orbit': True, 'run': 'double 0.1', 'wrong': 146, 'near_axis': 49}, {'stopped_at_photon_orbit': True, 'run': 'double 0.02', 'wrong': 0, 'near_axis': 0}]}
+shadow edge, worst gap in impact parameter (GM/c^2) {'gap': 0.0002875179967681744, 'cases': 216.0}

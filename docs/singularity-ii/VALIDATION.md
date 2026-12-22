@@ -1,0 +1,61 @@
+# Protocole de validation
+
+Trois familles, séparées dans les fichiers comme dans les rapports :
+
+- **Physique** : le modèle est-il celui des articles ?
+- **Numérique** : le calcul est-il assez précis ?
+- **Graphique** : l'image a-t-elle changé sans raison ?
+
+**Règle** : une fonction n'est jamais validée par une seconde copie de sa propre formule. La référence vient d'une autre méthode, d'une valeur publiée ou d'une loi de conservation. Les valeurs de référence sont produites par `research/kerr` et figées dans un fichier.
+
+## Paramètres
+
+Spins −0,998 ; −0,9 ; −0,5 ; 0 ; 0,5 ; 0,9 ; 0,998. Inclinaisons 0°, 30°, 60°, 75°, 85°, 89°. **Les 42 combinaisons ont été calculées en phase A, sans valeur invalide ni rayon mal classé : la plage est confirmée**, pour la caméra à 23 r_s. À étendre à 2, 8 et 60 r_s en phase B.
+
+## Physique
+
+| Test | Référence indépendante | Tolérance, et pourquoi | Obtenu en phase A |
+| --- | --- | --- | --- |
+| Horizon, orbites aux spins 0, 1 et −1 | Valeurs imprimées par BPT : 2, 1 ; 3, 1, 4 ; 6, 1, 9 | 10⁻¹² : formules fermées | Exact |
+| Dernière orbite stable | Minimum de E(r), cherché numériquement | 10⁻⁹ | 4 × 10⁻¹¹ |
+| Orbites circulaires | u·u = −1 | 10⁻¹² | 1,3 × 10⁻¹⁵ |
+| Prograde et rétrograde | Symétrie de miroir : spin −a, image retournée | Identité | Identique |
+| Haut et bas, vus du plan | Symétrie | 10⁻¹² | 8 × 10⁻¹⁶ |
+| Retour à Schwarzschild, spin 0 | Déviation exacte par quadrature | 10⁻⁶ rad | 6 × 10⁻⁸ |
+| Continuité, spin 10⁻⁶ contre 0 | L'un par l'autre | 10⁻⁴ : rayons critiques | 4 × 10⁻⁵ au pire, 1 × 10⁻⁷ en médiane |
+| Décalage de fréquence, spin 0 | Les deux facteurs du shader actuel | 10⁻¹² | 7 × 10⁻¹⁶ |
+| **Bord de l'ombre**, taille et forme | Orbites sphériques, Perlick et Tsupko 58. Bord trouvé par dichotomie sur les rayons | 10⁻³ GM/c², un trentième de pixel en 1080p à 23 r_s | 2,9 × 10⁻⁴ sur 216 directions |
+| Observateur statique | Même énergie dans toutes les directions | 10⁻¹² | 1,8 × 10⁻¹⁵ |
+| Observateur impossible | Refus, dans l'ergosphère | Erreur levée | 2 sur 2 |
+| Flux du disque | Intégrale numérique ; Luminet 1979 ; Thorne 1974 | 10⁻⁸ ; 3 et 4 chiffres publiés | 3 × 10⁻¹¹ ; égal ; 0,004983 contre 0,00498 |
+| Rendement | Énergie totale rayonnée = 1 − E(r_in) | 10⁻⁶ | Accord à 6 décimales |
+| Rendement, lumière avalée déduite | Thorne 1974, tableau 1 | 10⁻³ : trois chiffres publiés | 0,0570 et 0,3017 contre 0,0570 et 0,302 |
+
+## Numérique
+
+| Test | Critère, et pourquoi | Obtenu en phase A |
+| --- | --- | --- |
+| Équations du trajet | Identiques à celles de BPT par calcul formel | 3 identités sur 3 |
+| Convergence | Ordre 4 ± 0,2 | 3,97 à 4,04 |
+| Condition nulle, moment cinétique, longueur de n | Moins de 10⁻³ en simple précision au pas 0,1 : dix fois l'attendu | 9 × 10⁻⁵ ; 7 × 10⁻⁶ ; 9 × 10⁻⁷ |
+| Shader contre double précision | Sortie : centile 99 sous un demi-pixel en 1080p, soit 3,3 × 10⁻⁴ rad | 9 × 10⁻⁵ au pas 0,1 |
+| Capturés et échappés | Zéro erreur à plus de 10⁻³ du bord de l'ombre | 0 sur 60 480, partout |
+| Points de retournement | Aucun saut du passage dans le plan entre deux pas de grille | Couvert par la comparaison elliptique |
+| Valeurs invalides | Aucune, spins extrêmes et caméra sur l'axe compris | Aucune |
+| Trois références d'accord | Mino, Kerr-Schild, elliptique : 10⁻⁸ au centile 99 | 2 × 10⁻⁹ |
+| Passages d'unités | Valeurs connues dans les deux unités | Phase B |
+
+**Près du bord de l'ombre, une tolérance fixe n'a pas de sens** : l'erreur y grandit de façon exponentielle avec le nombre de tours. On y contrôle la position du bord, pas chaque rayon.
+
+## Graphique
+
+- `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.
+- `node research/reference/capture.mjs --check` redessine et compare. **Refait deux fois de suite : 19 sur 19 identiques au bit près.** Ailleurs, comparer les images réduites, avec une tolérance de 2 × 10⁻³.
+- En phase D : même jeu pour Kerr à spin nul face à Schwarzschild, avec des seuils fixés après examen, puisque le profil du disque aura changé.
+- Le ciel étoilé, le halo et l'interface restent contrôlés par les 49 scénarios.
+
+## Ce que ces tests ne diront pas
+
+- Qu'un vrai disque suit ce modèle.
+- Que la dérivation sans pôle est bien *présentée*. **Relecture par un physicien demandée.**
+- Que l'image est belle : le fondateur en juge.

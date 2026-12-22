@@ -2,6 +2,14 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [Non publié] SINGULARITY II, phase A
+
+Recherche seulement : l'application est identique à la 0.2.4.
+
+- Dossier scientifique sur les trous noirs en rotation, conventions, méthodes comparées, architecture et protocole de validation dans `docs/singularity-ii`.
+- Laboratoire isolé dans `research/kerr`, référence visuelle du shader actuel dans `research/reference`.
+- Écart E-17 recalculé de façon indépendante et confirmé. Écart E-21 ouvert.
+
 ## [0.2.4] RESONANCE, 2026-12-22
 
 *Une âme sonore, sans rien imposer.* Aucun changement de shader, de calcul scientifique ni d'identité visuelle. **Version et critères artistiques validés par le fondateur le 22 décembre 2026.**

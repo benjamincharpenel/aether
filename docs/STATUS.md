@@ -6,6 +6,8 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
+**SINGULARITY II (0.3.0), phase A, terminée et en attente de validation**, sur la branche `singularity-ii-v0.3.0` : étude de la rotation, comparaison des méthodes, recalcul d'E-17, architecture et protocole de validation. **Aucun changement dans l'application.** Voir [singularity-ii/OVERVIEW.md](singularity-ii/OVERVIEW.md).
+
 ## Fonctionne
 
 - Introduction, approche, interface complète en français et en anglais.
@@ -61,7 +63,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt écarts suivis, dont onze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt et un écarts suivis, dont onze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -77,4 +79,4 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 ## Prochaine étape conseillée
 
-SINGULARITY II (0.3.0), **pas commencée** : son brief sera préparé avec ChatGPT et transmis séparément. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, mesures sur de vraies machines, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de la phase A par ChatGPT, puis validation du fondateur. **La phase B n'est pas commencée.** Une mesure sur une vraie carte graphique, avec `research/kerr/gpu/bench.html`, éclairerait les choix. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

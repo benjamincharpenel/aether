@@ -1,0 +1,69 @@
+# Conventions du moteur de Kerr
+
+> Proposées en phase A. Elles deviennent obligatoires dès la première ligne de la phase B. Rien n'est encore dans l'application.
+
+## Unités
+
+| Grandeur | Moteur de Kerr | AETHER aujourd'hui, et à l'écran | Passage |
+| --- | --- | --- | --- |
+| Longueur | **M** = GM/c², rayon gravitationnel | **r_s** = 2GM/c² | r[M] = 2 · r[r_s] |
+| Temps | GM/c³ | r_s/c | t[M] = 2 · t[r_s/c] |
+| Vitesse angulaire | c³/GM | c/r_s | Ω[M] = Ω[r_s] / 2 |
+| Paramètre d'impact, moment cinétique du photon par unité d'énergie (λ) | M | r_s | λ[M] = 2 · λ[r_s] |
+| Constante de Carter réduite (η) | M² | r_s² | η[M] = 4 · η[r_s] |
+| Spin | a = Jc/(GM²), sans dimension, entre −1 et 1 | absent | Rotation dimensionnée : J/(Mc) = a · GM/c² |
+
+**Pourquoi changer d'unité.** Toutes les sources de Kerr écrivent en GM/c². Les réécrire en r_s mettrait un facteur 2 ou 4 dans chaque équation, sans contrôle possible face aux articles. **L'interface, les textes et les réglages restent en r_s.**
+
+**Contre l'erreur de facteur deux** :
+
+1. Une seule paire de fonctions de passage, dans un seul fichier.
+2. Des types nominaux en TypeScript (`LengthM`, `LengthRs`) : additionner les deux ne compile pas.
+3. Un suffixe obligatoire dans les shaders : `rM`, `rS`.
+4. Des tests avec des valeurs connues dans les deux unités : horizon 2 M = 1 r_s, dernière orbite stable 6 M = 3 r_s, sphère de photons 3 M = 1,5 r_s, bord de l'ombre √27 M = 2,598 r_s, vitesse angulaire à 3 r_s.
+
+**SI** : GM☉ nominal (UAI 2015, B3) et constantes CODATA 2022, déjà dans `src/core/physics/constants.ts`. GM/c² vaut 1 476,6 m par masse solaire.
+
+## Géométrie
+
+| Point | Convention |
+| --- | --- |
+| Signature | (−, +, +, +), comme Bardeen, Press et Teukolsky 1972 |
+| Coordonnées | Boyer-Lindquist (t, r, θ, φ). Kerr-Schild cartésiennes pour la référence indépendante |
+| Fonctions | Σ = r² + a²cos²θ ; Δ = r² − 2r + a² ; A = (r² + a²)² − a²Δ sin²θ |
+| Énergie, moment cinétique | E = −p_t, L = p_φ ; λ = L/E ; η = Q/E² |
+| Temps de Mino | dτ = E dλ_affine / Σ : le long d'un rayon, dr/dτ = Σ dr/dλ_affine / E |
+
+## Axes et sens de rotation
+
+- **Le disque tourne toujours autour de +y**, dans le sens de l'azimut croissant de la caméra. C'est déjà le cas aujourd'hui.
+- **Le signe du spin est celui du trou noir par rapport au disque.** a > 0 : même sens (prograde). a < 0 : sens contraire (rétrograde). Le disque ne change donc jamais de sens à l'écran.
+- **Scène vers Boyer-Lindquist** : X = z, Y = x, Z = y. C'est une permutation circulaire, donc l'orientation est conservée, et φ est exactement l'azimut de la caméra.
+- Un trou noir de spin −a est l'image dans un miroir d'un trou noir de spin +a. Contrôlé : même résultat au bit près.
+
+## Observateur
+
+| Point | Convention |
+| --- | --- |
+| Position | (r, θ, φ) de Boyer-Lindquist |
+| Distance affichée | r, **une coordonnée et non une distance mesurée à la règle** |
+| Inclinaison | θ, angle depuis l'axe de rotation : 0° à la verticale, 90° dans le plan. L'interface affiche déjà la hauteur au-dessus du plan, 90° − θ |
+| État de mouvement | **Immobile par rapport aux étoiles lointaines** (statique), tant que r dépasse la limite statique |
+| Repère local | Tétrade orthonormée de l'observateur sans moment cinétique (ZAMO), puis poussée de Lorentz vers l'observateur voulu |
+
+La forme r = constante n'est plus une sphère quand a ≠ 0 : c'est un ellipsoïde aplati. Près de l'axe, à r égal, on est plus près du centre que dans le plan, dans l'image cartésienne de Kerr-Schild.
+
+**Distance propre et distance coordonnée.** Dans le plan équatorial, entre deux rayons voisins : dℓ = r dr/√Δ. Elle dépasse toujours dr hors de l'horizon. Aucune distance propre n'est affichée aujourd'hui, et il ne faudra pas appeler « distance » autre chose que r sans le dire.
+
+## Temps de simulation
+
+Le temps de la scène est le **temps coordonné** t, celui d'une horloge très lointaine. Tout le disque est montré au même t : le retard de la lumière reste ignoré, comme aujourd'hui. La période d'une orbite est 2π/Ω, avec Ω = 1/(r^(3/2) + a).
+
+## Ce que mesure l'observateur
+
+| Quantité | Coordonnée ou mesurée |
+| --- | --- |
+| r, θ, φ, t, Ω | Coordonnées |
+| Direction d'un rayon, taille de l'ombre, fréquence reçue, rythme de son horloge | Mesurées dans son repère local |
+| Température du gaz | Mesurée dans le repère du gaz |
+| λ, η | Constantes du photon, valables partout |

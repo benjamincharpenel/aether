@@ -34,7 +34,9 @@ L'identité sonore : une pièce originale, deux ambiances, huit sons d'interacti
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
-## 0.3.0 SINGULARITY II
+## 0.3.0 SINGULARITY II (phase A terminée, à valider)
+
+**Découpage proposé en cinq phases** : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md). Il suggère de sortir plusieurs points de la liste ci-dessous de la v0.3.0 ; la liste reste inchangée tant que le fondateur n'a pas décidé.
 
 - **Profil relativiste du disque** (Page et Thorne) **et rendement énergétique, traités ensemble**. Orientation confirmée par le fondateur, sous réserve de validation scientifique et technique. Doit fermer l'écart E-17. Préparation : [DISK_PROFILE.md](DISK_PROFILE.md).
 - Trou noir en rotation (métrique de Kerr) : ombre décalée, dernière orbite stable selon le spin.

@@ -168,3 +168,9 @@ La scène n'avance jamais de plus d'un dixième de seconde par image. Attendre �
 
 ### 55. La variation douce est la musique de SINGULARITY
 Choix du fondateur après écoute, 22 décembre 2026. La première version reste dans le dépôt, hors de l'application.
+
+### 56. La recherche vit hors de l'application
+`research/` a ses propres outils et n'est importé par rien. Les valeurs de référence en sortent une fois, figées dans un fichier : un test ne se compare jamais à une copie de lui-même.
+
+### 57. Propositions de la phase A, en attente du fondateur
+Méthode, plage du spin, observateur, bord interne, éclat, extensions : la liste est dans [singularity-ii/OVERVIEW.md](singularity-ii/OVERVIEW.md). Aucune n'est acquise.
