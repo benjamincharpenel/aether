@@ -46,7 +46,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-04. Open Knowledge absente
 
-- **Preuve** : six salles, recherche, filtre, fiches, liens dans les deux sens, français et anglais. Absence de ressource graphique créée : test réparé, à repasser.
+- **Preuve** : six salles, recherche, filtre, fiches, liens dans les deux sens, français et anglais. Aucune ressource graphique créée (testé).
 - **Reste** : la validation du fondateur, et l'avis de vrais visiteurs.
 
 ### E-05. Corrections scientifiques dispersées

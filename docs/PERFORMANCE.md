@@ -27,9 +27,18 @@
 
 ### Endurance
 
-**En cours de reprise.** Un premier essai de dix minutes a été écarté : la caméra ne bougeait pas et le compteur de ressources graphiques n'était pas installé.
+Dix minutes de contemplation, caméra en mouvement, rendu logiciel, 480 × 270, qualité Basse, 22 décembre 2026.
 
-Un scénario automatique enchaîne aussi quinze tours de modes, de panneaux et de dialogues, et compte les ressources graphiques et les éléments de page. Son compteur graphique vient d'être réparé : résultat à confirmer.
+| | Début | Après 1 min | Après 5 min | Après 10 min |
+| --- | --- | --- | --- | --- |
+| Ressources graphiques vivantes | 40 | 40 | 40 | 40 |
+| Mémoire JavaScript | 16 Mo | 11 Mo | 12 Mo | 11 Mo |
+
+**Aucune fuite visible sur dix minutes.** Cela ne remplace pas plusieurs heures sur un vrai écran. Les durées par image varient avec la vue, et d'autres tests tournaient au début : elles ne sont pas retenues.
+
+Un premier essai a été écarté : la caméra ne bougeait pas et le compteur de ressources n'était pas installé.
+
+Un scénario automatique enchaîne aussi quinze tours de modes, de panneaux et de dialogues, et compte les ressources graphiques et les éléments de page. Rien ne s'accumule. Ce résultat date du compteur réparé ; un essai antérieur de quarante tours, sans compteur, n'est pas retenu.
 
 ## Protocole pour une vraie machine
 

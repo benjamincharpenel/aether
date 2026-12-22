@@ -20,7 +20,9 @@ Version **0.2.3 INTEGRITY**, 22 décembre 2026. En attente de la validation du f
 | TypeScript strict, ESLint | Aucune erreur |
 | Tests unitaires | 259 sur 259 |
 | Build de production | Réussi. 595 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 35 sur 37 au dernier passage complet ; deux sélecteurs et un compteur corrigés depuis, passage final à faire |
+| Scénarios de bout en bout, Chromium | 37 sur 37 |
+| Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
+| Image comparée à AURA, trois vues | Écart moyen de 1,2 à 1,4 sur 255 ; deux prises de la même version diffèrent de 1,2 (grain) |
 | Sources | 36 vérifiées, 2 partielles, 2 par extraits. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
