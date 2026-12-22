@@ -456,6 +456,8 @@ export const scenarios = {
     withApp({ width: 1100, height: 700, firstVisit: true }, async (page) => {
       await explore(page);
       const card = page.getByRole('dialog', { name: 'Prise en main' });
+      await card.waitFor();
+      assert(await card.evaluate((c) => [...c.querySelectorAll('button')].every((b) => b.offsetHeight <= 48)), 'a button of the welcome card breaks onto two lines');
       await card.getByRole('heading', { name: 'Bienvenue dans AETHER' }).waitFor();
       const box = await card.boundingBox();
       assert(box.width * box.height < 0.2 * 1100 * 700, 'the card hides too much of the scene');
@@ -803,14 +805,48 @@ export const scenarios = {
       await explore(page);
       await page.mouse.move(400, 300);
       const opacity = () => page.locator('header').evaluate((e) => Number(getComputedStyle(e).opacity));
-      await until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) < 0.35, 'the interface never rests');
+      const rests = () => until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) < 0.35, 'the interface never rests');
+      const wakes = () => until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) > 0.99, 'the interface does not wake');
+      await rests();
       await page.mouse.move(420, 320);
-      await until(page, () => Number(getComputedStyle(document.querySelector('header')).opacity) > 0.99, 'the interface does not wake');
+      await wakes();
       // Not while reading.
       await page.keyboard.press('i');
       await page.locator('aside').waitFor();
-      await page.waitForTimeout(16_000);
+      await page.waitForTimeout(15_000);
       assert((await opacity()) === 1, 'the interface fades while something is being read');
+      await page.keyboard.press('i');
+      await page.locator('aside').waitFor({ state: 'detached' });
+    }),
+
+  'aura: the interface never fades under the hand or the keyboard': () =>
+    withApp({ width: 1000, height: 640 }, async (page) => {
+      await explore(page);
+      const awake = async (what) => {
+        await page.waitForTimeout(15_000);
+        assert(!(await page.evaluate(() => 'resting' in document.documentElement.dataset)), `the interface fades ${what}`);
+      };
+      await page.mouse.move(400, 300);
+      await page.mouse.down();
+      await awake('while the scene is being held');
+      await page.mouse.up();
+      await page.keyboard.press('Tab');
+      await awake('under the keyboard focus');
+    }),
+
+  'aura: the fading can be turned off, and stays off': () =>
+    withApp({ width: 1000, height: 640 }, async (page) => {
+      await explore(page);
+      await page.getByRole('button', { name: 'Paramètres' }).click();
+      const choice = page.getByRole('radiogroup', { name: 'Effacement de l’interface' });
+      assert((await choice.getByRole('radio').count()) === 4, 'delays missing');
+      await choice.getByRole('radio', { name: 'Jamais' }).click();
+      await page.reload();
+      await page.locator('main button').first().waitFor();
+      await explore(page);
+      await page.mouse.move(400, 300);
+      await page.waitForTimeout(15_000);
+      assert(!(await page.evaluate(() => 'resting' in document.documentElement.dataset)), 'the interface fades although turned off');
     }),
 
   'aura: no blur unless chosen, and the choice is kept': () =>
@@ -833,7 +869,7 @@ export const scenarios = {
     }),
 
   'aura: every screen from phone to ultrawide holds the interface': () =>
-    withApp({ width: 1440, height: 900, motion: 'reduced' }, async (page) => {
+    withApp({ width: 1440, height: 900, motion: 'reduced', hasTouch: true }, async (page) => {
       await explore(page);
       const sizes = [[320, 640], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [2560, 1080]];
       const faults = () =>
@@ -855,6 +891,13 @@ export const scenarios = {
           }
           for (const e of document.querySelectorAll('header button, [class*=dock] button, aside button')) {
             if (shown(e) && !e.closest('p, dl, li') && Math.min(e.offsetWidth, e.offsetHeight) < 30) out.push(`target too small: ${e.textContent}`);
+          }
+          for (const g of document.querySelectorAll('aside [role=radiogroup]')) {
+            const r = g.getBoundingClientRect();
+            for (const b of g.children) {
+              const text = b.lastElementChild.getBoundingClientRect();
+              if (text.width > 0 && (b.getBoundingClientRect().right > r.right + 0.5 || text.right > b.getBoundingClientRect().right + 0.5)) out.push(`${b.textContent} sticks out of its bar`);
+            }
           }
           const panel = document.querySelector('aside');
           if (panel && [...panel.querySelectorAll('*')].some((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible' && !e.closest('[class*=equation]') && getComputedStyle(e).overflowX !== 'hidden')) out.push('the panel scrolls sideways');

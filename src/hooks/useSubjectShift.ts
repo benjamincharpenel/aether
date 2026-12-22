@@ -10,7 +10,7 @@ export const isSheet = (width: number, height: number): boolean => width <= SHEE
 /** Width taken by the panel when it is on the side, margin included. */
 export const sideWidth = (width: number): number => (width <= SHEET_WIDTH ? width / 2 : PANEL_WIDTH);
 /** Panel and its margin. */
-const PANEL_WIDTH = 446;
+const PANEL_WIDTH = 466;
 /** Share of the height covered by the panel on small screens. */
 export const SHEET_HEIGHT = 0.6;
 

@@ -42,14 +42,29 @@ S'y ajoutent `--text-soft`, `--text-over-scene`, `--text-off` et `--text-inverse
 
 ## Typographie
 
+Aucune graisse ni taille propre à un composant (vérifié par test).
+
+| Graisse | Valeur | Usage |
+| --- | --- | --- |
+| `--w-title` | 540 | Titres |
+| `--w-question` | 500 | Questions, noms d'articles, nom du lieu |
+| `--w-voice` | 440 | Accroches, introductions, slogan |
+| `--w-strong` | 600 | Boutons, choix actif, nom d'un réglage |
+| `--w-label` | 500 | Navigation, commandes, valeurs, termes |
+| `--w-text` | 420 | Lecture |
+
 | Usage | Jeton |
 | --- | --- |
-| Titre d'écran, nom de lieu | `--title-xl`, Newsreader 300, 32 à 44 px |
-| Titre de dialogue, d'article | `--title-l`, 28 px |
-| Question, titre de groupe | `--title-m`, Newsreader 340, 21 px |
-| Lecture | `--size-body`, Hanken Grotesk, 15,5 px, interligne 1,6 |
-| Appui | `--size-small`, 13,5 px ; `--size-tiny`, 12 px, jamais dessous |
-| Valeur | `--figure`, Hanken Grotesk, chiffres à largeur fixe |
+| Titre d'écran, nom de lieu | `--title-xl`, 34 à 48 px |
+| Titre de dialogue, d'article | `--title-l`, 30 px |
+| Titre de groupe | `--title-m`, 22 px |
+| Question | `--question`, 22 px |
+| Accroche, introduction | `--voice`, 21 px |
+| Première phrase | `--size-lead`, 18 px |
+| Lecture | `--size-body`, 17 px, interligne `--leading` 1,62 |
+| Appui | `--size-small`, 15 px ; `--size-tiny`, 13 px |
+| Mot sous une icône | `--size-caption`, 12,5 px, le minimum |
+| Valeur | `--figure`, chiffres à largeur fixe |
 | Constantes, conversions | `--mono`, IBM Plex Mono, uniquement |
 
 `r_s` s'écrit avec le composant `Rich` (italique et vrai indice). Les polices sont servies par l'application, jamais par un tiers.
@@ -59,7 +74,7 @@ S'y ajoutent `--text-soft`, `--text-over-scene`, `--text-off` et `--text-inverse
 - Rayons : `--round-s` 8, `--round-m` 12, `--round-l` 18, `--round-xl` 26, `--round-full`. Le rayon intérieur est le rayon extérieur moins l'écart. La capsule est réservée aux boutons en mots et aux barres.
 - Espacements par pas de quatre, de `--s-1` à `--s-7`.
 - Marge d'écran `--edge`, à laquelle s'ajoutent toujours les zones réservées des téléphones (`--safe-*`).
-- Panneau de 420 px. Sous 860 px, feuille au-dessus de la navigation ; téléphone tenu de côté, moitié droite. Toute modification se reporte dans `src/hooks/useSubjectShift.ts`, qui recentre le sujet.
+- Panneau de 440 px. Sous 860 px, feuille au-dessus de la navigation ; téléphone tenu de côté, moitié droite. Toute modification se reporte dans `src/hooks/useSubjectShift.ts`, qui recentre le sujet.
 
 ## Mouvement
 

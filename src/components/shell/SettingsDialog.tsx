@@ -5,7 +5,7 @@ import { DataRow, Segmented, Slider, Toggle } from '@/components/ui/Controls';
 import { useCopy } from '@/i18n';
 import { formatFixed } from '@/i18n/format';
 import { useSession } from '@/stores/session';
-import { useSettings } from '@/stores/settings';
+import { REST_DELAYS, useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import { openOverlay } from '@/stores/navigation';
 import { Dialog } from './Dialog';
@@ -17,7 +17,7 @@ const MOTIONS = ['system', 'full', 'reduced'] as const;
 
 export function SettingsDialog() {
   const { settings: copy, level: levels, help } = useCopy();
-  const { quality, motion, language, level, volume, material, set } = useSettings();
+  const { quality, motion, language, level, volume, material, rest, set } = useSettings();
   const fps = useStage((s) => s.fps);
   const [w, h] = useStage((s) => s.resolution);
   return (
@@ -49,6 +49,16 @@ export function SettingsDialog() {
             checked={material === 'glass'}
             onChange={(on) => set({ material: on ? 'glass' : 'light' })}
           />
+        </section>
+        <section>
+          <h3>{copy.rest}</h3>
+          <Segmented
+            label={copy.rest}
+            value={rest}
+            options={REST_DELAYS.map((value) => ({ value, label: value === 'never' ? copy.restNever : `${value}\u00a0s` }))}
+            onChange={(value) => set({ rest: value })}
+          />
+          <p className={css.note}>{copy.restNote}</p>
         </section>
         <section>
           <h3>{copy.motion}</h3>

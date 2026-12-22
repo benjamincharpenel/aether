@@ -107,3 +107,35 @@ describe('catalogue of destinations', () => {
     expect(en.places.comingNote).toMatch(/do not exist yet.*not pictures/);
   });
 });
+
+describe('voice of the catalogue', () => {
+  it('opens SINGULARITY with the words of the founder, in both languages', () => {
+    expect(fr.modules.evoke.singularity?.replace('\u2011', '-')).toBe('Aux frontières de l’espace et du temps, là où la lumière elle-même ne peut plus s’échapper.');
+    expect(en.modules.evoke.singularity).toBe('At the frontiers of space and time, where light itself can no longer escape.');
+  });
+});
+
+describe('type', () => {
+  const weight = (name: string): number => Number(new RegExp(`--w-${name}: (\\d+);`).exec(root)?.[1]);
+
+  it('gives titles presence without turning everything bold', () => {
+    expect(weight('title')).toBeGreaterThanOrEqual(500);
+    expect(weight('title')).toBeLessThanOrEqual(600);
+    expect(weight('question')).toBeLessThanOrEqual(weight('title'));
+    expect(weight('text')).toBeLessThan(weight('label'));
+    expect(weight('label')).toBeLessThan(weight('strong'));
+  });
+
+  it('is never smaller than 12.5 px, and reads at 17 px', () => {
+    for (const [, rem] of root.matchAll(/--size-[a-z]+: ([\d.]+)rem/g)) expect(Number(rem) * 16).toBeGreaterThanOrEqual(12.5);
+    expect(root).toContain('--size-body: 1.0625rem;');
+  });
+
+  it('takes its weights from the tokens', () => {
+    for (const file of styles.filter((f) => f.endsWith('.module.css'))) {
+      const css = readFileSync(`src/${file}`, 'utf8');
+      const own = [...css.matchAll(/font(?:-weight)?: (\d{3})\b[^;]*;/g)].filter(([rule]) => !rule.includes('--mono'));
+      expect(own.map(([rule]) => rule), file).toEqual([]);
+    }
+  });
+});

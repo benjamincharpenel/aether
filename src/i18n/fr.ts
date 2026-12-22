@@ -206,7 +206,7 @@ export const fr = {
     available: 'À découvrir',
     back: 'Revenir à la scène',
     go: 'Y aller',
-    evoke: { singularity: 'Un astre si dense que la lumière tourne autour de lui.' } as Partial<Record<string, string>>,
+    evoke: { singularity: 'Aux frontières de l’espace et du temps, là où la lumière elle‑même ne peut plus s’échapper.' } as Partial<Record<string, string>>,
     unavailable: 'Pas encore développé',
     close: 'Fermer',
     items: {
@@ -229,6 +229,9 @@ export const fr = {
     render: 'Rendu 3D',
     glass: 'Surfaces en verre',
     glassNote: 'Floute la scène derrière les panneaux. Plus doux, mais plus lourd pour la carte graphique.',
+    rest: 'Effacement de l’interface',
+    restNote: 'Sans geste de votre part, les commandes s’estompent pour laisser la scène. Jamais pendant une lecture. Le moindre geste les ramène.',
+    restNever: 'Jamais',
     motion: 'Animations',
     motions: { system: 'Système', full: 'Complètes', reduced: 'Réduites' },
     language: 'Langue',

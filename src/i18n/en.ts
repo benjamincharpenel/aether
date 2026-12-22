@@ -208,7 +208,7 @@ export const en: Copy = {
     available: 'Ready to explore',
     back: 'Back to the scene',
     go: 'Go there',
-    evoke: { singularity: 'A body so dense that light circles around it.' },
+    evoke: { singularity: 'At the frontiers of space and time, where light itself can no longer escape.' },
     unavailable: 'Not developed yet',
     close: 'Close',
     items: {
@@ -231,6 +231,9 @@ export const en: Copy = {
     render: '3D render',
     glass: 'Glass surfaces',
     glassNote: 'Blurs the scene behind the panels. Softer, but heavier for the graphics card.',
+    rest: 'Fading interface',
+    restNote: 'When you stop interacting, the controls fade to leave room for the scene. Never while you read. Any gesture brings them back.',
+    restNever: 'Never',
     motion: 'Animations',
     motions: { system: 'System', full: 'Full', reduced: 'Reduced' },
     language: 'Language',

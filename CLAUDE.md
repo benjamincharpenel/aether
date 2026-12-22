@@ -13,7 +13,7 @@ La référence suprême du projet est `AETHER_CHARTER.md`, écrite par le fondat
 
 - ne pas l'écrire, la résumer ni la reconstituer à sa place, et ne jamais affirmer qu'un travail lui est conforme ;
 - une fois reçue, la placer à la racine **sans aucune modification**, la lire avant tout développement, et ne la changer que sur demande explicite du fondateur ;
-- en cas de contradiction, elle l'emporte sur les autres documents.
+- en cas de contradiction, elle l'emporte sur les autres documents ; les écarts avec le projet se notent dans `docs/CHARTER_GAPS.md`, à créer à ce moment-là.
 
 ## Commandes
 
@@ -67,6 +67,7 @@ Lire `docs/UX_GUIDELINES.md`, `docs/ART_DIRECTION.md` et `docs/DESIGN_SYSTEM.md`
 
 - La scène 3D est l'essentiel ; l'interface s'efface. Voir `docs/DESIGN_SYSTEM.md`.
 - Tout est utilisable au clavier, avec un focus visible. `prefers-reduced-motion` est respecté.
+- RESONANCE et ODYSSEY sont des orientations écrites (`docs/AUDIO_VISION.md`, `docs/FUTURE_CONCEPTS.md`). Ne rien en développer, et n'ajouter aucun son provisoire, sans demande du fondateur.
 - **Aucune fonctionnalité factice** : un module absent est affiché comme indisponible, et dessiné, jamais montré par une fausse capture.
 
 ## Performance

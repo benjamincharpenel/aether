@@ -11,4 +11,4 @@
 }
 .notice h2 { font: var(--title-l); text-wrap: balance; }
 .notice p { color: var(--text-soft); max-width: 52ch; }
-.notice button { margin-top: var(--s-3); padding: 11px 22px; border-radius: var(--round-full); background: var(--starlight); color: var(--text-inverse); font-weight: 450; }
+.notice button { margin-top: var(--s-3); padding: 11px 22px; border-radius: var(--round-full); background: var(--starlight); color: var(--text-inverse); font-weight: var(--w-strong); }

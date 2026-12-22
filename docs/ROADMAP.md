@@ -14,19 +14,22 @@ Niveaux d'explication, registre des unités, infobulles, comparaisons, formules 
 
 Navigation par intentions, prise en main, contemplation, aide.
 
-## 0.2.2 AURA (livré, identité à valider)
+## 0.2.2 AURA (terminée, en attente de validation définitive)
 
-Nouvelle identité visuelle, catalogue des destinations, interface au repos. Aucun changement scientifique.
+Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale, effacement réglable. Aucun changement scientifique.
 
 ## 0.2.3 INTEGRITY
 
-Reportée après AURA par le fondateur. Contenu à préciser avec lui.
+Prochaine version, après validation d'AURA. Contenu à préciser avec le fondateur.
+
+## 0.2.4 RESONANCE
+
+L'identité sonore : musiques originales, ambiances par module, sons d'interaction, mixage séparé. Orientations dans [AUDIO_VISION.md](AUDIO_VISION.md). Non commencée.
 
 ## 0.2.x Consolidation
 
 - Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
 - Essais sur Firefox, Safari, et vrais téléphones.
-- Écoute et réglage de l'ambiance sonore.
 - Audit avec un lecteur d'écran.
 - Intégration continue : `npm run check` et `npm run test:e2e` à chaque proposition.
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
@@ -51,3 +54,7 @@ Systèmes planétaires issus de la NASA Exoplanet Archive, intégrés au build c
 ## Ensuite
 
 LABORATORY (l'onglet Expérimenter en est l'amorce), CHRONOS, INFINITUM, ECHO.
+
+## Sans date : ODYSSEY
+
+Articles lus, visites guidées, documentaires interactifs et histoires en chapitres. Dépend de RESONANCE. Décrite dans [FUTURE_CONCEPTS.md](FUTURE_CONCEPTS.md). Non commencée.

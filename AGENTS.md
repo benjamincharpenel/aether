@@ -10,7 +10,7 @@ La référence suprême du projet est `AETHER_CHARTER.md`, écrite par le fondat
 
 - ne pas l'écrire, la résumer ni la reconstituer à sa place, et ne jamais affirmer qu'un travail lui est conforme ;
 - une fois reçue, la placer à la racine **sans aucune modification**, la lire avant tout développement, et ne la changer que sur demande explicite du fondateur ;
-- en cas de contradiction, elle l'emporte sur les autres documents.
+- en cas de contradiction, elle l'emporte sur les autres documents ; les écarts avec le projet se notent dans `docs/CHARTER_GAPS.md`, à créer à ce moment-là.
 
 ## À lire dans l'ordre
 

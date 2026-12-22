@@ -9,7 +9,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(250px, 40vh, 400px);
+  height: clamp(350px, 46vh, 460px);
   overflow: hidden;
   border-radius: var(--round-xl);
   background: var(--night);
@@ -20,11 +20,12 @@
 .hero:hover img, .hero:focus-visible img { transform: scale(1.025); }
 /* The picture comes out of the night, on the side of the text. */
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 23%, rgb(7 8 11 / 0.72) 40%, transparent 66%); }
-.heroText { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: min(400px, 70%); height: 100%; padding: 32px 34px; }
+.heroText { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: min(450px, 70%); height: 100%; padding: 32px 34px; }
 .hero .name { font: var(--title-xl); }
-.hero .tagline { margin-top: 6px; color: var(--text-soft); font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
+.hero .tagline { margin-top: 10px; color: var(--text); font: var(--voice); text-wrap: balance; }
+.subject { margin-top: 10px; color: var(--text-dim); font-size: var(--size-small); }
 .hero .status { margin-bottom: auto; padding: 5px 13px; border-radius: 14px; background: rgb(235 197 159 / 0.15); color: var(--ember); font-size: var(--size-small); line-height: 1.35; }
-.go { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; margin-top: 20px; padding: 0 20px; border-radius: var(--round-full); background: var(--starlight); color: var(--text-inverse); font-size: var(--size-body); font-weight: 450; }
+.go { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; margin-top: 20px; padding: 0 20px; border-radius: var(--round-full); background: var(--starlight); color: var(--text-inverse); font-size: var(--size-body); font-weight: var(--w-strong); }
 .go svg { width: 17px; height: 17px; stroke-width: 1.7; transition: transform var(--t-2) var(--ease); }
 .hero:hover .go svg { transform: translateX(3px); }
 
@@ -32,8 +33,11 @@
 .vistas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 16px; }
 .vistas button { border-radius: var(--round-l); text-align: left; }
 .vistas img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: var(--round-l); background: var(--night); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--t-2), transform var(--t-2) var(--ease); }
-.vistas button:hover img { box-shadow: 0 0 0 2px var(--starlight); transform: translateY(-2px); }
-.vistas span { display: block; padding: 9px 4px 2px; font-size: var(--size-small); line-height: 1.3; color: var(--text-soft); }
+/* Only for a real pointer: a finger would leave the frame behind it. */
+@media (hover: hover) {
+  .vistas button:hover img { box-shadow: 0 0 0 2px var(--starlight); transform: translateY(-2px); }
+}
+.vistas span { display: block; padding: 9px 4px 2px; font-size: var(--size-small); font-weight: var(--w-label); line-height: 1.3; color: var(--text-soft); }
 .vistas button:hover span { color: var(--text); }
 
 /* --- Journeys to come --- */
@@ -41,9 +45,9 @@
 .card { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 22px; /* opaque: the scene must not mingle with a drawing */ background: var(--surface); text-align: left; cursor: default; }
 .art { display: block; width: 100%; height: 132px; opacity: 0.72; }
 .cardText { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 18px; }
-.card .name { font: var(--title-m); font-size: 1.4375rem; color: var(--text-soft); }
+.card .name { font: var(--title-m); font-size: 1.5625rem; color: var(--text); }
 .card .tagline { margin-top: 2px; color: var(--text-dim); font-size: var(--size-body); line-height: 1.5; }
-.card .status { margin-top: auto; padding-top: 12px; color: var(--text-dim); font-size: var(--size-small); }
+.card .status { margin-top: auto; padding-top: 12px; color: var(--text-dim); font-size: var(--size-small); font-weight: var(--w-label); }
 
 @media (max-width: 1000px) {
   .vistas { display: flex; gap: 10px; margin-inline: calc(-1 * var(--pad, var(--s-6))); padding: 2px var(--pad, var(--s-6)); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -53,9 +57,9 @@
 }
 @media (max-width: 860px) {
   .catalogue { --pad: 16px; padding: var(--s-4) 16px calc(var(--s-7) + var(--safe-bottom)); }
-  .hero { height: 380px; }
-  .hero img { width: 100%; height: 66%; object-position: 50% 40%; }
-  .hero::after { background: linear-gradient(transparent 28%, rgb(7 8 11 / 0.75) 50%, var(--night) 66%); }
+  .hero { height: 460px; }
+  .hero img { width: 100%; height: 58%; object-position: 50% 40%; }
+  .hero::after { background: linear-gradient(transparent 22%, rgb(7 8 11 / 0.78) 42%, var(--night) 58%); }
   .heroText { width: 100%; padding: 18px 20px 20px; }
   /* Here the badge lies on the picture itself. */
   .hero .status { background: rgb(12 15 21 / 0.78); }
@@ -65,5 +69,5 @@
   .card { flex-direction: row; }
   .art { flex: none; width: 118px; height: auto; }
   .cardText { padding: 14px 18px; }
-  .card .name { font-size: 1.25rem; }
+  .card .name { font-size: 1.375rem; }
 }

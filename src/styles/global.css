@@ -10,7 +10,7 @@ body {
   overscroll-behavior: none;
   background: var(--background);
   color: var(--text);
-  font: 400 1rem/1.55 var(--sans);
+  font: var(--w-text) 1rem/1.55 var(--sans);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -38,7 +38,7 @@ kbd {
   border-radius: 6px;
   background: var(--plate);
   color: var(--text-soft);
-  font: 500 var(--size-tiny) / 1.5 var(--sans);
+  font: var(--w-strong) var(--size-tiny) / 1.5 var(--sans);
   text-align: center;
 }
 

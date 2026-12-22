@@ -9,12 +9,14 @@ Version consacrée à l'identité visuelle. Aucun changement de shader, de modè
 ### Ajouté
 
 - Direction artistique « Celestial Elegance » et système de jetons complet : couleurs, matière, profondeur, rayons, espaces, durées, zones réservées des téléphones.
-- Newsreader pour les titres et les questions, servi par l'application.
+- Newsreader pour les titres et les questions, servi par l'application. Graisses de 500 à 540, choisies par comparaison sur la scène ; lecture à 17 px.
+- Accroche de Singularity écrite par le fondateur.
 - Explorer devient un catalogue : grande vue de SINGULARITY, vignettes des sept points de vue prises par le moteur, dessins des six voyages à venir.
-- Interface qui se retire après 12 secondes sans geste.
+- Interface qui se retire après 12 secondes sans geste ; délai réglable, effet désactivable.
+- `docs/AUDIO_VISION.md` et `docs/FUTURE_CONCEPTS.md` : orientations de RESONANCE et d'ODYSSEY, non développées.
 - Réglage « Surfaces en verre », éteint par défaut.
 - Mise en page propre au téléphone tenu de côté.
-- `docs/ART_DIRECTION.md`, `docs/VISUAL_AUDIT.md`, `AGENTS.md`, 11 tests unitaires et 4 scénarios de plus.
+- `docs/ART_DIRECTION.md`, `docs/VISUAL_AUDIT.md`, `AGENTS.md`, 15 tests unitaires et 6 scénarios de plus.
 
 ### Modifié
 

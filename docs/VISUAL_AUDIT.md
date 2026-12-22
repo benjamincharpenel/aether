@@ -31,3 +31,9 @@ La navigation en quatre mots, le logo, Hanken Grotesk pour la lecture, les étiq
 - Explorer laissait voir les commandes de la scène au travers. Elles s'effacent maintenant.
 - Avec le verre dépoli, le texte secondaire tombait à 4,15:1 devant un disque blanc. Le fond est assombri davantage ; le seuil de 4,5:1 est vérifié par un test.
 - Sur téléphone, « Explorer librement » débordait de la carte d'accueil. Vu sur les captures, pas par les tests : la vérification a été ajoutée, à 320, 360 et 390 px.
+
+## Finitions demandées par le fondateur
+
+- Typographie jugée trop fine : graisses et tailles relevées, après comparaison sur la scène ([ART_DIRECTION.md](ART_DIRECTION.md)).
+- Ces lettres plus larges ont créé trois débordements, trouvés sur les captures et par les tests, puis corrigés : boutons d'accueil sur deux lignes, « Atlas » hors de sa barre sur téléphone, icônes hors de l'écran à 320 px. Chacun a maintenant sa vérification.
+- Une vignette d'Explorer restait encadrée après un toucher : l'effet est réservé à la souris.

@@ -7,7 +7,7 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 - Introduction, approche, interface complète en français et en anglais.
 - SINGULARITY, premier objet : trou noir de Schwarzschild et disque d'accrétion.
 - Navigation par quatre intentions, prise en main, contemplation, aide et conseils. Voir [UX_GUIDELINES.md](UX_GUIDELINES.md) et [UX_AUDIT.md](UX_AUDIT.md).
-- Identité visuelle « Celestial Elegance », **à valider par le fondateur**. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
+- Identité visuelle « Celestial Elegance », **approuvée dans l'ensemble, validation définitive à donner**. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - Six autres modules : annoncés comme non développés, non ouvrables.
@@ -17,9 +17,9 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 193 sur 193 |
+| Tests unitaires | 197 sur 197 |
 | Build de production | Réussi, environ 480 ko de JavaScript compressé (gzip), dont 190 ko pour three.js et 54 ko pour l'Atlas. 77 ko de plus pour KaTeX, à la première formule |
-| Scénarios de bout en bout, Chromium | 28 sur 28 |
+| Scénarios de bout en bout, Chromium | 30 sur 30 |
 | Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires et en verre |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Shaders, moteur, physique, sources, textes de l'Atlas | Aucun fichier modifié par AURA |
@@ -56,4 +56,4 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-Recevoir la charte, faire valider l'identité par le fondateur, puis INTEGRITY (0.2.3). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).
+Recevoir la charte, validation définitive d'AURA, puis INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).

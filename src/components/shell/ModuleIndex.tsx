@@ -42,7 +42,9 @@ export function ModuleIndex() {
                   <span className={css.heroText}>
                     <span className={css.status}>{here ? copy.current : copy.available}</span>
                     <span className={css.name}>{name}</span>
-                    <span className={css.tagline}>{copy.evoke[id] ?? tagline}</span>
+                    {/* An evocative line sets the mood; the plain one below says what the place is about. */}
+                    {copy.evoke[id] && <span className={css.tagline}>{copy.evoke[id]}</span>}
+                    <span className={css.subject}>{tagline}</span>
                     <span className={css.go}>
                       {here ? copy.back : copy.go}
                       <ArrowRight aria-hidden />

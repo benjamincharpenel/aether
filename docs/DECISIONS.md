@@ -87,10 +87,16 @@ Six caractères ont été comparés sur la vraie scène. Cormorant devient trop 
 Un flou placé devant une scène qui change est recalculé à chaque image. Une surface presque opaque donne la même hiérarchie. Le verre reste un réglage.
 
 ### 29. L'interface se retire seule
-Demander de masquer l'interface suppose de savoir que c'est possible. Un léger retrait après 12 secondes laisse la scène respirer sans rien cacher. *À valider* par le fondateur.
+Demander de masquer l'interface suppose de savoir que c'est possible. Un léger retrait après 12 secondes laisse la scène respirer sans rien cacher. Le fondateur l'a gardé, à condition qu'il se règle et se coupe.
 
 ### 30. Des images prises par le moteur
 Un script reprend les vues du module. Elles ne peuvent pas mentir sur ce que l'on trouvera, et se refont en une commande.
 
 ### 31. Le niveau au pied du panneau
 On le choisit une fois. En tête, il repoussait la lecture et ajoutait une troisième rangée de commandes.
+
+### 32. Des graisses moyennes, réglées à l'œil
+Titres à 540 et questions à 500, après comparaison de quatre combinaisons sur la scène réelle. Newsreader est une police variable : ces valeurs ne coûtent aucun fichier de plus. *À revoir* si l'interface passe un jour sur fond clair, où ces graisses paraîtraient lourdes.
+
+### 33. Pas de musique en attendant
+L'identité sonore est une version à part entière. Un son provisoire donnerait une fausse idée d'AETHER et finirait par rester.

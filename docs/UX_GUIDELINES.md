@@ -49,8 +49,8 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 
 ## Interface au repos
 
-- Après 12 secondes sans geste, les barres passent à 30 % d'opacité. Elles restent utilisables et reviennent au premier geste, quel qu'il soit.
-- Jamais pendant une lecture, la visite ou un conseil, ni sous le focus du clavier, ni si le système demande plus de contraste.
+- Après 12 secondes sans geste, les barres passent à 30 % d'opacité. Le délai se règle dans les paramètres (12, 30, 60 secondes) ou se coupe (« Jamais »). Elles restent utilisables et reviennent au premier geste, quel qu'il soit.
+- Jamais pendant une lecture, la visite ou un conseil, panneau ouvert, bouton de souris tenu, pointeur posé sur une commande, focus du clavier visible, ni si le système demande plus de contraste. Des mesures affichées restent pleinement lisibles.
 
 ## Prise en main (visite)
 
