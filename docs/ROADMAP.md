@@ -14,13 +14,13 @@ Niveaux d'explication, registre des unités, infobulles, comparaisons, formules 
 
 Navigation par intentions, prise en main, contemplation, aide.
 
-## 0.2.2 AURA (terminée, en attente de validation définitive)
+## 0.2.2 AURA (livré, identité validée)
 
 Nouvelle identité visuelle, catalogue des destinations, typographie éditoriale, effacement réglable. Aucun changement scientifique.
 
 ## 0.2.3 INTEGRITY
 
-Prochaine version, après validation d'AURA. Contenu à préciser avec le fondateur.
+Prochaine version. Contenu à préciser avec le fondateur.
 
 ## 0.2.4 RESONANCE
 

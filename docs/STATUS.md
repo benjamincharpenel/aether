@@ -7,7 +7,7 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 - Introduction, approche, interface complète en français et en anglais.
 - SINGULARITY, premier objet : trou noir de Schwarzschild et disque d'accrétion.
 - Navigation par quatre intentions, prise en main, contemplation, aide et conseils. Voir [UX_GUIDELINES.md](UX_GUIDELINES.md) et [UX_AUDIT.md](UX_AUDIT.md).
-- Identité visuelle « Celestial Elegance », **approuvée dans l'ensemble, validation définitive à donner**. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
+- Identité visuelle « Celestial Elegance », validée par le fondateur. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - Six autres modules : annoncés comme non développés, non ouvrables.
@@ -56,4 +56,4 @@ Version **0.2.2 AURA**, 22 décembre 2026.
 
 ## Prochaine étape conseillée
 
-Recevoir la charte, validation définitive d'AURA, puis INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).
+Recevoir la charte, puis INTEGRITY (0.2.3), puis RESONANCE (0.2.4). En parallèle : essais avec de vrais visiteurs et mesure sur de vraies machines. Voir [ROADMAP.md](ROADMAP.md).

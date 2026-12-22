@@ -2,7 +2,7 @@
 
 > **« L'émerveillement précède la connaissance. »**
 
-Nom de travail de l'identité introduite par AURA (v0.2.2). Direction approuvée dans l'ensemble par le fondateur, puis affinée ; la validation définitive reste à donner.
+Nom de travail de l'identité introduite par AURA (v0.2.2). **Validée par le fondateur le 22 décembre 2026.**
 
 ## L'intention
 
@@ -67,5 +67,4 @@ Un dessin ne ressemble jamais à une capture, et la page dit que ces dessins son
 | Newsreader | Conservé, avec plus de présence |
 | Effacement automatique | Conservé, réglable et désactivable |
 | Accroche de Singularity | Texte du fondateur |
-
-**Reste à valider** : la combinaison typographique C.
+| Combinaison typographique C | Validée |
