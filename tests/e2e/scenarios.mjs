@@ -1003,7 +1003,7 @@ export const scenarios = {
       const room = page.getByRole('dialog', { name: 'Open Knowledge' });
       const back = () => room.getByRole('button', { name: 'Back', exact: true }).click();
       await room.getByRole('button', { name: /Models and approximations/ }).click();
-      await room.getByRole('button', { name: /Temperature of the thin disk/ }).click();
+      await room.getByRole('button', { name: /Temperature and brightness of the thin disk/ }).click();
       for (const part of ['Assumptions', 'Where it holds', 'Simplifications', 'What is missing', 'Artistic choices', 'Tests', 'What the tests do not say']) await room.getByRole('heading', { name: part, exact: true }).waitFor();
       await room.getByText('Theoretical model').first().waitFor();
       await room.locator('.katex math').first().waitFor();
@@ -1062,7 +1062,7 @@ export const scenarios = {
           assert((await page.evaluate(() => document.activeElement?.dataset.view)) === id, `going back from ${id} loses the place`);
         }
       }
-      assert(equations === 54, `${equations} equations seen`);
+      assert(equations === 58, `${equations} equations seen`);
       assert(engine.length > 0, 'the engine was never asked for');
     }),
 
@@ -1128,6 +1128,42 @@ export const scenarios = {
     }
   },
 
+  'accretion: the inner edge changes the temperature, the efficiency and the image, and says what it assumes': async () => {
+    const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    const say = {
+      fr: { tab: 'Expérimenter', note: 'il ne dit pas ce qui arrête le disque', share: 'Énergie de masse changée en lumière', heat: 'Température maximale, selon le modèle', five: '5,7', three: '3,77' },
+      en: { tab: 'Experiment', note: 'it does not say what stops the disk', share: 'Rest-mass energy turned into light', heat: 'Peak temperature, according to the model', five: '5.7', three: '3.77' },
+    };
+    for (const [language, t] of Object.entries(say)) {
+      await withApp({ width: language === 'fr' ? 390 : 1100, height: 780, language, motion: 'reduced' }, async (page) => {
+        await explore(page);
+        await page.keyboard.press('e');
+        const panel = page.locator('aside');
+        const row = (name) => panel.locator('dl > div', { hasText: name }).locator('dd').first();
+        await row(t.heat).waitFor();
+        assert((await panel.getByText(t.note).count()) === 0, 'the note on a truncated disk shows at the last stable orbit');
+        const before = [await row(t.heat).textContent(), await row(t.share).textContent()];
+        assert(before[1].includes(t.five), `efficiency at 3 r_s: ${before[1]}`);
+        await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); });
+        const near = await photograph(page, `inner-edge-3-${language}`);
+        await page.evaluate(() => { window.aether.useSingularity.getState().set({ innerRadius: 6 }); });
+        await panel.getByText(t.note).waitFor();
+        const after = [await row(t.heat).textContent(), await row(t.share).textContent()];
+        assert(after[1].includes(t.three), `efficiency at 6 r_s: ${after[1]}`);
+        assert(after[0] !== before[0], 'the temperature does not follow the inner edge');
+        await panel.getByText(t.note).scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${OUTPUT}inner-edge-${language}.png` });
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert(wide <= 0, `the panel overflows by ${wide} px`);
+        await page.evaluate(axe);
+        const faults = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => v.id));
+        assert(faults.length === 0, `accessibility: ${faults.join(', ')}`);
+        const far = await photograph(page, `inner-edge-6-${language}`);
+        assert(!near.picture.equals(far.picture), 'the image does not follow the inner edge');
+      });
+    }
+  },
+
   'integrity: Open Knowledge is walked through with the keyboard': () =>
     withApp({ width: 1000, height: 700, motion: 'reduced' }, async (page) => {
       await explore(page);
@@ -1157,7 +1193,7 @@ export const scenarios = {
       assert((await focused()) === 'title Modèles et approximations', await focused());
       await room.locator('[data-view="model thinDisk"]').focus();
       await page.keyboard.press('Enter');
-      assert((await focused()) === 'title Température du disque mince', await focused());
+      assert((await focused()) === 'title Température et éclat du disque mince', await focused());
       await back.focus();
       await page.keyboard.press('Enter');
       assert((await focused()) === 'model thinDisk', await focused());

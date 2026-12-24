@@ -395,7 +395,7 @@ Les mêmes mots qu'au registre de l'application, et un test les compare. *Vérif
 | J. Dexter, E. Agol 2009, arXiv [0903.0620](https://arxiv.org/abs/0903.0620) | Partielle | Introduction, § 5 (précision et vitesse) |
 | C. Chan, D. Psaltis, F. Özel 2013, GRay, arXiv [1303.5057](https://arxiv.org/abs/1303.5057) | Partielle | Méthode, difficulté au pôle, mesures |
 | H.-Y. Pu et al. 2016, Odyssey, arXiv [1601.02063](https://arxiv.org/abs/1601.02063) | Partielle | Méthode, mesures |
-| L.-X. Li et al. 2005, KERRBB, arXiv [astro-ph/0411583](https://arxiv.org/abs/astro-ph/0411583) | Partielle | Résumé, § 2 : couple au bord, durcissement |
+| L.-X. Li, E. R. Zimmerman, R. Narayan, J. E. McClintock 2005, KERRBB, arXiv [astro-ph/0411583](https://arxiv.org/abs/astro-ph/0411583) | **Vérifiée** | § 2 : couple au bord, durcissement. **§ 3.1, rouverte en C.2** : lumière de retour, définitions et chiffres. Lue en partie seulement |
 | E. Agol, J. H. Krolik 1999, arXiv [astro-ph/9908049](https://arxiv.org/abs/astro-ph/9908049) | **Vérifiée** | § 2.1, équations 1 à 9, programmées et comparées en C.1 ; résumé, § 2.2. Lue en partie seulement |
 | M. Visser 2007, arXiv [0706.0622](https://arxiv.org/abs/0706.0622) | Partielle | Forme de Kerr-Schild |
 | S. E. Gralla, A. Lupsasca 2020, « Lensing by Kerr black holes », arXiv [1910.12873](https://arxiv.org/abs/1910.12873) | Partielle | Résumé, 37 à 43 |

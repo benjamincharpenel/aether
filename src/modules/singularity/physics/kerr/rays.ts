@@ -31,7 +31,7 @@
  * Without radial speed, the acceleration tells. Starting outside is a mistake of the caller, and an error:
  * the question has no answer, and running out of steps would hide it.
  */
-import type { LengthM, Spin } from '../units';
+import type { LengthM, Spin } from '@/core/physics/units';
 import { horizon } from './metric';
 import type { Photon, Vec3 } from './observer';
 

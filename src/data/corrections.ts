@@ -90,4 +90,14 @@ export const CORRECTIONS: readonly Correction[] = [
     why: t('Un modèle publié repose sur des hypothèses, mais ne s’y réduit pas : il donne des résultats que l’on peut calculer et comparer.', 'A published model rests on assumptions but does not come down to them: it gives results that can be computed and compared.'),
     sources: ['shakura1973', 'pageThorne1974'], impact: t('Étiquettes seulement. Aucune valeur ni équation ne change.', 'Labels only. No value or equation changes.'), tests: ['tests/unit/integrity.test.ts'],
   },
+  {
+    id: 'SC-009', date: '2026-12-24', version: '0.3.0',
+    title: t('Un disque relativiste', 'A relativistic disk'),
+    before: t('Profil newtonien, et débit déduit d’un rendement fixe de 5,7 %. À luminosité égale, la température maximale était 23 % trop haute avec un bord interne à 3 r_s, et 17 % trop basse à 9 r_s.', 'Newtonian profile, and an accretion rate derived from a fixed efficiency of 5.7 %. At the same luminosity, the peak temperature was 23 % too high with the inner edge at 3 r_s, and 17 % too low at 9 r_s.'),
+    after: t('Solution relativiste de Page et Thorne, et rendement qui suit le bord interne. Les deux sont corrigés ensemble : leurs erreurs se compensaient en partie.', 'Relativistic solution of Page and Thorne, and an efficiency that follows the inner edge. Both were corrected together: their errors partly made up for each other.'),
+    why: t('Près du trou noir, la formule newtonienne surestime l’énergie disponible. Et un disque qui s’arrête plus loin change moins de masse en lumière.', 'Near the black hole, the Newtonian formula overestimates the energy available. And a disk that stops farther out turns less mass into light.'),
+    sources: ['pageThorne1974', 'thorne1974', 'luminet1979', 'shakura1973'],
+    impact: t('Températures, couleur la plus émise et formules. Sur l’image, la lumière est répartie autrement : bord interne plus sombre, disque plus clair au loin. Exposition, teinte, trajets de la lumière et ombre inchangés.', 'Temperatures, most emitted colour and formulas. On the image, light is spread differently: darker inner edge, brighter disk far out. Exposure, hue, light paths and shadow unchanged.'),
+    tests: ['tests/unit/accretion.test.ts', 'tests/unit/integrity.test.ts'],
+  },
 ];

@@ -2,6 +2,21 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [Non publié] SINGULARITY II, phase C.2 : le disque relativiste à l'image
+
+**L'image change, pour la première fois depuis la 0.2.2.** Images à valider par le fondateur.
+
+### Modifié
+
+- **Disque** : la lumière est répartie selon la solution relativiste de Page et Thorne. Bord interne plus sombre et plus doux, disque plus clair au loin. Exposition, halo, teinte, textures, trajets de la lumière et ombre inchangés.
+- **Température, débit et rendement** suivent le bord interne. À 3 r_s : 154 209 K au lieu de 189 677 pour Sagittarius A* à 10 % d'Eddington.
+- Atlas, onglet Modèle, Expérimenter, formules et fiche du disque, en français et en anglais. Correction SC-009, et une source de plus.
+- Le modèle du disque vit dans `core/physics`. L'ancien profil ne sert plus qu'aux comparaisons.
+
+### Corrigé
+
+- La table du disque perdait ses chiffres au ras du bord interne, sans effet visible.
+
 ## [Non publié] SINGULARITY II, phase C.1 : modèle du disque d'accrétion
 
 **L'application construite est identique au bit près.** Rien n'est branché.

@@ -20,7 +20,8 @@ import { CLAIMS } from '@/modules/singularity/content';
 import { en as moduleEn } from '@/modules/singularity/content/en';
 import { fr as moduleFr } from '@/modules/singularity/content/fr';
 import { exactDeflection } from '@/modules/singularity/physics/geodesic';
-import { R_ISCO, ISCO_EFFICIENCY } from '@/modules/singularity/physics/schwarzschild';
+import { R_ISCO } from '@/modules/singularity/physics/schwarzschild';
+import { ISCO_EFFICIENCY } from './newtonianDisk';
 import { ROOMS } from '@/stores/library';
 import { CIE_1931 } from './cie1931';
 
@@ -177,10 +178,10 @@ describe('models', () => {
     const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', Omega: 'Ω', Sigma: 'Σ', chi: 'χ', theta: 'θ', Theta: 'Θ', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '' };
     // What is left once the grouping is set aside, fractions being written with a bar or a slash.
     const signs = (s: string): string => s.replace(/[()[\]{}/·_^\s\u00a0\u202f]/g, '');
-    const ofText = (s: string): string => signs(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
+    const ofText = (s: string): string => signs(s.replace(/, (entre|from) x_in (et|to) x$/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
     const ofTex = (s: string): string =>
       signs(
-        s.replace(/\\dot\{M\}/g, 'M˙').replace(/\\(?:mathbf|mathrm|text|frac|left|right|biggl|biggr|quad)(?![a-z])/g, '').replaceAll('\\,', ' ').replace(/\\([A-Za-z]+)/g, (_, name: string) => LETTERS[name] ?? `?${name}?`)
+        s.replace(/\\dot\{M\}/g, 'M˙').replaceAll('\\mathcal{R}', '𝓡').replaceAll('\\int_{x_\\mathrm{in}}^{x}', '∫').replace(/\\(?:mathbf|mathrm|text|frac|left|right|biggl|biggr|quad)(?![a-z])/g, '').replaceAll('\\,', ' ').replace(/\\([A-Za-z]+)/g, (_, name: string) => LETTERS[name] ?? `?${name}?`)
           .replaceAll("'", '′').replaceAll('-', '−'),
       );
     let count = 0;
@@ -191,17 +192,22 @@ describe('models', () => {
       expect(html).toContain('<math');
       expect(/\d[.,]\d/.exec(text[lang])?.[0].includes(lang === 'fr' ? '.' : ',') ?? false, text[lang]).toBe(false);
     }
-    expect(count).toBe(54);
+    expect(count).toBe(58);
   });
 
   it('says of the rotating black hole that nothing on screen uses it, and means it', () => {
     expect(MODEL_IDS.filter((id) => MODELS[id].prepared)).toEqual(['kerrOrbits', 'kerrObservers', 'kerrLight']);
-    // Nothing of the application imports it: only the models above and their tests know it. The same for the
-    // relativistic disk and its table, which are not even announced.
-    const ISOLATED = ['physics/kerr/', 'physics/accretion/', 'singularity/rendering/'];
-    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !ISOLATED.some((d) => f.includes(d)));
+    // The engine that follows light around a rotating hole (metric, observers, rays, shadow) is imported by nothing.
+    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !f.includes('physics/kerr/'));
     expect(sources.length).toBeGreaterThan(80);
-    for (const f of sources) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/(from|import\() ?'[^']*(physics\/kerr|physics\/units|\/kerr\/|\/accretion\/|rendering\/diskTable)/);
+    const text = (f: string): string => readFileSync(`src/${f}`, 'utf8');
+    for (const f of sources) expect(text(f), f).not.toMatch(/(from|import\() ?'[^']*(physics\/kerr\/|\/kerr\/)/);
+    // The disk does use its circular orbits, from these places only, and always without rotation.
+    const users = (path: RegExp): string[] => sources.filter((f) => path.test(text(f))).toSorted();
+    expect(users(/from '[^']*kerrOrbits'/)).toEqual(['core/physics/accretion/disk.ts', 'core/physics/accretion/pageThorne.ts', 'knowledge/formulas.ts', 'modules/singularity/rendering/diskTable.ts']);
+    expect(users(/from '[^']*physics\/accretion\//)).toEqual(['knowledge/formulas.ts', 'modules/singularity/derived.ts', 'modules/singularity/rendering/diskTable.ts']);
+    expect(users(/from '[^']*rendering\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts']);
+    for (const f of sources) for (const [, value] of text(f).matchAll(/\bspin\(([^)]*)\)/g)) if (!f.endsWith('physics/units.ts')) expect(value, f).toBe('0');
   });
 
   it('describes sound as it behaves: from the entrance, announced, and refusable', () => {
@@ -218,8 +224,8 @@ describe('models', () => {
       stars: 'observation', milkyWay: 'artistic', ambience: 'artistic',
       kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory',
     });
-    // Known to be 23 % off: neither a guess nor an exact result.
-    expect(FORMULAS.diskTemperature.evidence).toBe('approximation');
+    // The outcome of a published model since version 0.3.0. The Newtonian formula before it was 23 % off.
+    expect(FORMULAS.diskTemperature.evidence).toBe('calculated');
   });
 
   it('states how far first-order bending is from the exact one', () => {
@@ -334,7 +340,8 @@ describe('dimensions of the formulas', () => {
     shadowFar: ({ Rs = 0 }) => 1.5 * Math.sqrt(3) * Rs,
     isco: ({ Rs = 0 }) => 3 * Rs,
     period: ({ rin = 0, G = 0, M = 0 }) => 2 * Math.PI * Math.sqrt(rin ** 3 / (G * M)),
-    diskTemperature: ({ G = 0, M = 0, Mdot = 0, sigma = 0, rpeak = 0, rin = 0 }) => (((3 * G * M * Mdot) / (8 * Math.PI * sigma * rpeak ** 3)) * (1 - Math.sqrt(rin / rpeak))) ** 0.25,
+    diskTemperature: ({ G = 0, M = 0, Mdot = 0, sigma = 0, rpeak = 0, relativity = 0 }) => (((3 * G * M * Mdot) / (8 * Math.PI * sigma * rpeak ** 3)) * relativity) ** 0.25,
+    accretionRate: ({ lambdaEdd = 0, Ledd = 0, eta = 0, c = 0 }) => (lambdaEdd * Ledd) / (eta * c ** 2),
     eddington: ({ G = 0, M = 0, mp = 0, c = 0, sigmaT = 0 }) => (4 * Math.PI * G * M * mp * c) / sigmaT,
     wien: ({ bw = 0, Tmax = 0 }) => bw / Tmax,
     stefan: ({ sigma = 0, Tmax = 0 }) => sigma * Tmax ** 4,

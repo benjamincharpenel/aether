@@ -78,6 +78,8 @@ Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
 
 ## Graphique
 
+> **Depuis C.2**, l'image a changé volontairement. `--check` remet l'ancien profil dans le shader et doit retrouver les 19 vues au bit près : rien d'autre n'a bougé. `--candidate` tient les nouvelles vues, qui deviendront la référence après validation par le fondateur. Mesures : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md).
+
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.
 - `node research/reference/capture.mjs --check` redessine et compare. **Refait deux fois de suite : 19 sur 19 identiques au bit près.** Ailleurs, comparer les images réduites, avec une tolérance de 2 × 10⁻³.
 - En phase D : même jeu pour Kerr à spin nul face à Schwarzschild, avec des seuils fixés après examen, puisque le profil du disque aura changé.

@@ -2,9 +2,9 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 import {
   gravitationalRadius, gravitationalTime, lengthM, lengthRs, MAX_SPIN, metres, metresToM, mToMetres, mToRs, rateM, rateMToRs, rateRsToM, rsToM,
   solarMasses, spin, timeM, timeMToRs, timeMToSeconds, timeRs, timeRsToM, type LengthM, type LengthRs, type RateRs,
-} from '@/modules/singularity/physics/units';
+} from '@/core/physics/units';
 import { horizon, staticLimit } from '@/modules/singularity/physics/kerr/metric';
-import { lastStableOrbit, orbitalRate, photonOrbit } from '@/modules/singularity/physics/kerr/orbits';
+import { lastStableOrbit, orbitalRate, photonOrbit } from '@/core/physics/kerrOrbits';
 import {
   B_CRITICAL, lightCrossingTime, orbitalOmega, orbitalPeriod, R_ISCO, R_PHOTON_SPHERE, schwarzschildRadius,
 } from '@/modules/singularity/physics/schwarzschild';

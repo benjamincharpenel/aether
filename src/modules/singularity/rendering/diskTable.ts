@@ -12,9 +12,9 @@
  *
  * Mass and accretion rate only scale the flux: the table depends on the spin and the inner edge, no more.
  */
-import { brightestRing, innerEdge, release, rootGap } from '../physics/accretion/pageThorne';
-import { lastStableOrbit } from '../physics/kerr/orbits';
-import type { LengthM, Spin } from '../physics/units';
+import { brightestRing, innerEdge, release, rootGap } from '@/core/physics/accretion/pageThorne';
+import { lastStableOrbit } from '@/core/physics/kerrOrbits';
+import type { LengthM, Spin } from '@/core/physics/units';
 
 /** Smallest power of two whose worst error on the flux stays under one part in a thousand. */
 export const TABLE_SIZE = 256;
@@ -51,7 +51,9 @@ export function readTable({ spin: a, inner, values, slack, scale }: DiskTable, r
   const i = Math.min(Math.floor(place), values.length - 2);
   const [left = NaN, right = NaN] = values.subarray(i, i + 2);
   const z = xi / Math.sqrt(inner);
-  return (scale * xi ** 6 * (1 - xi) * lean(xi, slack) * (left + (place - i) * (right - left))) / (1 - 3 * z * z + 2 * a * z ** 3);
+  // 1 - xi from r - r_in, which is exact next to the edge: 1 - xi itself has lost its digits there.
+  const gap = (r - inner) / (r * (1 + xi));
+  return (scale * xi ** 6 * gap * (0.5 * gap + slack * xi) * (left + (place - i) * (right - left))) / (1 - 3 * z * z + 2 * a * z ** 3);
 }
 
 /** One table at a time, remade only when the spin or the edge has changed: never once per image. */

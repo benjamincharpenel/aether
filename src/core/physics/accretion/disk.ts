@@ -9,11 +9,16 @@
  *   what reaches infinity: luminosity less the light swallowed: 0.4 % less without rotation, 5 % at 0.998
  *   the colour shown on screen: an artistic setting, which lives elsewhere and does not come from here
  */
-import { C, SIGMA_SB } from '@/core/physics/constants';
-import { eddingtonLuminosity } from '../disk';
-import { bindingEfficiency } from '../kerr/orbits';
+import { C, GM_SUN, M_PROTON, SIGMA_SB, SIGMA_T, WIEN_B } from '../constants';
+import { bindingEfficiency } from '../kerrOrbits';
 import { gravitationalRadius, type Kelvins, type KilogramsPerSecond, type LengthM, type SolarMasses, type Spin, type Watts, type WattsPerSquareMetre } from '../units';
 import { brightestRing, fluxShape, innerEdge } from './pageThorne';
+
+/** Range of Eddington ratios where the thin-disk model is usually considered applicable. */
+export const THIN_DISK_RANGE = [0.01, 0.3] as const;
+
+/** Eddington luminosity in watts for ionised hydrogen. Mass in solar masses. */
+export const eddingtonLuminosity = (mass: number): number => (4 * Math.PI * GM_SUN * mass * M_PROTON * C) / SIGMA_T;
 
 export interface DiskSettings {
   mass: SolarMasses;
@@ -54,4 +59,14 @@ export const effectiveTemperature = (flux: WattsPerSquareMetre): Kelvins => (flu
 export function hottestRing(disk: ThinDisk): { r: LengthM; temperature: Kelvins } {
   const { r, shape } = brightestRing(disk.inner, disk.spin);
   return { r, temperature: effectiveTemperature((disk.fluxUnit * shape) as WattsPerSquareMetre) };
+}
+
+export type SpectralBand = 'infrared' | 'visible' | 'ultraviolet' | 'xray';
+
+/** Band holding the peak of B_lambda (Wien). */
+export function peakBand(T: number): { wavelength: number; band: SpectralBand } {
+  const wavelength = WIEN_B / T;
+  const nm = wavelength * 1e9;
+  const band = nm < 10 ? 'xray' : nm < 380 ? 'ultraviolet' : nm < 780 ? 'visible' : 'infrared';
+  return { wavelength, band };
 }

@@ -1,11 +1,11 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : **C.1, le modèle, est terminée et à valider** : [ACCRETION.md](ACCRETION.md). **C.2, l'image, n'est pas commencée.**
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **La phase D n'est pas commencée.**
 
 ```mermaid
 flowchart LR
   A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
-  B --> C[C. ACCRETION<br/>C.1 faite, C.2 à venir]
+  B --> C[C. ACCRETION<br/>C.2 à valider]
   B --> D[D. VISUALIZATION<br/>shader]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
 ```
@@ -50,7 +50,7 @@ flowchart LR
 
 À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
 
-**À résoudre avant la phase D** : E-22, le bord de l'ombre tout contre l'horizon.
+**À résoudre avant la phase D** : E-22. Un domaine numérique écrit ; la distance à l'horizon et Δ calculés sans soustraction ; un verdict indécidable rendu comme tel, jamais pris pour une position.
 
 **Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; si un rayon est arrêté tôt grâce au verdict, le décider par le côté de la barrière et jamais par le signe d'un potentiel presque nul, avec une tolérance refaite pour la simple précision ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 
@@ -64,6 +64,8 @@ flowchart LR
 | **Acceptation** | 49 scénarios et les nouveaux ; accessibilité ; validation artistique du fondateur |
 
 ## Spécifications de l'expérience (phase E, rien n'est développé)
+
+**Lumière de retour, à dire au visiteur à rotation élevée.** Référence : Li, Zimmerman, Narayan et McClintock 2005, arXiv astro-ph/0411583, partie 3.1 lue. 1,7 % de l'énergie émise revient sur le disque à spin nul, 27 % à 0,9999. AETHER retrouve 1,68 % et 24,6 %, sans réémission. Ne jamais mélanger énergie et nombre de photons, ni première interception et disque transparent : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md), § 8.
 
 **Le curseur s'appelle « Rotation », pas « spin ».** De « contraire au disque » à « presque maximale », avec le nombre pour qui l'ouvre. À zéro, on est exactement dans l'AETHER d'aujourd'hui. **Pas de choix « Schwarzschild ou Kerr » pour un visiteur** : c'est la même famille, zéro en est un cas. Le nom des modèles vit au niveau Expert et dans l'onglet Modèle.
 

@@ -1,6 +1,7 @@
 /** Shared by the pictures and the benchmark: real shaders and tables of AETHER, for a page without a bundler. */
 import { readFileSync } from 'node:fs';
 import { createServer } from 'vite';
+import { newtonian } from '../../accretion/newtonian.mjs';
 import { kerrMino, kerrSchild, production } from './shaders.mjs';
 
 const root = new URL('../../../', import.meta.url);
@@ -9,16 +10,23 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 export async function ingredients() {
   const server = await createServer({ root: root.pathname, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
   const { blackbodyRgb } = await server.ssrLoadModule('/src/core/physics/blackbody.ts');
+  const [{ diskTable }, { spin, lengthM }] = await Promise.all(['modules/singularity/rendering/diskTable', 'core/physics/units'].map((p) => server.ssrLoadModule(`/src/${p}.ts`)));
   await server.close();
+  // Profiles of the disk since phase C.2, by inner edge in r_s.
+  const tables = Object.fromEntries([3, 6, 9].map((r) => { const t = diskTable(spin(0), lengthM(2 * r)); return [r, { values: Array.from(t.values), scale: t.scale, slack: t.slack }]; }));
   const blackbody = Array.from({ length: 256 }, (_, i) => blackbodyRgb(800 * 50 ** (i / 255))).flat().map((v) => +v.toFixed(5));
-  const source = read('src/shaders/blackhole.frag.glsl');
+  const today = read('src/shaders/blackhole.frag.glsl');
+  // The prototypes and the measures of phase A are made of the shader of that time.
+  const source = newtonian(today);
   const es = (text) => '#version 300 es\n' + text;
   return {
     blackbody,
+    tables,
     luts: JSON.parse(readFileSync(new URL('../results/disk-luts.json', import.meta.url), 'utf8')),
     shaders: {
       noise: es(read('src/shaders/noise-bake.frag.glsl')),
       production: es(production(source)),
+      relativistic: es(today),
       productionNoRing: es(production(source, false)),
       mino: es(kerrMino(source)),
       schild: es(kerrSchild(source)),

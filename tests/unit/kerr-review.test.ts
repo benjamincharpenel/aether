@@ -6,10 +6,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { horizon, staticLimit } from '@/modules/singularity/physics/kerr/metric';
 import { energyFarAway, observe, photonFrom, place, principalObserver, type Frame, type Look, type Observer, type Photon } from '@/modules/singularity/physics/kerr/observer';
-import { photonOrbits } from '@/modules/singularity/physics/kerr/orbits';
+import { photonOrbits } from '@/core/physics/kerrOrbits';
 import { trace } from '@/modules/singularity/physics/kerr/rays';
 import { barrier, radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
-import { lengthM, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
+import { lengthM, spin, type LengthM, type Spin } from '@/core/physics/units';
 
 const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
 const RADII = [2.5, 3, 4, 6, 16, 46, 120].map(lengthM);

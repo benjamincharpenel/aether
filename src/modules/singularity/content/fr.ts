@@ -36,6 +36,7 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
     items: [
       { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Trajectoires de la lumière : géodésiques nulles de la métrique de Schwarzschild, vérifiées contre la solution exacte à mieux que 0,3° près dans les tests automatisés.' },
       { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Décalages gravitationnel et Doppler d’un gaz en orbite circulaire, vus par un observateur immobile.' },
+      { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'Répartition de la lumière dans le disque : solution relativiste d’un disque mince, sans couple au bord interne.' },
       { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions et éclats de 41 487 étoiles, jusqu’à la [[magnitude|magnitude]] 8, et couleurs de toutes sauf 112.' },
     ],
   },
@@ -45,13 +46,14 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
       { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Loin du trou noir, au-delà du disque, la déviation utilise la formule du champ faible.' },
       { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le disque est une couche gaussienne d’épaisseur constante en proportion du rayon. Son opacité est réglable, sans calcul de transfert radiatif.' },
       { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le retard de la lumière est ignoré : tout le disque est montré au même instant.' },
+      { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'Un bord interne plus loin que 3 r_s : le modèle suppose que rien n’y freine le gaz, sans dire ce qui arrête le disque.' },
       { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Les étoiles sont traitées comme de petites taches, que la lentille étire. Une vraie étoile resterait ponctuelle et changerait d’éclat. Leur contraste est comprimé pour l’écran.' },
     ],
   },
   artistic: {
     title: 'Artistique',
     items: [
-      { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture du gaz, teinte et luminosité du disque, halo lumineux, grain de l’image.' },
+      { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture du gaz, teinte et éclat général du disque, halo lumineux, grain de l’image.' },
       { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Nuages et poussières de la Voie lactée : la bande suit le vrai plan galactique, ses détails sont inventés.' },
       { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire. Les masses proposées sont réelles, l’image ne reconstitue aucun de ces objets.' },
     ],
@@ -129,8 +131,10 @@ export const fr = {
     size: 'La taille de ce trou noir',
     computed: 'Valeurs calculées',
     horizonDiameter: 'Diamètre de l’horizon',
-    luminosity: 'Puissance lumineuse',
-    computedNote: 'Déduites de la masse, du débit et du rayon interne.',
+    luminosity: 'Puissance émise par le disque',
+    efficiency: 'Énergie de masse changée en lumière',
+    computedNote: 'Déduites de la masse, de la luminosité et du rayon interne. Une petite part de la lumière émise tombe dans le trou noir.',
+    edgeNote: 'Au-delà de la dernière orbite stable, le modèle est une approximation : il ne dit pas ce qui arrête le disque.',
     reset: 'Rétablir les valeurs initiales',
     massNote:
       'L’image ne change pas avec la masse : dans ce modèle, un trou noir dix fois plus massif est le même, dix fois plus grand. Seules les valeurs calculées changent.',

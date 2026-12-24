@@ -65,8 +65,10 @@ export const en: SingularityCopy = {
     size: 'The size of this black hole',
     computed: 'Computed values',
     horizonDiameter: 'Diameter of the horizon',
-    luminosity: 'Light output',
-    computedNote: 'Derived from the mass, the inflow and the inner radius.',
+    luminosity: 'Power given off by the disk',
+    efficiency: 'Rest-mass energy turned into light',
+    computedNote: 'Derived from the mass, the luminosity and the inner radius. A small part of the light given off falls into the black hole.',
+    edgeNote: 'Beyond the last stable orbit, the model is an approximation: it does not say what stops the disk.',
     reset: 'Restore initial values',
     massNote:
       'The image does not change with mass: in this model, a black hole ten times more massive is the same one, ten times larger. Only the computed values change.',
@@ -126,6 +128,7 @@ export const en: SingularityCopy = {
         items: [
           { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Light paths: null geodesics of the Schwarzschild metric, checked against the exact solution to better than 0.3° in the automated tests.' },
           { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Gravitational and Doppler shifts of gas on circular orbits, as seen by an observer at rest.' },
+          { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'How light is spread over the disk: relativistic solution of a thin disk, without torque at the inner edge.' },
           { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions and brightness of 41,487 stars, down to [[magnitude|magnitude]] 8, and colours of all but 112.' },
         ],
       },
@@ -135,13 +138,14 @@ export const en: SingularityCopy = {
           { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Far from the black hole, beyond the disk, bending uses the weak-field formula.' },
           { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'The disk is a Gaussian layer whose thickness is a constant fraction of the radius. Its opacity is adjustable, with no radiative transfer.' },
           { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Light travel time is ignored: the whole disk is shown at the same instant.' },
+          { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'An inner edge farther than 3 r_s: the model assumes that nothing holds back the gas there, without saying what stops the disk.' },
           { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Stars are treated as small spots, which the lens stretches. A real star would remain a point and change in brightness. Their contrast is compressed for the screen.' },
         ],
       },
       artistic: {
         title: 'Artistic',
         items: [
-          { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture of the gas, hue and brightness of the disk, glow, image grain.' },
+          { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture of the gas, hue and overall brightness of the disk, glow, image grain.' },
           { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Clouds and dust of the Milky Way: the band follows the real galactic plane, its details are invented.' },
           { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'The sky is the one seen from Earth, placed behind an imaginary black hole. The proposed masses are real, but the image does not reconstruct any of these objects.' },
         ],

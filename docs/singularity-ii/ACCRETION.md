@@ -1,6 +1,6 @@
 # SINGULARITY II, phase C.1 : le disque d'accrétion relativiste
 
-> 24 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `fff6b02` (phase B.1). **L'application livrée est identique au bit près à celle d'avant** : le modèle est écrit et testé, et n'est branché sur rien. L'étape C.2, l'image, n'est pas commencée. Aucune relecture humaine à ce jour.
+> 24 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `fff6b02` (phase B.1). À la fin de C.1, l'application livrée était identique au bit près à celle d'avant. **Le modèle est à l'image depuis C.2** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). Ses fichiers sont maintenant dans `src/core/physics`. Aucune relecture humaine à ce jour.
 
 ## Résumé pour le fondateur
 
@@ -145,7 +145,7 @@ L'erreur restante près du bord n'est pas celle du calcul : le rayon lui-même n
 | Après capture, émission égale : 0 ; 0,9978 | Thorne 1974, tableau 1 | 0,0570 ; 0,302 | 0,0570 ; 0,3017 |
 | Après capture, émission en 1 + 2 cos : 0,9982 | Thorne 1974, tableau 1 | 0,308 | 0,3085 |
 
-Le dernier chiffre arrondit entre 0,308 et 0,309 : c'est la limite de notre échantillonnage. Thorne cite aussi « environ 30 % » de photons repris par le disque dans les régions internes, d'après une communication privée. **Ce n'est pas la même grandeur que nos 17 % et 53 %** (énergie, disque entier ou un anneau) : même ordre, pas une confirmation.
+Le dernier chiffre arrondit entre 0,308 et 0,309 : c'est la limite de notre échantillonnage. Thorne cite aussi « environ 30 % » de photons repris par le disque dans les régions internes, d'après une communication privée. **Ce n'est pas la même grandeur que nos 17 % et 53 %** (énergie, disque entier ou un anneau) : même ordre, pas une confirmation. *Depuis C.2, un vrai contrôle existe : Li et al. 2005, voir [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md), § 8.*
 
 **Bilan d'énergie** : ∫ 4πr F E dr = 1 − E(r_in), à mieux que 10⁻⁶ pour les sept spins et tous les bords admis, sans dimension puis en watts.
 

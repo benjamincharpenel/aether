@@ -1,0 +1,171 @@
+{
+ "card": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "size": [
+  3440,
+  1440
+ ],
+ "quality": "ultra",
+ "configuration": {
+  "id": "4-haut-3",
+  "name": "En hauteur, 30 r_s",
+  "polar": 24,
+  "distance": 30,
+  "inner": 3
+ },
+ "series": "image",
+ "gain": 4,
+ "files": {
+  "old": {
+   "file": "4-haut-3-image-A-ancien.png",
+   "sha256": "aa7cd80f7d631f3b41957a139adc7f21b73b44765af6ec1d0598e4de34da618f"
+  },
+  "new": {
+   "file": "4-haut-3-image-B-nouveau.png",
+   "sha256": "28d172ea779c53db282600fbfa834fceca20a4780e78a2b840b3c4399284d6bb"
+  },
+  "difference": {
+   "file": "4-haut-3-image-C-difference-x4.png",
+   "sha256": "54e911dc495e585dd1929842c39108b965051226181e129cc7a322fbfecb9312"
+  }
+ },
+ "pixels": 4953600,
+ "disk": 2486972,
+ "elsewhere": {
+  "pixels": 2466628,
+  "lightChanged": 0,
+  "screenChanged": 70061,
+  "screenMax": 30
+ },
+ "saturated": {
+  "before": 0,
+  "after": 0
+ },
+ "bright": {
+  "before": 155,
+  "after": 253
+ },
+ "screenTop": {
+  "before": 244,
+  "after": 244
+ },
+ "sum": {
+  "before": 288372.4235448121,
+  "after": 411557.4992973454
+ },
+ "screenSum": {
+  "before": 659746.5810254763,
+  "after": 856054.8302778051
+ },
+ "notFinite": 0,
+ "negative": 0,
+ "geometry": {
+  "sameFirstCrossings": true,
+  "sameEmptySky": true
+ },
+ "brightest": {
+  "before": {
+   "value": 1.7778808593750002,
+   "at": [
+    1375,
+    755
+   ],
+   "radius": 4.71484375
+  },
+  "after": {
+   "value": 1.9482458984375,
+   "at": [
+    1375,
+    755
+   ],
+   "radius": 4.71484375
+  }
+ },
+ "rings": [
+  {
+   "from": 1,
+   "to": 1.02,
+   "pixels": 2593,
+   "before": 150.78787549705513,
+   "after": 106.43227581944498,
+   "ratio": 0.7058410728886726
+  },
+  {
+   "from": 1.02,
+   "to": 1.05,
+   "pixels": 8842,
+   "before": 483.48785207538754,
+   "after": 482.8243991942878,
+   "ratio": 0.9986277775579018
+  },
+  {
+   "from": 1.05,
+   "to": 1.1,
+   "pixels": 17011,
+   "before": 858.8288330132544,
+   "after": 220.6861851922517,
+   "ratio": 0.2569617794711904
+  },
+  {
+   "from": 1.1,
+   "to": 1.2,
+   "pixels": 33321,
+   "before": 5161.7870267047865,
+   "after": 2214.2692097541944,
+   "ratio": 0.4289733765261046
+  },
+  {
+   "from": 1.2,
+   "to": 1.36,
+   "pixels": 58590,
+   "before": 16889.03616915598,
+   "after": 12036.394272422747,
+   "ratio": 0.7126750249019248
+  },
+  {
+   "from": 1.36,
+   "to": 1.6,
+   "pixels": 96944,
+   "before": 34351.93886378895,
+   "after": 34466.60894480289,
+   "ratio": 1.003338096328962
+  },
+  {
+   "from": 1.6,
+   "to": 2,
+   "pixels": 192854,
+   "before": 46799.54883165792,
+   "after": 59411.879635837984,
+   "ratio": 1.2694968459962663
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pixels": 657613,
+   "before": 116654.01162625592,
+   "after": 181458.2597733376,
+   "ratio": 1.5555252429269724
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "pixels": 1418316,
+   "before": 66980.14993744052,
+   "after": 121111.42106024723,
+   "ratio": 1.8081688555992383
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "pixels": 11,
+   "before": 0.00010871620178222637,
+   "after": 0.0002095444679260255,
+   "ratio": 1.9274447091682998
+  }
+ ],
+ "screenStep": {
+  "median": 1,
+  "p99": 47,
+  "p999": 64,
+  "max": 89
+ }
+}

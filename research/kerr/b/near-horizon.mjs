@@ -8,7 +8,7 @@ import { createServer } from 'vite';
 
 const root = new URL('../../../', import.meta.url);
 const server = await createServer({ root: root.pathname, server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
-const load = (name) => server.ssrLoadModule(`/src/modules/singularity/physics/kerr/${name}.ts`);
+const load = (name) => server.ssrLoadModule(name === 'orbits' ? '/src/core/physics/kerrOrbits.ts' : `/src/modules/singularity/physics/kerr/${name}.ts`);
 const [{ observe, place, photonFrom, principalObserver }, { shadowEdge, verdict }, { horizon }, { photonOrbits }] = await Promise.all(['observer', 'shadow', 'metric', 'orbits'].map(load));
 await server.close();
 

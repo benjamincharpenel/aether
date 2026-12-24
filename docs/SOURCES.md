@@ -2,7 +2,7 @@
 
 > Écrit à partir de `src/data/sources.ts` par `npm run docs`. Ne pas modifier à la main : corriger le registre.
 
-48 sources. Vérifiée : 40. Partielle : 3. Citée, non consultée : 5.
+49 sources. Vérifiée : 41. Partielle : 3. Citée, non consultée : 5.
 
 « Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : des passages du document ont été lus, pas le document. « Citée, non consultée » : rien du document n’a été lu ; d’autres, qui ont été ouverts, le citent et sont nommés. « Non consultée » : rien n’a été lu, et rien d’ouvert ne dit ce qu’il contient.
 
@@ -124,7 +124,7 @@ J. M. Bardeen, W. H. Press, S. A. Teukolsky. *Rotating black holes: locally nonr
   - Sans rotation : orbite des photons en 3M, dernière orbite stable en 6M (équations 2.18 à 2.21).
   - À rotation maximale, énergie de la dernière orbite stable égale à 1/√3 (équation 2.23), soit 42 % libérés.
   - Avec rotation : métrique, horizon, limite statique, constantes du mouvement et orbites circulaires (équations 2.1 à 2.21), observateur sans moment cinétique (équations 3.1 et 3.2).
-- **Utilisée par** : Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’à la dernière orbite stable » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; modèle « Température du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; modèle « Orbites autour d’un trou noir en rotation » ; modèle « Regarder un trou noir en rotation » ; modèle « Lumière autour d’un trou noir en rotation » ; SINGULARITY `model.exact.shifts`
+- **Utilisée par** : Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’au bord interne » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; modèle « Température et éclat du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; modèle « Orbites autour d’un trou noir en rotation » ; modèle « Regarder un trou noir en rotation » ; modèle « Lumière autour d’un trou noir en rotation » ; SINGULARITY `model.exact.shifts`
 
 ## R. P. Kerr 1963 (`kerr1963`)
 
@@ -190,7 +190,7 @@ K. S. Thorne. *Disk-accretion onto a black hole. II. Evolution of the hole*. ApJ
 - **Retrouvé ou confirmé**
   - Rotation limitée à 0,998 environ par la lumière du disque que le trou noir avale.
   - Tableau 1, énergie libérée sans puis avec la lumière avalée : 0,0572 et 0,0570 sans rotation ; 0,318 et 0,302 à 0,9978. Les quatre valeurs ont été recalculées ici.
-- **Utilisée par** : modèle « Orbites autour d’un trou noir en rotation »
+- **Utilisée par** : modèle « Température et éclat du disque mince » ; modèle « Orbites autour d’un trou noir en rotation » ; SC-009
 
 ## C. T. Cunningham 1975 (`cunningham1975`)
 
@@ -221,6 +221,23 @@ S. E. Gralla, A. Lupsasca. *Null geodesics of the Kerr exterior*. Physical Revie
 - **Limites**
   - La version imprimée n’a pas été comparée à la prépublication.
 - **Utilisée par** : modèle « Lumière autour d’un trou noir en rotation »
+
+## L.-X. Li 2005 (`li2005`)
+
+L.-X. Li, E. R. Zimmerman, R. Narayan, J. E. McClintock. *Multi-temperature blackbody spectrum of a thin accretion disk around a Kerr black hole: model computations and comparison with observations*. arXiv, 2005.
+
+- **Lien** : <https://arxiv.org/abs/astro-ph/0411583>
+- **DOI** : non renseigné ; **arXiv** : astro-ph/0411583 ; **version** : v2
+- **Statut** : Vérifiée ; **consultée** : 2026-12-24 ; **lu** : Prépublication arXiv, v2
+- **Licence** : Licence de diffusion présumée par arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Partie 3.1 : pour un disque standard sans rotation, 1,7 % de l’énergie émise revient sur le disque, 0,66 % est captée par le trou noir, 97,6 % s’échappe. À une rotation de 0,9999 : 27, 4 et 69 %.
+- **Limites**
+  - Seules la partie 3.1 et les définitions qu’elle utilise ont été lues. Leur disque absorbe puis réémet cette lumière, ce qu’AETHER ne fait pas.
+  - La version imprimée n’a pas été comparée à la prépublication.
+- **Utilisée par** : modèle « Température et éclat du disque mince »
 
 ## M. Visser 2007 (`visser2007`)
 
@@ -253,7 +270,7 @@ N. I. Shakura, R. A. Sunyaev. *Black holes in binary systems. Observational appe
   - Couple négligé sur la dernière orbite stable ; efficacité α du transport, laissée libre.
 - **Limites**
   - Les auteurs renvoient eux-mêmes à Novikov et Thorne pour une théorie relativiste.
-- **Utilisée par** : Atlas « Disque d’accrétion » ; Atlas « Limite d’Eddington » ; Atlas « Moment cinétique » ; Atlas « Proportionnalité » ; formule « Température maximale du disque mince » ; formule « Limite d’Eddington » ; modèle « Température du disque mince » ; modèle « Matière du disque » ; SC-006 ; SC-008
+- **Utilisée par** : Atlas « Disque d’accrétion » ; Atlas « Limite d’Eddington » ; Atlas « Moment cinétique » ; Atlas « Proportionnalité » ; formule « Limite d’Eddington » ; modèle « Matière du disque » ; SC-006 ; SC-008 ; SC-009
 
 ## D. N. Page 1974 (`pageThorne1974`)
 
@@ -271,7 +288,7 @@ D. N. Page, K. S. Thorne. *Disk-accretion onto a black hole. I. Time-averaged st
 - **Limites**
   - Les auteurs jugent eux-mêmes peu raisonnable de négliger la lumière que le disque se renvoie.
   - AETHER ne calcule pas encore son disque ainsi : ce modèle ne sert qu’à mesurer l’écart.
-- **Utilisée par** : Atlas « Disque d’accrétion » ; modèle « Température du disque mince » ; SC-006 ; SC-008
+- **Utilisée par** : Atlas « Disque d’accrétion » ; formule « Matière avalée chaque seconde » ; formule « Température maximale du disque mince » ; modèle « Température et éclat du disque mince » ; SC-006 ; SC-008 ; SC-009 ; SINGULARITY `model.exact.disk` ; SINGULARITY `model.approximated.edge`
 
 ## M. A. Abramowicz 2013 (`abramowicz2013`)
 
@@ -290,7 +307,7 @@ M. A. Abramowicz, P. C. Fragile. *Foundations of black hole accretion disk theor
 - **Limites**
   - La borne basse de 1 % utilisée ici n’y est pas énoncée comme limite du disque mince.
   - La date est celle de la version 3 de la prépublication.
-- **Utilisée par** : Atlas « Dernière orbite stable » ; Atlas « Disque d’accrétion » ; Atlas « Limite d’Eddington » ; Atlas « Moment cinétique » ; Atlas « Sagittarius A* » ; modèle « Température du disque mince »
+- **Utilisée par** : Atlas « Dernière orbite stable » ; Atlas « Disque d’accrétion » ; Atlas « Limite d’Eddington » ; Atlas « Moment cinétique » ; Atlas « Sagittarius A* » ; modèle « Température et éclat du disque mince »
 
 ## S. W. Hawking 1975 (`hawking1975`)
 
@@ -341,7 +358,7 @@ J.-P. Luminet. *Image of a spherical black hole with thin accretion disk*. A&A 7
   - Disque relativiste de Page et Thorne : éclat maximal vers r = 9,55 M.
 - **Limites**
   - L’équation 15 imprime un coefficient √3/3. Les valeurs numériques de l’article, 9,55 et 1,146 × 10⁻⁴, ne se retrouvent qu’avec √3/2, qui est aussi celui de Page et Thorne 1974.
-- **Utilisée par** : Atlas « Ombre du trou noir » ; Atlas « Anneau de photons » ; Atlas « Lentille gravitationnelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Effet Doppler relativiste » ; formule « Rayon de l’ombre vue de très loin » ; formule « Effet Doppler, gaz venant droit vers nous » ; formule « Déviation de la lumière, loin du trou noir » ; modèle « Déviation au loin » ; modèle « Température du disque mince » ; modèle « Décalages de la lumière » ; SC-005 ; SC-006 ; SINGULARITY `model.exact.shifts`
+- **Utilisée par** : Atlas « Ombre du trou noir » ; Atlas « Anneau de photons » ; Atlas « Lentille gravitationnelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Rayon de l’ombre vue de très loin » ; formule « Effet Doppler, gaz venant droit vers nous » ; formule « Déviation de la lumière, loin du trou noir » ; modèle « Déviation au loin » ; modèle « Température et éclat du disque mince » ; modèle « Décalages de la lumière » ; SC-005 ; SC-006 ; SC-009 ; SINGULARITY `model.exact.shifts` ; SINGULARITY `model.exact.disk`
 
 ## F. J. Ballesteros 2012 (`ballesteros2012`)
 

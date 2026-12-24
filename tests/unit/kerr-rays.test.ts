@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import gold from './fixtures/kerr-gold.json';
-import { lengthM, lengthRs, rsToM, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
+import { lengthM, lengthRs, rsToM, spin, type LengthM, type Spin } from '@/core/physics/units';
 import { horizon } from '@/modules/singularity/physics/kerr/metric';
 import { observe, photonFrom, place, principalObserver, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
-import { lastStableOrbit, photonOrbits } from '@/modules/singularity/physics/kerr/orbits';
+import { lastStableOrbit, photonOrbits } from '@/core/physics/kerrOrbits';
 import { signChanges, trace, type Ray } from '@/modules/singularity/physics/kerr/rays';
 import { radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
 import { exactDeflection } from '@/modules/singularity/physics/geodesic';

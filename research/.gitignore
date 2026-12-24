@@ -3,3 +3,5 @@ __pycache__/
 gpu-rays.json
 inner.json
 rounding-input.json
+accretion/compare.html
+reference/candidate/

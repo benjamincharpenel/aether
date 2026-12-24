@@ -216,3 +216,15 @@ Aucune table de la température ne suit sa pente verticale au bord. Séparer les
 
 ### 71. La luminosité compte la lumière avalée
 C'est la définition des articles et du réglage actuel. La part avalée et celle qui revient sur le disque sont mesurées et écrites, non corrigées.
+
+### 72. L'exposition ne compense pas la physique
+Décision du fondateur. Le nouveau profil éclaircit le disque ; aucun réglage n'est touché pour le masquer. L'image d'abord comme elle est, le choix artistique ensuite.
+
+### 73. Le modèle du disque vit dans `core/physics`
+L'image et les formules de l'Atlas en ont besoin, et `knowledge` ne peut rien importer d'un module. Une seule écriture des équations.
+
+### 74. Une référence visuelle ne se réécrit pas, elle se remplace
+Les 19 vues d'avant C.2 restent la référence jusqu'à la validation du fondateur, et l'outil refuse de les réécrire. L'ancien profil, remis dans le shader d'aujourd'hui, doit les redonner au bit près.
+
+### 75. Comparer avec le vrai rendu
+Une page autonome embarque les classes de l'application, ciel et halo compris. Le fondateur voit sur sa carte ce que le programme fait vraiment.

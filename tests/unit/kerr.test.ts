@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lengthM, lengthRs, rsToM, spin, type Spin } from '@/modules/singularity/physics/units';
+import { lengthM, lengthRs, rsToM, spin, type Spin } from '@/core/physics/units';
 import {
   contravariantMetric, covariantMetric, horizon, inErgosphere, metricFunctions, properRadialDistance, staticLimit, type Matrix4,
 } from '@/modules/singularity/physics/kerr/metric';
@@ -8,8 +8,9 @@ import {
 } from '@/modules/singularity/physics/kerr/observer';
 import {
   bindingEfficiency, frequencyRatio, gasClock, lastStableOrbit, orbitalEnergy, orbitalMomentum, orbitalRate, photonOrbit, photonOrbits,
-} from '@/modules/singularity/physics/kerr/orbits';
-import { ISCO_EFFICIENCY, lapse, orbitalOmega, orbitalSpeed } from '@/modules/singularity/physics/schwarzschild';
+} from '@/core/physics/kerrOrbits';
+import { lapse, orbitalOmega, orbitalSpeed } from '@/modules/singularity/physics/schwarzschild';
+import { ISCO_EFFICIENCY } from './newtonianDisk';
 
 const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
 const DISTANCES = [2, 8, 23, 60].map((r) => rsToM(lengthRs(r)));

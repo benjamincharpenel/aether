@@ -13,7 +13,7 @@
  *   - W* = 0: a double root. A ray going towards w* winds for ever; one going away is as above.
  * Proof and rounding analysis: docs/singularity-ii/PHYSICS.md.
  */
-import type { LengthM, Spin } from '../units';
+import type { LengthM, Spin } from '@/core/physics/units';
 import { horizon } from './metric';
 import { energyFarAway, lookOf, photonFrom, principalObserver, type Look, type Observer, type Photon } from './observer';
 

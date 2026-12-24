@@ -4,8 +4,8 @@ import { createServer } from 'vite';
 
 const root = new URL('../../../', import.meta.url);
 const server = await createServer({ root: root.pathname, server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
-const load = (path) => server.ssrLoadModule(`/src/modules/singularity/physics/${path}.ts`);
-const [today, { thinDisk, fluxAt, effectiveTemperature, hottestRing }, { fluxShape }, { bindingEfficiency, lastStableOrbit }] = await Promise.all(['disk', 'accretion/disk', 'accretion/pageThorne', 'kerr/orbits'].map(load));
+const load = (path) => server.ssrLoadModule(path === 'newton' ? '/tests/unit/newtonianDisk.ts' : `/src/${path}.ts`);
+const [today, { thinDisk, fluxAt, effectiveTemperature, hottestRing }, { fluxShape }, { bindingEfficiency, lastStableOrbit }] = await Promise.all(['newton', 'core/physics/accretion/disk', 'core/physics/accretion/pageThorne', 'core/physics/kerrOrbits'].map(load));
 await server.close();
 const mass = 4.3e6;
 const eddington = 0.1;

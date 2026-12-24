@@ -3,7 +3,8 @@
 // Units: r_s = 2GM/c^2 = 1 and c = 1. Rays are traced backwards, from the camera to the scene.
 //
 // EXACT IN THE MODEL  shape of the light paths (null geodesics, integrated with RK4), direction seen
-//                     by a static observer, gravitational and Doppler shifts of circular orbits.
+//                     by a static observer, gravitational and Doppler shifts of circular orbits,
+//                     flux of a thin relativistic disk without torque at its inner edge.
 // APPROXIMATE         first-order bending outside the sphere r = uBound, disk thickness, opacity.
 // ARTISTIC            disk texture, brightness scale, displayed temperature.
 //
@@ -20,6 +21,7 @@ precision highp samplerCube;
 uniform samplerCube uSky;
 uniform sampler2D uNoise;
 uniform sampler2D uBlackbody;
+uniform highp sampler2D uDiskTable; // smooth part of the flux of the disk
 
 uniform mat4 uInverseProjection;
 uniform mat4 uCameraWorld;
@@ -38,6 +40,8 @@ uniform float uRedshift;
 uniform float uTime;         // in r_s / c
 uniform float uDisk;         // global disk presence
 uniform float uRin;
+uniform float uDiskScale;    // makes the greatest flux 1
+uniform float uDiskSlack;    // 1 - sqrt(3 / uRin), exact
 uniform float uRout;
 uniform float uThickness;    // H / r
 uniform float uOpticalDepth;
@@ -70,6 +74,20 @@ float weakDeflection(float b, float s) {
 vec3 blackbody(float kelvin) {
   float u = clamp(log(kelvin / 800.0) / log(50.0), 0.0, 1.0);
   return texture(uBlackbody, vec2(u, 0.5)).rgb;
+}
+
+// Flux of the disk over its greatest value, r > uRin (Page & Thorne 1974, no rotation). Mirror of
+// readTable() in rendering/diskTable.ts: changing one means changing the other. The factors that vanish
+// at the edge are written out, from r - uRin and not from 1 - xi, which has no digits left there.
+float diskFlux(float r) {
+  float xi = sqrt(uRin / r);
+  int last = textureSize(uDiskTable, 0).x - 1;
+  float place = xi * float(last);
+  int i = min(int(place), last - 1);
+  float smoothPart = mix(texelFetch(uDiskTable, ivec2(i, 0), 0).r, texelFetch(uDiskTable, ivec2(i + 1, 0), 0).r, place - float(i));
+  float gap = (r - uRin) / (r * (1.0 + xi));
+  float xi2 = xi * xi;
+  return uDiskScale * xi2 * xi2 * xi2 * gap * (0.5 * gap + uDiskSlack * xi) * smoothPart / (1.0 - 1.5 / r);
 }
 
 // Turbulent pattern carried by the orbital motion. Two copies, each reset periodically and
@@ -143,9 +161,7 @@ void crossDisk(vec3 p0, vec3 p1, float bending, float photonL, float path, float
   float doppler = sqrt(1.0 - beta2) / (1.0 - omega * photonL);
   float g = mix(1.0, gravity, uRedshift) * mix(1.0, doppler, uDoppler);
 
-  float x = uRin / r;
-  float profile = pow(x, 0.75) * pow(max(1.0 - sqrt(x), 0.0), 0.25) / 0.48796;
-  float relative = g * profile;
+  float relative = g * sqrt(sqrt(diskFlux(r))); // temperature over the greatest one, as received
   float r2 = relative * relative;
   vec3 source = blackbody(relative * uTemperature) * r2 * r2 * filaments * uDiskGain;
 

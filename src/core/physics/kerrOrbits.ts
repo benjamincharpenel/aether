@@ -4,7 +4,7 @@
  * Bardeen, Press & Teukolsky 1972 write two signs, for direct and retrograde orbits, with a >= 0. Here
  * the gas always turns towards increasing phi and the spin carries the sign: it is the same formula.
  */
-import type { LengthM, RateM, Spin } from '../units';
+import type { LengthM, RateM, Spin } from './units';
 
 const m = (value: number): LengthM => value as LengthM;
 

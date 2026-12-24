@@ -8,8 +8,8 @@ import { createServer } from 'vite';
 
 const root = new URL('../../../', import.meta.url);
 const server = await createServer({ root: root.pathname, server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
-const load = (path) => server.ssrLoadModule(`/src/modules/singularity/${path}.ts`);
-const [{ fluxShape, brightestRing }, { lastStableOrbit, bindingEfficiency }, { diskTable, readTable }] = await Promise.all(['physics/accretion/pageThorne', 'physics/kerr/orbits', 'rendering/diskTable'].map(load));
+const load = (path) => server.ssrLoadModule(`/src/${path}.ts`);
+const [{ fluxShape, brightestRing }, { lastStableOrbit, bindingEfficiency }, { diskTable, readTable }] = await Promise.all(['core/physics/accretion/pageThorne', 'core/physics/kerrOrbits', 'modules/singularity/rendering/diskTable'].map(load));
 await server.close();
 const { disks } = JSON.parse(readFileSync(new URL('tests/unit/fixtures/accretion-gold.json', root), 'utf8'));
 const spread = (list) => { const v = list.filter(Number.isFinite).sort((a, b) => a - b); const at = (p) => v[Math.min(v.length - 1, Math.floor(p * v.length))]; return { n: v.length, notFinite: list.length - v.length, median: at(0.5), p95: at(0.95), p99: at(0.99), max: v.at(-1) }; };

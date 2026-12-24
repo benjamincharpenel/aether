@@ -72,6 +72,8 @@ tests/unit/
 research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 ```
 
+**Déplacé en C.2** : `units.ts`, `orbits.ts` (devenu `kerrOrbits.ts`) et `accretion/` vivent dans `src/core/physics`, car l'image *et* les formules de l'Atlas s'en servent.
+
 **Ajouté en C.1**, isolé de la même façon :
 
 ```
@@ -94,7 +96,7 @@ research/kerr/c/      références, comparaisons, shader de diagnostic, figures
 | L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
 | Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
 
-**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr`, `physics/units`, `physics/accretion` ou `rendering/diskTable`. C.2 devra l'ouvrir pour le disque seul. La phase D devra le retirer, consciemment.
+**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr`, le moteur de trajectoires. **Depuis C.2**, les orbites, le disque et sa table sont utilisés, chacun par des fichiers nommés dans ce test, et toujours à spin nul. La phase D devra le retirer, consciemment.
 
 ## Interfaces proposées
 

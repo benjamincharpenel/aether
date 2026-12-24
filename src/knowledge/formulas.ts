@@ -6,7 +6,10 @@
  * The same template gives the symbolic formula and the numerical one, where every symbol is
  * replaced by its value, so that the two can never disagree.
  */
+import { hottestRing, thinDisk } from '@/core/physics/accretion/disk';
 import { C, G, GM_SUN, H_PLANCK, K_B, M_PROTON, SIGMA_SB, SIGMA_T, WIEN_B } from '@/core/physics/constants';
+import { lastStableOrbit } from '@/core/physics/kerrOrbits';
+import { lengthM, solarMasses, spin } from '@/core/physics/units';
 import type { Evidence, SourceId } from '@/data/sources';
 import { formatNumber } from '@/i18n/format';
 import type { Language, Localized } from '@/i18n/types';
@@ -44,13 +47,26 @@ interface SymbolDefinition {
   unit?: string;
 }
 
-const eta = 1 - Math.sqrt(8 / 9);
 const rs = (v: LiveValues): number => (2 * G * v.M) / C ** 2;
 const ledd = (v: LiveValues): number => (4 * Math.PI * G * v.M * M_PROTON * C) / SIGMA_T;
-const mdot = (v: LiveValues): number => (v.lambda * ledd(v)) / (eta * C ** 2);
-const rpeak = (v: LiveValues): number => (49 / 36) * v.rin;
-const tdisk = (v: LiveValues): number =>
-  ((3 * G * v.M * mdot(v)) / (8 * Math.PI * SIGMA_SB * rpeak(v) ** 3) * (1 - Math.sqrt(v.rin / rpeak(v)))) ** 0.25;
+
+const STILL = spin(0);
+function solveDisk(v: LiveValues): { efficiency: number; accretionRate: number; r: number; temperature: number } {
+  const unit = rs(v) / 2; // GM/c^2
+  // The edge comes back from metres: rounding may have put it a hair under the last stable orbit.
+  const inner = lengthM(Math.max(v.rin / unit, lastStableOrbit(STILL)));
+  const disk = thinDisk({ mass: solarMasses((v.M * G) / GM_SUN), spin: STILL, eddington: v.lambda, inner });
+  const ring = hottestRing(disk);
+  return { efficiency: disk.efficiency, accretionRate: disk.accretionRate, r: ring.r * unit, temperature: ring.temperature };
+}
+let solved: { values: LiveValues; disk: ReturnType<typeof solveDisk> } | undefined;
+/** The disk of the scene. Several symbols of a formula ask for it in a row: the last answer is kept. */
+const diskOf = (v: LiveValues): ReturnType<typeof solveDisk> => (solved?.values === v ? solved : (solved = { values: v, disk: solveDisk(v) })).disk;
+const mdot = (v: LiveValues): number => diskOf(v).accretionRate;
+const rpeak = (v: LiveValues): number => diskOf(v).r;
+const tdisk = (v: LiveValues): number => diskOf(v).temperature;
+/** What relativity and the edge leave of the Newtonian flux 3 G M Mdot / (8 pi r^3). */
+const share = (v: LiveValues): number => (SIGMA_SB * tdisk(v) ** 4 * 8 * Math.PI * rpeak(v) ** 3) / (3 * G * v.M * mdot(v));
 const beta = (v: LiveValues): number => Math.sqrt(rs(v) / (2 * (v.rin - rs(v))));
 
 const constant = (unit: string, si: number): Pick<SymbolDefinition, 'measure' | 'unit'> => ({
@@ -79,9 +95,11 @@ export const SYMBOLS = {
   mu: { tex: '\\cos\\theta', name: { fr: 'direction du mouvement : 1 quand le gaz vient droit vers nous', en: 'direction of motion: 1 when the gas comes straight at us' }, entry: 'relativisticDoppler', measure: () => ({ aspect: 'multiple', si: 1 }) },
   D: { tex: '\\frac{\\nu_{\\mathrm{obs}}}{\\nu_{\\mathrm{em}}}', name: { fr: 'fréquence reçue divisée par fréquence émise', en: 'received frequency divided by emitted frequency' }, entry: 'relativisticDoppler', measure: (v) => ({ aspect: 'multiple', si: Math.sqrt(1 - beta(v) ** 2) / (1 - beta(v)) }) },
   Tmax: { tex: 'T', name: { fr: 'température maximale du disque', en: 'peak temperature of the disk' }, entry: 'accretionDisk', measure: (v) => ({ aspect: 'temperature', si: tdisk(v) }), unit: 'K' },
+  relativity: { tex: '\\mathcal{R}', name: { fr: 'correction relativiste, nulle au bord du disque', en: 'relativistic correction, zero at the edge of the disk' }, entry: 'accretionDisk', measure: (v) => ({ aspect: 'multiple', si: share(v) }) },
   Mdot: { tex: '\\dot M', name: { fr: 'masse avalée chaque seconde', en: 'mass swallowed every second' }, entry: 'accretionDisk', measure: (v) => ({ aspect: 'multiple', si: mdot(v) }), unit: 'kg\\,s^{-1}' },
   sigma: { tex: '\\sigma', name: { fr: 'constante de Stefan-Boltzmann', en: 'Stefan–Boltzmann constant' }, entry: 'stefanBoltzmannConstant', ...constant('W\\,m^{-2}\\,K^{-4}', SIGMA_SB) },
   Ledd: { tex: 'L_{\\mathrm{Edd}}', name: { fr: 'limite d’Eddington', en: 'Eddington limit' }, entry: 'eddingtonLimit', measure: (v) => ({ aspect: 'power', si: ledd(v) }), unit: 'W' },
+  lambdaEdd: { tex: '\\lambda', name: { fr: 'luminosité demandée, comparée à la limite d’Eddington', en: 'luminosity asked for, against the Eddington limit' }, entry: 'eddingtonLimit', measure: (v) => ({ aspect: 'share', si: v.lambda }) },
   mp: { tex: 'm_p', name: { fr: 'masse du proton', en: 'proton mass' }, entry: 'protonMass', ...constant('kg', M_PROTON) },
   sigmaT: { tex: '\\sigma_T', name: { fr: 'section efficace de Thomson', en: 'Thomson cross-section' }, entry: 'thomsonCrossSection', ...constant('m^2', SIGMA_T) },
   lambdaMax: { tex: '\\lambda_{\\mathrm{max}}', name: { fr: 'longueur d’onde la plus émise', en: 'most emitted wavelength' }, entry: 'electromagneticSpectrum', measure: (v) => ({ aspect: 'wavelength', si: WIEN_B / tdisk(v) }), unit: 'm' },
@@ -93,7 +111,7 @@ export const SYMBOLS = {
   l: { tex: '\\ell', name: { fr: 'taille de l’objet étiré, ici 2 m', en: 'size of the stretched object, here 2 m' }, entry: 'tidalForces', measure: () => ({ aspect: 'distance', si: 2 }), unit: 'm' },
   da: { tex: '\\Delta a', name: { fr: 'étirement à l’horizon', en: 'stretch at the horizon' }, entry: 'tidalForces', measure: (v) => ({ aspect: 'acceleration', si: (2 * G * v.M * 2) / rs(v) ** 3 }), unit: 'm\\,s^{-2}' },
   t: { tex: 't', name: { fr: 'temps de trajet de la lumière', en: 'travel time of light' }, entry: 'light', measure: (v) => ({ aspect: 'duration', si: v.r / C }), unit: 's' },
-  eta: { tex: '\\eta', name: { fr: 'part de l’énergie de masse libérée', en: 'share of the rest-mass energy released' }, entry: 'isco', measure: () => ({ aspect: 'share', si: eta }) },
+  eta: { tex: '\\eta', name: { fr: 'part de l’énergie de masse libérée', en: 'share of the rest-mass energy released' }, entry: 'isco', measure: (v) => ({ aspect: 'share', si: diskOf(v).efficiency }) },
   ds: { tex: 'ds^2', name: { fr: 'écart entre deux événements voisins', en: 'separation of two nearby events' }, entry: 'schwarzschildMetric' },
   dt: { tex: 'dt', name: { fr: 'durée pour une horloge lointaine', en: 'duration for a distant clock' }, entry: 'timeDilation' },
   dr: { tex: 'dr', name: { fr: 'variation de la coordonnée radiale', en: 'change of the radial coordinate' }, entry: 'schwarzschildRadius' },
@@ -132,14 +150,15 @@ export const FORMULAS = {
   shadowFar: f('Rayon de l’ombre vue de très loin', 'Radius of the shadow from very far away', '<bc>', '=', '\\frac{3\\sqrt{3}}{2}*<Rs>', 'b_c = (3√3/2) r_s ≈ 2,6 r_s', 'calculated', ['synge1966', 'luminet1979']),
   shadowNear: f('Taille angulaire de l’ombre, d’ici', 'Angular size of the shadow, from here', '\\sin <theta>', '=', '\\frac{3\\sqrt{3}}{2}*\\frac{<Rs>}{<r>}*\\sqrt{1-\\frac{<Rs>}{<r>}}', 'sin α = (3√3/2)(r_s/r)√(1 − r_s/r)', 'calculated', ['synge1966']),
   isco: f('Dernière orbite stable', 'Last stable orbit', '<risco>', '=', '3*<Rs>', 'r_isco = 3 r_s = 6GM/c²', 'calculated', ['bardeen1972']),
-  efficiency: f('Énergie libérée jusqu’à la dernière orbite stable', 'Energy released down to the last stable orbit', '<eta>', '=', '1-\\sqrt{\\frac{8}{9}}', 'η = 1 − √(8/9) ≈ 5,7 %', 'calculated', ['bardeen1972']),
+  efficiency: f('Énergie libérée jusqu’au bord interne', 'Energy released down to the inner edge', '<eta>', '=', '1-\\frac{1-\\frac{<Rs>}{<rin>}}{\\sqrt{1-\\frac{3*<Rs>}{2*<rin>}}}', 'η = 1 − (1 − r_s/r_in)/√(1 − 3r_s/(2r_in))', 'calculated', ['bardeen1972']),
+  accretionRate: f('Matière avalée chaque seconde', 'Matter swallowed every second', '<Mdot>', '=', '\\frac{<lambdaEdd>*<Ledd>}{<eta>*<c>^2}', 'Ṁ = λ L_Edd/(η c²)', 'calculated', ['pageThorne1974']),
   period: f('Durée d’une orbite au bord interne', 'Duration of one orbit at the inner edge', '<T>', '=', '2\\pi*\\sqrt{\\frac{<rin>^3}{<G>*<M>}}', 'T = 2π√(r³/GM)', 'calculated', ['bardeen1972']),
   orbitalSpeed: f('Vitesse du gaz au bord interne', 'Gas speed at the inner edge', '<beta>', '=', '\\sqrt{\\frac{<Rs>}{2*\\left(<rin>-<Rs>\\right)}}', 'β = √(r_s / 2(r − r_s))', 'calculated', ['bardeen1972']),
   doppler: f('Effet Doppler, gaz venant droit vers nous', 'Doppler effect, gas coming straight at us', '<D>', '=', '\\frac{\\sqrt{1-<beta>^2}}{1-<beta>*<mu>}', 'ν_obs/ν_ém = √(1 − β²) / (1 − β cos θ)', 'calculated', ['luminet1979']),
   deflection: f('Déviation de la lumière, loin du trou noir', 'Bending of light, far from the black hole', '<delta>', '\\approx', '\\frac{2*<Rs>}{<b>}', 'α ≈ 2 r_s/b = 4GM/(c²b)', 'approximation', ['luminet1979']),
   timeDilation: f('Rythme d’une horloge immobile', 'Rate of a clock at rest', '<rate>', '=', '\\sqrt{1-\\frac{<Rs>}{<r>}}', 'Δτ/Δt = √(1 − r_s/r)', 'calculated', ['schwarzschild1916']),
   redshift: f('Décalage gravitationnel vers le rouge', 'Gravitational redshift', '1+<z>', '=', '\\frac{1}{\\sqrt{1-\\frac{<Rs>}{<rin>}}}', '1 + z = 1/√(1 − r_s/r)', 'calculated', ['schwarzschild1916']),
-  diskTemperature: f('Température maximale du disque mince', 'Peak temperature of the thin disk', '<Tmax>', '=', '\\left[\\frac{3*<G>*<M>*<Mdot>}{8\\pi*<sigma>*<rpeak>^3}*\\left(1-\\sqrt{\\frac{<rin>}{<rpeak>}}\\right)\\right]^{1/4}', 'T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^¼', 'approximation', ['shakura1973']),
+  diskTemperature: f('Température maximale du disque mince', 'Peak temperature of the thin disk', '<Tmax>', '=', '\\left[\\frac{3*<G>*<M>*<Mdot>}{8\\pi*<sigma>*<rpeak>^3}*<relativity>\\right]^{1/4}', 'T = [3GMṀ/(8πσr³) · 𝓡]^¼', 'calculated', ['pageThorne1974']),
   eddington: f('Limite d’Eddington', 'Eddington limit', '<Ledd>', '=', '\\frac{4\\pi*<G>*<M>*<mp>*<c>}{<sigmaT>}', 'L_Edd = 4πGM m_p c/σ_T', 'calculated', ['shakura1973']),
   wien: f('Couleur la plus émise', 'Most emitted colour', '<lambdaMax>', '=', '\\frac{<bw>}{<Tmax>}', 'λ_max = b/T', 'calculated', ['codata2022']),
   stefan: f('Rayonnement d’un corps noir', 'Radiation of a blackbody', '<F>', '=', '<sigma>*<Tmax>^4', 'F = σT⁴', 'calculated', ['codata2022']),

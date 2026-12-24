@@ -1,0 +1,155 @@
+{
+ "card": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "size": [
+  3440,
+  1440
+ ],
+ "quality": "ultra",
+ "configuration": {
+  "id": "2-face-6",
+  "name": "De face, 23 r_s",
+  "polar": 82,
+  "distance": 23,
+  "inner": 6
+ },
+ "series": "thermal",
+ "gain": 32,
+ "files": {
+  "old": {
+   "file": "2-face-6-thermal-A-ancien.png",
+   "sha256": "4eafa6d6767ae69b699a069e91ddbd49c1a2246fac15cde57e694426aa593df1"
+  },
+  "new": {
+   "file": "2-face-6-thermal-B-nouveau.png",
+   "sha256": "7498a639e233875484b575027805354cf418df1fa7506e1bc5b004a53bae4d4b"
+  },
+  "difference": {
+   "file": "2-face-6-thermal-C-difference-x32.png",
+   "sha256": "ad02130530bed2a9fd0cf934ef397f05819933cdf8ba6be2fabe5e5802d4e833"
+  }
+ },
+ "pixels": 4953600,
+ "disk": 1716832,
+ "elsewhere": {
+  "pixels": 3236768,
+  "lightChanged": 0,
+  "screenChanged": 34283,
+  "screenMax": 3
+ },
+ "saturated": {
+  "before": 0,
+  "after": 0
+ },
+ "bright": {
+  "before": 9659,
+  "after": 9789
+ },
+ "screenTop": {
+  "before": 244,
+  "after": 244
+ },
+ "sum": {
+  "before": 665345.8137002508,
+  "after": 668619.2273885416
+ },
+ "screenSum": {
+  "before": 1172446.6489642058,
+  "after": 1174546.0413311692
+ },
+ "notFinite": 0,
+ "negative": 0,
+ "geometry": {
+  "sameFirstCrossings": true,
+  "sameEmptySky": true
+ },
+ "brightest": {
+  "before": {
+   "value": 2.2275794921874996,
+   "at": [
+    1517,
+    903
+   ],
+   "radius": 10.71875
+  },
+  "after": {
+   "value": 2.2334388671874996,
+   "at": [
+    1517,
+    903
+   ],
+   "radius": 10.71875
+  }
+ },
+ "rings": [
+  {
+   "from": 1,
+   "to": 1.02,
+   "pixels": 25251,
+   "before": 10405.231886751108,
+   "after": 10405.133755383604,
+   "ratio": 0.9999905690359838
+  },
+  {
+   "from": 1.02,
+   "to": 1.05,
+   "pixels": 28218,
+   "before": 13588.096278541369,
+   "after": 13589.502315019132,
+   "ratio": 1.0001034756045983
+  },
+  {
+   "from": 1.05,
+   "to": 1.1,
+   "pixels": 16471,
+   "before": 9936.314745337746,
+   "after": 9940.854912595612,
+   "ratio": 1.0004569266749523
+  },
+  {
+   "from": 1.1,
+   "to": 1.2,
+   "pixels": 30792,
+   "before": 20911.493538815765,
+   "after": 20932.86031510595,
+   "ratio": 1.0010217718906842
+  },
+  {
+   "from": 1.2,
+   "to": 1.36,
+   "pixels": 68237,
+   "before": 41669.39632198767,
+   "after": 41744.65163025781,
+   "ratio": 1.001806009083708
+  },
+  {
+   "from": 1.36,
+   "to": 1.6,
+   "pixels": 161154,
+   "before": 92420.8032896429,
+   "after": 92616.09979331687,
+   "ratio": 1.0021131227680624
+  },
+  {
+   "from": 1.6,
+   "to": 2,
+   "pixels": 443117,
+   "before": 266630.990066227,
+   "after": 267722.24694880587,
+   "ratio": 1.0040927608688992
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pixels": 943187,
+   "before": 209762.7615173744,
+   "after": 211647.10438558325,
+   "ratio": 1.0089832096725746
+  }
+ ],
+ "screenStep": {
+  "median": 0,
+  "p99": 1,
+  "p999": 1,
+  "max": 13
+ }
+}

@@ -5,7 +5,7 @@
  * way as the disk, that is towards increasing phi. BPT is Bardeen, Press & Teukolsky 1972.
  * Nothing here is used by the image yet.
  */
-import type { LengthM, RateM, Spin } from '../units';
+import type { LengthM, RateM, Spin } from '@/core/physics/units';
 
 const m = (value: number): LengthM => value as LengthM;
 

@@ -9,13 +9,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { C, G, GM_SUN, SIGMA_SB } from '@/core/physics/constants';
-import { effectiveTemperature, fluxAt, hottestRing, thinDisk } from '@/modules/singularity/physics/accretion/disk';
-import { brightestRing, fluxShape, ImpossibleDisk, innerEdge } from '@/modules/singularity/physics/accretion/pageThorne';
-import { diskPeakTemperature, eddingtonLuminosity, temperatureProfile } from '@/modules/singularity/physics/disk';
-import { bindingEfficiency, lastStableOrbit, orbitalEnergy, orbitalMomentum, orbitalRate } from '@/modules/singularity/physics/kerr/orbits';
-import { ISCO_EFFICIENCY } from '@/modules/singularity/physics/schwarzschild';
-import { lengthM, lengthRs, rsToM, solarMasses, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
+import { eddingtonLuminosity, effectiveTemperature, fluxAt, hottestRing, thinDisk } from '@/core/physics/accretion/disk';
+import { brightestRing, fluxShape, ImpossibleDisk, innerEdge } from '@/core/physics/accretion/pageThorne';
+import { bindingEfficiency, lastStableOrbit, orbitalEnergy, orbitalMomentum, orbitalRate } from '@/core/physics/kerrOrbits';
+import { lengthM, lengthRs, rsToM, solarMasses, spin, type LengthM, type Spin } from '@/core/physics/units';
 import { diskTable, diskTableKeeper, readTable, TABLE_SIZE } from '@/modules/singularity/rendering/diskTable';
+import { diskPeakTemperature, ISCO_EFFICIENCY, temperatureProfile } from './newtonianDisk';
 
 const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
 const NEWTON = 3 / (8 * Math.PI);
@@ -274,6 +273,28 @@ describe('table for the image', () => {
       expect(readTable(table, lengthM(inner * 0.99))).toBe(0);
       for (const k of [2 ** -50, 1e-9, 1e6]) expect(readTable(table, lengthM(inner * (1 + k)))).toBeGreaterThanOrEqual(0);
     }
+  });
+
+  it('keeps its digits on the very edge, where 1 - xi has none left (review of phase C.1)', () => {
+    // The case of the review: one step of a double above 6 M. The table used to answer 7.97e-30.
+    const r = lengthM(6 * (1 + Number.EPSILON));
+    expect(fluxShape(r, lengthM(6), still) / brightestRing(lengthM(6), still).shape).toBeCloseTo(3.541273340649244e-30, 40);
+    expect(gap(readTable(diskTable(still), r), 3.541273340649244e-30)).toBeLessThan(1e-5);
+    // Relative error, on 10 000 points within a millionth of the edge. The flux itself is under 1e-11 there: the
+    // defect could not be seen, but a ratio of two such numbers would have been wrong by a factor two.
+    let seen = 0;
+    for (const a of SPINS) for (const k of [1, 1 + 1e-6, 1.0001, 1.002, 1.05, 1.5, 3]) {
+      const inner = lengthM(lastStableOrbit(a) * k);
+      const table = diskTable(a, inner);
+      const top = brightestRing(inner, a).shape;
+      for (let e = -15.6; e < -6; e += 0.045) {
+        const q = lengthM(inner * (1 + 10 ** e));
+        if (q <= inner) continue;
+        expect(gap(readTable(table, q), fluxShape(q, inner, a) / top)).toBeLessThan(1e-3);
+        seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(10_000);
   });
 
   it('is made again only when the spin or the edge changes', () => {

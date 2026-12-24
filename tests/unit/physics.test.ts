@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { blackbodyChromaticity, blackbodyRgb, temperatureFromBV } from '@/core/physics/blackbody';
 import { C, GM_SUN } from '@/core/physics/constants';
-import {
-  diskPeakTemperature,
-  eddingtonLuminosity,
-  PEAK_RADIUS,
-  PEAK_SHAPE,
-  peakBand,
-  temperatureProfile,
-} from '@/modules/singularity/physics/disk';
+import { eddingtonLuminosity, hottestRing, peakBand, thinDisk } from '@/core/physics/accretion/disk';
+import { solarMasses, spin } from '@/core/physics/units';
 import {
   hawkingTemperature,
-  ISCO_EFFICIENCY,
   lapse,
   orbitalOmega,
   orbitalPeriod,
@@ -60,22 +53,15 @@ describe('Schwarzschild relations', () => {
 });
 
 describe('thin disk', () => {
-  it('peaks at 49/36 of the inner radius with the 0.488 factor', () => {
-    expect(PEAK_SHAPE).toBeCloseTo(0.488, 3);
-    const at = temperatureProfile(PEAK_RADIUS * 3, 3);
-    expect(at).toBeCloseTo(1, 12);
-    expect(temperatureProfile(PEAK_RADIUS * 3 * 0.97, 3)).toBeLessThan(at);
-    expect(temperatureProfile(PEAK_RADIUS * 3 * 1.03, 3)).toBeLessThan(at);
-  });
   it('has 5.7 % efficiency and a 1.26e31 W Eddington luminosity per solar mass', () => {
-    expect(ISCO_EFFICIENCY).toBeCloseTo(0.0572, 4);
+    expect(thinDisk({ mass: solarMasses(1), spin: spin(0), eddington: 0.1 }).efficiency).toBeCloseTo(0.0572, 4);
     expect(eddingtonLuminosity(1) / 1e31).toBeCloseTo(1.257, 2);
   });
   it('scales as (L/M)^(1/4) at fixed Eddington ratio', () => {
-    const ratio = diskPeakTemperature(10, 0.1, 3) / diskPeakTemperature(1e5, 0.1, 3);
-    expect(ratio).toBeCloseTo(10, 6);
-    expect(peakBand(diskPeakTemperature(10, 0.1, 3)).band).toBe('xray');
-    expect(peakBand(diskPeakTemperature(1e8, 0.1, 3)).band).toBe('ultraviolet');
+    const peak = (mass: number): number => hottestRing(thinDisk({ mass: solarMasses(mass), spin: spin(0), eddington: 0.1 })).temperature;
+    expect(peak(10) / peak(1e5)).toBeCloseTo(10, 6);
+    expect(peakBand(peak(10)).band).toBe('xray');
+    expect(peakBand(peak(1e8)).band).toBe('ultraviolet');
   });
 });
 

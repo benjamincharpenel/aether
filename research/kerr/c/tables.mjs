@@ -9,8 +9,8 @@ import { createServer } from 'vite';
 
 const root = new URL('../../../', import.meta.url);
 const server = await createServer({ root: root.pathname, server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
-const load = (path) => server.ssrLoadModule(`/src/modules/singularity/physics/${path}.ts`);
-const [{ fluxShape, release, brightestRing }, { lastStableOrbit }] = await Promise.all(['accretion/pageThorne', 'kerr/orbits'].map(load));
+const load = (path) => server.ssrLoadModule(`/src/${path}.ts`);
+const [{ fluxShape, release, brightestRing }, { lastStableOrbit }] = await Promise.all(['core/physics/accretion/pageThorne', 'core/physics/kerrOrbits'].map(load));
 await server.close();
 
 const FAR = 60; // GM/c^2: beyond the widest disk of the application, 28 r_s

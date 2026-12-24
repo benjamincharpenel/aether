@@ -1,8 +1,13 @@
 /**
- * Reference pictures of the production shader, before SINGULARITY II.
+ * Reference pictures of the shader, before SINGULARITY II, and candidates to replace them.
  *
- *   node research/reference/capture.mjs            writes the reference
- *   node research/reference/capture.mjs --check    draws again and compares
+ *   node research/reference/capture.mjs --check             the OLD disk, put back in the shader of today, against the
+ *                                                           reference: nothing else than the profile has changed
+ *   node research/reference/capture.mjs --candidate         writes the pictures of today, in candidate.json
+ *   node research/reference/capture.mjs --candidate --check draws them again and compares
+ *
+ * reference.json was written before phase C.2 and is not to be written again: it stays the reference until the
+ * founder has accepted the new pictures.
  *
  * The shader is read from src/, drawn with every uniform written down, into 32-bit floats, before
  * bloom, tone mapping and grain. The sky is a grid, so that lensing can be compared too: the baked
@@ -17,6 +22,8 @@ import { ingredients, PAGE } from '../kerr/gpu/scene.mjs';
 
 const here = new URL('.', import.meta.url);
 const check = process.argv.includes('--check');
+const candidate = process.argv.includes('--candidate');
+if (!check && !candidate) throw new Error('the reference is kept as it is: use --check or --candidate');
 const PRESETS = { low: [0.2, 72], high: [0.11, 150], ultra: [0.08, 220] };
 const size = [640, 400];
 const deg = (d) => (d * Math.PI) / 180;
@@ -68,17 +75,26 @@ const results = [];
 for (const c of cases) {
   const [polar, distance] = VIEWS[c.view];
   const [uRayStep, uMaxSteps] = PRESETS[c.quality ?? 'high'];
-  const { base64, uniforms } = await page.evaluate(([polar, distance, more, size]) => {
+  const { base64, uniforms } = await page.evaluate(([polar, distance, more, size, candidate]) => {
     const k = window.kerr;
     const v = k.view(polar, distance, ...size);
     const values = { ...window.s.base, uGrid: 1, ...v, ...more };
+    if (candidate) {
+      const { values: table, scale, slack } = window.d.tables[values.uRin];
+      const gl = k.gl, t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, table.length, 1, 0, gl.RED, gl.FLOAT, new Float32Array(table));
+      for (const side of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, side, gl.NEAREST);
+      Object.assign(values, { uDiskTable: { t, kind: gl.TEXTURE_2D }, uDiskScale: scale, uDiskSlack: slack });
+    }
     const to = k.target(...size);
-    k.draw(k.program('production', window.d.shaders.production), values, to);
+    const name = candidate ? 'relativistic' : 'production';
+    k.draw(k.program(name, window.d.shaders[name]), values, to);
     const bytes = new Uint8Array(k.read(to).buffer);
     let text = '';
     for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
     return { base64: btoa(text), uniforms: Object.fromEntries(Object.entries(values).filter(([, x]) => typeof x === 'number' || Array.isArray(x))) };
-  }, [deg(polar), distance, { uRayStep, uMaxSteps, ...c.set }, size]);
+  }, [deg(polar), distance, { uRayStep, uMaxSteps, ...c.set }, size, candidate]);
   const raw = Buffer.from(base64, 'base64');
   const px = new Float32Array(raw.buffer, raw.byteOffset, w * h * 4);
   const reduced = [];
@@ -100,13 +116,13 @@ for (const c of cases) {
       const t = Math.min(1, (v * (2.51 * v + 0.03)) / (v * (2.43 * v + 0.59) + 0.14));
       rgb[(y * w + x) * 3 + k] = Math.round(255 * (t <= 0.0031308 ? 12.92 * t : 1.055 * t ** (1 / 2.4) - 0.055));
     }
-    mkdirSync(new URL('pictures/', here), { recursive: true });
-    writeFileSync(new URL(`pictures/${c.id}.png`, here), png(w, h, rgb));
+    mkdirSync(new URL('candidate/', here), { recursive: true });
+    writeFileSync(new URL(`candidate/${c.id}.png`, here), png(w, h, rgb));
   }
 }
 await browser.close();
 
-const file = new URL('reference.json', here);
+const file = new URL(candidate ? 'candidate.json' : 'reference.json', here);
 if (check) {
   const old = JSON.parse(readFileSync(file, 'utf8'));
   let worst = 0, same = 0;

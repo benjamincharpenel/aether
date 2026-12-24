@@ -12,8 +12,6 @@ export const R_PHOTON_SPHERE = 1.5;
 export const R_ISCO = 3;
 /** Critical impact parameter, 3*sqrt(3)/2: rays aimed closer than this are captured. */
 export const B_CRITICAL = (3 * Math.sqrt(3)) / 2;
-/** Energy released per unit rest mass by matter spiralling down to the ISCO, 1 - sqrt(8/9). */
-export const ISCO_EFFICIENCY = 1 - Math.sqrt(8 / 9);
 
 /** Clock rate of a static observer relative to a distant one. */
 export const lapse = (r: number): number => Math.sqrt(Math.max(0, 1 - 1 / r));

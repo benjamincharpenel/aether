@@ -91,3 +91,14 @@ Distinct du journal des versions. Seules y figurent les corrections réellement 
 - **Impact** : Étiquettes seulement. Aucune valeur ni équation ne change.
 - **Références** : N. I. Shakura 1973 ; D. N. Page 1974
 - **Tests** : `tests/unit/integrity.test.ts`
+
+## SC-009 : Un disque relativiste
+
+2026-12-24, version 0.3.0.
+
+- **Avant** : Profil newtonien, et débit déduit d’un rendement fixe de 5,7 %. À luminosité égale, la température maximale était 23 % trop haute avec un bord interne à 3 r_s, et 17 % trop basse à 9 r_s.
+- **Après** : Solution relativiste de Page et Thorne, et rendement qui suit le bord interne. Les deux sont corrigés ensemble : leurs erreurs se compensaient en partie.
+- **Pourquoi** : Près du trou noir, la formule newtonienne surestime l’énergie disponible. Et un disque qui s’arrête plus loin change moins de masse en lumière.
+- **Impact** : Températures, couleur la plus émise et formules. Sur l’image, la lumière est répartie autrement : bord interne plus sombre, disque plus clair au loin. Exposition, teinte, trajets de la lumière et ombre inchangés.
+- **Références** : D. N. Page 1974 ; K. S. Thorne 1974 ; J.-P. Luminet 1979 ; N. I. Shakura 1973
+- **Tests** : `tests/unit/accretion.test.ts`, `tests/unit/integrity.test.ts`

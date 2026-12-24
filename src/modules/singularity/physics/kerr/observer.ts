@@ -14,7 +14,7 @@
  * camera. The line of sight points the other way. Rays are followed backwards in time, so the
  * derivatives kept in `Photon` already are those of the backward motion.
  */
-import { lengthRs, rsToM, type LengthM, type Spin } from '../units';
+import { lengthRs, rsToM, type LengthM, type Spin } from '@/core/physics/units';
 import { horizon, metricFunctions, staticLimit, type Matrix4 } from './metric';
 
 export type Vec3 = readonly [number, number, number];

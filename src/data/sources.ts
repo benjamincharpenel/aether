@@ -297,6 +297,22 @@ const LIST = {
       both('Solutions exactes des trajets par fonctions elliptiques. Les équations 19, 38, 95 et B35 à B59 ont été programmées et servent de contrôle.', 'Exact solutions of the paths with elliptic functions. Equations 19, 38, 95 and B35 to B59 were programmed and serve as a check.'),
     ], [PRINTED]),
   },
+  li2005: {
+    type: 'article',
+    authors: 'L.-X. Li, E. R. Zimmerman, R. Narayan, J. E. McClintock',
+    year: 2005,
+    title: 'Multi-temperature blackbody spectrum of a thin accretion disk around a Kerr black hole: model computations and comparison with observations',
+    venue: 'arXiv',
+    ...arxiv('astro-ph/0411583'),
+    version: 'v2',
+    license: ASSUMED,
+    check: checked('verified', '2026-12-24', PREPRINT('v2'), [
+      both('Partie 3.1 : pour un disque standard sans rotation, 1,7 % de l’énergie émise revient sur le disque, 0,66 % est captée par le trou noir, 97,6 % s’échappe. À une rotation de 0,9999 : 27, 4 et 69 %.', 'Section 3.1: for a standard disk without rotation, 1.7 % of the energy given off returns to the disk, 0.66 % is captured by the hole, 97.6 % escapes. At a rotation of 0.9999: 27, 4 and 69 %.'),
+    ], [
+      both('Seules la partie 3.1 et les définitions qu’elle utilise ont été lues. Leur disque absorbe puis réémet cette lumière, ce qu’AETHER ne fait pas.', 'Only section 3.1 and the definitions it uses were read. Their disk absorbs this light and sends it out again, which AETHER does not do.'),
+      PRINTED,
+    ]),
+  },
   visser2007: {
     type: 'review',
     authors: 'M. Visser',

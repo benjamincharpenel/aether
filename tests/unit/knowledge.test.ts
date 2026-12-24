@@ -1,7 +1,7 @@
 import { runInNewContext } from 'node:vm';
 import katex from 'katex';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { G, GM_SUN } from '@/core/physics/constants';
+import { C, G, GM_SUN } from '@/core/physics/constants';
 import { SOURCES } from '@/data/sources';
 import { ATLAS, entriesIn, ENTRIES, explanation, isEntryId } from '@/knowledge/atlas';
 import { normalise, search } from '@/knowledge/atlas/search';
@@ -23,7 +23,8 @@ import {
 } from '@/knowledge/formulas';
 import { LEVELS } from '@/knowledge/types';
 import { PHENOMENA } from '@/modules/singularity/content/types';
-import { diskPeakTemperature, eddingtonLuminosity } from '@/modules/singularity/physics/disk';
+import { eddingtonLuminosity, hottestRing, thinDisk } from '@/core/physics/accretion/disk';
+import { lengthM, solarMasses, spin } from '@/core/physics/units';
 import { hawkingTemperature, lapse, orbitalPeriod, orbitalSpeed, schwarzschildRadius, shadowAngularRadius, tidalStretch } from '@/modules/singularity/physics/schwarzschild';
 
 const LANGS = ['fr', 'en'] as const;
@@ -212,7 +213,10 @@ describe('formulas', () => {
     close(value('rate'), lapse(23));
     close(value('T'), orbitalPeriod(mass, 4));
     close(value('beta'), orbitalSpeed(4));
-    close(value('Tmax'), diskPeakTemperature(mass, 0.1, 4));
+    const disk = thinDisk({ mass: solarMasses(mass), spin: spin(0), eddington: 0.1, inner: lengthM(8) });
+    close(value('Tmax'), hottestRing(disk).temperature);
+    close(value('eta'), disk.efficiency);
+    close(value('Mdot'), disk.accretionRate);
     close(value('Ledd'), eddingtonLuminosity(mass));
     close(value('TH'), hawkingTemperature(mass));
     close(value('da'), tidalStretch(mass, 1, 2));
@@ -282,5 +286,27 @@ describe('level of explanation', () => {
     store.set('aether.settings', JSON.stringify({ state: { level: 'guru', quality: 'low' }, version: 1 }));
     const s = (await load()).getState();
     expect([s.level, s.quality]).toEqual(['discovery', 'low']);
+  });
+});
+
+describe('the disk in the formulas', () => {
+  const scene = (rs: number) => ({ M: (4.3e6 * GM_SUN) / G, r: 1e12, rin: (rs * 2 * 4.3e6 * GM_SUN) / C ** 2, lambda: 0.1 });
+  const value = (id: SymbolId, rs: number): number => symbol(id).measure?.(scene(rs)).si ?? NaN;
+
+  it('gives the temperatures of the relativistic model, for every inner edge of the control', () => {
+    // The six references of phase C.1, in kelvin: 4.3 million solar masses, 10 % of Eddington, no rotation.
+    for (const [rs, T] of [[3, 154_209], [3.5, 151_089], [4, 144_940], [5, 132_208], [6, 121_532], [9, 99_768]] as const) expect(Math.abs(value('Tmax', rs) - T), `${rs} r_s`).toBeLessThan(0.6);
+    expect(value('eta', 3)).toBeCloseTo(1 - Math.sqrt(8 / 9), 12);
+    expect(value('eta', 6)).toBeCloseTo(0.03775, 5);
+  });
+
+  it('writes in the sheet of the model the relativistic correction that it computes', () => {
+    for (const rs of [3, 4.5, 9]) {
+      const [x, x0] = [Math.sqrt((2 * value('rpeak', rs)) / value('Rs', rs)), Math.sqrt(2 * rs)];
+      // W = x - x_in - integral of 3 / (x^2 - 3), in closed form.
+      const antiderivative = (y: number): number => (Math.sqrt(3) / 2) * Math.log((y - Math.sqrt(3)) / (y + Math.sqrt(3)));
+      const W = x - x0 - (antiderivative(x) - antiderivative(x0));
+      expect(value('relativity', rs) / ((x * W) / (x * x - 3))).toBeCloseTo(1, 9);
+    }
   });
 });

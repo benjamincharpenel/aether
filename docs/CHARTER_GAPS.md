@@ -24,7 +24,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.4 | Corrigé et vérifié |
 | E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
-| E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert |
+| E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert : corrigé sur la branche, images à valider |
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
@@ -131,6 +131,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
 - **22 décembre 2026** : les trois écarts (+23 %, +12 %, −17 %) sont recalculés de façon indépendante par ChatGPT, et retrouvés à l'identique. La phase B de SINGULARITY II fournit les orbites nécessaires. **Toujours ouvert** : la correction appartient à la phase C.
 - **24 décembre 2026, phase C.1** : le disque relativiste est écrit et testé, sans être branché. Les trois écarts sont retrouvés avec le code de l'application, et leurs deux causes séparées : profil trop chaud, débit calculé avec un rendement fixe. Détail dans [ACCRETION.md](singularity-ii/ACCRETION.md). **Toujours ouvert** : la fermeture dépend de l'intégration visuelle (C.2) et de la validation du fondateur.
+- **24 décembre 2026, phase C.2** : profil et rendement corrigés ensemble, dans l'image, les nombres, les formules et les textes. Les huit comparaisons sont prêtes. **Toujours ouvert** : il manque la validation des images par le fondateur, sur une vraie carte graphique de préférence.
 
 ### E-18. Contenus produits avec une IA (nouveau)
 

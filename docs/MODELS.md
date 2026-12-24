@@ -55,33 +55,37 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - `tests/unit/geodesic.test.ts` : is continuous across the bounding sphere to less than one 1080p pixel (45 degree field)
   - `tests/unit/integrity.test.ts` : states how far first-order bending is from the exact one
 
-## Température du disque mince (`thinDisk`)
+## Température et éclat du disque mince (`thinDisk`)
 
-**Nature : modèle théorique.** La chaleur du gaz qui s’approche du trou noir, et la couleur où il brille le plus. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.3.
+**Nature : modèle théorique.** La chaleur du gaz qui s’approche du trou noir, la lumière qu’il émet à chaque distance, et la couleur où il brille le plus. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
-- **Équations** : `T = [3GMṀ/(8πσr³) · (1 − √(r_in/r))]^(1/4)` ; `Ṁ = λ L_Edd/(η c²), η = 1 − √(8/9)` ; `maximum : r = (49/36) r_in`
-- **Sources** : N. I. Shakura 1973 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; D. N. Page 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée)
+- **Équations** : `T = [3GMṀ/(8πσr³) · 𝓡]^(1/4)` ; `𝓡 = xW/(x² − 3), x = √(2r/r_s)` ; `W = x − x_in − ∫ 3 dx/(x² − 3), entre x_in et x` ; `Ṁ = λ L_Edd/(η c²)` ; `η = 1 − (1 − r_s/r_in)/√(1 − 3r_s/(2r_in))`
+- **Sources** : D. N. Page 1974 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; L.-X. Li 2005 (vérifiée)
 - **Hypothèses**
-  - Disque mince, opaque et stationnaire, sans couple au bord interne.
-  - Chaque anneau rayonne comme un corps noir.
+  - Disque mince, opaque et stationnaire, sur des orbites circulaires.
+  - Aucun couple au bord interne : rien n’y freine ni n’y pousse le gaz. L’hypothèse est classique, et discutée.
+  - Chaque anneau rayonne comme un corps noir, autant dans toutes les directions.
   - Hydrogène ionisé pour la limite d’Eddington.
 - **Domaine de validité**
   - De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.
+  - Bord interne à 3 r_s, la dernière orbite stable : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.
 - **Simplifications**
-  - Profil newtonien, sans correction relativiste de structure. Bord interne à 3 r_s et débit égal : la solution relativiste de Page et Thorne culmine à 4,8 r_s au lieu de 4,1, avec une température maximale 19 % plus basse. Celle affichée est donc 23 % trop haute. L’écart tombe à 8 % pour un bord à 4 r_s et à 1 % à 9 r_s.
-  - Le débit est déduit d’un rendement relativiste fixe de 5,7 %, alors que ce profil newtonien rayonne r_s/(4 r_in) de l’énergie de masse, soit 8,3 % à 3 r_s. La puissance de ce disque dépasse donc de 46 % celle demandée.
+  - La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation.
+  - La lumière que le disque se renvoie n’est pas ajoutée : 1,7 % de l’énergie émise, sans rotation et avec un bord à 3 r_s.
 - **Incertitudes**
   - La température affichée est celle du modèle, pas une mesure. Elle situe un domaine (rayons X, ultraviolet, visible).
+  - Si un couple agit au bord d’un disque éloigné, le gaz y est plus chaud. Dans un cas étudié, bord à 6 r_s et disque qui continue sans briller, de 20 % au maximum de température.
 - **Absent**
   - Durcissement du spectre par l’atmosphère du disque, couronne, vents, champs magnétiques.
   - Écoulements chauds à faible débit, comme celui de Sagittarius A*.
 - **Choix artistiques**
-  - La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci.
+  - La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.
 - **Tests**
-  - `tests/unit/physics.test.ts` : peaks at 49/36 of the inner radius with the 0.488 factor
+  - `tests/unit/accretion.test.ts` : is that of the conservation laws, integrated in 34 digits from the metric alone
+  - `tests/unit/accretion.test.ts` : agrees with the numbers printed by Luminet (1979) and Thorne (1974)
+  - `tests/unit/accretion.test.ts` : sends far away the luminosity it was asked for, both faces together, in watts
+  - `tests/unit/accretion.test.ts` : gives the flux within one part in a thousand everywhere, edge included
   - `tests/unit/physics.test.ts` : has 5.7 % efficiency and a 1.26e31 W Eddington luminosity per solar mass
-  - `tests/unit/integrity.test.ts` : documents the energy budget of the Newtonian disk
-  - `tests/unit/integrity.test.ts` : says how far the Newtonian disk is from the relativistic one
 - **Ce que les tests ne disent pas**
   - Les tests vérifient que les formules sont bien calculées, pas qu’un disque réel les suit.
 

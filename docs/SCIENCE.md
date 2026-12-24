@@ -42,8 +42,8 @@ Contrôle sur l'image rendue, à 12 et 23 r_s : écart inférieur à 3 % (test d
 
 - **Mouvement** : orbites circulaires képlériennes, ω = √(1/2r³) en temps lointain, vitesse locale 1/√(2(r−1)), soit c/2 à 3 r_s.
 - **Décalages** : facteur gravitationnel √(1−1/r) / √(1−1/r_obs), facteur Doppler √(1−β²) / (1 − ω L), L étant le moment du photon selon l'axe du disque. L'intensité totale est multipliée par la puissance quatrième du produit. La couleur est celle d'un corps noir à la température décalée.
-- **Température** : profil de disque mince T ∝ r^(−3/4) (1 − √(r_in/r))^(1/4), maximum à 49/36 du rayon interne. C'est la version newtonienne de Shakura et Sunyaev, sans les corrections relativistes de structure.
-- **Température maximale, selon le modèle** : calculée avec un rendement fixe de 5,7 %, même si l'on éloigne le bord interne. Indicative hors de 1 à 30 % de la limite d'Eddington. L'ancien libellé, « maximum réel », promettait une mesure. **Bord interne à 3 r_s et débit égal, la solution relativiste (Page et Thorne, 1974) donne une température maximale 19 % plus basse, à 4,8 r_s au lieu de 4,1 : la valeur affichée est 23 % trop haute.** L'écart change avec ces conditions. Le remplacement du profil est prévu en 0.3.0 : [DISK_PROFILE.md](DISK_PROFILE.md).
+- **Température et éclat** : disque mince relativiste de Page et Thorne 1974, sans couple au bord interne. Éclat nul au bord, maximal à 4,8 r_s pour un bord à 3 r_s. L'image lit une table de 256 valeurs (`rendering/diskTable.ts`), que le shader reprend dans `diskFlux()`. **Modifier l'un impose de modifier l'autre.** Démonstration et contrôles : [singularity-ii/ACCRETION.md](singularity-ii/ACCRETION.md).
+- **Température maximale, selon le modèle** : le débit se déduit de la luminosité et du rendement 1 − E(r_in), qui suit le bord interne : 5,72 % à 3 r_s, 3,77 % à 6 r_s. Indicative hors de 1 à 30 % de la limite d'Eddington. La luminosité compte toute la lumière émise, y compris celle que le trou noir avale. Au-delà de 3 r_s, l'absence de couple au bord est une approximation. Jusqu'à la 0.2.4, un profil newtonien et un rendement fixe donnaient 23 % de trop à 3 r_s et 17 % de moins à 9 r_s (E-17).
 - **Approché** : couche gaussienne (H/r = 0,014), opacité réglable, aucun transfert radiatif, aucun retard de la lumière.
 - **Artistique** : filaments, contraste, luminosité absolue, température affichée. Le bruit est entraîné à la vraie vitesse angulaire, mais il est renouvelé périodiquement par fondu, pour ne pas s'enrouler sans fin.
 
@@ -105,8 +105,8 @@ Chaque affirmation porte une étiquette et renvoie à une source ou à un fondem
 | Dimensions | Les douze formules dimensionnées sont homogènes ; les autres sont sans dimension ou écrites sans valeurs |
 | Invariant de Kretschmann | 12 r_s²/r⁶, refait en calcul formel. Le cours de Carroll imprime une valeur quatre fois plus petite |
 | Facteurs Doppler et gravitationnel | Équivalents à l'équation 19 de Luminet, pour un observateur éloigné |
-| Profil du disque | Équation 2.6 de Shakura et Sunyaev, maximum à 1,36 fois le rayon interne |
-| Rendement | 5,7 % sans rotation, 42 % à rotation maximale : Bardeen et al. |
+| Profil du disque | Page et Thorne 1974, équations 12 et 15n ; maximum à 9,55 GM/c² chez Luminet 1979 ; valeurs de Thorne 1974 |
+| Rendement | 1 − E au bord interne : 5,7 % à 3 r_s ; 42 % à rotation maximale : Bardeen et al., Thorne |
 | Constantes | Relues chiffre par chiffre dans CODATA 2022 et la résolution B3 de l'UAI |
 | Anneau observé, anneau de photons, ombre | Distingués dans les textes ; intervalles relus dans Gralla et al. |
 | Étoiles | Le fichier livré se régénère à l'identique depuis le catalogue |

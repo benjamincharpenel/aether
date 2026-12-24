@@ -11,7 +11,7 @@ import { formatMeasure, type Measure } from '@/knowledge/measure';
 import { useLevel, useSettings } from '@/stores/settings';
 import { useSingularityCopy } from '../content';
 import { derive, MASS_PRESETS } from '../derived';
-import { eddingtonLuminosity } from '../physics/disk';
+import { R_ISCO } from '../physics/schwarzschild';
 import { DEFAULT_PARAMS, RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
 import css from './panel.module.css';
 
@@ -117,6 +117,7 @@ export function ExperimentTab() {
         {!d.thinDiskValid && <p className={`${css.note} ${css.caution}`}>{copy.thinDiskWarning}</p>}
         {isSgr && <p className={css.note}>{copy.sgrNote}</p>}
         {slider('innerRadius')}
+        {params.innerRadius > R_ISCO && <p className={css.note}>{copy.edgeNote}</p>}
         {slider('outerRadius')}
       </section>
 
@@ -135,7 +136,8 @@ export function ExperimentTab() {
           <MeasureRow label={copy.period} entry="isco" measure={{ aspect: 'period', si: d.innerPeriod }} compared />
           <MeasureRow label={copy.temperature} entry="accretionDisk" measure={{ aspect: 'temperature', si: d.temperature }} compared />
           <MeasureRow label={copy.band} entry="electromagneticSpectrum">{bands[d.band]}</MeasureRow>
-          <MeasureRow label={copy.luminosity} entry="eddingtonLimit" measure={{ aspect: 'power', si: params.eddington * eddingtonLuminosity(params.mass) }} compared />
+          <MeasureRow label={copy.luminosity} entry="eddingtonLimit" measure={{ aspect: 'power', si: d.luminosity }} compared />
+          <MeasureRow label={copy.efficiency} entry="isco" measure={{ aspect: 'share', si: d.efficiency }} />
           <MeasureRow label={copy.tide} entry="tidalForces" measure={{ aspect: 'acceleration', si: d.tide * G_STANDARD }} />
         </dl>
         <EvidenceMark kind="hypothesis" />

@@ -21,7 +21,7 @@
  * factor is positive outside q, so nothing cancels and the flux cannot be negative. The closed form is in
  * the tests, as the other route. Derivation: docs/singularity-ii/ACCRETION.md.
  */
-import { lastStableOrbit, photonOrbit } from '../kerr/orbits';
+import { lastStableOrbit, photonOrbit } from '../kerrOrbits';
 import type { LengthM, Spin } from '../units';
 
 /** A disk that the model cannot describe. Never silently replaced by another one. */
