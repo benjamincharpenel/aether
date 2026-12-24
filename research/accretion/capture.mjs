@@ -18,7 +18,7 @@ mkdirSync(out, { recursive: true });
 mkdirSync(new URL('results/', here), { recursive: true });
 // The old profile is really the old one: same fingerprint as the shader photographed in phase A.
 const restored = createHash('sha256').update(newtonian(readFileSync(new URL('../../src/shaders/blackhole.frag.glsl', here), 'utf8'))).digest('hex');
-const { shaderSha256 } = JSON.parse(readFileSync(new URL('../reference/reference.json', here), 'utf8'));
+const { shaderSha256 } = JSON.parse(readFileSync(new URL('../reference/phase-a.json', here), 'utf8'));
 if (restored !== shaderSha256) throw new Error('the restored shader is not the one of phase A');
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

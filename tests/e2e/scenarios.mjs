@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { createServer } from 'vite';
+import { shadeRays } from '../../research/kerr/d/shade.mjs';
 import { countGpu } from '../../tools/count-gpu.mjs';
 import { assert, BASE, explore, landed, listen, luminance, orbit, OUTPUT, photograph, settled, steady, until, withApp } from './harness.mjs';
 
@@ -985,7 +987,7 @@ export const scenarios = {
         await page.keyboard.press('Enter');
         await card.getByText(t.done).waitFor();
         const text = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '');
-        assert(text.startsWith('AETHER\n') && text.includes(`v${version}`) && text.includes(release.phase) && /\d{4}-\d\d-\d\d \d\d:\d\d UTC/.test(text) && text.split('\n').length === 7, `copied: ${text}`);
+        assert(text.startsWith('AETHER\n') && text.includes(`v${version}`) && text.includes(release.phase) && /\d{4}-\d\d-\d\d \d\d:\d\d UTC/.test(text) && text.split('\n').length === 8, `copied: ${text}`);
         assert(!/[/\\](home|root|Users|tmp)|@/.test(text), 'the copy gives away something of the machine');
         await page.keyboard.press('Escape');
         await card.waitFor({ state: 'detached' });
@@ -1084,6 +1086,89 @@ export const scenarios = {
         });
         assert(cut.length === 0, `cut at ${width}: ${cut}`);
       }
+    }),
+
+  'kerr engine: its shader follows light as the reference in thirty digits does': async () => {
+    // The light paths that kerr.frag.glsl includes, run in single precision with the uniforms the application prepares.
+    const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
+    const load = (f) => server.ssrLoadModule(`/src/modules/singularity/${f}.ts`);
+    const [{ observe, place }, { kerrView }, { KERR_STEPS }] = await Promise.all(['physics/kerr/observer', 'rendering/kerrView', 'rendering/kerrShader'].map(load));
+    await server.close();
+    const { rays } = JSON.parse(readFileSync(new URL('../unit/fixtures/kerr-gold.json', import.meta.url), 'utf8'));
+    const list = rays.map((q) => ({ spin: q.spin, r: 2 * q.distanceRs, theta: (q.inclinationDeg * Math.PI) / 180, frame: 'static', look: q.look }));
+    // High: the criterion of docs/singularity-ii/VALIDATION.md. Low has none: a guard, above the 2.9e-3 measured on another draw.
+    for (const [quality, limit] of [['low', 5e-3], ['high', 3.3e-4]]) {
+      const { step, budget } = KERR_STEPS[quality];
+      const [[sky, first, third, guess]] = await shadeRays(list, { observe, place, kerrView }, { steps: [step], budget });
+      const errors = [];
+      rays.forEach((q, i) => {
+        const at = (t, n = 4) => t.slice(4 * i, 4 * i + n);
+        const [x, y, z, fate] = at(sky);
+        assert(['escaped', 'captured'][fate] === q.fate, `${quality}, ray ${i}: ${fate} instead of ${q.fate}`);
+        const [verdict, margin] = at(guess);
+        assert(verdict === 2 || ['escaped', 'captured'][verdict] === q.fate, `${quality}, ray ${i}: wrong verdict`);
+        if (margin < 1e-3) return; // against the edge of the shadow an error grows with every turn
+        if (q.sky) errors.push(Math.hypot(x - q.sky[0], y - q.sky[1], z - q.sky[2]));
+        const isco = 9;
+        q.crossings.slice(0, Math.min(3, at(third)[2])).forEach(([r, phi], k) => {
+          const seen = k === 2 ? at(third, 2) : at(first).slice(2 * k, 2 * k + 2);
+          if (r < 60 && r > (q.spin === 0 ? 6 : 1.3) && r <= isco * 7) errors.push(Math.hypot(seen[0] / r - 1, Math.atan2(Math.sin(seen[1] - phi), Math.cos(seen[1] - phi))));
+        });
+      });
+      errors.sort((a, b) => a - b);
+      const p99 = errors[Math.floor(0.99 * errors.length)];
+      assert(errors.length > 300 && p99 < limit, `${quality}: ${errors.length} comparisons, 99th percentile ${p99}`);
+    }
+  },
+
+  'kerr engine: reached from the diagnostic access only, turns the way it should, and leaves nothing behind': () =>
+    withApp({ width: 800, height: 500, motion: 'reduced', init: countGpu }, async (page) => {
+      await explore(page);
+      const scripts = () => page.evaluate(() => performance.getEntriesByType('resource').some((r) => /KerrMaterial/.test(r.name)));
+      assert(!(await scripts()), 'the engine in preparation is downloaded by a visitor');
+      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true, stars: 2 }); window.aether.rig.jump({ azimuth: 0.55, polar: 0.9, distance: 14 }); });
+      await page.keyboard.press('h');
+      await page.waitForTimeout(5000);
+      /** Mean column of what is dark around the centre: the shadow, and the gap between it and the disk. */
+      const middle = async () => {
+        const png = (await page.screenshot({ timeout: 60_000 })).toString('base64');
+        return page.evaluate(async (data) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+          context.drawImage(bitmap, 0, 0);
+          const { data: px, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+          let [sum, n] = [0, 0];
+          for (let y = height / 2 - 70; y < height / 2 + 70; y++) for (let x = width / 2 - 100; x < width / 2 + 100; x++) {
+            const i = 4 * (y * width + x);
+            if (Math.max(px[i], px[i + 1], px[i + 2]) < 14) { sum += x - width / 2; n++; }
+          }
+          return { x: sum / n, n };
+        }, png);
+      };
+      const today = await middle();
+      const at = {};
+      const live = () => page.evaluate(() => ({ ...window.gpu.live }));
+      for (const spin of [0, 0.998, -0.998]) {
+        await page.evaluate((a) => window.aether.kerr(a), spin);
+        await page.waitForTimeout(spin ? 14_000 : 5000);
+        at[spin] = await middle();
+      }
+      assert(await scripts(), 'the engine never came');
+      assert(Math.abs(at[0].x - today.x) < 2 && Math.abs(at[0].n / today.n - 1) < 0.1, `without rotation the two engines differ: ${JSON.stringify([today, at[0]])}`);
+      // The shadow moves towards the side that turns away, by about the spin; the other way round for the other sign.
+      assert(at[0.998].x > at[0].x + 4, `the shadow does not move: ${JSON.stringify(at)}`);
+      assert(at[-0.998].x < at[0].x - 4, `the shadow does not move back: ${JSON.stringify(at)}`);
+      await page.evaluate(() => window.aether.kerr(null));
+      await page.waitForTimeout(2500);
+      const back = await middle();
+      assert(Math.abs(back.x - today.x) < 0.5 && Math.abs(back.n / today.n - 1) < 0.02, 'the hole on screen has not come back');
+      const first = await live();
+      for (let i = 0; i < 3; i++) for (const spin of [0.5, null]) { await page.evaluate((a) => window.aether.kerr(a), spin); await page.waitForTimeout(1500); }
+      const last = await live();
+      assert(JSON.stringify(first) === JSON.stringify(last), `left behind: ${JSON.stringify([first, last])}`);
+      await page.keyboard.press('h');
+      await page.evaluate(() => window.aether.kerr(0.9));
+      await page.getByText('Moteur en préparation, rotation 0,9').waitFor();
     }),
 
   'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>

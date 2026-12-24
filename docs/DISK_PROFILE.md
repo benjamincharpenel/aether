@@ -1,6 +1,6 @@
 # Profil relativiste du disque : préparation
 
-> **Le modèle est écrit et testé depuis la phase C.1** : [singularity-ii/ACCRETION.md](singularity-ii/ACCRETION.md), qui fait foi pour les calculs. **À l'image depuis C.2** : [singularity-ii/ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md). E-17 reste ouvert jusqu'à la validation des images par le fondateur. Ce document garde la préparation, et la liste des huit comparaisons.
+> **Le modèle est écrit et testé depuis la phase C.1** : [singularity-ii/ACCRETION.md](singularity-ii/ACCRETION.md), qui fait foi pour les calculs. **À l'image depuis C.2** : [singularity-ii/ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md). E-17 est fermé : images validées par le fondateur le 24 décembre 2026. Ce document garde la préparation, et la liste des huit comparaisons.
 
 Rayons en rayons de Schwarzschild, r_s = 2GM/c². Trou noir sans rotation. Chiffres recalculés le 22 décembre 2026.
 

@@ -211,6 +211,8 @@ Nos 17 % à spin 0,998 ont cette même définition : énergie, première interce
 
 ## 12. Décisions artistiques à soumettre à Benjamin
 
+> **Tranchées le 24 décembre 2026** : exposition gardée, hautes lumières et bord interne validés tels quels.
+
 1. **L'exposition.** La garder, ou la baisser légèrement pour retrouver l'éclat d'avant ? Le réglage « Exposition » d'Expérimenter permet déjà d'essayer.
 2. **Le côté qui s'approche.** La zone blanche, trois canaux à 235 ou plus, grandit de 29 % de face. Acceptable, ou trop ?
 3. **Le bord interne plus doux** : plus juste, moins tranché. Vous convient-il ?

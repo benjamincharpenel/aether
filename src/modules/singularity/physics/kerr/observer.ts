@@ -33,6 +33,19 @@ const STATIC_MARGIN = 1.05;
 
 /** Asked for where it cannot be, or cannot be known. */
 export class ImpossibleObserver extends RangeError {}
+/** Two halves of one situation that belong to two different holes. */
+export class MismatchedSpin extends RangeError {}
+
+/**
+ * Height above a horizon. It means nothing without the hole it was measured from, nor without how well it is
+ * known: the three travel together, and none can be replaced alone.
+ */
+export interface Height {
+  readonly spin: Spin;
+  readonly above: LengthM;
+  /** Relative error of `above` that comes from the way the place was given, in units of 2^-53. */
+  readonly blur: number;
+}
 
 export interface Place {
   r: LengthM;
@@ -40,13 +53,13 @@ export interface Place {
   sinTheta: number;
   phi: number;
   /** Height above the horizon, when it is what was given; null when only r is known. */
-  above: LengthM | null;
+  height: Height | null;
 }
 
 export function place(r: LengthM, theta: number, phi = 0): Place {
   if (!Number.isFinite(theta) || !Number.isFinite(phi) || theta < 0 || theta > Math.PI) throw new RangeError('needs 0 <= theta <= pi');
   const cos = Math.cos(theta);
-  return { r, cosTheta: Math.abs(cos) < IN_PLANE ? 0 : cos, sinTheta: Math.sin(theta), phi, above: null };
+  return { r, cosTheta: Math.abs(cos) < IN_PLANE ? 0 : cos, sinTheta: Math.sin(theta), phi, height: null };
 }
 
 /**
@@ -55,7 +68,7 @@ export function place(r: LengthM, theta: number, phi = 0): Place {
  */
 export function placeAbove(above: LengthM, a: Spin, theta: number, phi = 0): Place {
   if (!(above >= LOWEST_HEIGHT)) throw new ImpossibleObserver(`needs a height of at least ${LOWEST_HEIGHT} M above the horizon: ${above}`);
-  return { ...place((horizon(a) + above) as LengthM, theta, phi), above };
+  return { ...place((horizon(a) + above) as LengthM, theta, phi), height: { spin: a, above, blur: 0 } };
 }
 
 /**
@@ -77,29 +90,36 @@ export interface Observer extends Place {
   spin: Spin;
   /** Velocity along phi with respect to the zero-angular-momentum observer, in units of c. */
   beta: number;
-  above: LengthM;
-  /** Relative error of `above` that comes from the way the place was given, in units of 2^-53. */
-  blur: number;
+  /** Always known, and always that of `spin`. */
+  height: Height;
 }
 
-/** Height above the horizon of a place outside it, and how well it is known. */
-function heightOf(at: Place, a: Spin): Pick<Observer, 'above' | 'blur'> {
-  const above = at.above ?? heightAbove(at.r, a);
+/**
+ * Height of a place above the horizon of a hole: the only way in for every observer. A height already there is
+ * kept whole, with its error: a second conversion does not make it better known. One measured from another
+ * hole is refused, not converted: next to a horizon the conversion would have no digits.
+ */
+function heightOf(at: Place, a: Spin): Height {
+  if (at.height !== null) {
+    if (at.height.spin !== a) throw new MismatchedSpin(`this place was measured from a hole of spin ${at.height.spin}, not ${a}: give its radius again, with place()`);
+    return at.height;
+  }
+  const above = heightAbove(at.r, a);
   if (!(above > 0)) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
-  return { above, blur: at.above === null ? heightBlur(above, a) : 0 };
+  return { spin: a, above, blur: heightBlur(above, a) };
 }
 
-const metricAt = (o: Observer): MetricFunctions => metricFunctions(o.r, o.cosTheta, o.spin, o.above);
+const metricAt = (o: Observer): MetricFunctions => metricFunctions(o.r, o.cosTheta, o.spin, o.height.above);
 
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
 export function observe(frame: Frame, at: Place, a: Spin): Observer {
   if (frame === 'principal') return principalObserver(at, a);
   const height = heightOf(at, a);
-  if (frame === 'zamo') return { ...at, ...height, frame, spin: a, beta: 0 };
+  if (frame === 'zamo') return { ...at, height, frame, spin: a, beta: 0 };
   if (!canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
   const { sigma, delta, bigA, omega } = metricFunctions(at.r, at.cosTheta, a, height.above);
-  return { ...at, ...height, frame, spin: a, beta: (-1 * omega * at.sinTheta * bigA) / (sigma * Math.sqrt(delta)) };
+  return { ...at, height, frame, spin: a, beta: (-1 * omega * at.sinTheta * bigA) / (sigma * Math.sqrt(delta)) };
 }
 
 /**
@@ -125,11 +145,10 @@ export function tetrad(o: Observer): Matrix4 {
  * principal rays, which neither turn back nor spiral, are straight ahead and straight behind it.
  */
 export function principalObserver(at: Place, a: Spin): Observer {
-  // An observer already knows its height, and how well.
-  const height = 'blur' in at ? { above: (at as Observer).above, blur: (at as Observer).blur } : heightOf(at, a);
+  const height = heightOf(at, a);
   const { r, cosTheta, sinTheta, phi } = at;
   const { delta } = metricFunctions(r, cosTheta, a, height.above);
-  return { r, cosTheta, sinTheta, phi, ...height, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
+  return { r, cosTheta, sinTheta, phi, height, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
 }
 
 /** Line of sight in the frame of the observer. Need not be a unit vector. */
@@ -144,6 +163,8 @@ export interface Look {
 
 /** A photon that reaches the observer, ready to be followed backwards. Energy at infinity is one. */
 export interface Photon {
+  /** Of the hole it was received near. Its constants mean nothing around another: whoever follows it reads the spin here. */
+  spin: Spin;
   /** Angular momentum along the axis, over energy. */
   lambda: number;
   /** Carter constant over energy squared. */
@@ -177,7 +198,7 @@ function received(o: Observer, look: Look): { pr: number; pTheta: number; along:
   const atInfinity = lapse * energy + omega * o.sinTheta * along;
   // What the two terms would add up to if nothing cancelled, over what they do add up to.
   const terms = g * (lapse * (1 + Math.abs(o.beta * pPhi)) + Math.abs(omega) * o.sinTheta * Math.sqrt(bigA / sigma) * (Math.abs(pPhi) + Math.abs(o.beta)));
-  return { pr, pTheta, along, atInfinity, loss: o.blur + terms / Math.abs(atInfinity), sigma, delta };
+  return { pr, pTheta, along, atInfinity, loss: o.height.blur + terms / Math.abs(atInfinity), sigma, delta };
 }
 
 /**
@@ -195,6 +216,7 @@ export function photonFrom(o: Observer, look: Look): Photon {
   const cp = Math.cos(o.phi);
   const sp = Math.sin(o.phi);
   return {
+    spin: o.spin,
     lambda: s * vPhi,
     eta: vTheta * vTheta + c * c * (vPhi * vPhi - o.spin * o.spin),
     localEnergy: 1 / atInfinity,
@@ -208,6 +230,7 @@ export function photonFrom(o: Observer, look: Look): Photon {
 
 /** The line of sight along which a photon is received: undoes `photonFrom`. */
 export function lookOf(o: Observer, photon: Photon): Look {
+  if (photon.spin !== o.spin) throw new MismatchedSpin(`a photon received at spin ${photon.spin} is not seen by an observer at spin ${o.spin}`);
   const { sigma, delta, bigA, omega } = metricAt(o);
   const cp = Math.cos(o.phi);
   const sp = Math.sin(o.phi);

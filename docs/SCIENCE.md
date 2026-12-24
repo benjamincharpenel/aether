@@ -29,7 +29,7 @@ En coordonnées pseudo-cartésiennes et avec un paramètre affine ramené à l'�
 C'est exact pour la **forme** du rayon. Restent approchés :
 
 - **L'intégration** : Runge-Kutta d'ordre 4, pas proportionnel au rayon. Écart mesuré avec la solution exacte, pour des périapses de 1,6 à 10 r_s : au plus 4,6 × 10⁻³ rad (0,26°) en qualité Basse, beaucoup moins aux niveaux supérieurs. Le test exige moins de 5 × 10⁻³ rad.
-- **Le lointain** : pour un rayon entier, le premier ordre donne 15 % de moins que le calcul exact à 10 r_s et 1,5 % à 100 r_s. Il ne sert à l'image que hors d'une sphère qui contient le disque (au moins 20 r_s). Total : 2 r_s/b. Le raccord est continu à moins d'un pixel en 1080p (test).
+- **Le lointain** : pour un rayon entier, le premier ordre donne 15 % de moins que le calcul exact à 10 r_s et 1,5 % à 100 r_s. Il ne sert à l'image que hors d'une sphère qui contient le disque (au moins 20 r_s). Total : 2 r_s/b. Le raccord est continu à moins d'un pixel en 1080p (test). Vu de 62 r_s, le ciel loin du trou noir est décalé de 7,6 × 10⁻³ rad au plus (mesuré en D.1).
 - **Les rayons qui tournent longtemps** autour de 1,5 r_s sont considérés comme capturés quand le nombre maximal de pas est atteint.
 
 La direction de départ est celle vue par un observateur **immobile** à la position de la caméra. L'ombre a donc la taille angulaire de Synge (1966) :

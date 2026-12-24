@@ -41,17 +41,17 @@ describe('light paths against a reference in thirty digits', () => {
   });
 
   it('knows which rays fall, by following them and without following them', () => {
-    for (const { q, a, photon } of rays) {
-      expect(trace(photon, a, FINE).fate).toBe(q.fate);
-      expect(verdict(photon, a).fate).toBe(q.fate);
+    for (const { q, photon } of rays) {
+      expect(trace(photon, FINE).fate).toBe(q.fate);
+      expect(verdict(photon).fate).toBe(q.fate);
     }
   });
 
   it('finds the sky, and the place, the azimuth and the order of every crossing', () => {
     for (const { q, a, photon } of rays) {
-      const ray = trace(photon, a, { step: 0.005, maxSteps: 60000 });
+      const ray = trace(photon, { step: 0.005, maxSteps: 60000 });
       // Near the edge of the shadow an error grows with every turn: the bound follows the distance to it.
-      const bound = 1e-7 * Math.max(1, 0.01 / verdict(photon, a).margin);
+      const bound = 1e-7 * Math.max(1, 0.01 / verdict(photon).margin);
       if (q.sky) expect(gap(ray.sky, q.sky)).toBeLessThan(bound);
       q.crossings.forEach(([r = NaN, phi = NaN], k) => {
         const c = ray.crossings[k];
@@ -81,8 +81,8 @@ describe('limits and symmetries of light paths', () => {
       const far = 1e7;
       const w = 1 / far;
       const lambda = 2 * b;
-      const photon: Photon = { lambda, eta: 0, localEnergy: 1, loss: 2, w, dw: Math.sqrt(1 - lambda * lambda * w * w * (1 - 2 * w)), n: [1, 0, 0], dn: [0, -lambda, 0] };
-      const ray = trace(photon, spin(0), { step: 0.02, maxSteps: 5000 });
+      const photon: Photon = { spin: spin(0), lambda, eta: 0, localEnergy: 1, loss: 2, w, dw: Math.sqrt(1 - lambda * lambda * w * w * (1 - 2 * w)), n: [1, 0, 0], dn: [0, -lambda, 0] };
+      const ray = trace(photon, { step: 0.02, maxSteps: 5000 });
       const [x = NaN, y = NaN] = ray.sky ?? [];
       expect(wrap(Math.atan2(-y, x) - (Math.PI + deflection - lambda / far))).toBeLessThan(1e-6);
     }
@@ -90,9 +90,9 @@ describe('limits and symmetries of light paths', () => {
 
   it('goes smoothly from one sense of rotation to the other', () => {
     for (const look of spreadLooks(0.35)) {
-      const at = (a: number): Ray => trace(from(23, 70, spin(a), look), spin(a), FINE);
+      const at = (a: number): Ray => trace(from(23, 70, spin(a), look), FINE);
       const [still, plus, minus] = [at(0), at(1e-6), at(-1e-6)];
-      if (verdict(from(23, 70, spin(0), look), spin(0)).margin < 1e-2) continue;
+      if (verdict(from(23, 70, spin(0), look)).margin < 1e-2) continue;
       expect([plus.fate, minus.fate]).toEqual([still.fate, still.fate]);
       if (!still.sky) continue;
       expect(gap(plus.sky, still.sky)).toBeLessThan(1e-4);
@@ -106,8 +106,8 @@ describe('limits and symmetries of light paths', () => {
   it('has for only symmetries those of the hole: reversing the spin mirrors light, not the disk', () => {
     for (const a of SPINS) for (const { right, up, forward } of spreadLooks(0.35, 4)) {
       const opposite = spin(-1 * a);
-      const ray = trace(from(23, 70, a, { right, up, forward }), a, FINE);
-      const mirror = trace(from(23, 70, opposite, { right: -right, up, forward }), opposite, FINE);
+      const ray = trace(from(23, 70, a, { right, up, forward }), FINE);
+      const mirror = trace(from(23, 70, opposite, { right: -right, up, forward }), FINE);
       expect(mirror.fate).toBe(ray.fate);
       if (ray.sky && mirror.sky) expect(gap([mirror.sky[0], -mirror.sky[1], mirror.sky[2]], ray.sky)).toBeLessThan(1e-12);
       ray.crossings.forEach((c, k) => {
@@ -121,12 +121,12 @@ describe('limits and symmetries of light paths', () => {
 
   it('sees the same above and below from the plane, and the same from both poles', () => {
     for (const a of SPINS) for (const { right, up, forward } of spreadLooks(0.35, 4)) {
-      const high = trace(from(23, 90, a, { right, up, forward }), a, FINE);
-      const low = trace(from(23, 90, a, { right, up: -up, forward }), a, FINE);
+      const high = trace(from(23, 90, a, { right, up, forward }), FINE);
+      const low = trace(from(23, 90, a, { right, up: -up, forward }), FINE);
       expect(low.fate).toBe(high.fate);
       if (high.sky && low.sky) expect(gap([low.sky[0], low.sky[1], -low.sky[2]], high.sky)).toBeLessThan(1e-12);
-      const north = trace(from(23, 40, a, { right, up, forward }), a, FINE);
-      const south = trace(from(23, 140, a, { right, up: -up, forward }), a, FINE);
+      const north = trace(from(23, 40, a, { right, up, forward }), FINE);
+      const south = trace(from(23, 140, a, { right, up: -up, forward }), FINE);
       if (north.sky && south.sky) expect(gap([south.sky[0], south.sky[1], -south.sky[2]], north.sky)).toBeLessThan(1e-11);
     }
   });
@@ -134,7 +134,7 @@ describe('limits and symmetries of light paths', () => {
   it('turns with the camera: only the azimuth changes', () => {
     const a = spin(0.9);
     for (const look of spreadLooks(0.35, 4)) {
-      const [here, there] = [trace(from(8, 60, a, look), a, FINE), trace(from(8, 60, a, look, 1.1), a, FINE)];
+      const [here, there] = [trace(from(8, 60, a, look), FINE), trace(from(8, 60, a, look, 1.1), FINE)];
       here.crossings.forEach((c, k) => expect(wrap((there.crossings[k]?.phi ?? NaN) - c.phi - 1.1)).toBeLessThan(1e-10));
     }
   });
@@ -142,7 +142,7 @@ describe('limits and symmetries of light paths', () => {
   it('goes through the pole without noticing', () => {
     // From the axis every ray has no angular momentum and meets the pole again.
     for (const a of SPINS) for (const tilt of [0, 1e-9, 1e-4]) {
-      const at = (deg: number): Ray => trace(from(23, deg, a, { right: 0.21, up: 0.13, forward: 1 }), a, FINE);
+      const at = (deg: number): Ray => trace(from(23, deg, a, { right: 0.21, up: 0.13, forward: 1 }), FINE);
       const ray = at(tilt);
       expect(ray.fate).toBe('escaped');
       expect(gap(ray.sky, at(0).sky)).toBeLessThan(0.05 * tilt + 1e-9);
@@ -150,10 +150,10 @@ describe('limits and symmetries of light paths', () => {
   });
 
   it('is of the fourth order, within 0.2', () => {
-    const photons = [-0.9, 0.5, 0.998].map(spin).flatMap((a) => [2, 8, 23].flatMap((r) => spreadLooks(1.2, 5).map((look) => ({ a, photon: from(r, 63, a, look) }))));
-    const best = photons.map(({ a, photon }) => trace(photon, a, { step: 0.01, maxSteps: 30000 }));
+    const photons = [-0.9, 0.5, 0.998].map(spin).flatMap((a) => [2, 8, 23].flatMap((r) => spreadLooks(1.2, 5).map((look) => from(r, 63, a, look))));
+    const best = photons.map((photon) => trace(photon, { step: 0.01, maxSteps: 30000 }));
     const median = (step: number): number => {
-      const errors = photons.map(({ a, photon }, i) => gap(trace(photon, a, { step, maxSteps: 9000 }).sky, best[i]?.sky ?? null)).filter(Number.isFinite).toSorted((p, q) => p - q);
+      const errors = photons.map((photon, i) => gap(trace(photon, { step, maxSteps: 9000 }).sky, best[i]?.sky ?? null)).filter(Number.isFinite).toSorted((p, q) => p - q);
       expect(errors.length).toBeGreaterThan(80);
       return errors[errors.length >> 1] ?? NaN;
     };
@@ -198,7 +198,7 @@ describe('the edge of the shadow', () => {
         const p = principalObserver(o, a);
         const { opening } = located(p, angle);
         const at = (x: number): Ray =>
-          trace(photonFrom(p, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
+          trace(photonFrom(p, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), { step: 0.05, maxSteps: 4000 });
         expect(at(opening * (1 - 1e-5)).fate).toBe('captured');
         expect(at(opening * (1 + 1e-5)).fate).toBe('escaped');
       }
@@ -247,9 +247,9 @@ describe('events inside a step', () => {
     // The same crossings must be listed whether the last step is long or short.
     for (const a of SPINS) for (const deg of [30, 75, 89]) for (const look of spreadLooks(0.3, 6)) {
       const photon = from(23, deg, a, look);
-      if (verdict(photon, a).margin < 1e-3) continue;
+      if (verdict(photon).margin < 1e-3) continue;
       const stop = lengthM(1.02 * horizon(a));
-      const list = (step: number): Ray => trace(photon, a, { step, maxSteps: 20000, until: lengthM(400), stop });
+      const list = (step: number): Ray => trace(photon, { step, maxSteps: 20000, until: lengthM(400), stop });
       const fine = list(0.01);
       for (const step of [0.05, 0.13, 0.2]) {
         const coarse = list(step);
@@ -264,12 +264,12 @@ describe('events inside a step', () => {
     let shared = 0;
     for (const look of spreadLooks(0.12, 9)) {
       const photon = from(23, 60, a, look);
-      const whole = trace(photon, a, FINE);
+      const whole = trace(photon, FINE);
       if (whole.fate !== 'captured') continue;
       for (const c of whole.crossings) {
         // Stop just below, then just above, this crossing, with a long step.
-        const below = trace(photon, a, { step: 0.2, maxSteps: 500, stop: lengthM(c.r * 0.995) });
-        const above = trace(photon, a, { step: 0.2, maxSteps: 500, stop: lengthM(c.r * 1.005) });
+        const below = trace(photon, { step: 0.2, maxSteps: 500, stop: lengthM(c.r * 0.995) });
+        const above = trace(photon, { step: 0.2, maxSteps: 500, stop: lengthM(c.r * 1.005) });
         expect(below.crossings.length).toBe(above.crossings.length + 1);
         shared++;
       }
@@ -281,7 +281,7 @@ describe('events inside a step', () => {
     for (const a of SPINS) for (const look of spreadLooks(0.3, 6)) {
       const photon = from(8, 75, a, look);
       const h = 0.2 / Math.sqrt(Math.max(photon.eta + photon.lambda ** 2, 0) + a * a + 1);
-      const { crossings } = trace(photon, a, { step: 0.05, maxSteps: 20000 });
+      const { crossings } = trace(photon, { step: 0.05, maxSteps: 20000 });
       crossings.slice(1).forEach((c, k) => expect(c.mino - (crossings[k]?.mino ?? NaN)).toBeGreaterThan((Math.PI / 0.2) * h * 0.999));
     }
   });
@@ -289,17 +289,17 @@ describe('events inside a step', () => {
   it('follows rays that lie in the plane, graze it, or start from it', () => {
     for (const a of SPINS) {
       // In the plane: no crossing, whatever the turns.
-      const flat = trace(from(23, 90, a, { right: 0.25, up: 0, forward: 1 }), a, FINE);
+      const flat = trace(from(23, 90, a, { right: 0.25, up: 0, forward: 1 }), FINE);
       expect(flat.coplanar).toBe(true);
       expect(flat.crossings).toEqual([]);
       expect(flat.fate).toBe('escaped');
       expect(flat.sky?.[2]).toBe(0);
       // A hair above: it crosses, first after about half a turn, never where the camera stands.
-      const grazing = trace(from(23, 90, a, { right: 0.25, up: 1e-6, forward: 1 }), a, FINE);
+      const grazing = trace(from(23, 90, a, { right: 0.25, up: 1e-6, forward: 1 }), FINE);
       expect(gap(grazing.sky, flat.sky)).toBeLessThan(1e-4);
       for (const c of grazing.crossings) expect(c.mino).toBeGreaterThan(0.01);
       // Along the plane from slightly above it.
-      const low = trace(from(23, 89.9, a, { right: 0.25, up: 0, forward: 1 }), a, FINE);
+      const low = trace(from(23, 89.9, a, { right: 0.25, up: 0, forward: 1 }), FINE);
       expect(low.fate).toBe('escaped');
       expect(low.crossings.length).toBeGreaterThan(0);
     }
@@ -308,13 +308,13 @@ describe('events inside a step', () => {
   it('passes the turning points without a jump: radius and height of a ray cut at any length', () => {
     const a = spin(0.9);
     const photon = from(23, 40, a, { right: -0.11, up: 0.14, forward: 1 });
-    const whole = trace(photon, a, FINE);
+    const whole = trace(photon, FINE);
     expect(whole.fate).toBe('escaped');
     expect(whole.crossings.length).toBeGreaterThanOrEqual(1);
     // The potential is positive along the way and vanishes where the ray turns.
     expect(radialPotential(photon.w, photon, a)).toBeGreaterThan(0);
     for (const step of [0.05, 0.07, 0.11, 0.19]) {
-      const other = trace(photon, a, { step, maxSteps: 5000 });
+      const other = trace(photon, { step, maxSteps: 5000 });
       expect(other.crossings.length).toBe(whole.crossings.length);
       expect(gap(other.sky, whole.sky)).toBeLessThan(3 * step ** 4);
     }
@@ -328,7 +328,7 @@ describe('events inside a step', () => {
     const side = Math.atan2(edge.up, edge.right);
     for (const x of [1.4, 1.02, 1.0004, 1.0000003]) {
       const look = { right: Math.sin(opening * x) * Math.cos(side), up: Math.sin(opening * x) * Math.sin(side), forward: Math.cos(opening * x) };
-      counts.add(trace(photonFrom(o, look), a, FINE).crossings.length);
+      counts.add(trace(photonFrom(o, look), FINE).crossings.length);
     }
     expect(Math.max(...counts)).toBeGreaterThanOrEqual(4);
     expect(counts.size).toBe(4);
@@ -340,21 +340,21 @@ describe('rays that are not followed to their end', () => {
   /** On the radius of a circling ray, with its constants: a double root of the potential. */
   const critical = (r: LengthM): Photon => {
     const { lambda, eta } = sphericalOrbit(r, a);
-    return { lambda, eta, localEnergy: 1, loss: 2, w: 1 / r, dw: 0, n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
+    return { spin: a, lambda, eta, localEnergy: 1, loss: 2, w: 1 / r, dw: 0, n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
   };
 
   it('says so, instead of calling them captured', () => {
     const photon = from(23, 60, a, { right: 0.02, up: 0.02, forward: 1 });
-    expect(trace(photon, a, FINE).fate).toBe('captured');
+    expect(trace(photon, FINE).fate).toBe('captured');
     for (const maxSteps of [1, 5, 10]) {
-      const cut = trace(photon, a, { step: 0.05, maxSteps });
+      const cut = trace(photon, { step: 0.05, maxSteps });
       expect(cut).toMatchObject({ fate: 'unresolved', why: 'budget', sky: null, steps: maxSteps });
     }
     // What was found before the cut is kept: the same ray, cut just after its first crossing.
     const other = from(23, 60, a, { right: 0.12, up: -0.1, forward: 1 });
-    const whole = trace(other, a, { step: 0.05, maxSteps: 4000 });
+    const whole = trace(other, { step: 0.05, maxSteps: 4000 });
     const h = 0.05 / Math.sqrt(other.eta + other.lambda ** 2 + a * a + 1);
-    const cut = trace(other, a, { step: 0.05, maxSteps: Math.ceil((whole.crossings[0]?.mino ?? NaN) / h) });
+    const cut = trace(other, { step: 0.05, maxSteps: Math.ceil((whole.crossings[0]?.mino ?? NaN) / h) });
     expect(cut.fate).toBe('unresolved');
     expect(cut.crossings).toEqual(whole.crossings.slice(0, 1));
   });
@@ -363,8 +363,8 @@ describe('rays that are not followed to their end', () => {
     const r = lengthM(2.4);
     const photon = critical(r);
     expect(radialPotential(1 / r, photon, a)).toBeCloseTo(0, 12);
-    expect(verdict({ ...photon, dw: 1e-9 }, a).margin).toBeLessThan(1e-9);
-    const ray = trace(photon, a, { step: 0.05, maxSteps: 200 });
+    expect(verdict({ ...photon, dw: 1e-9 }).margin).toBeLessThan(1e-9);
+    const ray = trace(photon, { step: 0.05, maxSteps: 200 });
     expect(ray.fate).toBe('unresolved');
     expect(ray.crossings.length).toBeGreaterThan(2);
     // Unstable: rounding errors grow, but the first turns stay on the sphere.
@@ -373,11 +373,11 @@ describe('rays that are not followed to their end', () => {
 
   it('reports numbers that are not finite, and refuses senseless settings', () => {
     const photon = from(23, 60, a, { right: 0.1, up: 0.1, forward: 1 });
-    expect(trace({ ...photon, eta: NaN }, a, FINE)).toMatchObject({ fate: 'unresolved', why: 'not finite' });
+    expect(trace({ ...photon, eta: NaN }, FINE)).toMatchObject({ fate: 'unresolved', why: 'not finite' });
     // Too large for its square: found on the way, not at the start.
-    expect(trace({ ...photon, lambda: 1e200 }, a, { step: 0.1, maxSteps: 50 })).toMatchObject({ fate: 'unresolved', why: 'not finite', steps: 1 });
-    expect(() => trace(photon, a, { step: 0, maxSteps: 10 })).toThrow(RangeError);
-    expect(() => trace(photon, a, { step: 0.1, maxSteps: 0 })).toThrow(RangeError);
-    expect(() => trace(photon, a, { step: NaN, maxSteps: 10 })).toThrow(RangeError);
+    expect(trace({ ...photon, lambda: 1e200 }, { step: 0.1, maxSteps: 50 })).toMatchObject({ fate: 'unresolved', why: 'not finite', steps: 1 });
+    expect(() => trace(photon, { step: 0, maxSteps: 10 })).toThrow(RangeError);
+    expect(() => trace(photon, { step: 0.1, maxSteps: 0 })).toThrow(RangeError);
+    expect(() => trace(photon, { step: NaN, maxSteps: 10 })).toThrow(RangeError);
   });
 });

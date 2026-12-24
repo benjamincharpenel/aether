@@ -243,3 +243,18 @@ Sur la carte la moins précise que GLSL autorise, la lecture dépasserait la der
 
 ### 80. Les essais matériels à la fin
 Décision du fondateur. Une seule liste, juste avant le déploiement. Le développement avance avec des mesures logicielles, toujours annoncées comme telles.
+
+### 81. Une hauteur ne voyage pas sans son trou noir
+Vérifier à chaque appel aurait laissé un oubli possible. La hauteur, son spin et son incertitude forment un seul objet, et le photon porte le spin du trou noir près duquel il a été reçu. Un mélange est refusé plutôt que converti.
+
+### 82. Ce qui est vérifié est ce qui est dessiné
+Les trajets de Kerr sont un fragment de shader unique, inclus tel quel par l'image et par la comparaison. Une copie de diagnostic aurait fini par s'écarter.
+
+### 83. Ce qui ne dépend pas du pixel reste en double précision
+Près d'un spin extrême, 1 − a perd à lui seul la moitié des chiffres d'une carte graphique. Le processeur prépare l'observateur, les horizons et la table du disque ; le shader ne fait plus que des sommes et des produits.
+
+### 84. Le disque de Kerr emprunte sa texture au shader en service
+Elle y est lue au chargement, fonction par fonction, au lieu d'être recopiée ou déplacée. Le shader en service n'est pas touché, et une pièce absente est une erreur immédiate. À revoir si Kerr devient le moteur principal.
+
+### 85. Un moteur en préparation ne s'offre pas
+Ni curseur, ni réglage, ni téléchargement : la console d'une page ouverte avec `#debug`, et une phrase à l'écran tant qu'il dessine.

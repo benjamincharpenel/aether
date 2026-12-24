@@ -11,7 +11,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
 | 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI n'ont pas été consultées, seulement citées d'après d'autres |
 | 5 | Relecture scientifique externe | Non réalisé | Aucun spécialiste |
-| 6 | Température du disque | Fait, à valider | Profil relativiste sur la branche 0.3.0 ; images à valider par le fondateur : E-17 |
+| 6 | Température du disque | Réussi sur la branche 0.3.0 | E-17 fermé, images validées le 24 décembre 2026. À fusionner |
 | 7 | Avis de licence livrés | Réussi | Contrôlé à chaque build |
 | 8 | Droits sur les captures (CC BY-SA) et sur les contenus produits avec une IA | Bloqué | Avis juridique : [LICENSES.md](LICENSES.md) |
 | 9 | Disponibilité du nom | Non réalisé | Recherche officielle d'antériorités, obligatoire avant le lancement : [LEGAL.md](LEGAL.md) |
@@ -50,9 +50,10 @@ Pour chaque essai : noter la version avec « Copier ces informations », la mach
 | --- | --- | --- | --- |
 | M1 | **Fluidité** : `npm run measure`, quatre qualités, trois vues, verre dépoli | RTX 4070 Ti Super, 3440 × 1440 | **60 images par seconde** : médiane sous 16,7 ms. `renderer` nomme bien la carte |
 | M2 | **Banc de Kerr** : `research/kerr/gpu/bench.html`, deux fois | RTX | Moins de 16 ms à 3440 × 1440, de près |
+| M2 bis | **Moteur Kerr de l'application**, s'il est retenu : précision et compilation. Mêmes contrôles que `research/kerr/d`, sur la vraie carte | RTX | Aucun rayon mal classé à plus de 10⁻³ du bord ; aucun magenta |
 | M3 | **Stabilité** : `npm run measure -- --quality high --soak 30` | RTX | Aucune perte de contexte, mémoire stable |
 | M4 | **Pilotes** : Chrome, Edge, Firefox ; Direct3D et OpenGL si possible | RTX | Le shader compile, aucune erreur en console |
-| M5 | **Disque, avant et après** : `AETHER-comparaison-disque.html`, plein écran, « Mesurer les durées » | RTX | Images acceptées par le fondateur : ferme E-17 |
+| M5 | **Disque, avant et après** : `AETHER-comparaison-disque.html`, plein écran, « Mesurer les durées » | RTX | Mêmes images que celles validées le 24 décembre 2026 |
 | M6 | **Scintillement** : caméra en mouvement rapide, filaments, anneau, bord interne | RTX | Rien de gênant à l'œil |
 | M7 | **Mac** : Safari et Chrome, trackpad, son | Mac du fondateur | Parcours complet sans défaut |
 | M8 | **Téléphones** : iPhone et Android si possible, dix minutes | Appareils réels | Lisible, tactile, son, chaleur acceptable |

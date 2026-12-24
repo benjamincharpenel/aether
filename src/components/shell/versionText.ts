@@ -1,10 +1,10 @@
-import type { BuildInfo } from '@/core/version';
+import { channelOf, type BuildInfo } from '@/core/version';
 import type { Copy } from '@/i18n';
 import type { Language } from '@/i18n/types';
 
 type Words = Copy['version'];
 export interface VersionLine {
-  id: 'version' | 'name' | 'phase' | 'commit' | 'date' | 'kind';
+  id: 'version' | 'status' | 'name' | 'phase' | 'commit' | 'date' | 'kind';
   label: string;
   value: string;
 }
@@ -19,6 +19,8 @@ export function versionLines(info: BuildInfo, words: Words, date: (iso: string) 
   const commit = info.commit ?? words.unknown;
   return [
     { id: 'version', label: words.version, value: `v${info.version}` },
+    // Where the version stands is one thing, how this copy was compiled is another.
+    { id: 'status', label: words.status, value: words.statuses[channelOf(info.version)] },
     { id: 'name', label: words.name, value: info.name },
     { id: 'phase', label: words.phase, value: info.phase },
     { id: 'commit', label: words.commit, value: info.modified ? `${commit}, ${words.modified}` : commit },

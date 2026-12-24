@@ -1,6 +1,6 @@
 /**
- * Follows a photon backwards around a rotating black hole. CPU twin of the shader to come: once that
- * shader exists, changing one means changing the other. G = c = M = 1.
+ * Follows a photon backwards around a rotating black hole. Double precision twin of src/shaders/kerr-rays.glsl:
+ * changing one means changing the other. G = c = M = 1.
  *
  * FORM. With w = 1/r, Mino time tau and u = cos(theta), the separated equations of Carter (BPT 2.9 and
  * 2.10) become, for the direction n on the unit sphere and the dragging angle chi:
@@ -31,8 +31,8 @@
  * Without radial speed, the acceleration tells. Starting outside is a mistake of the caller, and an error:
  * the question has no answer, and running out of steps would hide it.
  */
-import type { LengthM, Spin } from '@/core/physics/units';
-import { horizon } from './metric';
+import type { LengthM } from '@/core/physics/units';
+import { halfGap, horizon } from './metric';
 import type { Photon, Vec3 } from './observer';
 
 export type Fate = 'escaped' | 'captured' | 'unresolved';
@@ -80,6 +80,12 @@ const AXES: readonly Axis[] = [0, 1, 2];
 export function cubic(p0: number, p1: number, d0: number, d1: number, f: number): number {
   const g = 1 - f;
   return p0 * g * g * (1 + 2 * f) + p1 * f * f * (3 - 2 * f) + f * g * (d0 * g - d1 * f);
+}
+
+/** Derivative of that cubic with respect to f. */
+export function cubicSlope(p0: number, p1: number, d0: number, d1: number, f: number): number {
+  const g = 1 - f;
+  return 6 * f * g * (p1 - p0) + d0 * g * (1 - 3 * f) + d1 * f * (3 * f - 2);
 }
 
 /**
@@ -140,10 +146,10 @@ function turned(n: Vec3, chi: number): Vec3 {
   return [(c * n[0] - s * n[1]) / size, (s * n[0] + c * n[1]) / size, n[2] / size];
 }
 
-export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
+export function trace(photon: Photon, options: TraceOptions): Ray {
   const { step, maxSteps } = options;
   if (!(step > 0) || !Number.isInteger(maxSteps) || maxSteps < 1) throw new RangeError('needs a positive step and at least one step');
-  const { lambda, eta } = photon;
+  const { spin: a, lambda, eta } = photon;
   const a2 = a * a;
   const K = eta + lambda * lambda;
   const c1 = a2 - K;
@@ -160,8 +166,11 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
     const k = K + 2 * a2 * n[2] * n[2];
     return [-k * n[0], -k * n[1], a2 * n[2] - k * n[2]];
   };
-  // Backwards in time, hence the sign.
-  const drag = (w: number): number => (-1 * a * w * (2 - a * lambda * w)) / (1 - w * (2 - a2 * w));
+  // Rate of the dragging angle, backwards in time, hence the sign. 1 - 2 w + a^2 w^2, by its two roots.
+  const outer = horizon(a);
+  const inner = a2 / outer;
+  const drag = (w: number): number => (-1 * a * w * (2 - a * lambda * w)) / ((1 - w * outer) * (1 - w * inner));
+  const pole = a / (2 * halfGap(a));
 
   const ray = (fate: Fate, steps: number, sky: Vec3 | null = null, why: Ray['why'] = null): Ray => ({ fate, why, sky, crossings, coplanar, steps });
   const crossings: Crossing[] = [];
@@ -202,7 +211,19 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
     // Inside the step. The dragging is integrated on w(f), never beyond the point asked for.
     const from = y;
     const wAt = (f: number): number => cubic(from.w, next.w, h * from.dw, h * next.dw, f);
-    const chiAt = (f: number): number => from.chi + ((f * h) / 6) * (drag(from.w) + 4 * drag(wAt(0.5 * f)) + drag(wAt(f)));
+    // The rate has a pole at the horizon. What goes with it is the logarithm of 1 - w r+, times a / (r+ - r-): it is
+    // taken out of what is integrated, and added back whole. True for any step whose radius goes one way. The inner
+    // horizon stays close behind when the spin is high: five points there, three elsewhere.
+    const near = a !== 0 && Math.max(from.w, next.w) * outer >= 0.25;
+    const sense = near && from.dw > 0 && next.dw > 0 ? 1 : near && from.dw < 0 && next.dw < 0 ? -1 : 0;
+    const rate = (f: number): number => {
+      const w = wAt(f);
+      return drag(w) + (sense === 0 ? 0 : (sense * pole * outer * cubicSlope(from.w, next.w, h * from.dw, h * next.dw, f)) / (h * (1 - w * outer)));
+    };
+    const chiAt = (f: number): number => {
+      const smooth = near ? (7 * rate(0) + 32 * rate(0.25 * f) + 12 * rate(0.5 * f) + 32 * rate(0.75 * f) + 7 * rate(f)) / 90 : (rate(0) + 4 * rate(0.5 * f) + rate(f)) / 6;
+      return from.chi + f * h * smooth + (sense === 0 ? 0 : sense * pole * Math.log((1 - wAt(f) * outer) / (1 - from.w * outer)));
+    };
     const nAt = (f: number): Vec3 => AXES.map((k) => cubic(from.n[k], next.n[k], h * from.dn[k], h * next.dn[k], f)) as unknown as Vec3;
 
     const leaves = signChanges(from.w - wOut, next.w - wOut, h * from.dw, h * next.dw)[0] ?? Infinity;

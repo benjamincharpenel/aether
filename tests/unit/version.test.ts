@@ -102,8 +102,8 @@ describe('build information', () => {
 
 describe('version on screen', () => {
   it('says the same facts in both languages', () => {
-    expect(versionText(SAMPLE, fr.version, 'fr')).toBe('AETHER\nVersion\u00a0: v0.3.0-dev.6\nNom\u00a0: SINGULARITY II\nPhase\u00a0: ACCRETION C.2.1\nCommit\u00a0: 1234567\nCompilée le\u00a0: 2026-12-24 14:05 UTC\nType de build\u00a0: Production, compilée localement');
-    expect(versionText({ ...SAMPLE, modified: true, kind: 'server' }, en.version, 'en')).toBe('AETHER\nVersion: v0.3.0-dev.6\nName: SINGULARITY II\nPhase: ACCRETION C.2.1\nCommit: 1234567, modified since\nServer started on: 2026-12-24 14:05 UTC\nType of build: Development server');
+    expect(versionText(SAMPLE, fr.version, 'fr')).toBe('AETHER\nVersion\u00a0: v0.3.0-dev.6\nStatut\u00a0: En développement\nNom\u00a0: SINGULARITY II\nPhase\u00a0: ACCRETION C.2.1\nCommit\u00a0: 1234567\nCompilée le\u00a0: 2026-12-24 14:05 UTC\nCompilation\u00a0: Compilation locale optimisée');
+    expect(versionText({ ...SAMPLE, modified: true, kind: 'server' }, en.version, 'en')).toBe('AETHER\nVersion: v0.3.0-dev.6\nStatus: In development\nName: SINGULARITY II\nPhase: ACCRETION C.2.1\nCommit: 1234567, modified since\nServer started on: 2026-12-24 14:05 UTC\nBuild: Development server, not optimised');
     const ids = (words: typeof fr.version): string[] => versionLines(SAMPLE, words, String).map((l) => l.id);
     expect(ids(en.version)).toEqual(ids(fr.version));
   });
@@ -116,6 +116,9 @@ describe('version on screen', () => {
     // Still found in the settings.
     const details = renderToStaticMarkup(createElement(VersionDetails, { info: { ...SAMPLE, version: '0.3.0' } }));
     expect(details).toContain('v0.3.0<');
-    expect(details).not.toContain('Development');
+    expect(details).toContain('Stable version');
+    // An optimised build of a development version does not call itself a production.
+    for (const words of [fr.version, en.version]) expect(JSON.stringify(words)).not.toMatch(/[Pp]roduction/);
+    expect(details).not.toContain('evelopment');
   });
 });

@@ -1,13 +1,13 @@
 /**
- * Reference pictures of the shader, before SINGULARITY II, and candidates to replace them.
+ * Reference pictures of the shader, and proof that nothing moved.
  *
- *   node research/reference/capture.mjs --check             the OLD disk, put back in the shader of today, against the
- *                                                           reference: nothing else than the profile has changed
- *   node research/reference/capture.mjs --candidate         writes the pictures of today, in candidate.json
- *   node research/reference/capture.mjs --candidate --check draws them again and compares
+ *   node research/reference/capture.mjs --check      the shader of today against reference.json: 19 of 19 to the byte
+ *   node research/reference/capture.mjs --phase-a    the OLD disk, put back in the shader of today, against phase-a.json
+ *   node research/reference/capture.mjs --write      writes the reference again: only when the founder has accepted
+ *                                                    a change of the picture, and after keeping the former one
  *
- * reference.json was written before phase C.2 and is not to be written again: it stays the reference until the
- * founder has accepted the new pictures.
+ * phase-a.json and pictures-phase-a/: the picture up to version 0.2.4, kept as history. reference.json and pictures/:
+ * the relativistic disk, accepted by the founder on 24 December 2026.
  *
  * The shader is read from src/, drawn with every uniform written down, into 32-bit floats, before
  * bloom, tone mapping and grain. The sky is a grid, so that lensing can be compared too: the baked
@@ -21,9 +21,9 @@ import { chromium } from 'playwright';
 import { ingredients, PAGE } from '../kerr/gpu/scene.mjs';
 
 const here = new URL('.', import.meta.url);
-const check = process.argv.includes('--check');
-const candidate = process.argv.includes('--candidate');
-if (!check && !candidate) throw new Error('the reference is kept as it is: use --check or --candidate');
+const former = process.argv.includes('--phase-a');
+const check = former || process.argv.includes('--check');
+if (!check && !process.argv.includes('--write')) throw new Error('use --check, --phase-a or --write');
 const PRESETS = { low: [0.2, 72], high: [0.11, 150], ultra: [0.08, 220] };
 const size = [640, 400];
 const deg = (d) => (d * Math.PI) / 180;
@@ -75,11 +75,11 @@ const results = [];
 for (const c of cases) {
   const [polar, distance] = VIEWS[c.view];
   const [uRayStep, uMaxSteps] = PRESETS[c.quality ?? 'high'];
-  const { base64, uniforms } = await page.evaluate(([polar, distance, more, size, candidate]) => {
+  const { base64, uniforms } = await page.evaluate(([polar, distance, more, size, former]) => {
     const k = window.kerr;
     const v = k.view(polar, distance, ...size);
     const values = { ...window.s.base, uGrid: 1, ...v, ...more };
-    if (candidate) {
+    if (!former) {
       const { values: table, scale, slack } = window.d.tables[values.uRin];
       const gl = k.gl, t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -88,13 +88,13 @@ for (const c of cases) {
       Object.assign(values, { uDiskTable: { t, kind: gl.TEXTURE_2D }, uDiskScale: scale, uDiskSlack: slack });
     }
     const to = k.target(...size);
-    const name = candidate ? 'relativistic' : 'production';
+    const name = former ? 'production' : 'relativistic';
     k.draw(k.program(name, window.d.shaders[name]), values, to);
     const bytes = new Uint8Array(k.read(to).buffer);
     let text = '';
     for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
     return { base64: btoa(text), uniforms: Object.fromEntries(Object.entries(values).filter(([, x]) => typeof x === 'number' || Array.isArray(x))) };
-  }, [deg(polar), distance, { uRayStep, uMaxSteps, ...c.set }, size, candidate]);
+  }, [deg(polar), distance, { uRayStep, uMaxSteps, ...c.set }, size, former]);
   const raw = Buffer.from(base64, 'base64');
   const px = new Float32Array(raw.buffer, raw.byteOffset, w * h * 4);
   const reduced = [];
@@ -116,13 +116,13 @@ for (const c of cases) {
       const t = Math.min(1, (v * (2.51 * v + 0.03)) / (v * (2.43 * v + 0.59) + 0.14));
       rgb[(y * w + x) * 3 + k] = Math.round(255 * (t <= 0.0031308 ? 12.92 * t : 1.055 * t ** (1 / 2.4) - 0.055));
     }
-    mkdirSync(new URL('candidate/', here), { recursive: true });
-    writeFileSync(new URL(`candidate/${c.id}.png`, here), png(w, h, rgb));
+    mkdirSync(new URL('pictures/', here), { recursive: true });
+    writeFileSync(new URL(`pictures/${c.id}.png`, here), png(w, h, rgb));
   }
 }
 await browser.close();
 
-const file = new URL(candidate ? 'candidate.json' : 'reference.json', here);
+const file = new URL(former ? 'phase-a.json' : 'reference.json', here);
 if (check) {
   const old = JSON.parse(readFileSync(file, 'utf8'));
   let worst = 0, same = 0;

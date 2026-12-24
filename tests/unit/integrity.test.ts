@@ -195,19 +195,27 @@ describe('models', () => {
     expect(count).toBe(58);
   });
 
-  it('says of the rotating black hole that nothing on screen uses it, and means it', () => {
+  it('says of the rotating black hole that it is in preparation, and keeps it behind the diagnostic access', () => {
     expect(MODEL_IDS.filter((id) => MODELS[id].prepared)).toEqual(['kerrOrbits', 'kerrObservers', 'kerrLight']);
-    // The engine that follows light around a rotating hole (metric, observers, rays, shadow) is imported by nothing.
     const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !f.includes('physics/kerr/'));
     expect(sources.length).toBeGreaterThan(80);
     const text = (f: string): string => readFileSync(`src/${f}`, 'utf8');
-    for (const f of sources) expect(text(f), f).not.toMatch(/(from|import\() ?'[^']*(physics\/kerr\/|\/kerr\/)/);
-    // The disk does use its circular orbits, from these places only, and always without rotation.
     const users = (path: RegExp): string[] => sources.filter((f) => path.test(text(f))).toSorted();
-    expect(users(/from '[^']*kerrOrbits'/)).toEqual(['core/physics/accretion/disk.ts', 'core/physics/accretion/pageThorne.ts', 'knowledge/formulas.ts', 'modules/singularity/rendering/diskTable.ts']);
+    // Since phase D, the engine that follows light around a rotating hole has two users, and they have one: a module
+    // downloaded only when the diagnostic access gives a spin.
+    expect(users(/(from|import\() ?'[^']*(physics\/kerr\/|\/kerr\/)/)).toEqual(['modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/kerrView.ts']);
+    expect(users(/rendering\/(kerrView|kerrShader)'/)).toEqual(['modules/singularity/KerrMaterial.ts']);
+    expect(users(/KerrMaterial'/)).toEqual(['modules/singularity/BlackHoleScene.tsx']);
+    expect(text('modules/singularity/BlackHoleScene.tsx')).toMatch(/import type \{ KerrMaterial \}[\s\S]*if \(rotating\) void import\('\.\/KerrMaterial'\)/);
+    // That spin can only be given from the console, on a page opened with #debug. No control offers it.
+    expect(users(/showKerr|useDiagnostic/)).toEqual(['main.tsx', 'modules/singularity/Annotations.tsx', 'modules/singularity/BlackHoleScene.tsx', 'modules/singularity/diagnostic.ts']);
+    expect(users(/showKerr/)).toEqual(['main.tsx', 'modules/singularity/diagnostic.ts']);
+    expect(text('main.tsx')).toMatch(/if \(import\.meta\.env\.DEV \|\| window\.location\.hash === '#debug'\) \{[\s\S]*showKerr/);
+    // The disk on screen uses the circular orbits, from these places only, and always without rotation.
+    expect(users(/from '[^']*kerrOrbits'/)).toEqual(['core/physics/accretion/disk.ts', 'core/physics/accretion/pageThorne.ts', 'knowledge/formulas.ts', 'modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/diskTable.ts']);
     expect(users(/from '[^']*physics\/accretion\//)).toEqual(['knowledge/formulas.ts', 'modules/singularity/derived.ts', 'modules/singularity/rendering/diskTable.ts']);
-    expect(users(/from '[^']*rendering\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts']);
-    for (const f of sources) for (const [, value] of text(f).matchAll(/\bspin\(([^)]*)\)/g)) if (!f.endsWith('physics/units.ts')) expect(value, f).toBe('0');
+    expect(users(/from '[^']*rendering\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts', 'modules/singularity/KerrMaterial.ts']);
+    for (const f of sources) for (const [, value] of text(f).matchAll(/\bspin\(([^)]*)\)/g)) if (!/physics\/units\.ts$|KerrMaterial\.ts$|singularity\/diagnostic\.ts$/.test(f)) expect(value, f).toBe('0');
   });
 
   it('describes sound as it behaves: from the entrance, announced, and refusable', () => {

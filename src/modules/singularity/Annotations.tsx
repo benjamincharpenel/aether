@@ -12,6 +12,7 @@ import type { SingularityCopy } from './content/fr';
 import type { PhenomenonId } from './content/types';
 import css from './Annotations.module.css';
 import { apparentAngle, impactParameterFrom, lapse, R_ISCO, R_PHOTON_SPHERE, shadowAngularRadius } from './physics/schwarzschild';
+import { useDiagnostic } from './diagnostic';
 import { useSingularity } from './store';
 
 type LabelId = keyof SingularityCopy['annotations'];
@@ -229,7 +230,20 @@ function Label({ id, text, outlined }: { id: LabelId; text: string; outlined: bo
  * Names the features of the image: all of them, or those of the open explanation. Each label opens
  * the explanation of what it names. With the interface hidden, only labels asked for remain.
  */
+/** Said for as long as the engine in preparation draws: nothing else on the page speaks of what it shows. */
+function DiagnosticNote({ spin }: { spin: number }) {
+  const { diagnostic } = useSingularityCopy();
+  const lang = useSettings((s) => s.language);
+  return <p role="status" className={css.diagnostic}>{diagnostic.replace('{v}', formatNumber(spin, lang, 3))}</p>;
+}
+
 export function Annotations() {
+  const spin = useDiagnostic((s) => s.spin);
+  // The labels follow light around a hole that does not rotate: they would point beside what they name.
+  return spin === null ? <Labels /> : <DiagnosticNote spin={spin} />;
+}
+
+function Labels() {
   const copy = useSingularityCopy().annotations;
   const lang = useSettings((s) => s.language);
   const labels = useSingularity((s) => s.labels);

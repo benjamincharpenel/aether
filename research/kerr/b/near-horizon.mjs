@@ -45,7 +45,7 @@ for (const a of [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998]) for (const r of [4, 16
   const edge = shadowEdge(o, (i / 45) * 2 * Math.PI);
   if (edge.status !== 'located') throw new Error('undetermined where AETHER looks from');
   wide = Math.max(wide, (edge.openingBetween[1] - edge.openingBetween[0]) / edge.opening);
-  worst = Math.max(worst, verdict(photonFrom(o, edge.look), a).margin);
+  worst = Math.max(worst, verdict(photonFrom(o, edge.look)).margin);
   size = Math.max(size, Math.abs(Math.hypot(edge.look.right, edge.look.up, edge.look.forward) - 1));
   n++;
 }

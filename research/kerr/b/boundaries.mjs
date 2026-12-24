@@ -20,7 +20,7 @@ const both = async (rays, options) => {
     let cpu;
     try {
       const photon = photonFrom(observe(q.frame, place(q.r, q.theta), q.spin), { right: q.look[0], up: q.look[1], forward: q.look[2] });
-      const t = trace(photon, q.spin, { step: STEP, maxSteps: options.maxSteps ?? 4000, ...(options.until && { until: options.until }), ...(options.stop && { stop: options.stop }) });
+      const t = trace(photon, { step: STEP, maxSteps: options.maxSteps ?? 4000, ...(options.until && { until: options.until }), ...(options.stop && { stop: options.stop }) });
       cpu = { fate: t.fate, steps: t.steps, sky: t.sky, crossings: t.crossings };
     } catch (e) {
       if (!/outside the space/.test(e.message)) throw e;
@@ -56,7 +56,7 @@ for (const spin of [0, 0.5, 0.9, 0.998]) for (const angle of [0.4, 1.4, 2.6, 4.2
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
     const l = look(mid);
-    if (trace(photonFrom(o, { right: l[0], up: l[1], forward: l[2] }), spin, { step: 0.05, maxSteps: 4000 }).fate === 'captured') lo = mid; else hi = mid;
+    if (trace(photonFrom(o, { right: l[0], up: l[1], forward: l[2] }), { step: 0.05, maxSteps: 4000 }).fate === 'captured') lo = mid; else hi = mid;
   }
   wound.push({ spin, r: 46, theta: 1.3, frame: 'static', look: look(lo * (1 + side * 10 ** -e)) });
 }

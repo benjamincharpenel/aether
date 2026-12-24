@@ -119,7 +119,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       t('Pour un rayon entier, la formule donne 15 % de moins que le calcul exact à b = 10 r_s (0,200 rad au lieu de 0,236), 1,5 % à 100 r_s.', 'For a whole ray, the formula gives 15 % less than the exact computation at b = 10 r_s (0.200 rad instead of 0.236), 1.5 % at 100 r_s.'),
     ],
     simplifications: [t('Premier ordre seulement.', 'First order only.')],
-    uncertainties: [],
+    uncertainties: [t('Position du ciel, loin du trou noir dans l’image : jusqu’à 7,6 × 10⁻³ rad d’écart avec le calcul exact, vu de 62 r_s.', 'Position of the sky, far from the black hole in the picture: up to 7.6 × 10⁻³ rad away from the exact computation, seen from 62 r_s.')],
     absent: [],
     artistic: [],
     tests: [
@@ -450,10 +450,12 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       { file: 'tests/unit/kerr-rays.test.ts', title: 'finds the sky, and the place, the azimuth and the order of every crossing' },
       { file: 'tests/unit/kerr-rays.test.ts', title: 'is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58' },
       { file: 'tests/unit/kerr-rays.test.ts', title: 'says so, instead of calling them captured' },
+      { file: 'tests/unit/kerr-spin.test.ts', title: 'refuses the counterexample: an observer at 1.163 M around a hole whose horizon is at 2 M' },
+      { file: 'tests/e2e/scenarios.mjs', title: 'kerr engine: its shader follows light as the reference in thirty digits does' },
     ],
     testLimits: [
       t('Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.', 'The references were written by the same assistant, with other equations. A shared misunderstanding remains possible.'),
-      t('Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.', 'No test is about the image: this model is not used there yet.'),
+      t('Un moteur de rendu en préparation suit ces trajets, hors de portée des visiteurs. Il est comparé à une autre méthode, rayon par rayon, sans vraie carte graphique. L’image d’AETHER ne s’en sert pas encore.', 'A rendering engine in preparation follows these paths, out of reach of visitors. It is compared with another method, ray by ray, without a real graphics card. The picture of AETHER does not use it yet.'),
     ],
     since: '0.3.0', changed: '0.3.0',
   },

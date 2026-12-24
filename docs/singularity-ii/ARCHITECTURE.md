@@ -96,7 +96,22 @@ research/kerr/c/      références, comparaisons, shader de diagnostic, figures
 | L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
 | Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
 
-**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr`, le moteur de trajectoires. **Depuis C.2**, les orbites, le disque et sa table sont utilisés, chacun par des fichiers nommés dans ce test, et toujours à spin nul. La phase D devra le retirer, consciemment.
+**Phase D.1** :
+
+```
+src/shaders/
+  kerr-rays.glsl      trajets, verdict, événements : le double de rays.ts et shadow.ts
+  kerr-gas.glsl       décalage de fréquence et flux du disque
+  kerr.frag.glsl      l'image de diagnostic ; blackhole.frag.glsl n'est pas touché
+src/modules/singularity/
+  rendering/kerrView.ts     l'observateur, en double précision, pour le shader
+  rendering/kerrShader.ts   assemble le shader, prend la texture du disque dans celui en service
+  KerrMaterial.ts           chargé à la demande
+  diagnostic.ts             le spin demandé par la console, ou rien
+research/kerr/d/      validation, spin nul, images, figures
+```
+
+**Garde-fou** : un test lit tous les fichiers de `src` et échoue si un autre fichier que ceux de D.1 importe `physics/kerr`, le moteur de trajectoires. **Depuis C.2**, les orbites, le disque et sa table sont utilisés, chacun par des fichiers nommés dans ce test, et toujours à spin nul. La phase D devra le retirer, consciemment.
 
 ## Interfaces proposées
 

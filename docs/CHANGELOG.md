@@ -2,6 +2,28 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.7] SINGULARITY II, phase D.1 : le calcul de Kerr dans le shader
+
+**L'image d'AETHER n'a pas changé d'un bit.** Le moteur en préparation ne s'ouvre que par la console, avec `#debug`.
+
+### Ajouté
+
+- Shader d'un trou noir en rotation, isolé et chargé à la demande. Les trajets vérifiés sont exactement ceux qu'il dessine.
+- Verdict direct en simple précision, à trois issues, avec sa propre tolérance, mesurée.
+- Un rayon sans réponse est peint en magenta, jamais en noir.
+
+### Modifié
+
+- E-17 et E-22 fermés. Les 19 références visuelles sont celles du disque relativiste ; les anciennes sont gardées.
+- Images d'Explorer refaites avec le nouveau disque.
+- « Compilation locale optimisée » au lieu de « Production, compilée localement », et une ligne pour le statut de la version.
+- « Activez les trois effets pour retrouver le modèle complet », et « calculés avec la relativité générale » : un modèle n'est pas la nature.
+
+### Corrigé
+
+- **E-23** : une position mesurée pour un trou noir n'est plus acceptée pour un autre, et une conversion ne perd plus l'incertitude.
+- Azimut près de l'horizon d'un trou noir presque extrême : erreur divisée par plus de trente.
+
 ## [0.3.0-dev.6] SINGULARITY II, phase C.2.1 : finalisation, version affichée, Poppins
 
 **Le rendu de l'espace n'a pas changé d'un bit.** L'interface, elle, change de police.

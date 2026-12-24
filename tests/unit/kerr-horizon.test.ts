@@ -18,9 +18,9 @@ describe('distance to the horizon', () => {
   it('leaves nothing to cancel in delta, for a place given by its height', () => {
     for (const a of [0, 0.5, -0.9, 0.998].map(spin)) for (const above of [1, 1e-3, 1e-9, 1e-15, 1e-40]) {
       const at = observe('zamo', placeAbove(lengthM(above), a, 1), a);
-      const { delta } = metricFunctions(at.r, at.cosTheta, a, at.above);
+      const { delta } = metricFunctions(at.r, at.cosTheta, a, at.height.above);
       expect(Math.abs(delta / (above * (above + 2 * halfGap(a))) - 1)).toBeLessThan(1e-15);
-      expect([at.above, at.blur]).toEqual([above, 0]);
+      expect(at.height).toEqual({ spin: a, above, blur: 0 });
     }
   });
 
@@ -32,7 +32,7 @@ describe('distance to the horizon', () => {
     }
     // Without rotation the horizon is at 2, exactly: nothing is lost at all.
     expect(heightAbove(lengthM(2 * (1 + 1e-14)), still)).toBe(2 * (1 + 1e-14) - 2);
-    expect(observe('zamo', place(lengthM(2.0000001), 1), still).blur).toBe(0);
+    expect(observe('zamo', place(lengthM(2.0000001), 1), still).height.blur).toBe(0);
   });
 
   it('agrees with r^2 - 2 r + a^2 where that form is good, so that nothing changes far away', () => {
@@ -109,7 +109,7 @@ describe('the edge of the shadow next to the horizon', () => {
       const o = observe('principal', placeAbove(lengthM(above), a, 1.2), a);
       const edge = shadowEdge(o, 0.9);
       if (edge.status !== 'located') throw new Error('undetermined');
-      const at = (k: number) => verdict(photonFrom(o, { right: k * Math.tan(edge.sky) * Math.cos(0.9), up: k * Math.tan(edge.sky) * Math.sin(0.9), forward: -1 }), a).fate;
+      const at = (k: number) => verdict(photonFrom(o, { right: k * Math.tan(edge.sky) * Math.cos(0.9), up: k * Math.tan(edge.sky) * Math.sin(0.9), forward: -1 })).fate;
       expect([at(1 - 1e-9), at(1 + 1e-9)]).toEqual(['escaped', 'captured']);
     }
   });

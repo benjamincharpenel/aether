@@ -1,0 +1,8 @@
+1. lieu pour 0,998, observateur à 0 {"r":1.1632139225171165,"horizon":2,"status":"located","opening":2.719482137277316,"sky":0.4221105163124773}
+2. lieu pour 0, observateur à 0,998 {"r":2.1,"horizon":1.0632139225171164,"status":"undetermined"}
+   le même r, sans hauteur {"r":2.1,"horizon":1.0632139225171164,"status":"located","opening":2.4156824544403257,"sky":0.7259101991494676}
+3. observateur à 0 repris comme lieu à 0,998 {"r":2.000000002,"horizon":1.0632139225171164,"status":"undetermined"}
+4. principalObserver avec un autre spin {"r":1.1632139225171165,"horizon":2,"status":"located","opening":2.719482137277316,"sky":0.4221105163124773}
+5. incertitude, avant et après une conversion [607128330548.5885,607128330548.5885,0]
+   bord depuis l’original, puis depuis la copie ["undetermined","located"]
+6. photon d’un spin, verdict d’un autre ["escaped","escaped","escaped"]

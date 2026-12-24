@@ -3,7 +3,7 @@
  *
  * Signature (-+++), G = c = M = 1. The spin carries its sign: positive when the hole turns the same
  * way as the disk, that is towards increasing phi. BPT is Bardeen, Press & Teukolsky 1972.
- * Nothing here is used by the image yet.
+ * Used by the engine in preparation only (KerrMaterial.ts), never by the black hole on screen.
  */
 import type { LengthM, RateM, Spin } from '@/core/physics/units';
 

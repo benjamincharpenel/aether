@@ -2,14 +2,21 @@
  * The TypeScript of the application, in double precision, and the diagnostic shader, in single
  * precision, against the same reference rays. Writes results/matrix.json. Every figure comes with the
  * number of rays it is made of.
+ *
+ *   node research/kerr/b/matrix.mjs      phase B, with diagnostic.glsl; kept as history
+ *   node research/kerr/b/matrix.mjs d    phase D: the light paths the application draws, written in ../d/results
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
+import { shadeRays } from '../d/shade.mjs';
 import { DIAGNOSTIC, shade } from './shade.mjs';
+
+const D = process.argv[2] === 'd';
 
 const root = new URL('../../../', import.meta.url);
 const here = new URL('results/', import.meta.url);
 const server = await createServer({ root: root.pathname, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+const { kerrView } = await server.ssrLoadModule('/src/modules/singularity/rendering/kerrView.ts');
 const load = (name) => server.ssrLoadModule(`/src/modules/singularity/physics/kerr/${name}.ts`);
 const [{ observe, place, photonFrom }, { trace }, { verdict }] = await Promise.all(['observer', 'rays', 'shadow'].map(load));
 
@@ -74,7 +81,7 @@ function shift(ray, row, o, a, known) {
   const D = 1e-7;
   const fine = (e) => {
     const [right, up, forward] = d.map((x, k) => x + D * e[k]);
-    return trace(photonFrom(o, { right, up, forward }), a, { step: 0.05, maxSteps: 4000, until: meta.until });
+    return trace(photonFrom(o, { right, up, forward }), { step: 0.05, maxSteps: 4000, until: meta.until });
   };
   const [zero, one, two] = [fine([0, 0, 0]), fine(e1), fine(e2)];
   const solve = (u, v, e) => {
@@ -142,17 +149,17 @@ for (const ray of rays) {
   const photon = photonFrom(o, { right: get('right'), up: get('up'), forward: get('forward') });
   const scale = 1 + Math.abs(get('eta')) + get('lambda') ** 2;
   constants = Math.max(constants, Math.abs(photon.lambda - get('lambda')) / Math.sqrt(scale), Math.abs(photon.eta - get('eta')) / scale);
-  const v = verdict(photon, get('spin'));
+  const v = verdict(photon);
   if (v.fate !== FATES[get('fate')]) v.margin < 1e-9 ? analytic.doubtful++ : analytic.wrong++;
   for (const step of steps) {
-    const t = trace(photon, get('spin'), { step, maxSteps: 4000, until: meta.until });
+    const t = trace(photon, { step, maxSteps: 4000, until: meta.until });
     results.get(step).push(judge(ray, { ...t, count: t.crossings.length }, 4));
   }
 }
 const list = rays.map(({ get }) => ({ spin: get('spin'), r: get('r_obs'), theta: get('theta'), frame: get('frame') ? 'zamo' : 'static', look: [get('right'), get('up'), get('forward')] }));
-const images = await shade(DIAGNOSTIC, list, { steps, until: meta.until });
+const images = D ? await shadeRays(list, { observe, place, kerrView }, { steps, until: meta.until }) : await shade(DIAGNOSTIC, list, { steps, until: meta.until });
 steps.forEach((step, s) => {
-  const [sky, first, third] = images[s];
+  const [sky, first, third, guess] = images[s];
   for (const ray of rays) {
     const j = ray.i * 4;
     const code = sky[j + 3];
@@ -161,6 +168,7 @@ steps.forEach((step, s) => {
       crossings: [{ r: first[j], phi: first[j + 1], mino: 0 }, { r: first[j + 2], phi: first[j + 3], mino: 1 }, { r: third[j], phi: third[j + 1], mino: 2 }],
     };
     const row = judge(ray, t, 3);
+    if (D) row.guess = guess[j]; // the verdict of the shader, without following the ray
     if (step === 0.1 && ray.get('band') > 0 && !contested.has(ray.i)) {
       const known = Number.isFinite(row.sky) && ray.get('sky_error') < 1e-7;
       if (known) row.error = t.sky.map((x, k) => x - ray.get(`sky_${'xyz'[k]}`));
@@ -178,11 +186,11 @@ steps.forEach((step, s) => {
 });
 // The same shader with the sine, cosine and arc tangent of the graphics card.
 const builtin = DIAGNOSTIC.replace('vec2 t = cosSin(CHI_AT(end));', 'float x_ = CHI_AT(end); vec2 t = vec2(cos(x_), sin(x_));').replace('azimuth(q) + CHI_AT', 'atan(q.y, q.x) + CHI_AT');
-const [[skyB, firstB]] = await shade(builtin, list, { steps: [0.1], until: meta.until });
+const [[skyB, firstB]] = D ? [[[], []]] : await shade(builtin, list, { steps: [0.1], until: meta.until });
 const trig = { sky: [], azimuth: [] };
 for (const ray of rays) {
   const j = ray.i * 4;
-  if (ray.get('band') !== 1) continue;
+  if (D || ray.get('band') !== 1) continue;
   if (ray.get('fate') === 0 && skyB[j + 3] === 0) trig.sky.push(Math.hypot(...[0, 1, 2].map((k) => skyB[j + k] - ray.get(`sky_${'xyz'[k]}`))));
   if (ray.get('crossings') > 0 && ray.get('r0') < 60) trig.azimuth.push(angle(firstB[j + 1] - ray.get('phi0')));
 }
@@ -245,10 +253,21 @@ for (let c = 0; c < all().length / meta.per_configuration; c++) {
   out.configurations.push({ group: c < meta.main ? 'main' : c < meta.main + meta.limits ? 'limits' : 'zamo', spin: g('spin'), distance: g('r_obs') / 2, inclination: Math.round((g('theta') * 180) / Math.PI), cpu: summary(rows), shader: summary(cut(shaded)) });
 }
 function all() { return results.get(0.1); }
+if (D) {
+  // The verdict of the shader against the truth, and against the ray followed by the same shader.
+  const rows = shaded.get(0.1).filter((r) => !contested.has(r.i));
+  const truth = (r) => data[r.i * width + at.fate];
+  out.verdict = { rays: rows.length, undecided: rows.filter((r) => r.guess === 2).length, wrong: rows.filter((r) => r.guess < 2 && r.guess !== truth(r)).length,
+    wrongFar: rows.filter((r) => r.guess < 2 && r.guess !== truth(r) && data[r.i * width + at.closest_to_critical] > 1e-3).length,
+    undecidedMargins: spread(rows.filter((r) => r.guess === 2).map((r) => data[r.i * width + at.closest_to_critical])),
+    wrongMargins: spread(rows.filter((r) => r.guess < 2 && r.guess !== truth(r)).map((r) => data[r.i * width + at.closest_to_critical])) };
+  console.log('verdict du shader', JSON.stringify(out.verdict));
+}
+const results_ = D ? new URL('../../d/results/', here) : here;
 // Points for the figures: distance to the edge, error on the sky, displacement in the image.
-writeFileSync(new URL('cloud.json', here), JSON.stringify(shaded.get(0.1).slice(0, main).filter((r) => r.screen !== undefined)
+writeFileSync(new URL('cloud.json', results_), JSON.stringify(shaded.get(0.1).slice(0, main).filter((r) => r.screen !== undefined)
   .map((r) => [data[r.i * width + at.closest_to_critical], r.sky, r.screen].map((x) => Number(x.toPrecision(3))))));
-writeFileSync(new URL('matrix.json', here), JSON.stringify(out, null, 1));
+writeFileSync(new URL('matrix.json', results_), JSON.stringify(out, null, 1));
 
 /** One line per configuration, for the reader. */
 const sci = (x) => (x === null ? '' : x === 0 ? '0' : x.toExponential(1).replace('.', ',').replace(/e([+-])(\d+)/, (_, sign, n) => ` × 10${(sign === '-' ? '⁻' : '') + [...n].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}`));
@@ -258,7 +277,7 @@ const rowOf = (c) => {
   return `| ${String(c.spin).replace('.', ',').replace('-', '−')} | ${c.inclination}° | ${s.unresolved} | ${s.wrongFate} | ${sci(s.sky.median)} | ${sci(s.sky.p95)} | ${sci(s.sky.p99)} | ${sci(s.sky.max)} | ${sci(s.onDisk.position.median)} | ${sci(s.onDisk.position.p99)} | ${sci(s.onDisk.position.max)} | ${s.screen.max === null ? '' : (s.screen.max / PIXEL).toPrecision(2).replace('.', ',')} |`;
 };
 const inFrench = (n) => n.toLocaleString('fr-FR');
-writeFileSync(new URL('../../../../docs/singularity-ii/KERR_MATRIX.md', here), `# Les 168 configurations, une par une
+writeFileSync(D ? new URL('matrix.md', results_) : new URL('../../../../docs/singularity-ii/KERR_MATRIX.md', here), `# Les 168 configurations, une par une
 
 > Écrit par \`research/kerr/b/matrix.mjs\`. Ne pas modifier à la main.
 

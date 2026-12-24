@@ -1,0 +1,8 @@
+1. lieu pour 0,998, observateur à 0 refusé : this place was measured from a hole of spin 0.998, not 0: give its radius again, with place()
+2. lieu pour 0, observateur à 0,998 refusé : this place was measured from a hole of spin 0, not 0.998: give its radius again, with place()
+   le même r, sans hauteur {"r":2.1,"horizon":1.0632139225171164,"status":"located","opening":2.4156824544403257,"sky":0.7259101991494676}
+3. observateur à 0 repris comme lieu à 0,998 refusé : this place was measured from a hole of spin 0, not 0.998: give its radius again, with place()
+4. principalObserver avec un autre spin refusé : this place was measured from a hole of spin 0.998, not 0: give its radius again, with place()
+5. incertitude, avant et après une conversion [607128330548.5885,607128330548.5885,607128330548.5885]
+   bord depuis l’original, puis depuis la copie ["undetermined","undetermined"]
+6. photon d’un spin, verdict d’un autre ["escaped","escaped","escaped"]

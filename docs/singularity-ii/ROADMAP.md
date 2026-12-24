@@ -1,12 +1,12 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **La phase D n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est terminée et à valider : [KERR_D1.md](KERR_D1.md). **D.2 n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
 
 ```mermaid
 flowchart LR
   A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
-  B --> C[C. ACCRETION<br/>C.2 à valider]
-  B --> D[D. VISUALIZATION<br/>shader]
+  B --> C[C. ACCRETION<br/>validée]
+  B --> D[D. VISUALIZATION<br/>D.1 à valider]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
 ```
 
@@ -27,7 +27,7 @@ flowchart LR
 | **Livrables** | Profil de Page et Thorne, rendement selon le bord et le spin, table pour le shader, température affichée, formule et textes, comparaisons avant et après |
 | **Dépend de** | B |
 | **Risques** | L'image actuelle change même à spin nul : liseré interne plus sombre, disque externe plus clair |
-| **Acceptation** | Tests du disque ; les huit comparaisons de [DISK_PROFILE.md](../DISK_PROFILE.md) **validées par le fondateur**. E-17 se ferme ici, pas avant |
+| **Acceptation** | Tests du disque ; les huit comparaisons de [DISK_PROFILE.md](../DISK_PROFILE.md) **validées par le fondateur**. E-17 fermé le 24 décembre 2026 |
 | **Visible** | Oui, à spin nul |
 
 ## D. VISUALIZATION
@@ -39,6 +39,14 @@ flowchart LR
 | **Risques** | Compilation sous Direct3D ; cartes intégrées ; éclat du disque à spin élevé |
 | **Acceptation** | Zéro rayon mal classé ; centile 99 sous un demi-pixel ; 19 vues de référence identiques au bit près pour le shader actuel ; coût comparé à l'actuel en rendu logiciel, annoncé comme tel. **Avant publication seulement** : 60 images par seconde sur la RTX en 3440 × 1440, mesurées |
 | **Visible** | Derrière `#debug` seulement |
+
+**Découpage**
+
+| Étape | Contenu | État |
+| --- | --- | --- |
+| **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Terminée, à valider |
+| **D.2** | Anneau et contours lissés, stables en mouvement ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Proposée |
+| **D.3** | Passage du moteur principal, si les images le justifient ; repères, étiquettes et mesures qui suivent la rotation | Proposée |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
 

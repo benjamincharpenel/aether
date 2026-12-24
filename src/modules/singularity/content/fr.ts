@@ -90,7 +90,7 @@ const method: { title: string; items: Statement[] } = {
 
 export const fr = {
   intro:
-    'Un trou noir sans rotation et son disque de gaz, tels que la relativité générale les ferait apparaître.',
+    'Un trou noir sans rotation et son disque de gaz, calculés avec la relativité générale.',
   whereLabel: 'Où regarder',
   frame: 'Se placer au meilleur point de vue',
   article: 'Lire l’article complet dans l’Atlas',
@@ -125,7 +125,7 @@ export const fr = {
     physical: 'Paramètres physiques',
     physicalNote: 'Ils entrent dans les équations du modèle.',
     effects: 'Effets relativistes',
-    effectsNote: 'Désactivez-les un à un pour voir ce que chacun change. Seul l’ensemble correspond à la nature.',
+    effectsNote: 'Désactivez-les un à un pour voir ce que chacun change. Activez les trois effets pour retrouver le modèle complet.',
     overlays: 'Repères',
     visual: 'Réglages visuels',
     visualNote: 'Aucune valeur physique : ils changent l’image, pas le modèle.',
@@ -198,6 +198,7 @@ export const fr = {
     redshift: 'Lumière rougie : fréquence −{v} %',
     clock: 'Ici, {v} min s’écoulent quand il passe 1 h au loin',
   },
+  diagnostic: 'Moteur en préparation, rotation {v}. Les valeurs et les textes affichés restent ceux d’un trou noir immobile. En magenta : lumière dont le trajet n’est pas résolu.',
   dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Nommer ce que l’on voit', short: { pause: 'Pause', resume: 'Reprendre', labels: 'Repères' } },
 };
 

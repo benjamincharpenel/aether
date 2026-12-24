@@ -1,7 +1,7 @@
 import type { SingularityCopy } from './fr';
 
 export const en: SingularityCopy = {
-  intro: 'A non-rotating black hole and its disk of gas, as general relativity would make them appear.',
+  intro: 'A non-rotating black hole and its disk of gas, computed with general relativity.',
   whereLabel: 'Where to look',
   frame: 'Go to the best viewpoint',
   article: 'Read the full article in the Atlas',
@@ -58,7 +58,7 @@ export const en: SingularityCopy = {
     physical: 'Physical parameters',
     physicalNote: 'They enter the equations of the model.',
     effects: 'Relativistic effects',
-    effectsNote: 'Turn them off one by one to see what each does. Only all of them together match nature.',
+    effectsNote: 'Turn them off one by one to see what each does. Turn all three on to return to the complete model.',
     overlays: 'Guides',
     visual: 'Visual settings',
     visualNote: 'No physical value: they change the image, not the model.',
@@ -176,5 +176,6 @@ export const en: SingularityCopy = {
     redshift: 'Reddened light: frequency −{v}%',
     clock: 'Here, {v} min go by while 1 h passes far away',
   },
+  diagnostic: 'Engine in preparation, rotation {v}. The values and texts on display are still those of a black hole at rest. In magenta: light whose path is not resolved.',
   dock: { pause: 'Pause time', resume: 'Resume time', labels: 'Name what you see', short: { pause: 'Pause', resume: 'Resume', labels: 'Labels' } },
 };

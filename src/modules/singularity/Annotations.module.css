@@ -18,6 +18,7 @@
 }
 .label:not(:has(button)) { padding-block: 5px; }
 .button { pointer-events: auto; padding: 6px 0; border-radius: 6px; }
+.diagnostic { position: fixed; top: calc(74px + var(--safe-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(520px, 70vw); margin: 0; padding: 8px 16px; border-radius: var(--round-m); background: rgb(12 15 21 / 0.74); color: var(--text-soft); font-size: var(--size-tiny); line-height: 1.5; text-align: center; pointer-events: none; }
 @media (max-width: 720px) {
   .label { white-space: normal; max-width: 42vw; text-align: center; }
 }

@@ -12,10 +12,10 @@ const out = { rays: rays.length, tangential: 0, verdict_wrong: 0, verdict_undeci
 for (const q of rays) {
   const photon = photonFrom(observe(q.frame, place(q.r, q.theta), q.spin), { right: q.look[0], up: q.look[1], forward: q.look[2] });
   if (q.look[2] === 0) out.tangential++;
-  const { fate } = verdict(photon, q.spin);
+  const { fate } = verdict(photon);
   if (fate === 'undecided') out.verdict_undecided++;
   else if (fate !== q.fate) out.verdict_wrong++;
-  const t = trace(photon, q.spin, { step: 0.02, maxSteps: 8000, until });
+  const t = trace(photon, { step: 0.02, maxSteps: 8000, until });
   if (t.fate === 'unresolved') out.trace_unresolved++;
   else if (t.fate !== q.fate) out.trace_wrong++;
   if (q.sky && t.sky) out.sky.push(Math.hypot(...t.sky.map((x, i) => x - q.sky[i])));

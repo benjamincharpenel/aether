@@ -64,8 +64,8 @@ const ROUNDING = 32 * 2 ** -53;
  * h = |w - w*| sqrt(S). Comparing |dw| with h, instead of computing W*, leaves nothing to cancel: a ray that
  * starts tangentially has dw = 0, exactly, and is never in doubt unless it starts on the critical orbit.
  */
-export function verdict(photon: Photon, a: Spin): Verdict {
-  const { lambda, eta, w, dw } = photon;
+export function verdict(photon: Photon): Verdict {
+  const { spin: a, lambda, eta, w, dw } = photon;
   const inwards: Verdict['fate'] = dw > 0 ? 'captured' : 'escaped';
   const found = barrier(photon, a);
   if (found === null) return { fate: inwards, margin: Infinity, towards: false };
@@ -153,7 +153,7 @@ export function shadowEdge(o: Observer, angle: number): ShadowEdge {
   const fateOf = (s: number): Verdict['fate'] => {
     const look = at(s);
     // Below the static limit, some light has no positive energy far away: it cannot come from the sky.
-    return energyFarAway(principal, look) > 0 ? verdict(photonFrom(principal, look), o.spin).fate : 'captured';
+    return energyFarAway(principal, look) > 0 ? verdict(photonFrom(principal, look)).fate : 'captured';
   };
   /** Halves the gap between a ray for which `is` holds and one for which it does not. */
   const close = (yes: number, no: number, is: (fate: Verdict['fate']) => boolean): [number, number] => {
@@ -176,7 +176,7 @@ export function shadowEdge(o: Observer, angle: number): ShadowEdge {
   const known = (s: number): boolean => energyFarAway(principal, at(s)) > 0;
   const [a, b] = [seen(escapes), known(falls) ? seen(falls) : null];
   // The height of the observer also enters the change of frame.
-  const slack = ROUNDING * (1 + o.blur);
+  const slack = ROUNDING * (1 + o.height.blur);
   const between = (p: number, q: number): readonly [number, number] => [Math.max(0, Math.min(p, q) * (1 - slack)), Math.min(Math.PI, Math.max(p, q) * (1 + slack))];
   const openingBetween = between(a.opening, b?.opening ?? 0);
   const skyBetween = between(a.sky, b?.sky ?? Math.PI);

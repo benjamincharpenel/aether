@@ -24,12 +24,13 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.4 | Corrigé et vérifié |
 | E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
-| E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Ouvert : corrigé sur la branche, images à valider |
+| E-17 | 05 | Température du disque 23 % trop haute, bord interne à 3 r_s | Haute | 0.3.0 SINGULARITY II | Corrigé et vérifié |
 | E-18 | 13 | Contenus produits avec une IA : statut et information du public | Moyenne | Avant publication | Bloqué |
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
 | E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, phase C.2.1 | Corrigé et vérifié |
+| E-23 | 05 | Moteur de Kerr : une position mesurée pour un trou noir, acceptée pour un autre | Moyenne | 0.3.0, phase D.1 | Corrigé et vérifié |
 
 ## Détail
 
@@ -134,6 +135,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **24 décembre 2026, phase C.1** : le disque relativiste est écrit et testé, sans être branché. Les trois écarts sont retrouvés avec le code de l'application, et leurs deux causes séparées : profil trop chaud, débit calculé avec un rendement fixe. Détail dans [ACCRETION.md](singularity-ii/ACCRETION.md). **Toujours ouvert** : la fermeture dépend de l'intégration visuelle (C.2) et de la validation du fondateur.
 - **24 décembre 2026, phase C.2** : profil et rendement corrigés ensemble, dans l'image, les nombres, les formules et les textes. Les huit comparaisons sont prêtes. **Toujours ouvert** : il manque la validation des images par le fondateur.
 - **24 décembre 2026, phase C.2.1** : revue technique favorable de ChatGPT. Le nouveau profil est le candidat principal, et le rendu est gelé. **Toujours ouvert** jusqu'à la décision du fondateur.
+- **Fermé le 24 décembre 2026.** Benjamin valide définitivement le profil relativiste, les huit configurations, l'exposition, les hautes lumières et la douceur du bord interne. Les 19 références visuelles sont remplacées ; les anciennes sont gardées (`research/reference/phase-a.json`). Les images d'Explorer sont refaites. **`main` porte encore l'ancien profil** : la branche n'est pas fusionnée.
 
 ### E-18. Contenus produits avec une IA (nouveau)
 
@@ -166,6 +168,17 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Corrigé en C.2.1**, avec les trois premières. `placeAbove` donne la hauteur elle-même ; Δ = h (h + 2√(1 − a²)) ; `shadowEdge` rend un encadrement, et une valeur seulement s'il est plus étroit qu'un millionième. Une troisième cause est apparue : la recherche se faisait près de π, où une petite fenêtre de ciel perd ses chiffres. Elle se fait maintenant à partir de la direction opposée.
 - **Preuve** : 7 152 bords, sept spins, trois observateurs, de 120 GM/c² à 10⁻⁸⁰ rayon d'horizon, face aux orbites sphériques calculées en 240 chiffres. **La valeur exacte est toujours dans l'encadrement.** Hauteur donnée : toujours un résultat, juste à 3 × 10⁻¹⁴. Rayon seul, avec rotation, à moins de 10⁻⁸ rayon d'horizon : « indéterminé », avec ses bornes. Les contre-exemples de ChatGPT sont des tests permanents (`kerr-horizon.test.ts`).
 - **Domaine numérique** : 10⁻⁸⁰ GM/c² au moins au-dessus de l'horizon, la profondeur contrôlée. En dessous, une erreur. Pour Sagittarius A*, c'est 10⁻⁷⁰ m, bien sous la longueur de Planck.
+- **Fermeture confirmée par le fondateur le 24 décembre 2026, dans ce périmètre.** ChatGPT a refait 2 000 contrôles à spin nul, sans valeur hors des bornes. Le contre-exemple qu'il a trouvé ensuite est d'une autre nature : E-23.
+
+### E-23. Une position mesurée pour un trou noir, acceptée pour un autre
+
+- **Constat**, revue de C.2.1 par ChatGPT, reproduit à l'identique : `placeAbove(0,1 ; 0,998)` puis `observe('zamo', …, 0)` donne un observateur à 1,163 GM/c², sous un horizon à 2, et une ombre « localisée » à 2,719 rad.
+- **Diagnostic confirmé.** Une hauteur n'a de sens qu'avec le trou noir au-dessus duquel elle est mesurée. Elle voyageait seule. **Distinct d'E-22** : aucun arrondi en cause.
+- **Cinq autres chemins trouvés** : le sens inverse ; un observateur repris comme position pour un autre spin ; `principalObserver` ; un photon confié à `verdict`, `trace` ou `lookOf` avec un autre spin ; et le plus grave, **une conversion qui remettait l'incertitude à zéro** : un bord « indéterminé » devenait « localisé ».
+- **Corrigé par l'architecture.** La hauteur, son spin et son incertitude forment un seul objet, qui ne se remplace pas par morceaux. Une position d'un autre spin est refusée, et non convertie : près d'un horizon, la conversion n'aurait aucun chiffre. Le photon porte son spin ; `verdict` et `trace` n'en demandent plus.
+- **Preuve** : `kerr-spin.test.ts`, 42 paires de spins, trois repères, chaînes de conversions, hauteurs jusqu'à 10⁻⁴³. Les hauteurs infimes restent exactes.
+- **Gravité** : moyenne. Rien n'était visible, mais le curseur de rotation à venir y serait tombé.
+- **Reste possible** : un programme qui fabriquerait un observateur à la main, en changeant un seul champ. TypeScript ne l'interdit pas.
 
 ## Les vingt articles
 
@@ -175,7 +188,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17 ouvert, images à valider ; E-22 corrigé |
+| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 et E-23 corrigés |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |

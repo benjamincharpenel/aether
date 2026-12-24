@@ -31,7 +31,7 @@ function ring(r, inner, a) {
     const energy = energyFarAway(gas, look);
     let [falls, back, gap] = [true, false, false];
     if (energy > 0) {
-      const t = trace(photonFrom(gas, look), a, { step: 0.1, maxSteps: 3000 });
+      const t = trace(photonFrom(gas, look), { step: 0.1, maxSteps: 3000 });
       if (t.fate === 'unresolved') throw new Error('unresolved');
       falls = t.fate === 'captured';
       // Li et al. (2005): what comes back inside the inner edge is lost with the falling gas, not sent on.

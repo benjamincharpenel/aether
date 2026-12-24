@@ -10,6 +10,7 @@ import { bakeNoise } from '@/core/gpu/textures';
 import { presetFor } from '@/core/quality';
 import { decodeStars } from '@/data/stars';
 import { BlackHoleMaterial } from '@/modules/singularity/BlackHoleMaterial';
+import { KerrMaterial } from '@/modules/singularity/KerrMaterial';
 import { DEFAULT_PARAMS } from '@/modules/singularity/store';
 import { blackbodyLut } from '@/scenes/blackbodyLut';
 import { SKY_ROTATION } from '@/scenes/skyOrientation';
@@ -37,23 +38,24 @@ export function createStage(canvas) {
   function prepare(quality) {
     if (made?.quality === quality) return made;
     made?.sky.dispose();
+    made?.kerr.dispose();
     made?.hole.dispose();
     made?.pipeline.dispose();
     const preset = presetFor(quality);
     const sky = bakeSky(gl, preset.skySize, blackbodyLut(), catalogue);
     const hole = new BlackHoleMaterial({ sky: sky.texture, noise: noise.texture, blackbody: blackbodyLut() }, SKY_ROTATION);
     const uniforms = hole.material.uniforms;
-    made = { quality, preset, sky, hole, pipeline: new PostPipeline(preset.bloomLevels), materials: { new: hole.material, old: createFullscreenMaterial(newtonian(shader), uniforms), radius: createFullscreenMaterial(firstCrossing(shader), uniforms), radiusOld: createFullscreenMaterial(firstCrossing(newtonian(shader)), uniforms) } };
+    made = { quality, preset, sky, hole, kerr: new KerrMaterial(hole), pipeline: new PostPipeline(preset.bloomLevels), materials: { new: hole.material, old: createFullscreenMaterial(newtonian(shader), uniforms), radius: createFullscreenMaterial(firstCrossing(shader), uniforms), radiusOld: createFullscreenMaterial(firstCrossing(newtonian(shader)), uniforms) } };
     return made;
   }
 
   /**
-   * @param profile 'new', 'old', 'none' (no disk) or 'radius'
+   * @param profile 'new', 'old', 'none' (no disk), 'radius', or 'kerr', the engine of phase D, at `spin`
    * @param step seconds since the last picture: long, everything is settled; short, the settings are still moving
    * @param flow advance of the gas, in r_s / c
    * @param halo 0 to draw without it
    */
-  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1 }) {
+  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0 }) {
     const { hole, materials, pipeline, preset } = prepare(quality);
     gl.setSize(width, height, false);
     const p = (polar * Math.PI) / 180;
@@ -66,8 +68,9 @@ export function createStage(canvas) {
     pipeline.setSize(width, height);
     // A very long step, and no advance of the disk: every parameter is on its target, time stays at its start.
     hole.update({ ...DEFAULT_PARAMS, innerRadius: inner, doppler, redshift, phenomenon: null }, camera, height, preset, step, flow);
+    if (profile === 'kerr') made.kerr.update(spin, camera, quality, step);
     if (profile.startsWith('none')) hole.material.uniforms.uDisk.value = 0;
-    mesh.material = profile === 'noneOld' ? materials.old : (materials[profile] ?? materials.new);
+    mesh.material = profile === 'kerr' ? made.kerr.material : profile === 'noneOld' ? materials.old : (materials[profile] ?? materials.new);
     pipeline.frame = 0; // same grain
     pipeline.render(gl, scene, camera, { exposure: DEFAULT_PARAMS.exposure, bloom: halo * DEFAULT_PARAMS.bloom * BLOOM_GAIN, fade: 1 });
   }
@@ -307,7 +310,7 @@ export function local(stage, sequence, options) {
     const middle = (v) => v.toSorted((a, b) => a - b)[v.length >> 1];
     return Object.fromEntries(places.map((p) => [p, { step: middle(out[p].step), largestStep: most(out[p].step), worstPixel: most(out[p].worst), reversal: most(out[p].reversal) }]));
   };
-  return Object.fromEntries(['old', 'new'].map((profile) => {
+  return Object.fromEntries((options.profiles ?? ['old', 'new']).map((profile) => {
     const [slow, fast] = [run(profile, 60), run(profile, 120)];
     return [profile, Object.fromEntries(places.map((p) => [p, { ...slow[p], at120: fast[p], stepRatio: slow[p].step / (fast[p].step || 1), worstRatio: slow[p].worstPixel / (fast[p].worstPixel || 1) }]))];
   }));

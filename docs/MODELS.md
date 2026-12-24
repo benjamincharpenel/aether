@@ -50,6 +50,8 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Pour un rayon entier, la formule donne 15 % de moins que le calcul exact à b = 10 r_s (0,200 rad au lieu de 0,236), 1,5 % à 100 r_s.
 - **Simplifications**
   - Premier ordre seulement.
+- **Incertitudes**
+  - Position du ciel, loin du trou noir dans l’image : jusqu’à 7,6 × 10⁻³ rad d’écart avec le calcul exact, vu de 62 r_s.
 - **Tests**
   - `tests/unit/geodesic.test.ts` : tends to 2 r_s / b, with the known second-order term, in the weak field
   - `tests/unit/geodesic.test.ts` : is continuous across the bounding sphere to less than one 1080p pixel (45 degree field)
@@ -338,6 +340,8 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - `tests/unit/kerr-rays.test.ts` : finds the sky, and the place, the azimuth and the order of every crossing
   - `tests/unit/kerr-rays.test.ts` : is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58
   - `tests/unit/kerr-rays.test.ts` : says so, instead of calling them captured
+  - `tests/unit/kerr-spin.test.ts` : refuses the counterexample: an observer at 1.163 M around a hole whose horizon is at 2 M
+  - `tests/e2e/scenarios.mjs` : kerr engine: its shader follows light as the reference in thirty digits does
 - **Ce que les tests ne disent pas**
   - Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.
-  - Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.
+  - Un moteur de rendu en préparation suit ces trajets, hors de portée des visiteurs. Il est comparé à une autre méthode, rayon par rayon, sans vraie carte graphique. L’image d’AETHER ne s’en sert pas encore.

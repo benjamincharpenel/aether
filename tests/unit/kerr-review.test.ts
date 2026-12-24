@@ -24,13 +24,13 @@ const at = (r: LengthM, a: Spin, theta = PLANE, frame: Frame = 'static'): Observ
 const TANGENT: Look[] = [0, 0.7, PLANE, 2.2, Math.PI, 4, 3 * PLANE].map((x) => ({ right: Math.cos(x), up: Math.sin(x), forward: 0 }));
 
 /** With light of no positive energy far away, which exists below the static limit, counted as what it is: not from the sky. */
-const fateOf = (o: Observer, look: Look): string => (energyFarAway(o, look) > 0 ? verdict(photonFrom(o, look), o.spin).fate : 'captured');
+const fateOf = (o: Observer, look: Look): string => (energyFarAway(o, look) > 0 ? verdict(photonFrom(o, look)).fate : 'captured');
 
 describe('rays that start tangentially', () => {
   it.each([6, 16, 120])('escape at %d M without rotation, which the review found called captured', (r) => {
     const photon = photonFrom(at(lengthM(r), still), { right: 1, up: 0, forward: 0 });
-    expect(trace(photon, still, LONG).fate).toBe('escaped');
-    expect(verdict(photon, still).fate).toBe('escaped');
+    expect(trace(photon, LONG).fate).toBe('escaped');
+    expect(verdict(photon).fate).toBe('escaped');
   });
 
   it('go to the side of the critical orbit where they start, for every spin, height and observer', () => {
@@ -38,7 +38,7 @@ describe('rays that start tangentially', () => {
     for (const a of SPINS) for (const r of RADII) for (const theta of [0.4, 1.1, PLANE, 2.5]) for (const frame of ['static', 'zamo', 'principal'] as const) for (const look of TANGENT) {
       const photon = photonFrom(at(r, a, theta, frame), look);
       expect(photon.dw).toBe(0);
-      const v = verdict(photon, a);
+      const v = verdict(photon);
       const place = barrier(photon, a);
       if (place && Math.abs(photon.w / place.w - 1) < 1e-9) {
         expect(v.fate).toBe('undecided'); // on the critical orbit itself: 3 M without rotation
@@ -47,7 +47,7 @@ describe('rays that start tangentially', () => {
       seen++;
       expect(v.fate).not.toBe('undecided');
       expect(v.towards).toBe(false);
-      expect(trace(photon, a, { step: 0.05, maxSteps: 4000 }).fate).toBe(v.fate);
+      expect(trace(photon, { step: 0.05, maxSteps: 4000 }).fate).toBe(v.fate);
     }
     expect(seen).toBeGreaterThan(3900);
   });
@@ -56,15 +56,15 @@ describe('rays that start tangentially', () => {
     const photon = photonFrom(at(lengthM(16), still), { right: 1, up: 0, forward: 0 });
     expect(radialPotential(photon.w, photon, still)).toBeCloseTo(0, 14);
     // b^2 = r^3 / (r - 2), and the lowest potential is 1 - b^2 / 27.
-    expect(verdict(photon, still).margin).toBeCloseTo(16 ** 3 / 14 / 27 - 1, 12);
+    expect(verdict(photon).margin).toBeCloseTo(16 ** 3 / 14 / 27 - 1, 12);
   });
 
   it('change fate where they should when tilted by a hair, and agree with the ray that is followed', () => {
     for (const r of [2.5, 4, 16]) for (const tilt of [-1e-3, -1e-9, -1e-15, 1e-15, 1e-9, 1e-3]) {
       const photon = photonFrom(at(lengthM(r), still), { right: 1, up: 0, forward: tilt });
       const expected = r > 3 ? 'escaped' : 'captured';
-      expect(verdict(photon, still).fate).toBe(expected);
-      expect(trace(photon, still, LONG).fate).toBe(expected);
+      expect(verdict(photon).fate).toBe(expected);
+      expect(trace(photon, LONG).fate).toBe(expected);
     }
   });
 });
@@ -103,14 +103,14 @@ describe('the one barrier', () => {
   it('gives the fate of every ray, coming in or going out, on both sides of the photon region', () => {
     let [inside, outside, open] = [0, 0, 0];
     each((photon, a) => {
-      const v = verdict(photon, a);
+      const v = verdict(photon);
       expect(v.fate).not.toBe('undecided');
       const found = barrier(photon, a);
       if (!found || radialPotential(found.w, photon, a) > 0) open++;
       else if (photon.w > found.w) inside++;
       else outside++;
       if (v.margin < 1e-4) return; // winds for too long
-      expect(trace(photon, a, { step: 0.05, maxSteps: 3000 }).fate).toBe(v.fate);
+      expect(trace(photon, { step: 0.05, maxSteps: 3000 }).fate).toBe(v.fate);
     });
     expect(Math.min(inside, outside, open)).toBeGreaterThan(500);
   });
@@ -118,7 +118,7 @@ describe('the one barrier', () => {
   it('has the depth it announces, computed without cancellation', () => {
     each((photon, a) => {
       const found = barrier(photon, a);
-      const { margin } = verdict(photon, a);
+      const { margin } = verdict(photon);
       if (!found) expect(margin).toBe(Infinity);
       else expect(Math.abs(margin - Math.abs(radialPotential(found.w, photon, a)))).toBeLessThan(1e-9 * (1 + photon.lambda ** 2 + Math.abs(photon.eta)));
     });
@@ -130,28 +130,28 @@ describe('critical rays', () => {
   const asymptotic = (orbit: number, a: Spin, r: number, sense: 1 | -1): Photon => {
     const { lambda, eta } = sphericalOrbit(lengthM(orbit), a);
     const w = 1 / r;
-    return { lambda, eta, localEnergy: 1, loss: 2, w, dw: sense * Math.sqrt(Math.max(0, radialPotential(w, { lambda, eta }, a))), n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
+    return { spin: a, lambda, eta, localEnergy: 1, loss: 2, w, dw: sense * Math.sqrt(Math.max(0, radialPotential(w, { lambda, eta }, a))), n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
   };
 
   it('are undecided when they head for the orbit, and decided when they leave it', () => {
     const a = spin(0.9);
     for (const orbit of [1.8, 2.4, 3.1, 3.6]) {
       for (const [r, sense] of [[20, 1], [orbit * 1.3, 1], [Math.max(1.5, orbit * 0.85), -1]] as const) {
-        const v = verdict(asymptotic(orbit, a, r, sense), a);
+        const v = verdict(asymptotic(orbit, a, r, sense));
         expect(v.towards).toBe(true);
         expect(v.margin).toBeLessThan(1e-11);
         // Rounding of the constants themselves can tip it: then the margin still says how close it was.
         expect(['undecided', 'captured', 'escaped']).toContain(v.fate);
       }
-      expect(verdict(asymptotic(orbit, a, 20, -1), a)).toMatchObject({ fate: 'escaped', towards: false });
-      expect(verdict(asymptotic(orbit, a, Math.max(1.5, orbit * 0.85), 1), a)).toMatchObject({ fate: 'captured', towards: false });
+      expect(verdict(asymptotic(orbit, a, 20, -1))).toMatchObject({ fate: 'escaped', towards: false });
+      expect(verdict(asymptotic(orbit, a, Math.max(1.5, orbit * 0.85), 1))).toMatchObject({ fate: 'captured', towards: false });
     }
   });
 
   it('are undecided on the orbit, where the followed ray circles until its budget is spent', () => {
     const photon = photonFrom(at(lengthM(3), still), { right: 1, up: 0, forward: 0 });
-    expect(verdict(photon, still)).toMatchObject({ fate: 'undecided', margin: 0, towards: false });
-    expect(trace(photon, still, { step: 0.1, maxSteps: 200 })).toMatchObject({ fate: 'unresolved', why: 'budget' });
+    expect(verdict(photon)).toMatchObject({ fate: 'undecided', margin: 0, towards: false });
+    expect(trace(photon, { step: 0.1, maxSteps: 200 })).toMatchObject({ fate: 'unresolved', why: 'budget' });
   });
 
   it('are the only undecided ones: a millionth of a millionth away, the answer is right', () => {
@@ -159,11 +159,11 @@ describe('critical rays', () => {
     for (const r of [4, 16, 120]) {
       const edge = Math.asin(Math.sqrt(27 * (1 - 2 / r)) / r);
       for (const e of [1e-6, 1e-9, 1e-12]) {
-        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 - e), 1)), still).fate).toBe('captured');
-        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 + e), 1)), still).fate).toBe('escaped');
+        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 - e), 1))).fate).toBe('captured');
+        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 + e), 1))).fate).toBe('escaped');
       }
       // Within rounding it may be undecided, never wrong by more than rounding.
-      expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge, 1)), still).margin).toBeLessThan(1e-12);
+      expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge, 1))).margin).toBeLessThan(1e-12);
     }
   });
 });
@@ -193,7 +193,7 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
         const principal = principalObserver(o, a);
         const { opening, look } = located(o, angle);
         const edge = photonFrom(o, look);
-        expect(verdict(edge, a).margin).toBeLessThan(1e-9 * (1 + edge.lambda ** 2 + edge.eta));
+        expect(verdict(edge).margin).toBeLessThan(1e-9 * (1 + edge.lambda ** 2 + edge.eta));
         // Just inside and just outside, moving along the half-plane of the principal frame.
         const own = located(principal, angle).opening;
         for (const [e, fate] of [[-1e-6, 'captured'], [1e-6, 'escaped']] as const) {
@@ -209,8 +209,8 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
     // Found while checking the review: searching around the forward direction had no meaning there.
     const a = spin(0.998);
     const o = at(lengthM(1.055 * staticLimit(a, 0)), a);
-    expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }), a).fate).toBe('captured');
-    expect(trace(photonFrom(o, { right: 0, up: 0, forward: -1 }), a, LONG).fate).toBe('captured');
+    expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 })).fate).toBe('captured');
+    expect(trace(photonFrom(o, { right: 0, up: 0, forward: -1 }), LONG).fate).toBe('captured');
     // Light comes from the sky through a window on one side only.
     const [right, left] = [located(o, 0), located(o, Math.PI)];
     expect(Math.sign(right.look.right)).toBe(Math.sign(left.look.right));
@@ -219,8 +219,8 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
   it('is met once by each half-plane between the two principal rays, which never turn back', () => {
     for (const a of SPINS) for (const r of [1.02 * horizon(a), 2.2, 3.1, 7, 120]) for (const theta of [0.3, 1.2, PLANE]) {
       const o = principalObserver(place(lengthM(r), theta), a);
-      expect(verdict(photonFrom(o, toLook(0, 0)), a)).toMatchObject({ fate: 'captured', margin: Infinity });
-      expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }), a)).toMatchObject({ fate: 'escaped', margin: Infinity });
+      expect(verdict(photonFrom(o, toLook(0, 0)))).toMatchObject({ fate: 'captured', margin: Infinity });
+      expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }))).toMatchObject({ fate: 'escaped', margin: Infinity });
       for (const angle of [0, 1.3, 2.9, 4.5]) {
         const fates = Array.from({ length: 181 }, (_, i) => fateOf(o, toLook((i * Math.PI) / 180, angle))).filter((f) => f !== 'undecided');
         expect(fates.filter((f, i) => i > 0 && f !== fates[i - 1])).toEqual(['escaped']);
@@ -231,7 +231,7 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
   it('is precise wherever AETHER looks from, and down to a millionth above the horizon', () => {
     for (const a of SPINS) for (const r of [4, 16, 46, 120]) for (const theta of [0.01, 0.8, PLANE]) for (let angle = 0; angle < 6.2; angle += 0.4) {
       const { look } = located(at(lengthM(r), a, theta), angle);
-      expect(verdict(photonFrom(at(lengthM(r), a, theta), look), a).margin).toBeLessThan(1e-12);
+      expect(verdict(photonFrom(at(lengthM(r), a, theta), look)).margin).toBeLessThan(1e-12);
       expect(Math.abs(Math.hypot(look.right, look.up, look.forward) - 1)).toBeLessThan(1e-14);
     }
     // Next to the horizon the sky is a small window behind the observer. Closer: kerr-horizon.test.ts.
@@ -261,62 +261,62 @@ describe('the spheres where a ray stops', () => {
   const SHORT = { step: 0.1, maxSteps: 100 };
 
   it('ends at once a ray that starts on the outer one and goes out: the case of the review', () => {
-    const ray = trace(from(16, look(-1)), still, { ...SHORT, until: lengthM(16) });
+    const ray = trace(from(16, look(-1)), { ...SHORT, until: lengthM(16) });
     expect(ray).toMatchObject({ fate: 'escaped', why: null, steps: 0, crossings: [] });
     // It has not moved: the direction is that of the camera.
     expect(ray.sky).toEqual([1, 0, 0]);
   });
 
   it('ends at once a ray that starts on the inner one and goes in', () => {
-    expect(trace(from(16, look(1)), still, { ...SHORT, stop: lengthM(16) })).toMatchObject({ fate: 'captured', steps: 0 });
+    expect(trace(from(16, look(1)), { ...SHORT, stop: lengthM(16) })).toMatchObject({ fate: 'captured', steps: 0 });
   });
 
   it('follows a ray that comes in from either of them, and ends it when it returns', () => {
-    const through = trace(from(16, look(1, 0.7)), still, { ...LONG, until: lengthM(16) });
+    const through = trace(from(16, look(1, 0.7)), { ...LONG, until: lengthM(16) });
     expect(through.fate).toBe('escaped');
     expect(through.steps).toBeGreaterThan(50);
-    expect(trace(from(16, look(1)), still, { ...LONG, until: lengthM(16) }).fate).toBe('captured');
-    expect(trace(from(2.6, look(-1)), still, { ...LONG, stop: lengthM(2.6) }).fate).toBe('escaped');
+    expect(trace(from(16, look(1)), { ...LONG, until: lengthM(16) }).fate).toBe('captured');
+    expect(trace(from(2.6, look(-1)), { ...LONG, stop: lengthM(2.6) }).fate).toBe('escaped');
     // Out from the inner sphere, turned back by the barrier, and in again.
-    const back = trace(from(2.6, look(-0.05, 1)), still, { ...LONG, stop: lengthM(2.6) });
+    const back = trace(from(2.6, look(-0.05, 1)), { ...LONG, stop: lengthM(2.6) });
     expect(back.fate).toBe('captured');
     expect(back.steps).toBeGreaterThan(2);
   });
 
   it('comes back within the first step if it must: a chord just under the surface', () => {
-    const ray = trace(from(16, look(1e-3, 1)), still, { step: 0.2, maxSteps: 50, until: lengthM(16) });
+    const ray = trace(from(16, look(1e-3, 1)), { step: 0.2, maxSteps: 50, until: lengthM(16) });
     expect(ray).toMatchObject({ fate: 'escaped', steps: 1 });
     expect(ray.sky?.[0]).toBeGreaterThan(0.99);
   });
 
   it('uses the acceleration when there is no radial speed', () => {
     // Above 3 M a tangential ray leaves; below, it falls.
-    expect(trace(from(16, look(0, 1)), still, { ...SHORT, until: lengthM(16) })).toMatchObject({ fate: 'escaped', steps: 0 });
-    expect(trace(from(16, look(0, 1)), still, { ...LONG, stop: lengthM(16) }).fate).toBe('escaped');
-    expect(trace(from(2.5, look(0, 1)), still, { ...SHORT, stop: lengthM(2.5) })).toMatchObject({ fate: 'captured', steps: 0 });
-    expect(trace(from(2.5, look(0, 1)), still, { ...LONG, until: lengthM(2.5) }).fate).toBe('captured');
+    expect(trace(from(16, look(0, 1)), { ...SHORT, until: lengthM(16) })).toMatchObject({ fate: 'escaped', steps: 0 });
+    expect(trace(from(16, look(0, 1)), { ...LONG, stop: lengthM(16) }).fate).toBe('escaped');
+    expect(trace(from(2.5, look(0, 1)), { ...SHORT, stop: lengthM(2.5) })).toMatchObject({ fate: 'captured', steps: 0 });
+    expect(trace(from(2.5, look(0, 1)), { ...LONG, until: lengthM(2.5) }).fate).toBe('captured');
     // On the circular orbit itself it stays on the sphere: neither in nor out.
-    expect(trace(from(3, look(0, 1)), still, { ...SHORT, until: lengthM(3) })).toMatchObject({ fate: 'unresolved', why: 'budget' });
+    expect(trace(from(3, look(0, 1)), { ...SHORT, until: lengthM(3) })).toMatchObject({ fate: 'unresolved', why: 'budget' });
   });
 
   it('refuses a ray that starts outside, and spheres in the wrong order, instead of running out of steps', () => {
     for (const forward of [-1, 1]) {
-      expect(() => trace(from(16, look(forward)), still, { ...SHORT, until: lengthM(15.9) })).toThrow(/outside the space/);
-      expect(() => trace(from(16, look(forward)), still, { ...SHORT, stop: lengthM(16.1) })).toThrow(/outside the space/);
-      expect(trace(from(16, look(forward)), still, { ...SHORT, until: lengthM(16.1), stop: lengthM(15.9) }).fate).toBe(forward > 0 ? 'captured' : 'escaped');
+      expect(() => trace(from(16, look(forward)), { ...SHORT, until: lengthM(15.9) })).toThrow(/outside the space/);
+      expect(() => trace(from(16, look(forward)), { ...SHORT, stop: lengthM(16.1) })).toThrow(/outside the space/);
+      expect(trace(from(16, look(forward)), { ...SHORT, until: lengthM(16.1), stop: lengthM(15.9) }).fate).toBe(forward > 0 ? 'captured' : 'escaped');
     }
-    expect(() => trace(from(16, look(1)), still, { ...SHORT, until: lengthM(20), stop: lengthM(20) })).toThrow(/horizon < stop < until/);
-    expect(() => trace(from(16, look(1)), still, { ...SHORT, stop: lengthM(2) })).toThrow(/horizon < stop < until/);
+    expect(() => trace(from(16, look(1)), { ...SHORT, until: lengthM(20), stop: lengthM(20) })).toThrow(/horizon < stop < until/);
+    expect(() => trace(from(16, look(1)), { ...SHORT, stop: lengthM(2) })).toThrow(/horizon < stop < until/);
   });
 
   it('counts a crossing of the plane that happens on the sphere itself, and none beyond', () => {
     const a = spin(0.5);
     const photon = photonFrom(at(lengthM(23), a, 1.1), { right: 0.3, up: -0.3, forward: 1 });
-    const whole = trace(photon, a, LONG);
+    const whole = trace(photon, LONG);
     const first = whole.crossings[0];
     expect(first).toBeDefined();
     if (!first) return;
-    const cut = (r: number, step: number): number => trace(photon, a, { step, maxSteps: 5000, stop: lengthM(r) }).crossings.length;
+    const cut = (r: number, step: number): number => trace(photon, { step, maxSteps: 5000, stop: lengthM(r) }).crossings.length;
     for (const step of [0.01, 0.1]) {
       // On either side of it, by a millionth: beyond the error of the step.
       expect(cut(first.r * (1 - 1e-6), 0.01)).toBe(1);
@@ -339,8 +339,8 @@ describe('close to the hole, under 4 M', () => {
     for (const q of rays) {
       const a = spin(q.spin);
       const photon = photonFrom(at(lengthM(q.r), a, q.theta, q.frame), { right: q.look[0], up: q.look[1], forward: q.look[2] });
-      expect(verdict(photon, a).fate).toBe(q.fate);
-      const ray = trace(photon, a, { step: 0.02, maxSteps: 8000, until: lengthM(until) });
+      expect(verdict(photon).fate).toBe(q.fate);
+      const ray = trace(photon, { step: 0.02, maxSteps: 8000, until: lengthM(until) });
       expect(ray.fate).toBe(q.fate);
       if (q.sky) expect(Math.hypot(...q.sky.map((x, i) => x - (ray.sky?.[i] ?? NaN)))).toBeLessThan(1e-5);
       if (q.first) expect(Math.abs((ray.crossings[0]?.r ?? NaN) / q.first[0] - 1)).toBeLessThan(1e-4);

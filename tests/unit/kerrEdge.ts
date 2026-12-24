@@ -4,6 +4,6 @@ import { shadowEdge, type Located } from '@/modules/singularity/physics/kerr/sha
 /** The edge of the shadow, where the test expects rounding to leave no doubt about it. */
 export function located(o: Observer, angle: number): Located {
   const edge = shadowEdge(o, angle);
-  if (edge.status !== 'located') throw new Error(`the edge is undetermined ${o.above} M above the horizon: ${edge.skyBetween.join(' to ')}`);
+  if (edge.status !== 'located') throw new Error(`the edge is undetermined ${o.height.above} M above the horizon: ${edge.skyBetween.join(' to ')}`);
   return edge;
 }

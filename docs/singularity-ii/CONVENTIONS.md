@@ -1,6 +1,6 @@
 # Conventions du moteur de Kerr
 
-> Validées par le fondateur et appliquées en phase B. Depuis C.2, `src/core/physics/units.ts` sert aussi au disque affiché, à spin nul ; `src/modules/singularity/physics/kerr/` n'est toujours branché sur rien.
+> Validées par le fondateur et appliquées en phase B. Depuis C.2, `src/core/physics/units.ts` sert aussi au disque affiché, à spin nul ; `src/modules/singularity/physics/kerr/` ne sert, depuis D.1, qu'au moteur de diagnostic.
 
 ## Unités
 
