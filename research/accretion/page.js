@@ -1,5 +1,5 @@
 /** The page itself. Also driven by capture.mjs, through window.compare. */
-import { around, createStage, film, measure } from './stage.js';
+import { around, createStage, film, local, measure, responses, whites } from './stage.js';
 import { CONFIGURATIONS, SERIES } from './scenes.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -99,7 +99,7 @@ $('time').onclick = async () => {
   $('text').hidden = false;
   refresh();
 };
-window.compare = { stage, measure, film, around, time, difference, configurations: CONFIGURATIONS, series: SERIES, overlay, canvas };
+window.compare = { stage, measure, film, around, whites, responses, local, time, difference, configurations: CONFIGURATIONS, series: SERIES, overlay, canvas };
 $('gain').value = '4';
 if (new URLSearchParams(location.search).has('driven')) $('status').textContent = 'ready';
 else refresh();

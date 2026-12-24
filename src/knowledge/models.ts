@@ -145,12 +145,13 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     sources: ['pageThorne1974', 'thorne1974', 'luminet1979', 'bardeen1972', 'abramowicz2013', 'li2005'],
     assumptions: [
       t('Disque mince, opaque et stationnaire, sur des orbites circulaires.', 'Thin, opaque, steady disk, on circular orbits.'),
-      t('Aucun couple au bord interne : rien n’y freine ni n’y pousse le gaz. L’hypothèse est classique, et discutée.', 'No torque at the inner edge: nothing holds back or pushes the gas there. The assumption is classical, and debated.'),
-      t('Chaque anneau rayonne comme un corps noir, autant dans toutes les directions.', 'Each ring radiates like a blackbody, evenly in every direction.'),
+      t('Couple nul au bord interne : aucun frottement n’y transmet de rotation. Ce n’est pas l’absence de toute force : la gravité y agit comme ailleurs. L’hypothèse est classique, et discutée.', 'Zero torque at the inner edge: no friction passes rotation on there. This is not the absence of any force: gravity acts there as elsewhere. The assumption is classical, and debated.'),
+      t('Chaque anneau rayonne comme un corps noir, avec la même intensité dans toutes les directions, pour qui tourne avec le gaz. La direction ne compte ensuite que par l’effet Doppler et la courbure de la lumière.', 'Each ring radiates like a blackbody, with the same intensity in every direction, for whoever circles with the gas. Direction then only matters through the Doppler effect and the bending of light.'),
       t('Hydrogène ionisé pour la limite d’Eddington.', 'Ionised hydrogen for the Eddington limit.'),
     ],
     validity: [
       t('De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.', 'From about 1 to 30 % of the Eddington limit. The upper bound rests on an opened source; the lower one is common usage, without a source checked here.'),
+      t('Les réglages d’AETHER vont plus loin que ce domaine, de 0,1 % à 100 % de la limite d’Eddington, pour laisser essayer. L’application le signale. Leurs bornes sont un choix, pas une limite de la physique.', 'The settings of AETHER go beyond this range, from 0.1 % to 100 % of the Eddington limit, to let you try. The application says so. Their bounds are a choice, not a limit of physics.'),
       t('Bord interne à 3 r_s, la dernière orbite stable : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.', 'Inner edge at 3 r_s, the last stable orbit: the case of the papers. Farther out, it is an approximation: the gas there still circles without falling, and the model does not say what stops the disk.'),
     ],
     simplifications: [
@@ -165,7 +166,8 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       t('Durcissement du spectre par l’atmosphère du disque, couronne, vents, champs magnétiques.', 'Hardening of the spectrum by the atmosphere of the disk, corona, winds, magnetic fields.'),
       t('Écoulements chauds à faible débit, comme celui de Sagittarius A*.', 'Hot flows at low accretion rates, such as that of Sagittarius A*.'),
     ],
-    artistic: [t('La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.', 'The temperature used for the hue on screen is a visual setting, distinct from this one. The image only takes from the model how the light is spread.')],
+    artistic: [t('La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.', 'The temperature used for the hue on screen is a visual setting, distinct from this one. The image only takes from the model how the light is spread.'),
+      t('Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.', 'The brightest point is always brought back to the same level, whatever the mass, the luminosity and the inner edge. Brightness on screen therefore does not tell which of two disks is more powerful: the computed values do.')],
     tests: [
       { file: 'tests/unit/accretion.test.ts', title: 'is that of the conservation laws, integrated in 34 digits from the metric alone' },
       { file: 'tests/unit/accretion.test.ts', title: 'agrees with the numbers printed by Luminet (1979) and Thorne (1974)' },
@@ -196,13 +198,16 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     uncertainties: [],
     absent: [t('Matière en chute sous la dernière orbite stable, jets, champs magnétiques.', 'Matter falling below the last stable orbit, jets, magnetic fields.')],
-    artistic: [t('Filaments, contraste, bord extérieur et luminosité absolue.', 'Filaments, contrast, outer edge and absolute brightness.')],
+    artistic: [
+      t('Filaments, contraste, bord extérieur et luminosité absolue.', 'Filaments, contrast, outer edge and absolute brightness.'),
+      t('Le défilement des filaments est une animation : il suit la vitesse orbitale du modèle, sans montrer de vraies structures du gaz.', 'The drift of the filaments is an animation: it follows the orbital speed of the model, without showing real structures of the gas.'),
+    ],
     tests: [
       { file: 'tests/unit/physics.test.ts', title: 'puts ISCO matter at half the speed of light' },
       { file: 'tests/unit/physics.test.ts', title: 'matches Kepler for the coordinate period' },
     ],
     testLimits: [t('Aucun test ne compare la texture à un gaz réel : c’est un choix visuel.', 'No test compares the texture with real gas: it is a visual choice.')],
-    since: '0.1.0', changed: '0.1.0',
+    since: '0.1.0', changed: '0.3.0',
   },
   shifts: {
     module: 'singularity', nature: 'theory',
@@ -214,14 +219,14 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     formulas: ['doppler', 'redshift'],
     sources: ['luminet1979', 'bardeen1972', 'carroll1997', 'james2015'],
-    assumptions: [t('Gaz en orbite circulaire, observateur immobile, émission isotrope de corps noir.', 'Gas on circular orbits, observer at rest, isotropic blackbody emission.')],
+    assumptions: [t('Gaz en orbite circulaire, observateur immobile, corps noir d’intensité isotrope dans le repère local du gaz.', 'Gas on circular orbits, observer at rest, blackbody of isotropic intensity in the local frame of the gas.')],
     validity: [t('Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique.', 'Exact within the model. As soon as a switch is off, the image matches no physical situation.')],
     simplifications: [], uncertainties: [],
     absent: [t('Mouvement propre de la caméra.', 'Motion of the camera itself.')],
     artistic: [t('Les couleurs partent d’une teinte choisie : elles montrent le sens du décalage, pas une couleur mesurée.', 'Colours start from a chosen hue: they show the direction of the shift, not a measured colour.')],
     tests: [{ file: 'tests/unit/physics.test.ts', title: 'splits the orbiting clock rate into gravitational and Doppler parts' }],
     testLimits: [t('Le facteur est vérifié par le calcul ; l’asymétrie de l’image n’est pas mesurée automatiquement.', 'The factor is checked by computation; the asymmetry of the image is not measured automatically.')],
-    since: '0.1.0', changed: '0.1.0',
+    since: '0.1.0', changed: '0.3.0',
   },
   colours: {
     module: 'common', nature: 'approximation',

@@ -26,6 +26,7 @@ La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à
 | `npm run docs` | Réécrit `SOURCES`, `MODELS`, `SCIENTIFIC_CORRECTIONS` et `ASSETS` depuis les registres |
 | `npm run notices` | Met à jour les avis de licence après un changement de dépendance, puis **lire la différence** |
 | `npm run measure` | Mesure les performances sur la machine utilisée, voir `docs/PERFORMANCE.md` |
+| `npm run release -- dev "PHASE"` | Donne son numéro à la livraison, juste avant son commit. Voir « Version » dans `docs/ARCHITECTURE.md` |
 | `npm run capture:destinations` | Refait les images d'Explorer depuis le build, si les vues d'un module changent |
 
 ## Science : non négociable
@@ -56,6 +57,7 @@ Lire `docs/EDUCATION.md` avant d'écrire un texte et `docs/UNITS.md` avant d'aff
 - Ce qui change à chaque image vit hors de React (`rig`, `view`, `postSettings`). Pas de `setState` par image.
 - Toute ressource GPU est créée par `useDisposable`, ou libérée par la classe qui la crée. three.js réalloue sans prévenir une ressource dessinée après son `dispose()`.
 - Tout texte visible existe en français et en anglais. Les espaces insécables françaises sont ajoutées par `frenchSpacing`.
+- Une seule police, Poppins, en deux graisses. Une valeur qui change utilise `--figures`. Un signe absent s'ajoute à `scripts/build-figures-font.py`, jamais par une autre famille.
 - Couleurs, tailles, rayons, ombres et durées viennent de `src/styles/tokens.css`. Aucune couleur dans une autre feuille, aucun `backdrop-filter` hors du jeton `--glass` (vérifié par test).
 - Commentaires en anglais, courts, sur le pourquoi.
 
@@ -78,8 +80,11 @@ Lire `docs/UX_GUIDELINES.md`, `docs/ART_DIRECTION.md` et `docs/DESIGN_SYSTEM.md`
 ## Performance
 
 - Ne jamais annoncer un chiffre qui n'a pas été mesuré, ni sans préciser le matériel.
+- Les essais sur les machines du fondateur se font juste avant le déploiement (`docs/RELEASE_CHECKLIST.md`). Ne pas en demander avant, et ne rien bloquer dans l'attente.
 - Un effet coûteux dépend du préréglage de qualité (`src/core/quality.ts`).
 
 ## Avant de conclure un travail
+
+**Chaque livraison a sa version** : `npm run release`, une fois, avec le nom de sa phase. Ne jamais écrire le numéro ailleurs que dans `package.json`.
 
 `npm run check`, puis `npm run test:e2e` si le rendu ou l'interface change. Mettre à jour `docs/STATUS.md`, `docs/CHANGELOG.md`, `docs/CHARTER_GAPS.md`, et `docs/DECISIONS.md` pour un choix structurant.

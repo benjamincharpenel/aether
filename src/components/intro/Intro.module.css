@@ -4,7 +4,7 @@
 .title { position: relative; justify-self: center; align-self: start; margin-top: 17vh; text-align: center; padding: 0 var(--edge); }
 .title h1 { line-height: 0; }
 .wordmark { width: min(72vw, 600px); height: auto; overflow: visible; }
-.slogan { margin-top: clamp(24px, 4.4vh, 42px); font: var(--w-voice) clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem) / 1.35 var(--serif); color: var(--text); text-wrap: balance; }
+.slogan { margin-top: clamp(24px, 4.4vh, 42px); font: var(--w-voice) clamp(1.125rem, 0.95rem + 0.75vw, 1.5rem) / 1.45 var(--sans); color: var(--text); text-wrap: balance; }
 .actions { position: relative; justify-self: center; display: grid; justify-items: center; margin-bottom: calc(9vh + var(--safe-bottom)); min-height: 60px; }
 .begin {
   min-height: 54px;
@@ -38,5 +38,5 @@
 .skip:hover { color: var(--text); background: var(--hover); }
 .approach { position: fixed; inset: 0; pointer-events: none; }
 .approach button { pointer-events: auto; }
-.distance { position: absolute; bottom: 9vh; left: 0; right: 0; text-align: center; font: var(--figure); font-variant-numeric: tabular-nums; }
+.distance { position: absolute; bottom: 9vh; left: 0; right: 0; text-align: center; font: var(--figure); }
 .distance span:first-child { color: var(--text-dim); margin-right: 0.6em; }

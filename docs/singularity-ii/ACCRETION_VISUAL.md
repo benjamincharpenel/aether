@@ -71,7 +71,7 @@ Suivent aussi : débit, longueur d'onde la plus émise, puissance par mètre car
 
 3440 × 1440, qualité Ultra, même instant, même grain, même exposition. Faites avec **les classes de rendu de l'application**, pas une imitation.
 
-| Vue | Lumière du disque, avant tons | Image finale | Pixels presque blancs (≥ 235) | Écart à l'écran : centile 99,9 | Maximum |
+| Vue | Lumière du disque, avant tons | Image finale | Au moins un canal ≥ 235 | Écart à l'écran : centile 99,9 | Maximum |
 | --- | --- | --- | --- | --- | --- |
 | 1. De face, 3 r_s | **+47,3 %** | +19,7 % | 34 692 → 47 313 | 70 / 255 | 133 |
 | 2. De face, 6 r_s | +0,50 % | +0,18 % | 104 615 → 105 578 | 1 | 16 |
@@ -83,6 +83,8 @@ Suivent aussi : débit, longueur d'onde la plus émise, puissance par mètre car
 | 8. Tranche, 6 r_s | +0,47 % | +0,08 % | 8 456 → 8 552 | 1 | 17 |
 
 Aucun canal n'atteint 255, ni avant ni après. Le plus clair reste à 250 de face et 251 de près (252 avant).
+
+> **Corrigé en C.2.1** : cette colonne s'appelait « pixels presque blancs ». Un seul canal très lumineux ne fait pas un pixel blanc. Le vrai compte des blancs, les parts du halo et de la courbe : [C21.md](C21.md).
 
 **Série thermique**, Doppler et décalage coupés :
 
@@ -133,7 +135,7 @@ Séquences au soixantième de seconde, qualité Basse, 860 × 360. Luminance moy
 | Bord de 3 à 6 r_s | 3,17 | **1,58** |
 | Bord de 6 à 3 r_s | 1,82 | 1,76 |
 
-**Aucun saut, aucune rupture, aucun scintillement nouveau** dans ces séquences. L'exposition n'est pas automatique : elle ne peut pas sauter. Changer de qualité donne le même éclat moyen, à 2 % près, avant comme après.
+**Aucun saut ni rupture de la luminosité moyenne** dans ces séquences. Une moyenne ne voit pas un scintillement local : contrôles par zone dans [C21.md](C21.md). L'exposition n'est pas automatique : elle ne peut pas sauter. Changer de qualité donne le même éclat moyen, à 2 % près, avant comme après.
 
 ## 6. Coût
 
@@ -172,7 +174,7 @@ La luminosité est dite « émise », jamais « reçue ». Pour un disque tronqu
 | Li et al., spin 0,9999 | 27 % | 4 % | 69 % |
 | **AETHER** | 24,6 % | 3,9 % | 71,6 % |
 
-À spin nul, l'accord est complet. À 0,9999, il manque 2,4 points de retour. **Explication probable, non démontrée** : leur total compte aussi la lumière absorbée puis réémise, surtout au centre, d'où elle retombe facilement. Le nôtre s'arrête à la première interception.
+À spin nul, l'accord est complet. À 0,9999, il manque 2,4 points de retour. **Écart inexpliqué quantitativement.** Li et al. suivent aussi la lumière absorbée, retraitée puis réémise, ce que le nôtre ne fait pas. Rien ne montre que cela suffise à expliquer ces 2,4 points.
 
 Nos 17 % à spin 0,998 ont cette même définition : énergie, première interception. Les 53 % concernent un seul anneau, le plus brillant. Les 5,2 % de lumière avalée de C.1 supposent un disque transparent, comme chez Thorne : **une autre question**. Référence inscrite pour la phase E. Aucune auto-irradiation n'est ajoutée ici.
 
@@ -197,7 +199,7 @@ Nos 17 % à spin 0,998 ont cette même définition : énergie, première interce
 - L'image ne reprend du modèle que la *répartition* de la lumière. Son éclat général et sa teinte restent des réglages artistiques.
 - Les séquences animées sont courtes et en basse définition.
 - Les images d'Explorer montrent encore l'ancien disque : elles seront refaites après validation.
-- E-22 reste ouvert. Avant la phase D : domaine numérique écrit, distance à l'horizon et Δ sans soustraction, verdict indécidable rendu comme tel.
+- E-22 : ouvert à cette date, résolu en C.2.1.
 
 ## 11. Décisions prises sans consigne
 
@@ -210,10 +212,12 @@ Nos 17 % à spin 0,998 ont cette même définition : énergie, première interce
 ## 12. Décisions artistiques à soumettre à Benjamin
 
 1. **L'exposition.** La garder, ou la baisser légèrement pour retrouver l'éclat d'avant ? Le réglage « Exposition » d'Expérimenter permet déjà d'essayer.
-2. **Le côté qui s'approche.** La zone presque blanche grandit d'un tiers de face. Acceptable, ou trop ?
+2. **Le côté qui s'approche.** La zone blanche, trois canaux à 235 ou plus, grandit de 29 % de face. Acceptable, ou trop ?
 3. **Le bord interne plus doux** : plus juste, moins tranché. Vous convient-il ?
 
 ## 13. Essayer sur la RTX 4070 Ti Super
+
+> Reporté juste avant le déploiement : essai M5 de la [liste](../RELEASE_CHECKLIST.md).
 
 Un seul fichier, `AETHER-comparaison-disque.html`, sans installation ni connexion :
 

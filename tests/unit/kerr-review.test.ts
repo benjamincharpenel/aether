@@ -8,7 +8,8 @@ import { horizon, staticLimit } from '@/modules/singularity/physics/kerr/metric'
 import { energyFarAway, observe, photonFrom, place, principalObserver, type Frame, type Look, type Observer, type Photon } from '@/modules/singularity/physics/kerr/observer';
 import { photonOrbits } from '@/core/physics/kerrOrbits';
 import { trace } from '@/modules/singularity/physics/kerr/rays';
-import { barrier, radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
+import { barrier, radialPotential, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
+import { located } from './kerrEdge';
 import { lengthM, spin, type LengthM, type Spin } from '@/core/physics/units';
 
 const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
@@ -129,7 +130,7 @@ describe('critical rays', () => {
   const asymptotic = (orbit: number, a: Spin, r: number, sense: 1 | -1): Photon => {
     const { lambda, eta } = sphericalOrbit(lengthM(orbit), a);
     const w = 1 / r;
-    return { lambda, eta, localEnergy: 1, w, dw: sense * Math.sqrt(Math.max(0, radialPotential(w, { lambda, eta }, a))), n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
+    return { lambda, eta, localEnergy: 1, loss: 2, w, dw: sense * Math.sqrt(Math.max(0, radialPotential(w, { lambda, eta }, a))), n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
   };
 
   it('are undecided when they head for the orbit, and decided when they leave it', () => {
@@ -177,9 +178,9 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
   it('is that of Synge at 2.5, 3, 4, 6, 16, 46 and 120 M: 111.640506 degrees at 2.5 M', () => {
     for (const r of RADII) for (const angle of [0, 1, PLANE, 2.5, Math.PI, 5]) for (const theta of [0, 0.8, PLANE]) {
       // The angle itself, as good as an arc sine lets it be next to a right angle.
-      expect(Math.abs(shadowEdge(at(r, still, theta), angle).opening - synge(r))).toBeLessThan(r === 3 ? 1e-7 : 1e-11);
+      expect(Math.abs(located(at(r, still, theta), angle).opening - synge(r))).toBeLessThan(r === 3 ? 1e-7 : 1e-11);
     }
-    expect(shadowEdge(at(lengthM(2.5), still), 0).opening * deg).toBeCloseTo(111.640506, 6);
+    expect(located(at(lengthM(2.5), still), 0).opening * deg).toBeCloseTo(111.640506, 6);
   });
 
   it('separates the rays that fall from those that leave, for both observers and every spin, at every place they can stand', () => {
@@ -190,11 +191,11 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
       for (const [frame, radii] of [['zamo', [...near, ...RADII]], ['static', [rest, rest * 1.05, ...RADII.filter((r) => r > rest)]]] as const) for (const r of radii) for (const angle of [0, 0.9, PLANE, 2.4, Math.PI, 5.2]) {
         const o = at(lengthM(r), a, theta, frame);
         const principal = principalObserver(o, a);
-        const { opening, look } = shadowEdge(o, angle);
+        const { opening, look } = located(o, angle);
         const edge = photonFrom(o, look);
         expect(verdict(edge, a).margin).toBeLessThan(1e-9 * (1 + edge.lambda ** 2 + edge.eta));
         // Just inside and just outside, moving along the half-plane of the principal frame.
-        const own = shadowEdge(principal, angle).opening;
+        const own = located(principal, angle).opening;
         for (const [e, fate] of [[-1e-6, 'captured'], [1e-6, 'escaped']] as const) {
           expect(fateOf(principal, toLook(own + e, angle))).toBe(fate);
         }
@@ -211,7 +212,7 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
     expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }), a).fate).toBe('captured');
     expect(trace(photonFrom(o, { right: 0, up: 0, forward: -1 }), a, LONG).fate).toBe('captured');
     // Light comes from the sky through a window on one side only.
-    const [right, left] = [shadowEdge(o, 0), shadowEdge(o, Math.PI)];
+    const [right, left] = [located(o, 0), located(o, Math.PI)];
     expect(Math.sign(right.look.right)).toBe(Math.sign(left.look.right));
   });
 
@@ -227,17 +228,16 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
     }
   });
 
-  it('is precise wherever AETHER looks from, and down to a millionth above the horizon (gap E-22 beyond)', () => {
+  it('is precise wherever AETHER looks from, and down to a millionth above the horizon', () => {
     for (const a of SPINS) for (const r of [4, 16, 46, 120]) for (const theta of [0.01, 0.8, PLANE]) for (let angle = 0; angle < 6.2; angle += 0.4) {
-      const { look } = shadowEdge(at(lengthM(r), a, theta), angle);
+      const { look } = located(at(lengthM(r), a, theta), angle);
       expect(verdict(photonFrom(at(lengthM(r), a, theta), look), a).margin).toBeLessThan(1e-12);
       expect(Math.abs(Math.hypot(look.right, look.up, look.forward) - 1)).toBeLessThan(1e-14);
     }
-    // Next to the horizon the sky is a small window behind the observer. Closer than this, digits run out:
-    // at 1e-14 the answer is wrong by a factor of millions, and nothing says so. Not yet solved.
+    // Next to the horizon the sky is a small window behind the observer. Closer: kerr-horizon.test.ts.
     for (const e of [1e-2, 1e-4, 1e-6]) {
       const r = 2 * (1 + e);
-      const window = Math.PI - shadowEdge(at(lengthM(r), still, 1, 'zamo'), 0).opening;
+      const window = Math.PI - located(at(lengthM(r), still, 1, 'zamo'), 0).opening;
       expect(Math.abs(window / Math.asin(Math.sqrt((27 * (r - 2)) / r) / r) - 1)).toBeLessThan(1e-6);
     }
   });
@@ -248,7 +248,7 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
       // The outer orbit turns against the hole: light received from it comes along the plane, without radial motion.
       for (const r of [inner, outer]) {
         const o = at(r, a, PLANE, 'principal');
-        const sides = [0, Math.PI].map((angle) => Math.abs(shadowEdge(o, angle).opening - PLANE));
+        const sides = [0, Math.PI].map((angle) => Math.abs(located(o, angle).opening - PLANE));
         expect(Math.min(...sides)).toBeLessThan(2e-6);
       }
     }

@@ -20,7 +20,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-10 | 16 | Aucun moyen de signaler une erreur | Moyenne | 0.2.3 | Corrigé, vérification complémentaire nécessaire |
 | E-11 | 19 | Aucune liste avant publication | Moyenne | 0.2.3 | Corrigé et vérifié |
 | E-12 | 09 | Accessibilité non auditée | Haute | 0.2.3, puis essais humains | En cours |
-| E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Consolidation | Bloqué |
+| E-13 | 11 | Aucune mesure sur du vrai matériel | Haute | Juste avant le déploiement | Reporté |
 | E-14 | 12 | Pas d'intégration continue | Moyenne | 0.2.4 | Corrigé et vérifié |
 | E-15 | 04 | Ambiance sonore provisoire, aucun son d'interaction | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
 | E-16 | 04 | Vitesse de contemplation fixe | Moyenne | 0.2.4 RESONANCE | Corrigé et vérifié |
@@ -29,7 +29,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
-| E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, avant la phase D | Ouvert |
+| E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, phase C.2.1 | Corrigé et vérifié |
 
 ## Détail
 
@@ -93,7 +93,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-13. Aucune mesure sur du vrai matériel
 
 - **Fait** : protocole et outil, [PERFORMANCE.md](PERFORMANCE.md).
-- **Bloqué par** : l'environnement de développement n'a pas de carte graphique.
+- **Reporté par décision du fondateur, 24 décembre 2026** : tous ses essais matériels se font juste avant le déploiement, avec la liste unique de [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Ils ne conditionnent plus la phase D.
+- **Ce qui ne change pas** : 60 images par seconde en 3440 × 1440 sur la RTX reste une condition de publication, et aucun chiffre logiciel ne passe pour une mesure de carte.
 
 ### E-14. Pas d'intégration continue
 
@@ -131,7 +132,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
 - **22 décembre 2026** : les trois écarts (+23 %, +12 %, −17 %) sont recalculés de façon indépendante par ChatGPT, et retrouvés à l'identique. La phase B de SINGULARITY II fournit les orbites nécessaires. **Toujours ouvert** : la correction appartient à la phase C.
 - **24 décembre 2026, phase C.1** : le disque relativiste est écrit et testé, sans être branché. Les trois écarts sont retrouvés avec le code de l'application, et leurs deux causes séparées : profil trop chaud, débit calculé avec un rendement fixe. Détail dans [ACCRETION.md](singularity-ii/ACCRETION.md). **Toujours ouvert** : la fermeture dépend de l'intégration visuelle (C.2) et de la validation du fondateur.
-- **24 décembre 2026, phase C.2** : profil et rendement corrigés ensemble, dans l'image, les nombres, les formules et les textes. Les huit comparaisons sont prêtes. **Toujours ouvert** : il manque la validation des images par le fondateur, sur une vraie carte graphique de préférence.
+- **24 décembre 2026, phase C.2** : profil et rendement corrigés ensemble, dans l'image, les nombres, les formules et les textes. Les huit comparaisons sont prêtes. **Toujours ouvert** : il manque la validation des images par le fondateur.
+- **24 décembre 2026, phase C.2.1** : revue technique favorable de ChatGPT. Le nouveau profil est le candidat principal, et le rendu est gelé. **Toujours ouvert** jusqu'à la décision du fondateur.
 
 ### E-18. Contenus produits avec une IA (nouveau)
 
@@ -154,14 +156,16 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Constat** : la fiche « Musique et ambiances » (`src/knowledge/models.ts`) porte encore « Coupés par défaut ». C'est faux depuis la v0.2.4 : le son commence à l'entrée, annoncé et refusable. Le reste de l'application le dit correctement.
 - **Corrigé en phase B**, dans les deux langues, après relecture du code du son et des scénarios de RESONANCE : départ au geste d'entrée, annonce, entrée en silence retenue, page rechargée muette. Un test unitaire et un scénario empêchent le retour de l'ancienne phrase.
 
-### E-22. Bord de l'ombre imprécis tout contre l'horizon (nouveau)
+### E-22. Bord de l'ombre imprécis tout contre l'horizon
 
 - **Constat**, seconde revue de ChatGPT, reproduit le 24 décembre 2026 : `shadowEdge` répond 0,785 rad au lieu de 2,6 × 10⁻⁷ pour un observateur à 10⁻¹⁴ rayon d'horizon au-dessus de lui.
 - **Domaine** : l'erreur relative dépasse un millième à partir de 3 × 10⁻¹⁰ au-dessus de l'horizon à spin ±0,998, et de 3 × 10⁻¹² à spin nul. Elle grandit ensuite, et **la fonction ne le signale pas**.
 - **Causes** : r² − 2r + a² perd ses chiffres près de l'horizon ; puis une réponse « indécidable » est prise pour une position précise du bord.
 - **Gravité** : basse. Rien n'utilise cette fonction dans l'application, et la caméra ne descend pas sous 2 r_s. À cette distance et au-delà, 12 600 directions contrôlées, aucune en défaut. **La précision n'est en revanche pas garantie pour tout observateur hors de l'horizon**, et les documents ne le disent plus.
 - **Solutions envisagées**, de la plus simple à la plus complète : refuser un observateur trop proche, à une distance écrite ; donner la distance à l'horizon elle-même, et calculer Δ = (r − r₊)(r − r₋) sans soustraction ; rendre un encadrement au lieu d'un point quand le verdict est indécidable ; remplacer la dichotomie par l'équation 48 de Perlick et Tsupko. Proposition : les deux premières.
-- **Échéance** : avant la phase D. Non corrigé en C.1, comme demandé. Un test fixe le domaine sûr.
+- **Corrigé en C.2.1**, avec les trois premières. `placeAbove` donne la hauteur elle-même ; Δ = h (h + 2√(1 − a²)) ; `shadowEdge` rend un encadrement, et une valeur seulement s'il est plus étroit qu'un millionième. Une troisième cause est apparue : la recherche se faisait près de π, où une petite fenêtre de ciel perd ses chiffres. Elle se fait maintenant à partir de la direction opposée.
+- **Preuve** : 7 152 bords, sept spins, trois observateurs, de 120 GM/c² à 10⁻⁸⁰ rayon d'horizon, face aux orbites sphériques calculées en 240 chiffres. **La valeur exacte est toujours dans l'encadrement.** Hauteur donnée : toujours un résultat, juste à 3 × 10⁻¹⁴. Rayon seul, avec rotation, à moins de 10⁻⁸ rayon d'horizon : « indéterminé », avec ses bornes. Les contre-exemples de ChatGPT sont des tests permanents (`kerr-horizon.test.ts`).
+- **Domaine numérique** : 10⁻⁸⁰ GM/c² au moins au-dessus de l'horizon, la profondeur contrôlée. En dessous, une erreur. Pour Sagittarius A*, c'est 10⁻⁷⁰ m, bien sous la longueur de Planck.
 
 ## Les vingt articles
 
@@ -171,11 +175,11 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17 et E-22 ouverts, prévus en 0.3.0 |
+| 05 Rigueur scientifique | E-06 en cours ; E-17 ouvert, images à valider ; E-22 corrigé |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
-| 11 Performances | E-13 bloqué |
+| 11 Performances | E-13 reporté juste avant le déploiement |
 | 12 Qualité | E-14 corrigé et vérifié |
 | 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert |
 | 14 Conformité juridique | E-09 et E-19 bloqués |

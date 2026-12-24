@@ -71,16 +71,22 @@ export const ASSETS: readonly Asset[] = [
     ],
   },
   {
-    id: 'newsreader', kind: 'font', shipped: true, title: t('Police Newsreader', 'Newsreader typeface'), author: 'The Newsreader Project Authors, Production Type',
-    origin: t('Paquet @fontsource-variable/newsreader.', 'Package @fontsource-variable/newsreader.'), version: '5.3.1', license: OFL, changes: SUBSET, duties: [FONT_DUTY], open: [],
+    id: 'poppins', kind: 'font', shipped: true, title: t('Police Poppins', 'Poppins typeface'), author: 'The Poppins Project Authors, Indian Type Foundry',
+    origin: t('Paquet @fontsource/poppins, graisses 400 et 500.', 'Package @fontsource/poppins, weights 400 and 500.'), version: '5.3.1', license: OFL, changes: SUBSET, duties: [FONT_DUTY], open: [],
   },
   {
-    id: 'hankenGrotesk', kind: 'font', shipped: true, title: t('Police Hanken Grotesk', 'Hanken Grotesk typeface'), author: 'The Hanken Grotesk Project Authors',
-    origin: t('Paquet @fontsource-variable/hanken-grotesk.', 'Package @fontsource-variable/hanken-grotesk.'), version: '5.3.1', license: OFL, changes: SUBSET, duties: [FONT_DUTY], open: [],
+    id: 'figures', kind: 'font', shipped: true, title: t('Chiffres et signes dérivés de Poppins', 'Figures and signs derived from Poppins'), author: 'The Poppins Project Authors ; AETHER',
+    origin: t('Fabriqués depuis Poppins par scripts/build-figures-font.py : src/assets/fonts/aether-figures-400.woff2, aether-figures-500.woff2.', 'Made from Poppins by scripts/build-figures-font.py: src/assets/fonts/aether-figures-400.woff2, aether-figures-500.woff2.'), version: null, license: OFL,
+    changes: t('Poppins n’a ni chiffres à largeur fixe, ni certains signes. Les dix chiffres sont replacés sur une largeur commune. Les exposants, indices et signes reprennent ses lettres réduites ou l’épaisseur de ses traits.', 'Poppins has neither figures of one width nor some of the signs. The ten figures are set on a common width. Superscripts, subscripts and signs reuse its letters, reduced, or the thickness of its strokes.'),
+    duties: [
+      t('Une version modifiée reste sous OFL 1.1, avec le texte de la licence et la mention de l’original : fait, dans le fichier et dans les avis livrés.', 'A modified version stays under the OFL 1.1, with the text of the licence and the notice of the original: done, in the file and in the shipped notices.'),
+      t('Un nom réservé ne peut pas être repris : la licence de Poppins n’en réserve aucun, et cette police porte un autre nom.', 'A reserved name cannot be reused: the licence of Poppins reserves none, and this font bears another name.'),
+    ],
+    open: [],
   },
   {
-    id: 'plexMono', kind: 'font', shipped: true, title: t('Police IBM Plex Mono', 'IBM Plex Mono typeface'), author: 'IBM Corp.',
-    origin: t('Paquet @fontsource/ibm-plex-mono.', 'Package @fontsource/ibm-plex-mono.'), version: '5.3.2', license: OFL, changes: SUBSET, duties: [FONT_DUTY], open: [],
+    id: 'manrope', kind: 'font', shipped: true, title: t('Lettres grecques de Manrope', 'Greek letters of Manrope'), author: 'The Manrope Project Authors',
+    origin: t('Paquet @fontsource-variable/manrope, seul le fichier des lettres grecques, que Poppins n’a pas.', 'Package @fontsource-variable/manrope, only the file of Greek letters, which Poppins does not have.'), version: '5.3.2', license: OFL, changes: SUBSET, duties: [FONT_DUTY], open: [],
   },
   {
     id: 'katexFonts', kind: 'font', shipped: true, title: t('Polices mathématiques de KaTeX', 'KaTeX mathematical fonts'), author: 'Design Science, Inc. ; Khan Academy',

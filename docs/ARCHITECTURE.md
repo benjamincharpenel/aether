@@ -93,6 +93,30 @@ Un seul triangle plein écran. Pour chaque pixel : passage du repère local de l
 - **Savoir** : registre complet, conversions, comparaisons, proportions, valeurs extrêmes, formules évaluées et comparées à la physique, liens de l'Atlas, recherche, persistance du niveau.
 - L'adresse `#debug` expose `window.aether` (caméra, vue, paramètres). C'est ce qu'utilisent ces tests.
 
+## Version
+
+**Une seule source** : `version` et `release` (nom, phase) dans `package.json`. `tools/build-info.ts` y ajoute, au moment du build ou du lancement du serveur, le commit, l'état des fichiers, la date et la nature du build. Vite écrit le tout dans l'application (`__BUILD__`), et `src/core/version.ts` le donne aux composants. Aucun serveur, aucune dépendance.
+
+| Étape | Numéro | Affichage permanent |
+| --- | --- | --- |
+| Développement | `0.3.0-dev.6` | « Version de développement • v0.3.0-dev.6 » |
+| Candidate | `0.3.0-rc.1` | « Version candidate • v0.3.0-rc.1 » |
+| Stable | `0.3.0` | Aucun. Dans Paramètres seulement |
+
+**Le nombre après `dev` est le rang de la livraison dans le cycle.** Pour la 0.3.0, cinq ont été enregistrées avant l'affichage : A, B, B.1, C.1 et C.2. C.2.1 est donc la sixième. Il avance d'un pas par livraison, à la main, juste avant son commit :
+
+```bash
+npm run release -- dev "ACCRETION C.2.2"
+```
+
+Un test, un build, un rechargement ou un serveur ne l'avancent jamais. **Deux builds de la même étape se distinguent par le commit**, et « modifié depuis » signale des fichiers non enregistrés.
+
+- **Sans Git, ou dans un dossier copié dans un autre dépôt** : commit « non disponible », jamais deviné. Un hébergeur peut le donner par `AETHER_COMMIT` ; GitHub le fait déjà. Un dépôt sans historique suffit.
+- **Nature du build** : serveur, local, intégration continue (`CI`), prévisualisation (`AETHER_BUILD=preview`).
+- **Build reproductible** : `SOURCE_DATE_EPOCH` fixe la date.
+- **Comparer des images** : les valeurs qui changent portent `data-build`, ce qui permet de les masquer.
+- L'application ne prétend pas connaître une version plus récente : elle ne demande rien à personne.
+
 ## Son
 
 `src/core/audio` ne connaît ni React ni les réglages ; `src/hooks/useSound.ts` l'y relie. Un module déclare ce que l'on y entend dans `soundscape` (`ModuleBundle`), avec des adresses de `src/data/recordings.ts`. L'interface annonce ses gestes par `sign('open')`, sans savoir si quelqu'un écoute. Détail dans [AUDIO.md](AUDIO.md) ; production dans `tools/score`.

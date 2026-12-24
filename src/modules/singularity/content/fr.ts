@@ -36,7 +36,7 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
     items: [
       { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Trajectoires de la lumière : géodésiques nulles de la métrique de Schwarzschild, vérifiées contre la solution exacte à mieux que 0,3° près dans les tests automatisés.' },
       { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Décalages gravitationnel et Doppler d’un gaz en orbite circulaire, vus par un observateur immobile.' },
-      { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'Répartition de la lumière dans le disque : solution relativiste d’un disque mince, sans couple au bord interne.' },
+      { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'Répartition de la lumière dans le disque : solution relativiste d’un disque mince, à couple nul au bord interne.' },
       { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions et éclats de 41 487 étoiles, jusqu’à la [[magnitude|magnitude]] 8, et couleurs de toutes sauf 112.' },
     ],
   },
@@ -46,14 +46,15 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
       { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Loin du trou noir, au-delà du disque, la déviation utilise la formule du champ faible.' },
       { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le disque est une couche gaussienne d’épaisseur constante en proportion du rayon. Son opacité est réglable, sans calcul de transfert radiatif.' },
       { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le retard de la lumière est ignoré : tout le disque est montré au même instant.' },
-      { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'Un bord interne plus loin que 3 r_s : le modèle suppose que rien n’y freine le gaz, sans dire ce qui arrête le disque.' },
+      { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'Un bord interne plus loin que 3 r_s : le modèle y garde un couple nul : aucun frottement ne transmet de rotation à travers le bord. Il ne dit pas ce qui arrête le disque.' },
       { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Les étoiles sont traitées comme de petites taches, que la lentille étire. Une vraie étoile resterait ponctuelle et changerait d’éclat. Leur contraste est comprimé pour l’écran.' },
     ],
   },
   artistic: {
     title: 'Artistique',
     items: [
-      { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture du gaz, teinte et éclat général du disque, halo lumineux, grain de l’image.' },
+      { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture du gaz, teinte et éclat général du disque, halo lumineux, grain de l’image. Le défilement des filaments est une animation, réglée sur la vitesse orbitale du modèle.' },
+      { id: 'artistic.brightness', evidence: 'artistic', sources: [], basis: ['model:thinDisk', 'model:diskLayer'], text: 'La répartition de la lumière suit le modèle relativiste, mais son maximum est toujours ramené au même niveau, pour que le disque reste lisible quand vous changez ses réglages. Deux disques peuvent donc paraître aussi lumineux et émettre des puissances très différentes.' },
       { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Nuages et poussières de la Voie lactée : la bande suit le vrai plan galactique, ses détails sont inventés.' },
       { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'Le ciel est celui de la Terre, placé derrière un trou noir imaginaire. Les masses proposées sont réelles, l’image ne reconstitue aucun de ces objets.' },
     ],
@@ -72,7 +73,7 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
 const simple: Statement[] = [
   { id: 'simple.image', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'La forme de l’image est calculée : pour chaque point de l’écran, le programme suit un rayon de lumière autour du trou noir, selon les équations d’Einstein.' },
   { id: 'simple.disk', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le disque de gaz est simplifié : c’est une fine couche régulière. Les vrais disques sont plus turbulents et plus compliqués.' },
-  { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'La couleur orangée, les filaments et le halo sont des choix visuels. La Voie lactée du fond est dessinée, mais ses étoiles brillantes sont à leur vraie place.' },
+  { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'La couleur orangée, les filaments, le halo et la luminosité d’ensemble sont des choix visuels. La Voie lactée du fond est dessinée, mais ses étoiles brillantes sont à leur vraie place.' },
   { id: 'simple.missing', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Il manque des choses : les vrais trous noirs tournent sans doute sur eux-mêmes, et certains lancent des jets de matière.' },
 ];
 

@@ -1,19 +1,20 @@
 # État du projet
 
-Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 décembre 2026**, et fusionnée dans `main` à sa demande.
+Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 décembre 2026**, et fusionnée dans `main` à sa demande.
 
 **RESONANCE : critères artistiques approuvés** : « Beyond the Horizon » dans sa variation douce, ambiances, sons d'interaction, confort d'écoute prolongée, immersion sonore au lancement, cohérence audiovisuelle. Cette validation est artistique : elle n'est ni une autorisation de publication, ni un avis juridique, ni une vérification sur tous les appareils. Les écarts ouverts le restent : [CHARTER_GAPS.md](CHARTER_GAPS.md).
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
-**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque, validée. Étape C.2, le disque relativiste à l'image, terminée le 24 décembre 2026 et en attente de validation** ([ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md)) : unités, métrique, orbites, observateurs, trajets de la lumière et ombre d'un trou noir en rotation sont testés mais **branchés sur rien**. **Le disque, lui, a changé à l'écran** : profil et rendement relativistes, à spin nul. Trajets de la lumière, ombre, exposition, halo et son sont ceux de la 0.2.4. Seul Open Knowledge change : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
+**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque, validée. Étape C.2, le disque relativiste à l'image : revue technique favorable, images à valider par le fondateur** ([ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md)). **Étape C.2.1, v0.3.0-dev.6, terminée et en attente de validation** ([C21.md](singularity-ii/C21.md)) : E-22 résolu, version affichée, Poppins. **Kerr** : unités, métrique, orbites, observateurs, trajets de la lumière et ombre d'un trou noir en rotation sont testés mais **branchés sur rien**. **Le disque, lui, a changé à l'écran** : profil et rendement relativistes, à spin nul. Trajets de la lumière, ombre, exposition, halo et son sont ceux de la 0.2.4. La phase B n'avait changé qu'Open Knowledge : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
 
 ## Fonctionne
 
 - Introduction, approche, interface complète en français et en anglais.
 - SINGULARITY, premier objet : trou noir de Schwarzschild et disque d'accrétion.
 - Navigation par quatre intentions, prise en main, contemplation, aide et conseils. Voir [UX_GUIDELINES.md](UX_GUIDELINES.md) et [UX_AUDIT.md](UX_AUDIT.md).
-- Identité visuelle « Celestial Elegance », validée par le fondateur. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
+- Identité visuelle « Celestial Elegance », validée par le fondateur. **Poppins depuis C.2.1**, à valider.
+- **Version affichée** dans l'interface et dans Paramètres. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - **Open Knowledge** : 49 sources, 15 modèles dont trois en préparation, 9 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
@@ -26,9 +27,9 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 398 sur 398, dont 76 pour la physique de Kerr et 27 pour le disque relativiste |
+| Tests unitaires | 422 sur 422, dont 85 pour la physique de Kerr, 29 pour le disque relativiste et 11 pour la version |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 52 sur 52 |
+| Scénarios de bout en bout, Chromium | 55 sur 55 |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
@@ -46,6 +47,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Image 3D depuis la 0.2.4 | Avec l'ancien profil remis en place, 19 vues identiques au bit près : seul le disque a changé. Nouvelles vues en attente de validation |
 | Physique de Kerr, non branchée | 25 200 rayons sur 168 configurations : aucun mal classé au pas 0,1. Jusqu'à 4 GM/c², 5 030 rayons de plus : aucun. Détail et maximums dans [singularity-ii/KERR.md](singularity-ii/KERR.md) |
+| Bord de l'ombre de Kerr, tout près de l'horizon | 7 152 bords face à 240 chiffres : la valeur exacte est toujours dans l'encadrement rendu |
 | Disque relativiste, à l'image | 864 valeurs face à une référence en 34 chiffres : 2 × 10⁻¹⁴ au pire, hors du ras du bord. Dans le shader : 2 × 10⁻⁴ au pire |
 | Shaders, moteur, physique | Aucun fichier modifié par AURA, INTEGRITY ni RESONANCE, hors déclaration du son et version |
 | Performances | Même outil, rendu logiciel : identiques à AURA, son éteint ou allumé. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
@@ -56,6 +58,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 ## Pas encore vérifié
 
+- **Tout essai sur les machines du fondateur** : reporté juste avant le déploiement, par sa décision. Liste unique : [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 - **Fréquence d'images sur un vrai GPU.** L'environnement de développement n'a qu'un rendu logiciel (environ 2 images par seconde en 960 × 560, qualité Moyenne), ce qui ne dit rien d'une carte graphique. L'objectif de 60 images par seconde n'est donc **ni atteint ni démenti**. L'application affiche la valeur mesurée dans Paramètres.
 - Firefox, Safari, Edge et téléphones réels. Le petit écran n'est testé que par émulation dans Chromium.
 - **Le son sur Safari, Firefox et de vrais téléphones** : aucun essai consigné. La validation artistique du fondateur n'en tient pas lieu.
@@ -66,7 +69,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt et un écarts suivis, dont douze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt-deux écarts suivis, dont treize corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -82,4 +85,4 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 ## Prochaine étape conseillée
 
-Validation par le fondateur des images de l'étape C.2, puis revue de ChatGPT. **La phase D n'est pas commencée.** La mesure sur la RTX 4070 Ti Super, avec `research/kerr/gpu/bench.html`, reste attendue. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de C.2.1 par ChatGPT, puis validation par le fondateur : images du disque, Poppins, version affichée. **La phase D n'est pas commencée.** Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

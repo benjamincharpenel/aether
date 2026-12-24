@@ -65,7 +65,7 @@ async function open(quality, material = 'light', motion = 'reduced') {
   );
   const start = Date.now();
   await page.goto('http://localhost:4185/#debug');
-  await page.locator('main button').first().waitFor({ timeout: 120_000 });
+  await page.locator('main [aria-describedby]').waitFor({ timeout: 120_000 });
   const loadMs = Date.now() - start;
   await page.keyboard.press('Escape');
   await page.locator('header').first().waitFor({ timeout: 60_000 });

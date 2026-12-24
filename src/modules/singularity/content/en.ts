@@ -109,7 +109,7 @@ export const en: SingularityCopy = {
     simple: [
       { id: 'simple.image', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'The shape of the image is computed: for every point of the screen, the program follows a ray of light around the black hole, using Einstein’s equations.' },
       { id: 'simple.disk', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'The disk of gas is simplified: it is a thin, regular layer. Real disks are more turbulent and more complicated.' },
-      { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'The orange colour, the filaments and the glow are visual choices. The Milky Way in the background is drawn, but its bright stars are in their true places.' },
+      { id: 'simple.choices', evidence: 'artistic', sources: ['hyg'], basis: ['model:diskLayer', 'model:milkyWay', 'model:stars'], text: 'The orange colour, the filaments, the glow and the overall brightness are visual choices. The Milky Way in the background is drawn, but its bright stars are in their true places.' },
       { id: 'simple.missing', evidence: 'approximation', sources: [], basis: ['model:lightPaths'], text: 'Some things are missing: real black holes probably spin, and some launch jets of matter.' },
     ],
     method: {
@@ -128,7 +128,7 @@ export const en: SingularityCopy = {
         items: [
           { id: 'exact.lightPaths', evidence: 'calculated', sources: ['schwarzschild1916'], basis: ['model:lightPaths'], text: 'Light paths: null geodesics of the Schwarzschild metric, checked against the exact solution to better than 0.3° in the automated tests.' },
           { id: 'exact.shifts', evidence: 'calculated', sources: ['bardeen1972', 'luminet1979'], basis: ['model:shifts'], text: 'Gravitational and Doppler shifts of gas on circular orbits, as seen by an observer at rest.' },
-          { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'How light is spread over the disk: relativistic solution of a thin disk, without torque at the inner edge.' },
+          { id: 'exact.disk', evidence: 'calculated', sources: ['pageThorne1974', 'luminet1979'], basis: ['model:thinDisk'], text: 'How light is spread over the disk: relativistic solution of a thin disk, with zero torque at the inner edge.' },
           { id: 'exact.stars', evidence: 'observed', sources: ['hyg', 'ballesteros2012'], basis: ['model:stars'], text: 'Positions and brightness of 41,487 stars, down to [[magnitude|magnitude]] 8, and colours of all but 112.' },
         ],
       },
@@ -138,14 +138,15 @@ export const en: SingularityCopy = {
           { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField'], text: 'Far from the black hole, beyond the disk, bending uses the weak-field formula.' },
           { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'The disk is a Gaussian layer whose thickness is a constant fraction of the radius. Its opacity is adjustable, with no radiative transfer.' },
           { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Light travel time is ignored: the whole disk is shown at the same instant.' },
-          { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'An inner edge farther than 3 r_s: the model assumes that nothing holds back the gas there, without saying what stops the disk.' },
+          { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'An inner edge farther than 3 r_s: the model keeps a zero torque there: no friction passes rotation on through the edge. It does not say what stops the disk.' },
           { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Stars are treated as small spots, which the lens stretches. A real star would remain a point and change in brightness. Their contrast is compressed for the screen.' },
         ],
       },
       artistic: {
         title: 'Artistic',
         items: [
-          { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture of the gas, hue and overall brightness of the disk, glow, image grain.' },
+          { id: 'artistic.disk', evidence: 'artistic', sources: [], basis: ['model:diskLayer'], text: 'Texture of the gas, hue and overall brightness of the disk, glow, image grain. The drift of the filaments is an animation, set to the orbital speed of the model.' },
+          { id: 'artistic.brightness', evidence: 'artistic', sources: [], basis: ['model:thinDisk', 'model:diskLayer'], text: 'The way light is spread follows the relativistic model, but its maximum is always brought back to the same level, so that the disk stays readable when you change its settings. Two disks can thus look equally bright and give off very different powers.' },
           { id: 'artistic.milkyWay', evidence: 'artistic', sources: [], basis: ['model:milkyWay'], text: 'Clouds and dust of the Milky Way: the band follows the real galactic plane, its details are invented.' },
           { id: 'artistic.sky', evidence: 'artistic', sources: [], basis: ['model:stars'], text: 'The sky is the one seen from Earth, placed behind an imaginary black hole. The proposed masses are real, but the image does not reconstruct any of these objects.' },
         ],

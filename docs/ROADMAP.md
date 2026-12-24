@@ -28,21 +28,33 @@ L'identité sonore : une pièce originale, deux ambiances, huit sons d'interacti
 
 ## 0.2.x Consolidation
 
-- Mesurer la fréquence d'images sur de vrais GPU (intégré, milieu et haut de gamme) et ajuster les préréglages.
-- Essais sur Firefox, Safari, et vrais téléphones.
+- Mesures sur de vraies cartes, Firefox, Safari, Mac et téléphones : **regroupées juste avant le déploiement**, par décision du fondateur ([RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)). Aucun développement ne les attend.
 - Essais avec des lecteurs d'écran et des personnes concernées ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
-## 0.3.0 SINGULARITY II (phases A et B terminées)
+## 0.3.0 SINGULARITY II (phases A, B et C terminées, C à valider)
 
 Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 
 - **A. FOUNDATIONS** : étude. Validée par le fondateur.
-- **B. KERR** : physique du trou noir en rotation, testée, non branchée. À valider.
-- **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. Doit fermer l'écart E-17.
+- **B. KERR** : physique du trou noir en rotation, testée, non branchée. Validée.
+- **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. À l'écran depuis C.2. Fermera l'écart E-17 à la validation du fondateur.
+- **C.2.1** : E-22 résolu, version de développement affichée, typographie Poppins.
 - **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer.
 - **E. DISCOVERY** : l'expérience et les explications.
+
+## Prochaines musiques (décision du fondateur, 24 décembre 2026)
+
+Une première playlist de **10 compositions originales, créées avec Suno**. Rien n'est commencé, et le son actuel ne change pas.
+
+| Qui | Quoi |
+| --- | --- |
+| ChatGPT | Direction artistique, préparation des consignes musicales |
+| Benjamin | Génération et sélection |
+| Claude, plus tard | Intégration, transitions, volumes, gestion de la lecture |
+
+Avant l'intégration, chaque morceau reçoit sa fiche ([AUDIO_VISION.md](AUDIO_VISION.md)). **À vérifier alors** : les conditions de Suno et de l'abonnement utilisé, pour les droits d'usage et de publication. Elles n'ont pas été lues à ce jour.
 
 ## Après la 0.3.0
 

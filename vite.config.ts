@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { buildInfo } from './tools/build-info.ts';
 import { notices } from './tools/notices.ts';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -14,13 +15,29 @@ const katexFonts: Plugin = {
       : null,
 };
 
-export default defineConfig({
+/** The two files of Poppins that every screen needs, asked for with the page rather than after its style sheet. */
+const preloadFonts: Plugin = {
+  name: 'aether:preload-fonts',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_, { bundle }) =>
+      Object.keys(bundle ?? {})
+        .filter((file) => /poppins-latin-[45]00-/.test(file))
+        .map((file) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: true, href: `./${file}` }, injectTo: 'head' as const })),
+  },
+};
+
+export default defineConfig(({ command }) => ({
+  define: { __BUILD__: JSON.stringify(buildInfo(import.meta.dirname, command)) },
   // Relative base: the build can be served from any sub-path or static host.
   base: './',
-  plugins: [react(), notices(), katexFonts],
+  plugins: [react(), notices(), katexFonts, preloadFonts],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
     target: 'es2023',
+    // A font written inside the style sheet would be refused by the security policy, and never cached apart.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
     // three.js alone is ~700 kB minified; it is isolated in its own cacheable chunk.
     chunkSizeWarningLimit: 900,
     rolldownOptions: {
@@ -38,4 +55,4 @@ export default defineConfig({
     },
   },
   test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
-});
+}));

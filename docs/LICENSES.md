@@ -15,11 +15,12 @@ Le build relève lui-même les paquets npm dont du code, un style ou une police 
 | Ressource | Obligation | Où elle est remplie |
 | --- | --- | --- |
 | Bibliothèques MIT et ISC | Garder l'avis de copyright et le texte de la licence | `THIRD_PARTY_NOTICES` |
-| Quatre familles de polices, OFL 1.1 | Joindre la licence ; ne pas vendre la police seule ; ne pas réutiliser un nom réservé pour une version modifiée | `THIRD_PARTY_NOTICES`, crédits de l'application |
+| Poppins, Manrope et KaTeX, OFL 1.1 | Joindre la licence ; ne pas vendre la police seule ; ne pas réutiliser un nom réservé pour une version modifiée | `THIRD_PARTY_NOTICES`, crédits de l'application |
+| Chiffres et signes dérivés de Poppins, OFL 1.1 | Rester sous OFL, garder la mention de l'original. La licence de Poppins ne réserve aucun nom ; la police dérivée en porte un autre | Dans le fichier, `THIRD_PARTY_NOTICES`, [ASSETS.md](ASSETS.md) |
 | Catalogue HYG v4.1, CC BY-SA 4.0 | Citer l'auteur, la licence, un lien, les modifications (section 3.a) ; partager l'adaptation sous la même licence (section 3.b) ; aucune restriction technique ajoutée | `THIRD_PARTY_NOTICES`, crédits, [ASSETS.md](ASSETS.md) |
 | Instruments enregistrés, CC0 1.0 | Aucune. Cités parce que leurs auteurs le demandent | `THIRD_PARTY_NOTICES`, crédits, [AUDIO.md](AUDIO.md) |
 
-**Deux découvertes de cet inventaire.** Newsreader n'était pas créditée dans l'application. Les polices mathématiques livrées par KaTeX portent dans leurs fichiers une licence OFL 1.1, alors que le paquet annonce MIT : les deux textes sont maintenant livrés.
+**Deux découvertes de l'inventaire de la 0.2.3.** Newsreader, employée alors, n'était pas créditée dans l'application. Les polices mathématiques livrées par KaTeX portent dans leurs fichiers une licence OFL 1.1, alors que le paquet annonce MIT : les deux textes sont maintenant livrés.
 
 ## Le catalogue HYG, en détail
 

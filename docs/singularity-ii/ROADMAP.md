@@ -1,6 +1,6 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **La phase D n'est pas commencée.**
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **La phase D n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
 
 ```mermaid
 flowchart LR
@@ -35,9 +35,9 @@ flowchart LR
 | | |
 | --- | --- |
 | **Livrables** | `kerr.frag.glsl`, disque traversé au point exact, bord de l'ombre lissé, repli, préréglages, comparaison du shader à la double précision |
-| **Dépend de** | B, C, et **une mesure sur la RTX** |
+| **Dépend de** | B, C, et leur validation technique |
 | **Risques** | Compilation sous Direct3D ; cartes intégrées ; éclat du disque à spin élevé |
-| **Acceptation** | Zéro rayon mal classé ; centile 99 sous un demi-pixel ; 19 vues de référence identiques au bit près pour le shader actuel ; 60 images par seconde sur la RTX en 3440 × 1440, mesurées |
+| **Acceptation** | Zéro rayon mal classé ; centile 99 sous un demi-pixel ; 19 vues de référence identiques au bit près pour le shader actuel ; coût comparé à l'actuel en rendu logiciel, annoncé comme tel. **Avant publication seulement** : 60 images par seconde sur la RTX en 3440 × 1440, mesurées |
 | **Visible** | Derrière `#debug` seulement |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
@@ -50,7 +50,7 @@ flowchart LR
 
 À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
 
-**À résoudre avant la phase D** : E-22. Un domaine numérique écrit ; la distance à l'horizon et Δ calculés sans soustraction ; un verdict indécidable rendu comme tel, jamais pris pour une position.
+**E-22 est résolu** (C.2.1) : la hauteur au-dessus de l'horizon est une donnée, Δ est un produit, et un bord que l'arrondi cache est rendu comme un encadrement. Le shader de D devra suivre la même règle en simple précision.
 
 **Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; si un rayon est arrêté tôt grâce au verdict, le décider par le côté de la barrière et jamais par le signe d'un potentiel presque nul, avec une tolérance refaite pour la simple précision ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 

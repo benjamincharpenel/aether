@@ -37,9 +37,9 @@
 .constants { margin-top: 6px; font-size: var(--size-small); }
 .constants li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .constants li:last-child { border: 0; }
-.constants li > span { display: block; font: 400 var(--size-tiny) / 1.6 var(--mono); color: var(--text-dim); }
+.constants li > span { display: block; font: var(--w-text) var(--size-tiny) / 1.6 var(--figures); color: var(--text-dim); }
 
 @media (max-width: 860px) {
   .body { padding: 0 14px 20px; }
-  .intro { font-size: 1.25rem; }
+  .intro { font-size: 1.0625rem; }
 }

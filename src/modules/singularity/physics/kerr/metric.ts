@@ -9,8 +9,23 @@ import type { LengthM, RateM, Spin } from '@/core/physics/units';
 
 const m = (value: number): LengthM => value as LengthM;
 
+/** sqrt(1 - a^2), half the distance between the two horizons. Written as a product: 1 - a * a would lose digits near a = 1. */
+export const halfGap = (a: Spin): number => Math.sqrt((1 - a) * (1 + a));
+
 /** Outer event horizon (BPT 2.6). */
-export const horizon = (a: Spin): LengthM => m(1 + Math.sqrt(1 - a * a));
+export const horizon = (a: Spin): LengthM => m(1 + halfGap(a));
+
+/**
+ * Height above the horizon, r - r+. Taking 1 away first is exact, so that the only error is that of the
+ * square root: 1 + halfGap(a) would already have been rounded, by more than the height itself in the end.
+ */
+export const heightAbove = (r: LengthM, a: Spin): LengthM => m(r - 1 - halfGap(a));
+
+/**
+ * Relative error of that height, in units of 2^-53, when all that is known is r. It is the price of
+ * naming a place next to the horizon by its radius; a place given by its height does not pay it.
+ */
+export const heightBlur = (above: number, a: Spin): number => (a === 0 ? 0 : (2 * halfGap(a)) / above);
 
 /** Outer boundary of the ergosphere: nothing stays at rest below it (BPT 2.7). */
 export const staticLimit = (a: Spin, cosTheta: number): LengthM => m(1 + Math.sqrt(1 - (a * cosTheta) ** 2));
@@ -28,11 +43,15 @@ export interface MetricFunctions {
   omega: RateM;
 }
 
-/** BPT 2.3 and 2.5. */
-export function metricFunctions(r: LengthM, cosTheta: number, a: Spin): MetricFunctions {
+/**
+ * BPT 2.3 and 2.5. delta is (r - r+)(r - r-), never r^2 - 2 r + a^2, whose terms cancel at the horizon.
+ *
+ * @param above height above the horizon, when it is known better than r tells
+ */
+export function metricFunctions(r: LengthM, cosTheta: number, a: Spin, above: number = heightAbove(r, a)): MetricFunctions {
   const a2 = a * a;
   const sigma = r * r + a2 * cosTheta * cosTheta;
-  const delta = r * r - 2 * r + a2;
+  const delta = above * (above + 2 * halfGap(a));
   const bigA = (r * r + a2) ** 2 - a2 * delta * (1 - cosTheta * cosTheta);
   return { sigma, delta, bigA, omega: ((2 * a * r) / bigA) as RateM };
 }

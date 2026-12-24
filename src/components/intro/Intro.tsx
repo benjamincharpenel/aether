@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useId } from 'react';
+import { VersionMark } from '@/components/shell/VersionMark';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { beginJourney, skipToExploration } from '@/stores/journey';
 import { setSound } from '@/stores/navigation';
@@ -68,6 +69,7 @@ export function Intro() {
           </p>
         )}
       </motion.div>
+      <VersionMark />
       {available && (
         <button type="button" className={css.skip} onClick={() => { setSound(!quiet); skipToExploration(); }}>
           {copy.intro.skip}

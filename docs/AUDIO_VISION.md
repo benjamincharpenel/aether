@@ -11,6 +11,8 @@ Ce document détaille l'article 04 de la [charte](../AETHER_CHARTER.md), qui fix
 - Des instruments crédibles et des textures organiques.
 - Aucun son strident, robotique ou agressif.
 
+> **À venir**, décision du 24 décembre 2026 : les musiques d'ambiance seront créées avec Suno. Rôles et conditions dans [ROADMAP.md](ROADMAP.md).
+
 ## Trois familles, trois volumes
 
 | Famille | Rôle | Exigence |

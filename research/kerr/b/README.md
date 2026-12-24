@@ -15,7 +15,9 @@
 | `inner.py`, `inner.mjs` | Phase B.1 : rayons de référence sous 4 GM/c², puis le TypeScript contre eux |
 | `boundaries.mjs` | Phase B.1 : départs sur les surfaces d'arrêt, shader contre TypeScript ; passages au-delà du troisième |
 | `halfplanes.py` | Phase B.1 : chaque demi-plan rencontre-t-il le bord de l'ombre une seule fois ? |
-| `rounding.mjs`, `rounding.py` | Phase B.1 : arrondi réel des grandeurs comparées par `verdict`, face à 40 chiffres |
+| `rounding.mjs`, `rounding.py` | Arrondi réel des grandeurs comparées par `verdict`. Refait en C.2.1, jusqu'à l'horizon, face à 120 chiffres |
+| `edges.py` | Phase C.2.1 : bord de l'ombre par les orbites sphériques, 240 chiffres. Écrit `tests/unit/fixtures/kerr-edges.json` |
+| `near-horizon.mjs` | E-22 : `shadowEdge` contre `edges.py`. L'état d'avant est gardé dans `results/near-horizon-before.json` |
 | `figures.py`, `report.mjs` | Figures, puis `KERR.md` à partir de `KERR.template.md` |
 
 ## Refaire
@@ -42,6 +44,12 @@ cd research/kerr/b && python -W ignore inner.py && python -W ignore halfplanes.p
 
 ```bash
 node research/kerr/b/inner.mjs && node research/kerr/b/boundaries.mjs && node research/kerr/b/rounding.mjs && python research/kerr/b/rounding.py
+```
+
+Phase C.2.1, E-22 :
+
+```bash
+python research/kerr/b/edges.py && node research/kerr/b/near-horizon.mjs
 ```
 
 `gold.py` demande une demi-heure environ et n'a pas à être relancé : ses valeurs sont figées. Les tirages ont une graine fixe.

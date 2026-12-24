@@ -3,7 +3,7 @@ import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { sign } from '@/core/audio/signs';
 import { MODULES } from '@/core/modules/registry';
-import { VERSION } from '@/core/version';
+import { BUILD, VERSION } from '@/core/version';
 import { useCopy } from '@/i18n';
 import { natureName, NATURES, writeReport, type Nature } from '@/knowledge/report';
 import { useSession } from '@/stores/session';
@@ -25,7 +25,7 @@ export function ReportForm({ about: initial }: { about: string }) {
   const [outcome, setOutcome] = useState('');
   const preview = useRef<HTMLTextAreaElement>(null);
   const id = useId();
-  const text = writeReport({ module, about, nature, description, reference, version: VERSION, language: lang });
+  const text = writeReport({ module, about, nature, description, reference, version: BUILD.commit ? `${VERSION}, commit ${BUILD.commit}` : VERSION, language: lang });
   const change = <T,>(set: (value: T) => void) => (value: T): void => {
     set(value);
     setOutcome('');

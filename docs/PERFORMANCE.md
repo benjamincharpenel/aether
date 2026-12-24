@@ -1,6 +1,6 @@
 # Performances
 
-**Aucune mesure sur une vraie carte graphique n'existe à ce jour.** L'objectif de 60 images par seconde n'est ni atteint ni démenti.
+**Aucune mesure sur une vraie carte graphique n'existe à ce jour.** L'objectif de 60 images par seconde en 3440 × 1440 sur la RTX du fondateur n'est ni atteint ni démenti. Décision du 24 décembre 2026 : ces mesures se font **juste avant le déploiement**, avec la liste unique de [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Elles ne retiennent aucun développement, et restent une condition de publication.
 
 ## Mesures réalisées
 

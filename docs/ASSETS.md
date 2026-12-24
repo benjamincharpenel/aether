@@ -17,28 +17,29 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
   - Les images et les captures où ce ciel apparaît sont-elles une adaptation du catalogue ? La réponse n’est pas établie.
   - Rien n’indique que la licence s’étende au code d’AETHER, qui lit le fichier sans l’incorporer ; à confirmer par un juriste avant publication.
 
-## Police Newsreader
+## Police Poppins
 
-- **Auteur** : The Newsreader Project Authors, Production Type ; **version** : 5.3.1 ; **livrée** : oui
-- **Origine** : Paquet @fontsource-variable/newsreader.
+- **Auteur** : The Poppins Project Authors, Indian Type Foundry ; **version** : 5.3.1 ; **livrée** : oui
+- **Origine** : Paquet @fontsource/poppins, graisses 400 et 500.
 - **Licence** : SIL Open Font License 1.1
 - **Modifications** : Aucune ici. Fontsource distribue la police découpée par alphabets.
 - **Obligations**
   - Texte de la licence livré avec l’application. La police n’est ni vendue seule, ni renommée, ni modifiée.
 
-## Police Hanken Grotesk
+## Chiffres et signes dérivés de Poppins
 
-- **Auteur** : The Hanken Grotesk Project Authors ; **version** : 5.3.1 ; **livrée** : oui
-- **Origine** : Paquet @fontsource-variable/hanken-grotesk.
+- **Auteur** : The Poppins Project Authors ; AETHER ; **version** : non renseignée ; **livrée** : oui
+- **Origine** : Fabriqués depuis Poppins par scripts/build-figures-font.py : src/assets/fonts/aether-figures-400.woff2, aether-figures-500.woff2.
 - **Licence** : SIL Open Font License 1.1
-- **Modifications** : Aucune ici. Fontsource distribue la police découpée par alphabets.
+- **Modifications** : Poppins n’a ni chiffres à largeur fixe, ni certains signes. Les dix chiffres sont replacés sur une largeur commune. Les exposants, indices et signes reprennent ses lettres réduites ou l’épaisseur de ses traits.
 - **Obligations**
-  - Texte de la licence livré avec l’application. La police n’est ni vendue seule, ni renommée, ni modifiée.
+  - Une version modifiée reste sous OFL 1.1, avec le texte de la licence et la mention de l’original : fait, dans le fichier et dans les avis livrés.
+  - Un nom réservé ne peut pas être repris : la licence de Poppins n’en réserve aucun, et cette police porte un autre nom.
 
-## Police IBM Plex Mono
+## Lettres grecques de Manrope
 
-- **Auteur** : IBM Corp. ; **version** : 5.3.2 ; **livrée** : oui
-- **Origine** : Paquet @fontsource/ibm-plex-mono.
+- **Auteur** : The Manrope Project Authors ; **version** : 5.3.2 ; **livrée** : oui
+- **Origine** : Paquet @fontsource-variable/manrope, seul le fichier des lettres grecques, que Poppins n’a pas.
 - **Licence** : SIL Open Font License 1.1
 - **Modifications** : Aucune ici. Fontsource distribue la police découpée par alphabets.
 - **Obligations**
@@ -193,9 +194,8 @@ Relevées dans le build, dépendances indirectes comprises. Textes complets dans
 
 | Paquet | Version | Licence | Titulaire |
 | --- | --- | --- | --- |
-| `@fontsource-variable/hanken-grotesk` | 5.3.1 | OFL-1.1 | Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) HankenGrotesk-Italic[wght].ttf: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) |
-| `@fontsource-variable/newsreader` | 5.3.1 | OFL-1.1 | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) |
-| `@fontsource/ibm-plex-mono` | 5.3.2 | OFL-1.1 | Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. |
+| `@fontsource-variable/manrope` | 5.3.2 | OFL-1.1 | Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope) |
+| `@fontsource/poppins` | 5.3.1 | OFL-1.1 | Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-ThinItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-ExtraLight.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-ExtraLightItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Light.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-LightItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Regular.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Italic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Medium.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-MediumItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-SemiBold.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-SemiBoldItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Bold.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-BoldItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-ExtraBold.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-ExtraBoldItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-Black.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) Poppins-BlackItalic.ttf: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) |
 | `@react-three/drei` | 10.7.9 | MIT | Copyright (c) 2020 react-spring |
 | `@react-three/fiber` | 9.8.2 | MIT | Copyright (c) 2019-2025 Poimandres |
 | `framer-motion` | 15.0.3 | MIT | Copyright (c) 2018 Framer B.V. |

@@ -2,6 +2,29 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.6] SINGULARITY II, phase C.2.1 : finalisation, version affichée, Poppins
+
+**Le rendu de l'espace n'a pas changé d'un bit.** L'interface, elle, change de police.
+
+### Ajouté
+
+- **Version affichée** : numéro, nom, phase, commit, date et nature du build, dès l'écran de lancement et dans Paramètres. Copie en un geste. Une version stable ne l'affichera que dans Paramètres.
+- `npm run release` donne son numéro à une livraison.
+- Onglet Modèle et fiche du disque : l'éclat maximal est toujours ramené au même niveau à l'écran.
+- Liste unique des essais matériels, à faire juste avant le déploiement.
+
+### Modifié
+
+- **Typographie** : Poppins remplace Newsreader, Hanken Grotesk et IBM Plex Mono. Chiffres à largeur fixe, exposants et signes dérivés de Poppins, grec de Manrope. Tailles et espacements ajustés partout.
+- Textes scientifiques : couple nul et non absence de force ; filaments animés selon la vitesse orbitale du modèle ; intensité isotrope dans le repère du gaz ; plage de réglage distincte du domaine du modèle.
+
+### Corrigé
+
+- **E-22** : le bord de l'ombre est juste jusqu'à l'horizon, ou rendu comme un encadrement.
+- Mesure des hautes lumières de C.2 : « un canal très lumineux » n'est pas « presque blanc ».
+- Entre 1 041 et 1 112 px de large, les mesures touchaient la barre de commandes.
+- À 320 px, la recherche d'Open Knowledge pouvait déborder.
+
 ## [Non publié] SINGULARITY II, phase C.2 : le disque relativiste à l'image
 
 **L'image change, pour la première fois depuis la 0.2.2.** Images à valider par le fondateur.

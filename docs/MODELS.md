@@ -63,11 +63,12 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Sources** : D. N. Page 1974 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; L.-X. Li 2005 (vérifiée)
 - **Hypothèses**
   - Disque mince, opaque et stationnaire, sur des orbites circulaires.
-  - Aucun couple au bord interne : rien n’y freine ni n’y pousse le gaz. L’hypothèse est classique, et discutée.
-  - Chaque anneau rayonne comme un corps noir, autant dans toutes les directions.
+  - Couple nul au bord interne : aucun frottement n’y transmet de rotation. Ce n’est pas l’absence de toute force : la gravité y agit comme ailleurs. L’hypothèse est classique, et discutée.
+  - Chaque anneau rayonne comme un corps noir, avec la même intensité dans toutes les directions, pour qui tourne avec le gaz. La direction ne compte ensuite que par l’effet Doppler et la courbure de la lumière.
   - Hydrogène ionisé pour la limite d’Eddington.
 - **Domaine de validité**
   - De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.
+  - Les réglages d’AETHER vont plus loin que ce domaine, de 0,1 % à 100 % de la limite d’Eddington, pour laisser essayer. L’application le signale. Leurs bornes sont un choix, pas une limite de la physique.
   - Bord interne à 3 r_s, la dernière orbite stable : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.
 - **Simplifications**
   - La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation.
@@ -80,6 +81,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Écoulements chauds à faible débit, comme celui de Sagittarius A*.
 - **Choix artistiques**
   - La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.
+  - Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.
 - **Tests**
   - `tests/unit/accretion.test.ts` : is that of the conservation laws, integrated in 34 digits from the metric alone
   - `tests/unit/accretion.test.ts` : agrees with the numbers printed by Luminet (1979) and Thorne (1974)
@@ -91,7 +93,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Matière du disque (`diskLayer`)
 
-**Nature : approximation.** L’épaisseur, l’opacité et le mouvement du gaz. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : approximation.** L’épaisseur, l’opacité et le mouvement du gaz. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Équations** : `H/r = 0,014` ; `ω = √(1/2r³) (r_s = c = 1)` ; `β = 1/√(2(r − 1))`
 - **Sources** : J. M. Bardeen 1972 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; N. I. Shakura 1973 (vérifiée)
@@ -107,6 +109,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Matière en chute sous la dernière orbite stable, jets, champs magnétiques.
 - **Choix artistiques**
   - Filaments, contraste, bord extérieur et luminosité absolue.
+  - Le défilement des filaments est une animation : il suit la vitesse orbitale du modèle, sans montrer de vraies structures du gaz.
 - **Tests**
   - `tests/unit/physics.test.ts` : puts ISCO matter at half the speed of light
   - `tests/unit/physics.test.ts` : matches Kepler for the coordinate period
@@ -115,12 +118,12 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Décalages de la lumière (`shifts`)
 
-**Nature : modèle théorique.** Le côté du disque qui paraît plus clair, et le rougissement près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : modèle théorique.** Le côté du disque qui paraît plus clair, et le rougissement près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Équations** : `g = √(1 − r_s/r)/√(1 − r_s/r_obs) · √(1 − β²)/(1 − ωL)` ; `I ∝ g⁴, T_obs = g T`
 - **Sources** : J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; O. James 2015 (vérifiée)
 - **Hypothèses**
-  - Gaz en orbite circulaire, observateur immobile, émission isotrope de corps noir.
+  - Gaz en orbite circulaire, observateur immobile, corps noir d’intensité isotrope dans le repère local du gaz.
 - **Domaine de validité**
   - Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique.
 - **Absent**

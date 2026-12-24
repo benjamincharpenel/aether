@@ -128,22 +128,35 @@ describe('type', () => {
   const weight = (name: string): number => Number(new RegExp(`--w-${name}: (\\d+);`).exec(root)?.[1]);
 
   it('gives titles presence without turning everything bold', () => {
-    expect(weight('title')).toBeGreaterThanOrEqual(500);
-    expect(weight('title')).toBeLessThanOrEqual(600);
-    expect(weight('question')).toBeLessThanOrEqual(weight('title'));
-    expect(weight('text')).toBeLessThan(weight('label'));
-    expect(weight('label')).toBeLessThan(weight('strong'));
+    expect([weight('title'), weight('question'), weight('strong')]).toEqual([500, 500, 500]);
+    expect([weight('text'), weight('label'), weight('voice')]).toEqual([400, 400, 400]);
   });
 
-  it('is never smaller than 12.5 px, and reads at 17 px', () => {
-    for (const [, rem] of root.matchAll(/--size-[a-z]+: ([\d.]+)rem/g)) expect(Number(rem) * 16).toBeGreaterThanOrEqual(12.5);
-    expect(root).toContain('--size-body: 1.0625rem;');
+  it('is one family in two weights, served by the application', () => {
+    const faces = readFileSync('src/styles/fonts.css', 'utf8');
+    expect(root).toMatch(/--sans: 'Poppins'/);
+    // No typewriter, no serif, no third family by accident.
+    expect(tokens + styles.map((f) => readFileSync(`src/${f}`, 'utf8')).join()).not.toMatch(/monospace|--mono|--serif|(?<!sans-)serif/);
+    expect(faces + readFileSync('index.html', 'utf8')).not.toMatch(/https?:|fonts\.g/);
+    for (const [, url = ''] of faces.matchAll(/url\('([^']+)'\)/g)) expect(url).toMatch(/^(@fontsource|@\/assets\/fonts).*\.woff2$/);
+  });
+
+  it('gives a live value the same room whatever its digits', () => {
+    expect(root).toMatch(/--figures: 'AETHER Figures', var\(--sans\);/);
+    expect(root).toMatch(/--figure: [^;]*var\(--figures\);/);
+  });
+
+  it('keeps small letters as tall as those of the former typeface', () => {
+    // Height of an x over the size of the font: 0.548 for Poppins, 0.493 for Hanken Grotesk.
+    const size = (name: string): number => Number(new RegExp(`--size-${name}: ([\\d.]+)rem`).exec(root)?.[1]) * 16;
+    for (const [name, before] of [['lead', 18], ['body', 17], ['small', 15], ['tiny', 13], ['caption', 12.5]] as const) expect(size(name) * 0.548).toBeGreaterThan(before * 0.493);
+    expect(size('caption')).toBeGreaterThanOrEqual(12);
   });
 
   it('takes its weights from the tokens', () => {
     for (const file of styles.filter((f) => f.endsWith('.module.css'))) {
       const css = readFileSync(`src/${file}`, 'utf8');
-      const own = [...css.matchAll(/font(?:-weight)?: (\d{3})\b[^;]*;/g)].filter(([rule]) => !rule.includes('--mono'));
+      const own = [...css.matchAll(/font(?:-weight)?: (\d{3})\b[^;]*;/g)];
       expect(own.map(([rule]) => rule), file).toEqual([]);
     }
   });

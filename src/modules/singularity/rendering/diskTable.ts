@@ -1,5 +1,5 @@
 /**
- * The profile of the disk, prepared for a shader. Used by no image yet: the shader of today keeps its own.
+ * The profile of the disk, prepared for blackhole.frag.glsl, which reads it in `diskFlux`.
  *
  * With xi = sqrt(r_in / r), from 1 at the edge to 0 far away, and slack = 1 - sqrt(last stable orbit / r_in):
  *

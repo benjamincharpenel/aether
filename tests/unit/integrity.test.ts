@@ -397,11 +397,11 @@ describe('licences', () => {
   });
 
   it('carries the texts that must travel with the works', () => {
-    for (const words of ['CC BY-SA 4.0', 'Changes made:', 'Newsreader', 'SIL OPEN FONT LICENSE Version 1.1', 'Khan Academy', 'Permission is hereby granted, free of charge']) expect(text).toContain(words);
+    for (const words of ['CC BY-SA 4.0', 'Changes made:', 'Poppins', 'SIL OPEN FONT LICENSE Version 1.1', 'Khan Academy', 'Permission is hereby granted, free of charge']) expect(text).toContain(words);
   });
 
   it('credits every typeface in the application', () => {
-    for (const copy of [fr, en]) for (const name of ['Newsreader', 'Hanken Grotesk', 'IBM Plex Mono', 'KaTeX', 'HYG', 'CC BY-SA 4.0']) expect(copy.settings.creditsText).toContain(name);
+    for (const copy of [fr, en]) for (const name of ['Poppins', 'Manrope', 'KaTeX', 'HYG', 'CC BY-SA 4.0']) expect(copy.settings.creditsText).toContain(name);
   });
 
   it('lists every file that is not code', () => {
@@ -422,7 +422,7 @@ describe('Open Knowledge', () => {
     expect(first('Synge')).toBe('synge1966');
     expect(first('luminet 1979')).toBe('luminet1979');
     expect(first('SC-003')).toBe('SC-003');
-    expect(first('Newsreader')).toBe('newsreader');
+    expect(first('Poppins')).toBe('poppins');
     expect(find('disque mince', 'fr').map((i) => i.view.id)).toContain('thinDisk');
     expect(find('thin disk', 'en').map((i) => i.view.id)).toContain('thinDisk');
     expect(find('10.1093/mnras/131.3.463', 'fr').map((i) => i.view.id)).toEqual(['synge1966']);

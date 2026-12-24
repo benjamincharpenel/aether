@@ -61,7 +61,9 @@ export function notices(): Plugin {
       // Only what is left after tree shaking, and style sheets, which bring the fonts.
       const shipped = Object.values(bundle).flatMap((o) => (o.type === 'chunk' ? Object.entries(o.modules).filter(([, m]) => m.renderedLength > 0).map(([id]) => id) : []));
       const styles = [...this.getModuleIds()].filter((id) => /\.css(\?|$)/.test(id));
-      const folders = new Set([...shipped, ...styles].map((id) => packageOf(id.split('?')[0] ?? '')).filter((f) => f !== null));
+      // Fonts taken file by file from a package leave no other trace than their origin.
+      const files = Object.values(bundle).flatMap((o) => (o.type === 'asset' ? o.originalFileNames : []));
+      const folders = new Set([...shipped, ...styles, ...files.map((f) => join(root, f))].map((id) => packageOf(id.split('?')[0] ?? '')).filter((f) => f !== null));
       for (const r of RUNTIMES) if (existsSync(join(root, r))) folders.add(join(root, r));
       const packages = [...folders].filter((f) => existsSync(join(f, 'package.json'))).map(read).toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
       const silent = packages.filter((p) => !p.text);
@@ -88,6 +90,12 @@ export function notices(): Plugin {
         'CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/legalcode',
         'No notice is required. They are credited because their authors ask for it. Notes were trimmed, tuned,',
         'transposed and mixed into the music, the ambience and the interface sounds of AETHER.',
+        '',
+        '='.repeat(80),
+        'AETHER Figures, derived from Poppins',
+        'https://github.com/itfoundry/Poppins',
+        'License: SIL OFL 1.1, whose text is given below with Poppins.',
+        'Changes made: figures set on one width; superscripts, subscripts and signs drawn from its glyphs.',
         '',
         '='.repeat(80),
         'KaTeX fonts',

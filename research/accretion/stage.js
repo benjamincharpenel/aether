@@ -212,3 +212,103 @@ export function film(stage, frames, options) {
   };
   return { old: run('old'), new: run('new') };
 }
+
+// --- Phase C.2.1: what makes the whites, and stability where it matters ---
+
+const ACES_IN = [[0.59719, 0.35458, 0.04823], [0.076, 0.90834, 0.01566], [0.0284, 0.13383, 0.83777]];
+const ACES_OUT = [[1.60475, -0.53108, -0.07367], [-0.10208, 1.10813, -0.00605], [-0.00327, -0.07276, 1.07602]];
+const by = (m, v) => m.map((row) => row[0] * v[0] + row[1] * v[1] + row[2] * v[2]);
+/** composite.frag.glsl without halo, vignette nor grain: the tone curve, before and after it is cut at 1. */
+const curved = (v) => by(ACES_OUT, by(ACES_IN, v).map((c) => (c * (c + 0.0245786) - 0.000090537) / (c * (0.983729 * c + 0.432951) + 0.238081)));
+const shown = (c) => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.max(c, 1e-6) ** (1 / 2.4) - 0.055);
+
+/** White pixels (three channels at 235 or more), old and new, with and without halo, and what the tone curve does to them. */
+export function whites(stage, options) {
+  const out = {};
+  for (const profile of ['old', 'new']) {
+    const row = {};
+    for (const halo of [0, 1]) {
+      stage.draw({ ...options, profile, halo });
+      const s = stage.screen();
+      let n = 0;
+      for (let i = 0; i < s.length; i += 4) if (Math.min(s[i], s[i + 1], s[i + 2]) >= 235) n++;
+      row[halo ? 'withHalo' : 'withoutHalo'] = n;
+    }
+    // The light itself, before halo and tones, times the exposure: vignetting only darkens it.
+    const l = stage.light();
+    const o = { exposure: DEFAULT_PARAMS.exposure, aboveOne: 0, cutByTheCurve: 0, white: 0, stepIfTenPercentBrighter: 0, brightest: 0 };
+    for (let i = 0; i < l.length; i += 3) {
+      const v = [l[i], l[i + 1], l[i + 2]].map((x) => x * o.exposure);
+      o.brightest = Math.max(o.brightest, ...v);
+      if (Math.min(...v) >= 1) o.aboveOne++; // would be cut at pure white, without a curve
+      const c = curved(v);
+      if (Math.max(...c) > 1) o.cutByTheCurve++;
+      const now = c.map((x) => shown(Math.min(1, x)));
+      if (Math.min(...now) < 235) continue;
+      o.white++;
+      const more = curved(v.map((x) => x * 1.1)).map((x) => shown(Math.min(1, x)));
+      o.stepIfTenPercentBrighter += (more[0] - now[0]) * LUMA[0] + (more[1] - now[1]) * LUMA[1] + (more[2] - now[2]) * LUMA[2];
+    }
+    o.stepIfTenPercentBrighter /= o.white || 1;
+    out[profile] = { ...row, light: o };
+  }
+  return out;
+}
+
+/** What ten percent more light shows on the screen, for a neutral light, to compare with. */
+export const responses = () => [0.05, 0.1, 0.2, 0.5, 1, 2, 4, 8].map((v) => ({ light: v, shown: shown(curved([v, v, v])[0]), step: shown(curved([1.1 * v, 1.1 * v, 1.1 * v])[0]) - shown(curved([v, v, v])[0]) }));
+
+/**
+ * The same moving scene seen at 60 then at 120 pictures per second, in four places of the picture. What moves
+ * smoothly changes half as much between two pictures twice as close; a break of the calculation changes as much.
+ * Also the largest reversal, up then down, of a pixel over three pictures: the mark of a flicker. Measured on
+ * the light of the shader, brought between 0 and 1 by l / (1 + l): no byte, no grain, no halo.
+ */
+export function local(stage, sequence, options) {
+  const places = ['photonRing', 'innerEdge', 'brightSide', 'all'];
+  const half = (options.width * options.height);
+  const lit = new Float32Array(half);
+  const run = (profile, rate) => {
+    const out = Object.fromEntries(places.map((p) => [p, { step: [], worst: [], reversal: [] }]));
+    let [one, two] = [null, null];
+    const n = Math.round(options.seconds * rate);
+    for (let f = 0; f <= n; f++) {
+      const t = f / rate;
+      const o = { ...options, ...sequence(t), flow: options.gas / rate };
+      stage.draw({ ...o, profile, step: f ? 1 / rate : 1000 });
+      const l = stage.light();
+      for (let i = 0; i < half; i++) { const v = l[i * 3] * LUMA[0] + l[i * 3 + 1] * LUMA[1] + l[i * 3 + 2] * LUMA[2]; lit[i] = v / (1 + v); }
+      const now = Float32Array.from(lit);
+      if (one) {
+        const { width: w, height: h } = o;
+        const tan = Math.tan((20 * Math.PI) / 180);
+        const inner = stage.uniforms().uRin.value;
+        const ordered = Float32Array.from(now).sort();
+        const bright = ordered[Math.floor(half * 0.97)];
+        const store = Object.fromEntries(places.map((p) => [p, { sum: 0, d: [], r: [] }]));
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const i = y * w + x;
+          const d = Math.abs(now[i] - one[i]);
+          const back = two ? Math.max(0, -(now[i] - one[i]) * (one[i] - two[i])) ** 0.5 : 0;
+          const px = ((2 * (x + 0.5)) / w - 1) * tan * (w / h);
+          const py = ((2 * (y + 0.5)) / h - 1) * tan;
+          // Impact parameter of the pixel, in r_s: light circles at 2.598.
+          const b = (o.distance * Math.hypot(px, py)) / Math.hypot(1, px, py) / Math.sqrt(1 - 1 / o.distance);
+          const inside = { photonRing: b > 2.55 && b < 2.75, innerEdge: b > inner * 0.8 && b < inner * 1.5 && now[i] < bright, brightSide: now[i] >= bright, all: true };
+          for (const p of places) if (inside[p]) { store[p].sum += d; store[p].d.push(d); if (two) store[p].r.push(back); }
+        }
+        const top = (v) => { v.sort((a, b) => a - b); return v[Math.floor(v.length * 0.999)] ?? 0; };
+        for (const p of places) { out[p].step.push(store[p].sum / store[p].d.length); out[p].worst.push(top(store[p].d)); if (two) out[p].reversal.push(top(store[p].r)); }
+      }
+      two = one;
+      one = now;
+    }
+    const most = (v) => Math.max(...v);
+    const middle = (v) => v.toSorted((a, b) => a - b)[v.length >> 1];
+    return Object.fromEntries(places.map((p) => [p, { step: middle(out[p].step), largestStep: most(out[p].step), worstPixel: most(out[p].worst), reversal: most(out[p].reversal) }]));
+  };
+  return Object.fromEntries(['old', 'new'].map((profile) => {
+    const [slow, fast] = [run(profile, 60), run(profile, 120)];
+    return [profile, Object.fromEntries(places.map((p) => [p, { ...slow[p], at120: fast[p], stepRatio: slow[p].step / (fast[p].step || 1), worstRatio: slow[p].worstPixel / (fast[p].worstPixel || 1) }]))];
+  }));
+}

@@ -15,27 +15,47 @@
  * derivatives kept in `Photon` already are those of the backward motion.
  */
 import { lengthRs, rsToM, type LengthM, type Spin } from '@/core/physics/units';
-import { horizon, metricFunctions, staticLimit, type Matrix4 } from './metric';
+import { heightAbove, heightBlur, horizon, metricFunctions, staticLimit, type Matrix4, type MetricFunctions } from './metric';
 
 export type Vec3 = readonly [number, number, number];
 export type Frame = 'static' | 'zamo' | 'principal';
 
 /** Below this height over the plane of the disk, cos(theta) is taken for zero: cos(pi/2) is not, in floating point. */
 const IN_PLANE = 1e-12;
+/**
+ * Lowest height above the horizon a place may be given, in GM/c^2: the depth to which the edge of the shadow has
+ * been checked against another method. For Sagittarius A* it is 1e-70 m, far below the Planck length, where
+ * general relativity itself has nothing left to say.
+ */
+export const LOWEST_HEIGHT = 1e-80;
 /** Room kept above the static limit: the boost grows without bound there. */
 const STATIC_MARGIN = 1.05;
+
+/** Asked for where it cannot be, or cannot be known. */
+export class ImpossibleObserver extends RangeError {}
 
 export interface Place {
   r: LengthM;
   cosTheta: number;
   sinTheta: number;
   phi: number;
+  /** Height above the horizon, when it is what was given; null when only r is known. */
+  above: LengthM | null;
 }
 
 export function place(r: LengthM, theta: number, phi = 0): Place {
   if (!Number.isFinite(theta) || !Number.isFinite(phi) || theta < 0 || theta > Math.PI) throw new RangeError('needs 0 <= theta <= pi');
   const cos = Math.cos(theta);
-  return { r, cosTheta: Math.abs(cos) < IN_PLANE ? 0 : cos, sinTheta: Math.sin(theta), phi };
+  return { r, cosTheta: Math.abs(cos) < IN_PLANE ? 0 : cos, sinTheta: Math.sin(theta), phi, above: null };
+}
+
+/**
+ * A place given by its height above the horizon. Next to it, r and the radius of the horizon share all
+ * their digits, and their difference has none left: the height must then be given, not deduced.
+ */
+export function placeAbove(above: LengthM, a: Spin, theta: number, phi = 0): Place {
+  if (!(above >= LOWEST_HEIGHT)) throw new ImpossibleObserver(`needs a height of at least ${LOWEST_HEIGHT} M above the horizon: ${above}`);
+  return { ...place((horizon(a) + above) as LengthM, theta, phi), above };
 }
 
 /**
@@ -52,24 +72,34 @@ export function placeInScene(position: Vec3): Place {
   return place(rsToM(lengthRs(distance)), Math.acos(Math.max(-1, Math.min(1, z / distance))), Math.atan2(y, x));
 }
 
-export class ImpossibleObserver extends RangeError {}
-
 export interface Observer extends Place {
   frame: Frame;
   spin: Spin;
   /** Velocity along phi with respect to the zero-angular-momentum observer, in units of c. */
   beta: number;
+  above: LengthM;
+  /** Relative error of `above` that comes from the way the place was given, in units of 2^-53. */
+  blur: number;
 }
+
+/** Height above the horizon of a place outside it, and how well it is known. */
+function heightOf(at: Place, a: Spin): Pick<Observer, 'above' | 'blur'> {
+  const above = at.above ?? heightAbove(at.r, a);
+  if (!(above > 0)) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
+  return { above, blur: at.above === null ? heightBlur(above, a) : 0 };
+}
+
+const metricAt = (o: Observer): MetricFunctions => metricFunctions(o.r, o.cosTheta, o.spin, o.above);
 
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
 export function observe(frame: Frame, at: Place, a: Spin): Observer {
   if (frame === 'principal') return principalObserver(at, a);
-  if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
-  if (frame === 'zamo') return { ...at, frame, spin: a, beta: 0 };
+  const height = heightOf(at, a);
+  if (frame === 'zamo') return { ...at, ...height, frame, spin: a, beta: 0 };
   if (!canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
-  const { sigma, delta, bigA, omega } = metricFunctions(at.r, at.cosTheta, a);
-  return { ...at, frame, spin: a, beta: (-1 * omega * at.sinTheta * bigA) / (sigma * Math.sqrt(delta)) };
+  const { sigma, delta, bigA, omega } = metricFunctions(at.r, at.cosTheta, a, height.above);
+  return { ...at, ...height, frame, spin: a, beta: (-1 * omega * at.sinTheta * bigA) / (sigma * Math.sqrt(delta)) };
 }
 
 /**
@@ -81,7 +111,7 @@ export function observe(frame: Frame, at: Place, a: Spin): Observer {
  * `photonFrom` and `rays.ts` use forms that never divide by sin(theta), so neither needs this table.
  */
 export function tetrad(o: Observer): Matrix4 {
-  const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
+  const { sigma, delta, bigA, omega } = metricAt(o);
   const clock = Math.sqrt(bigA / (sigma * delta));
   const round = Math.sqrt(sigma / bigA) / o.sinTheta;
   const g = 1 / Math.sqrt(1 - o.beta * o.beta);
@@ -95,10 +125,11 @@ export function tetrad(o: Observer): Matrix4 {
  * principal rays, which neither turn back nor spiral, are straight ahead and straight behind it.
  */
 export function principalObserver(at: Place, a: Spin): Observer {
-  const { delta } = metricFunctions(at.r, at.cosTheta, a);
-  if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
+  // An observer already knows its height, and how well.
+  const height = 'blur' in at ? { above: (at as Observer).above, blur: (at as Observer).blur } : heightOf(at, a);
   const { r, cosTheta, sinTheta, phi } = at;
-  return { r, cosTheta, sinTheta, phi, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
+  const { delta } = metricFunctions(r, cosTheta, a, height.above);
+  return { r, cosTheta, sinTheta, phi, ...height, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
 }
 
 /** Line of sight in the frame of the observer. Need not be a unit vector. */
@@ -119,6 +150,8 @@ export interface Photon {
   eta: number;
   /** Energy measured by the observer. */
   localEnergy: number;
+  /** Relative rounding error of the numbers below, in units of 2^-53: digits lost next to the horizon and to a vanishing energy. */
+  loss: number;
   /** 1 / r and its backward derivative in Mino time. */
   w: number;
   dw: number;
@@ -128,10 +161,10 @@ export interface Photon {
 }
 
 /** Momentum of a photon received with a local energy of one, along regular components. */
-function received(o: Observer, look: Look): { pr: number; pTheta: number; along: number; atInfinity: number; sigma: number; delta: number } {
+function received(o: Observer, look: Look): { pr: number; pTheta: number; along: number; atInfinity: number; loss: number; sigma: number; delta: number } {
   const size = Math.hypot(look.right, look.up, look.forward);
   if (!Number.isFinite(size) || size === 0) throw new RangeError('the line of sight has no direction');
-  const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
+  const { sigma, delta, bigA, omega } = metricAt(o);
   // Momentum in the frame of the observer, for a local energy of one: opposite to the line of sight.
   const pr = look.forward / size;
   const pTheta = look.up / size;
@@ -140,8 +173,11 @@ function received(o: Observer, look: Look): { pr: number; pTheta: number; along:
   const g = 1 / Math.sqrt(1 - o.beta * o.beta);
   const energy = g * (1 + o.beta * pPhi);
   const along = Math.sqrt(bigA / sigma) * g * (pPhi + o.beta); // p_phi / sin(theta), regular on the axis
-  const atInfinity = Math.sqrt((sigma * delta) / bigA) * energy + omega * o.sinTheta * along;
-  return { pr, pTheta, along, atInfinity, sigma, delta };
+  const lapse = Math.sqrt((sigma * delta) / bigA);
+  const atInfinity = lapse * energy + omega * o.sinTheta * along;
+  // What the two terms would add up to if nothing cancelled, over what they do add up to.
+  const terms = g * (lapse * (1 + Math.abs(o.beta * pPhi)) + Math.abs(omega) * o.sinTheta * Math.sqrt(bigA / sigma) * (Math.abs(pPhi) + Math.abs(o.beta)));
+  return { pr, pTheta, along, atInfinity, loss: o.blur + terms / Math.abs(atInfinity), sigma, delta };
 }
 
 /**
@@ -151,7 +187,7 @@ function received(o: Observer, look: Look): { pr: number; pTheta: number; along:
 export const energyFarAway = (o: Observer, look: Look): number => received(o, look).atInfinity;
 
 export function photonFrom(o: Observer, look: Look): Photon {
-  const { pr, pTheta, along, atInfinity, sigma, delta } = received(o, look);
+  const { pr, pTheta, along, atInfinity, loss, sigma, delta } = received(o, look);
   if (!(atInfinity > 0)) throw new ImpossibleObserver('this photon has no positive energy far away: it cannot come from the sky or the disk');
   const vPhi = along / atInfinity;
   const vTheta = (Math.sqrt(sigma) * pTheta) / atInfinity;
@@ -162,6 +198,7 @@ export function photonFrom(o: Observer, look: Look): Photon {
     lambda: s * vPhi,
     eta: vTheta * vTheta + c * c * (vPhi * vPhi - o.spin * o.spin),
     localEnergy: 1 / atInfinity,
+    loss,
     w: 1 / o.r,
     dw: (Math.sqrt(sigma * delta) * pr) / atInfinity / (o.r * o.r),
     n: [s * cp, s * sp, c],
@@ -171,7 +208,7 @@ export function photonFrom(o: Observer, look: Look): Photon {
 
 /** The line of sight along which a photon is received: undoes `photonFrom`. */
 export function lookOf(o: Observer, photon: Photon): Look {
-  const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
+  const { sigma, delta, bigA, omega } = metricAt(o);
   const cp = Math.cos(o.phi);
   const sp = Math.sin(o.phi);
   const [x, y, z] = photon.dn;

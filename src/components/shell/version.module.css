@@ -1,0 +1,48 @@
+/* In the margin under everything else, like the imprint of a book. */
+.version { position: absolute; left: calc(var(--edge) + var(--safe-left)); bottom: calc(1px + var(--safe-bottom)); z-index: var(--z-popover); pointer-events: auto; transition: opacity var(--t-2); }
+:root[data-resting] .version { opacity: 0.3; transition: opacity 2.4s ease-in-out; }
+.mark {
+  display: block;
+  height: 24px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: var(--round-s);
+  color: var(--text-dim);
+  font: var(--w-text) var(--size-caption) / 24px var(--sans);
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--void), 0 0 3px var(--void);
+  transition: color var(--quick);
+}
+.mark:hover, .mark[aria-expanded='true'] { color: var(--text); }
+
+.card {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  width: min(350px, calc(100vw - 2 * var(--edge)));
+  padding: 16px 20px 12px;
+  border-radius: var(--round-l);
+  background: var(--popover-fill);
+  box-shadow: var(--lift-2);
+  animation: arrive var(--t-1) ease-out;
+}
+@keyframes arrive { from { opacity: 0; } }
+
+.details { font-size: var(--size-small); line-height: 1.5; user-select: text; }
+.details dl > div { display: grid; grid-template-columns: 108px 1fr; gap: 12px; padding: 4px 0; }
+.details dt { color: var(--text-dim); }
+.details dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-top: 10px; }
+.copy > span { color: var(--text-dim); }
+
+/* On a phone the thumb has the bottom of the screen: the number alone goes under the name of the place. */
+@media (max-width: 860px) {
+  .version { top: calc(50px + var(--safe-top)); bottom: auto; }
+  .channel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .card { top: calc(100% + 4px); bottom: auto; }
+}
+@media (pointer: coarse) {
+  /* A thumb is wider than a line of text: the surface around the words answers too. */
+  .mark::after { content: ''; position: absolute; inset: -4px -6px; }
+}
+@media (prefers-contrast: more) { :root[data-resting] .version { opacity: 1; } }

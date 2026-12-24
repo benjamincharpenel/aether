@@ -1,7 +1,11 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.2.4",
+  "version": "0.3.0-dev.6",
+  "release": {
+    "name": "SINGULARITY II",
+    "phase": "ACCRETION C.2.1"
+  },
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",
   "engines": {
@@ -20,12 +24,12 @@
     "data:stars": "node scripts/build-star-catalog.mjs",
     "notices": "UPDATE_NOTICES=1 vite build",
     "docs": "vitest run tests/unit/docs.test.ts --update",
-    "measure": "node scripts/measure.mjs"
+    "measure": "node scripts/measure.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/poppins": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.3",

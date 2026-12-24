@@ -47,6 +47,11 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - **Une image est une capture du moteur, ou ce n'est pas une image.** Un module absent est dessiné, jamais simulé, avec les mots « Pas encore développé ».
 - Un point de vue s'atteint d'une touche et d'un clic.
 
+## Version
+
+- Une ligne discrète dit quelle version est ouverte, dès l'écran de lancement. Survol, focus ou clic : le détail, et une copie en un geste.
+- Elle s'efface avec l'interface, et n'existe plus sur une version stable. Le détail reste dans Paramètres.
+
 ## Open Knowledge
 
 - L'Atlas explique, Open Knowledge dit d'où l'on tient ce que l'on affirme. Les deux ne se recopient pas.

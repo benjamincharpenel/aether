@@ -20,7 +20,7 @@ async function open(width, height) {
     localStorage.setItem('aether.guide', JSON.stringify({ state: { tutorial: 'done', seen: [], tipsOn: false }, version: 1 }));
   });
   await page.goto('http://localhost:4184/#debug');
-  await page.locator('main button').first().waitFor({ timeout: 90_000 });
+  await page.locator('main [aria-describedby]').waitFor({ timeout: 90_000 });
   await page.keyboard.press('Escape');
   await page.locator('header').first().waitFor();
   await page.keyboard.press('h');

@@ -256,7 +256,7 @@ export const en: Copy = {
     },
     credits: 'Credits',
     creditsText:
-      'Stars: HYG Database v4.1, David Nash, CC BY-SA 4.0, transformed data. Instruments: VSCO 2 CE and VCSL, Versilian Studios, CC0. Typefaces: Newsreader, Hanken Grotesk, IBM Plex Mono and KaTeX, SIL OFL 1.1. Details are in Open Knowledge.',
+      'Stars: HYG Database v4.1, David Nash, CC BY-SA 4.0, transformed data. Instruments: VSCO 2 CE and VCSL, Versilian Studios, CC0. Typefaces: Poppins, Manrope for Greek, and KaTeX, SIL OFL 1.1. Details are in Open Knowledge.',
     reset: {
       title: 'Reset preferences',
       note: 'Language, level, quality, animations, glass, fading, volume, travel, measurements, tips and first steps go back to their original value. What AETHER stored in this browser is erased. The parameters of the black hole are not stored.',
@@ -335,6 +335,16 @@ export const en: Copy = {
       copy: 'Copy', copied: 'Copied. The report is in your clipboard, it was not sent.', copyFailed: 'The browser refused the copy. Select the text above.', save: 'Save as a text file', saved: 'File prepared by your browser. Nothing was sent.',
       common: 'AETHER in general',
     },
+  },
+  version: {
+    channel: { development: 'Development version', candidate: 'Release candidate', stable: 'Version' },
+    title: 'Version of AETHER',
+    about: 'Which version is open here, and where it comes from.',
+    version: 'Version', name: 'Name', phase: 'Phase', commit: 'Commit', built: 'Built on', started: 'Server started on', kind: 'Type of build',
+    kinds: { local: 'Production, built locally', ci: 'Production, continuous integration', preview: 'Preview', server: 'Development server' },
+    modified: 'modified since',
+    unknown: 'not available',
+    copy: 'Copy these details', copied: 'Copied.', copyFailed: 'The browser refuses to copy. The text above can be selected.',
   },
   hidden: { hint: 'Interface hidden. Press H or tap the screen to bring it back.' },
   errors: {

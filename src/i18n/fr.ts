@@ -254,7 +254,7 @@ export const fr = {
     },
     credits: 'Crédits',
     creditsText:
-      'Étoiles : HYG Database v4.1, David Nash, CC BY-SA 4.0, données transformées. Instruments : VSCO 2 CE et VCSL, Versilian Studios, CC0. Polices : Newsreader, Hanken Grotesk, IBM Plex Mono et KaTeX, SIL OFL 1.1. Le détail est dans Open Knowledge.',
+      'Étoiles : HYG Database v4.1, David Nash, CC BY-SA 4.0, données transformées. Instruments : VSCO 2 CE et VCSL, Versilian Studios, CC0. Polices : Poppins, Manrope pour le grec, et KaTeX, SIL OFL 1.1. Le détail est dans Open Knowledge.',
     reset: {
       title: 'Réinitialiser les préférences',
       note: 'Langue, niveau, qualité, animations, verre, effacement, volume, voyage, mesures, conseils et prise en main reviennent à leur valeur d’origine. Ce qui est enregistré par AETHER dans ce navigateur est effacé. Les paramètres du trou noir ne sont pas enregistrés.',
@@ -333,6 +333,16 @@ export const fr = {
       copy: 'Copier', copied: 'Copié. Le signalement est dans votre presse-papiers, il n’a pas été envoyé.', copyFailed: 'La copie a été refusée par le navigateur. Sélectionnez le texte ci-dessus.', save: 'Enregistrer en fichier texte', saved: 'Fichier préparé par votre navigateur. Rien n’a été envoyé.',
       common: 'AETHER en général',
     },
+  },
+  version: {
+    channel: { development: 'Version de développement', candidate: 'Version candidate', stable: 'Version' },
+    title: 'Version d’AETHER',
+    about: 'Quelle version est ouverte ici, et d’où elle vient.',
+    version: 'Version', name: 'Nom', phase: 'Phase', commit: 'Commit', built: 'Compilée le', started: 'Serveur lancé le', kind: 'Type de build',
+    kinds: { local: 'Production, compilée localement', ci: 'Production, intégration continue', preview: 'Prévisualisation', server: 'Serveur de développement' },
+    modified: 'modifié depuis',
+    unknown: 'non disponible',
+    copy: 'Copier ces informations', copied: 'Copié.', copyFailed: 'Le navigateur refuse la copie. Le texte ci-dessus peut être sélectionné.',
   },
   hidden: { hint: 'Interface masquée. Appuyez sur H ou touchez l’écran pour l’afficher.' },
   errors: {

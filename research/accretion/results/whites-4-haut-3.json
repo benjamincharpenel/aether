@@ -1,0 +1,68 @@
+{
+ "old": {
+  "withoutHalo": 0,
+  "withHalo": 0,
+  "light": {
+   "exposure": 1,
+   "aboveOne": 7,
+   "cutByTheCurve": 0,
+   "white": 1,
+   "stepIfTenPercentBrighter": 1.8142361639967952,
+   "brightest": 3.16015625
+  }
+ },
+ "new": {
+  "withoutHalo": 0,
+  "withHalo": 0,
+  "light": {
+   "exposure": 1,
+   "aboveOne": 27,
+   "cutByTheCurve": 0,
+   "white": 1,
+   "stepIfTenPercentBrighter": 1.8142361639967952,
+   "brightest": 3.16015625
+  }
+ },
+ "responses": [
+  {
+   "light": 0.05,
+   "shown": 31.238666128602077,
+   "step": 2.9936784850990605
+  },
+  {
+   "light": 0.1,
+   "shown": 58.11112206137624,
+   "step": 4.715044976116623
+  },
+  {
+   "light": 0.2,
+   "shown": 98.38142576346786,
+   "step": 6.52962644537044
+  },
+  {
+   "light": 0.5,
+   "shown": 164.61207023764644,
+   "step": 6.586565075709046
+  },
+  {
+   "light": 1,
+   "shown": 206.28327879406564,
+   "step": 4.433323214243785
+  },
+  {
+   "light": 2,
+   "shown": 231.5687652257471,
+   "step": 2.365980022755025
+  },
+  {
+   "light": 4,
+   "shown": 244.51654048912025,
+   "step": 1.1587231239038545
+  },
+  {
+   "light": 8,
+   "shown": 250.81139164500138,
+   "step": 0.5611078842624977
+  }
+ ]
+}

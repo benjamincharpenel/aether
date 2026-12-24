@@ -17,6 +17,7 @@ import { ModuleIndex } from './ModuleIndex';
 import { SciencePanel } from './SciencePanel';
 import { SettingsDialog } from './SettingsDialog';
 import { TopBar } from './TopBar';
+import { VersionMark } from './VersionMark';
 import css from './shell.module.css';
 
 const HINT_MS = 3500;
@@ -79,6 +80,7 @@ export function Shell() {
           <motion.div key="shell" className={css.shell} data-panel={panelOpen} data-overlay={overlay ?? undefined} inert={overlay !== null} variants={FADE} custom={contemplating} initial="gone" animate="shown" exit="gone">
             <TopBar />
             <Measurements />
+            <VersionMark />
             <CameraDock />
             <SciencePanel />
             <Tips />

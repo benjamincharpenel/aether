@@ -42,32 +42,34 @@ S'y ajoutent `--text-soft`, `--text-over-scene`, `--text-off` et `--text-inverse
 
 ## Typographie
 
-Aucune graisse ni taille propre à un composant (vérifié par test).
+Une famille, Poppins, dans `--sans`. Aucune graisse ni police propre à un composant (vérifié par test).
 
 | Graisse | Valeur | Usage |
 | --- | --- | --- |
-| `--w-title` | 540 | Titres |
-| `--w-question` | 500 | Questions, noms d'articles, nom du lieu |
-| `--w-voice` | 440 | Accroches, introductions, slogan |
-| `--w-strong` | 600 | Boutons, choix actif, nom d'un réglage |
-| `--w-label` | 500 | Navigation, commandes, valeurs, termes |
-| `--w-text` | 420 | Lecture |
+| `--w-title`, `--w-question` | 500 | Titres, questions, noms d'articles, nom du lieu |
+| `--w-strong` | 500 | Boutons, choix actif, nom d'un réglage |
+| `--w-voice`, `--w-label`, `--w-text` | 400 | Accroches, navigation, valeurs, lecture |
 
 | Usage | Jeton |
 | --- | --- |
-| Titre d'écran, nom de lieu | `--title-xl`, 34 à 48 px |
-| Titre de dialogue, d'article | `--title-l`, 30 px |
-| Titre de groupe | `--title-m`, 22 px |
-| Question | `--question`, 22 px |
-| Accroche, introduction | `--voice`, 21 px |
-| Première phrase | `--size-lead`, 18 px |
-| Lecture | `--size-body`, 17 px, interligne `--leading` 1,62 |
-| Appui | `--size-small`, 15 px ; `--size-tiny`, 13 px |
-| Mot sous une icône | `--size-caption`, 12,5 px, le minimum |
-| Valeur | `--figure`, chiffres à largeur fixe |
-| Constantes, conversions | `--mono`, IBM Plex Mono, uniquement |
+| Titre d'écran, nom de lieu | `--title-xl`, 28 à 38 px |
+| Titre de dialogue, d'article | `--title-l`, 24 px |
+| Titre de groupe, question, accroche | `--title-m`, `--question`, `--voice`, 18 px |
+| Première phrase | `--size-lead`, 17 px |
+| Lecture | `--size-body`, 16 px, interligne `--leading` 1,65 |
+| Appui | `--size-small`, 14 px ; `--size-tiny`, 13 px |
+| Mot sous une icône, version | `--size-caption`, 12 px, le minimum |
+| Valeur, constante, conversion | `--figure`, ou `--figures` pour la seule police : chiffres à largeur fixe |
+
+**Quatre fichiers se complètent**, déclarés dans `src/styles/fonts.css` : Poppins ; `AETHER Figures`, ses chiffres à largeur fixe ; `AETHER Signs`, exposants, indices et signes ; `Manrope Greek`. Un signe nouveau s'ajoute dans `scripts/build-figures-font.py`. `Poppins Fallback` a les proportions de Poppins, pour que rien ne bouge pendant le chargement.
 
 `r_s` s'écrit avec le composant `Rich` (italique et vrai indice). Les polices sont servies par l'application, jamais par un tiers.
+
+**Comparer deux états de l'interface** : `node scripts/capture-interface.mjs BUILD SORTIE`, onze écrans, mêmes réglages. La date et le commit y sont masqués.
+
+## Version affichée
+
+`VersionMark` : une ligne de 12 px dans la marge du bas, à gauche ; sous le nom du lieu sur téléphone. Jamais un badge, jamais animée. Elle s'estompe et disparaît avec l'interface. Une version stable ne l'affiche pas.
 
 ## Formes et espace
 

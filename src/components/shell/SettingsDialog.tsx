@@ -13,13 +13,14 @@ import { Dialog } from './Dialog';
 import { GuideSettings } from './HelpDialog';
 import { ResetPreferences } from './ResetPreferences';
 import { SoundSettings } from './SoundSettings';
+import { VersionDetails } from './VersionMark';
 import css from './shell.module.css';
 
 const QUALITIES = ['auto', 'low', 'medium', 'high', 'ultra'] as const;
 const MOTIONS = ['system', 'full', 'reduced'] as const;
 
 export function SettingsDialog() {
-  const { settings: copy, level: levels, help, contemplation } = useCopy();
+  const { settings: copy, level: levels, help, contemplation, version } = useCopy();
   const { quality, motion, language, level, material, rest, set } = useSettings();
   const fps = useStage((s) => s.fps);
   const [w, h] = useStage((s) => s.resolution);
@@ -103,6 +104,10 @@ export function SettingsDialog() {
           <h3>{copy.credits}</h3>
           <p className={css.note}>{copy.creditsText}</p>
           <KnowledgeLinks />
+        </section>
+        <section>
+          <h3>{version.title}</h3>
+          <VersionDetails />
         </section>
       </div>
     </Dialog>

@@ -80,7 +80,7 @@ Au niveau Découverte, elles se demandent. Aucune n'est supprimée, et le choix 
 ### 26. Une seule table de raccourcis
 Le clavier l'exécute et l'aide l'affiche. Elles ne peuvent plus diverger.
 
-### 27. Un serif pour les titres
+### 27. Un serif pour les titres (remplacée par la 76)
 Six caractères ont été comparés sur la vraie scène. Cormorant devient trop fin en petit, Fraunces et Literata sont trop présents, Source Serif reste neutre. Newsreader garde du caractère à 21 px et prend peu de largeur. Coût : 132 ko de police pour les lettres courantes.
 
 ### 28. Pas de verre dépoli par défaut
@@ -95,7 +95,7 @@ Un script reprend les vues du module. Elles ne peuvent pas mentir sur ce que l'o
 ### 31. Le niveau au pied du panneau
 On le choisit une fois. En tête, il repoussait la lecture et ajoutait une troisième rangée de commandes.
 
-### 32. Des graisses moyennes, réglées à l'œil
+### 32. Des graisses moyennes, réglées à l'œil (remplacée par la 76)
 Titres à 540 et questions à 500, après comparaison de quatre combinaisons sur la scène réelle. Newsreader est une police variable : ces valeurs ne coûtent aucun fichier de plus. *À revoir* si l'interface passe un jour sur fond clair, où ces graisses paraîtraient lourdes.
 
 ### 33. Pas de musique en attendant
@@ -228,3 +228,18 @@ Les 19 vues d'avant C.2 restent la référence jusqu'à la validation du fondate
 
 ### 75. Comparer avec le vrai rendu
 Une page autonome embarque les classes de l'application, ciel et halo compris. Le fondateur voit sur sa carte ce que le programme fait vraiment.
+
+### 76. Poppins, et rien d'autre
+Décision du fondateur, qui remplace les décisions 27 et 32. Deux graisses, 400 et 500. Un seul défaut sérieux : pas de chiffres à largeur fixe, ni de lettres grecques. Plutôt qu'une autre famille pour les nombres, qui se verrait, les chiffres de Poppins sont replacés sur une largeur commune dans une police dérivée de 2,7 Ko. Sa licence le permet.
+
+### 77. Le numéro de version avance à la main, le commit tout seul
+Compter les commits aurait donné un nombre faux dans un dépôt sans historique, et un numéro nouveau pour une virgule. Une livraison est une décision : une commande lui donne son rang. Le commit, lu au moment du build, distingue tout le reste.
+
+### 78. Près de l'horizon, on donne la hauteur
+Un rayon arrondi ne peut pas dire à quelle distance de l'horizon on se trouve. Aucun algorithme ne retrouve des chiffres que la question ne contient pas. La hauteur est donc une donnée, et un bord que l'arrondi cache est rendu comme un encadrement, sans valeur que l'on pourrait prendre par erreur.
+
+### 79. La table du disque n'est pas bornée
+Sur la carte la moins précise que GLSL autorise, la lecture dépasserait la dernière valeur de moins d'un millionième du flux : deux cents fois moins que l'erreur de la table. Un bornage n'aurait rien changé à l'image ; le shader gelé le reste. Un test tient cette limite.
+
+### 80. Les essais matériels à la fin
+Décision du fondateur. Une seule liste, juste avant le déploiement. Le développement avance avec des mesures logicielles, toujours annoncées comme telles.

@@ -50,7 +50,7 @@
 .home { height: var(--control); padding: 0 var(--s-2); margin-left: calc(-1 * var(--s-2)); display: grid; place-items: center; border-radius: var(--round-m); opacity: 0.94; transition: opacity var(--quick); }
 .home:hover { opacity: 1; }
 .home svg { width: 98px; overflow: visible; }
-.placeTitle { font: var(--w-question) 1.1875rem/1.2 var(--serif); font-style: normal; color: var(--text-over-scene); text-transform: lowercase; }
+.placeTitle { font: var(--w-question) 1.0625rem/1.2 var(--sans); font-style: normal; color: var(--text-over-scene); text-transform: lowercase; }
 .placeTitle::first-letter { text-transform: uppercase; }
 
 /* --- The four intentions --- */
@@ -86,7 +86,7 @@
 
 /* --- Measurements --- */
 .shell > .telemetry { pointer-events: none; }
-.telemetry { position: absolute; left: calc(var(--edge) + var(--safe-left)); bottom: calc(var(--edge) + var(--safe-bottom)); max-width: 252px; padding: 4px; border-radius: 24px; font-variant-numeric: tabular-nums; }
+.telemetry { position: absolute; left: calc(var(--edge) + var(--safe-left)); bottom: calc(var(--foot) + var(--safe-bottom)); max-width: 252px; padding: 4px; border-radius: 24px; font-family: var(--figures); }
 .telemetry:has(dl) { width: 252px; border-radius: var(--round-xl); padding: 14px 20px 4px; }
 /* Only what can be explained stops the pointer; the scene is reached between the lines. */
 .telemetry button { pointer-events: auto; }
@@ -99,7 +99,7 @@
 /* --- Hands on the scene --- */
 .dock {
   position: absolute;
-  bottom: calc(var(--edge) + var(--safe-bottom));
+  bottom: calc(var(--foot) + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -124,7 +124,7 @@
 /* --- Panel --- */
 .panel {
   position: absolute;
-  inset: calc(76px + var(--safe-top)) calc(var(--edge) + var(--safe-right)) calc(var(--edge) + var(--safe-bottom)) auto;
+  inset: calc(76px + var(--safe-top)) calc(var(--edge) + var(--safe-right)) calc(var(--foot) + var(--safe-bottom)) auto;
   width: var(--panel-width);
   display: flex;
   flex-direction: column;
@@ -198,9 +198,13 @@
 @media (min-width: 861px) and (max-width: 1230px) {
   .shell[data-panel='true'] .ruler { width: 90px; }
 }
-@media (max-width: 1240px) { .placeTitle { display: none; } }
+@media (max-width: 1240px) {
+  .placeTitle { display: none; }
+  .ruler { width: 140px; }
+}
+/* Beside the dock there is no longer room for them. */
+@media (max-width: 1080px) { .telemetry { display: none; } }
 @media (max-width: 1040px) {
-  .telemetry { display: none; }
   .topBar { grid-template-columns: auto 1fr auto; gap: var(--s-2); }
   .intents { justify-self: center; }
   .home svg { width: 80px; }
@@ -214,7 +218,7 @@
       linear-gradient(0deg, rgb(5 6 9 / 0.8), transparent 230px);
   }
   .topBar { grid-template-columns: 1fr auto; padding-top: calc(var(--s-2) + var(--safe-top)); }
-  .placeTitle { display: block; font-size: 1.375rem; }
+  .placeTitle { display: block; font-size: 1.1875rem; }
   .home { display: none; }
   .utilities { background: none; box-shadow: none; backdrop-filter: none; padding: 0; margin-right: -8px; }
   .utilities > button { height: var(--control); }
@@ -270,13 +274,12 @@
 }
 @media (max-width: 380px) {
   .language span:not([data-on='true']) { display: none; }
-  .placeTitle { font-size: 1.0625rem; }
+  .placeTitle { font-size: 1rem; }
   .panelHead { padding: 10px 2px 6px 6px; gap: 0; }
   .panelHead [role='radiogroup'] { gap: 0; }
   .panelHead [role='radio'] { padding: 0 2px; font-size: var(--size-caption); letter-spacing: -0.01em; }
   .language { padding-inline: 8px; }
-  .dock { gap: 0; }
-  .dock button { padding-inline: 5px; }
+  .dock button { padding-inline: 3px; }
   .zoom { padding: 0; }
-  .zoom button { width: 36px; }
+  .dock .zoom button { width: 38px; }
 }

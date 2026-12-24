@@ -51,12 +51,11 @@ export interface Verdict {
 }
 
 /**
- * Rounding, in units of 2^-53, of what `verdict` compares. Two subtractions lose digits next to the horizon:
- * r^2 - 2 r + a^2, by a factor r^2 / delta, and the energy at infinity, by the local energy. Once both are
- * counted, the worst of 12 000 rays from 1.01 to 100 horizon radii, against 40 digits, is 2.1 units
- * (research/kerr/b/rounding.py). The bound keeps a factor of nearly eight above it.
+ * Rounding, in units of 2^-53, of what `verdict` compares, once the losses counted by `photonFrom` are set
+ * aside. The worst of 12 000 rays, from 100 horizon radii down to 1e-30 above the horizon, against 120 digits, is
+ * 7.7 units (research/kerr/b/rounding.py). The bound keeps a factor of four above it. Measured, not proved.
  */
-const ROUNDING = 16 * 2 ** -53;
+const ROUNDING = 32 * 2 ** -53;
 
 /**
  * Whether a photon received by an observer comes from the hole or from afar.
@@ -82,7 +81,7 @@ export function verdict(photon: Photon, a: Spin): Verdict {
   // Without speed the ray leaves on the side where it is: the potential rises away from its minimum.
   const towards = dw !== 0 && d !== 0 && dw > 0 === d < 0;
   const margin = Math.abs(speed - h) * (speed + h);
-  const unit = ROUNDING * (1 / (1 - w * (2 - a * a * w)) + photon.localEnergy);
+  const unit = ROUNDING * photon.loss;
   const doubt = unit * (speed + h + (w + at) * root);
   if (speed < h - doubt) return { fate: side, margin, towards };
   if (speed > h + doubt) return { fate: inwards, margin, towards };
@@ -100,6 +99,32 @@ export function sphericalOrbit(r: LengthM, a: Spin): { lambda: number; eta: numb
   };
 }
 
+/** What is certain about the edge of the shadow in one half-plane. */
+interface Bounds {
+  /** Half-angle of the shadow around the forward direction, up to pi: certainly not less, certainly not more. */
+  openingBetween: readonly [number, number];
+  /** What is left of the sky, pi - opening, computed by itself: next to the horizon it is far smaller than the digits of pi. */
+  skyBetween: readonly [number, number];
+}
+/** Known to `EDGE_PRECISION`. */
+export interface Located extends Bounds {
+  status: 'located';
+  opening: number;
+  sky: number;
+  look: Look;
+}
+/** Hidden by rounding: the bounds are all that is known, and there is no single value to take by mistake. */
+export interface Undetermined extends Bounds {
+  status: 'undetermined';
+}
+export type ShadowEdge = Located | Undetermined;
+
+/** Relative width, of the shadow or of the sky, whichever is smaller, up to which an edge is said to be located. */
+export const EDGE_PRECISION = 1e-6;
+/** Binary logarithm of the largest and smallest half-angle tangents searched: far beyond any place a double can name. */
+const REACH = 500;
+const HALVINGS = 64;
+
 /**
  * A point of the edge of the shadow, for any observer outside the horizon.
  *
@@ -109,26 +134,53 @@ export function sphericalOrbit(r: LengthM, a: Spin): { lambda: number; eta: numb
  * direction is then carried to the frame of the observer. Searching around the forward direction of the
  * observer itself is not enough: next to the static limit, the shadow reaches behind an observer at rest.
  *
+ * The direction is followed by t = tan(y / 2), y being its angle to straight BEHIND, on a logarithmic scale:
+ * the last window of sky above the horizon keeps all its digits, however small.
+ *
+ * An undecided ray is not an edge. The search then closes in from both sides, on the last ray that surely
+ * escapes and the first that surely falls, and says what lies between.
+ *
  * @param angle which point: 0 is on the right, pi/2 at the top, seen from the principal frame. Points on the
  *   horizontal and symmetric pairs stay so for every observer; other angles turn a little with the frame.
- * @returns the line of sight in the frame of `o`, and its angle to the forward direction, up to pi
  */
-export function shadowEdge(o: Observer, angle: number): { opening: number; look: Look } {
+export function shadowEdge(o: Observer, angle: number): ShadowEdge {
   const principal = principalObserver(o, o.spin);
-  const at = (x: number): Look => ({ right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) });
-  let lo = 0;
-  let hi = Math.PI;
-  for (let i = 0; i < 60; i++) {
-    const mid = 0.5 * (lo + hi);
+  const at = (s: number): Look => {
+    const t = 2 ** s;
+    // Twice the sine and cosine of y / 2, and of y, up to a common factor: only the direction matters.
+    return { right: 2 * t * Math.cos(angle), up: 2 * t * Math.sin(angle), forward: (t - 1) * (t + 1) };
+  };
+  const fateOf = (s: number): Verdict['fate'] => {
+    const look = at(s);
     // Below the static limit, some light has no positive energy far away: it cannot come from the sky.
-    const fate = energyFarAway(principal, at(mid)) > 0 ? verdict(photonFrom(principal, at(mid)), o.spin).fate : 'captured';
-    if (fate === 'undecided') {
-      lo = hi = mid; // on the edge, to rounding
-      break;
+    return energyFarAway(principal, look) > 0 ? verdict(photonFrom(principal, look), o.spin).fate : 'captured';
+  };
+  /** Halves the gap between a ray for which `is` holds and one for which it does not. */
+  const close = (yes: number, no: number, is: (fate: Verdict['fate']) => boolean): [number, number] => {
+    for (let i = 0; i < HALVINGS; i++) {
+      const mid = 0.5 * (yes + no);
+      if (is(fateOf(mid))) yes = mid;
+      else no = mid;
     }
-    if (fate === 'captured') lo = mid;
-    else hi = mid;
-  }
-  const look = lookOf(o, photonFrom(principal, at(0.5 * (lo + hi))));
-  return { opening: Math.atan2(Math.hypot(look.right, look.up), look.forward), look };
+    return [yes, no];
+  };
+  const [escapes, doubtful] = close(-REACH, REACH, (fate) => fate === 'escaped');
+  const falls = fateOf(doubtful) === 'captured' ? doubtful : close(REACH, doubtful, (fate) => fate === 'captured')[0];
+
+  const seen = (s: number): { look: Look; opening: number; sky: number } => {
+    const look = lookOf(o, photonFrom(principal, at(s)));
+    const across = Math.hypot(look.right, look.up);
+    return { look, opening: Math.atan2(across, look.forward), sky: Math.atan2(across, -look.forward) };
+  };
+  // Beyond the last ray that has a positive energy there is nothing to carry over: the whole sphere is possible.
+  const known = (s: number): boolean => energyFarAway(principal, at(s)) > 0;
+  const [a, b] = [seen(escapes), known(falls) ? seen(falls) : null];
+  // The height of the observer also enters the change of frame.
+  const slack = ROUNDING * (1 + o.blur);
+  const between = (p: number, q: number): readonly [number, number] => [Math.max(0, Math.min(p, q) * (1 - slack)), Math.min(Math.PI, Math.max(p, q) * (1 + slack))];
+  const openingBetween = between(a.opening, b?.opening ?? 0);
+  const skyBetween = between(a.sky, b?.sky ?? Math.PI);
+  const narrow = ([low, high]: readonly [number, number]): boolean => high - low <= EDGE_PRECISION * low;
+  if (!b || !narrow(openingBetween) || !narrow(skyBetween)) return { status: 'undetermined', openingBetween, skyBetween };
+  return { status: 'located', openingBetween, skyBetween, ...seen(0.5 * (escapes + falls)) };
 }

@@ -23,13 +23,13 @@
 .paceNote { margin-top: 6px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); text-wrap: pretty; }
 .controls .paceNote { color: var(--text-over-scene); }
 .paceNote:empty { display: none; }
-.nominal { min-width: 48px; margin-right: -6px; min-height: 32px; padding: 0 6px; border-radius: 16px; color: var(--accent); font: var(--figure); font-variant-numeric: tabular-nums; text-align: right; transition: background-color var(--quick); }
+.nominal { min-width: 48px; margin-right: -6px; min-height: 32px; padding: 0 6px; border-radius: 16px; color: var(--accent); font: var(--figure); text-align: right; transition: background-color var(--quick); }
 .nominal:not(:disabled):hover { background: var(--hover); }
 .nominal:disabled { cursor: default; }
-.caption { position: absolute; top: calc(10vh + var(--safe-top)); left: 0; right: 0; text-align: center; font: var(--w-question) clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem) / 1.3 var(--serif); text-shadow: 0 0 24px var(--void), 0 0 8px var(--void); }
+.caption { position: absolute; top: calc(10vh + var(--safe-top)); left: 0; right: 0; text-align: center; font: var(--w-question) clamp(1.375rem, 1.05rem + 1.1vw, 1.875rem) / 1.4 var(--sans); text-shadow: 0 0 24px var(--void), 0 0 8px var(--void); }
 @media (max-width: 720px) {
   .foot { padding-inline: 10px; padding-bottom: calc(10px + var(--safe-bottom)); }
-  .hint { font-size: 1.125rem; }
+  .hint { font-size: 1rem; }
   .controls { width: 100%; }
   .bar { width: 100%; justify-content: space-between; border-radius: 24px; }
   .control { flex-direction: column; gap: 4px; justify-content: center; flex: 1 1 0; min-height: 56px; padding: 4px 2px; border-radius: 19px; font-size: var(--size-caption); }

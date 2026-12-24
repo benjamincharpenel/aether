@@ -230,6 +230,8 @@ Elles s'annulent à 4,66 r_s. **Corriger l'une sans l'autre aggraverait certains
 
 ## 8. E-22, l'écart numérique du moteur de Kerr
 
+> **Résolu en C.2.1** : [PHYSICS.md](PHYSICS.md), « Domaine », et [CHARTER_GAPS.md](../CHARTER_GAPS.md). Ce qui suit décrit l'état d'avant.
+
 **Reproduit exactement** : 0,7853981634 rad à 10⁻¹⁴ et 1,5707963268 à 10⁻¹⁵, là où Synge donne 2,597 × 10⁻⁷ et 8,657 × 10⁻⁸. **Le défaut commence plus loin que dans l'exemple de la revue** :
 
 | Erreur relative sur la fenêtre de ciel | Spin nul | ±0,5 | ±0,9 | ±0,998 |

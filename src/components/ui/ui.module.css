@@ -80,7 +80,7 @@
 .field { display: block; padding: var(--s-3) 0; }
 .fieldHead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
 .fieldLabel { color: var(--text); font-weight: var(--w-strong); font-size: var(--size-body); }
-.fieldValue { font: var(--figure); font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.fieldValue { font: var(--figure); color: var(--accent); white-space: nowrap; }
 .hint { display: block; margin-top: 2px; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; }
 .range { appearance: none; width: 100%; height: 30px; margin: 2px 0 0; background: transparent; cursor: pointer; border-radius: var(--round-full); }
 .range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--fill, 0%), var(--press) var(--fill, 0%)); }
@@ -114,7 +114,7 @@
 /* --- Rows of values --- */
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 7px 0; font-size: var(--size-small); }
 .row dt { color: var(--text-dim); }
-.row dd { margin: 0; font: var(--figure); font-variant-numeric: tabular-nums; color: var(--text); text-align: right; }
+.row dd { margin: 0; font: var(--figure); color: var(--text); text-align: right; }
 
 /* --- Status of a statement --- */
 .evidence { display: inline-flex; align-items: center; gap: 7px; font-size: var(--size-tiny); font-weight: var(--w-label); line-height: 1.4; color: var(--text-dim); }
@@ -124,5 +124,5 @@
 /* --- Symbols --- */
 .rs { font-style: italic; }
 .rs sub { font-style: normal; font-size: 0.72em; line-height: 0; }
-.star { font-family: var(--mono); font-size: 0.8em; line-height: 0; vertical-align: -0.18em; }
+.star { font-family: var(--figures); font-size: 0.8em; line-height: 0; vertical-align: -0.18em; }
 .power { font-size: 0.72em; line-height: 0; }

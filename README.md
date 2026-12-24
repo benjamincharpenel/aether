@@ -5,7 +5,7 @@
 Application web d'exploration scientifique de l'Univers, en 3D et en temps réel.
 > « L'émerveillement précède la connaissance. »
 
-Version actuelle : **RESONANCE v0.2.4**, avec un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
+Dernière version validée : **RESONANCE v0.2.4**. En développement : **SINGULARITY II, v0.3.0-dev**. Le numéro exact s'affiche dans l'application, en bas à gauche. Elle comprend un premier module, **SINGULARITY** : un trou noir sans rotation et son disque d'accrétion, dont chaque pixel suit un rayon lumineux intégré dans la métrique de Schwarzschild.
 
 Chaque valeur, unité et symbole s'explique d'un geste, à trois niveaux : Découverte, Passionné, Expert. L'**Atlas** réunit 75 articles consultables sans quitter la scène.
 

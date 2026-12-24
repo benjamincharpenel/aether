@@ -14,14 +14,14 @@
 .rooms button:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
 .roomName { font: var(--title-m); padding-right: 40px; text-wrap: balance; }
 .roomHint { margin-top: 8px; color: var(--text-dim); font-size: var(--size-body); line-height: 1.5; }
-.roomCount { position: absolute; top: 24px; right: 24px; color: var(--text-dim); font: var(--figure); font-variant-numeric: tabular-nums; }
+.roomCount { position: absolute; top: 24px; right: 24px; color: var(--text-dim); font: var(--figure); }
 
 /* --- Lists --- */
 .filters { display: grid; justify-items: start; gap: 4px; margin: var(--s-4) 0 var(--s-2); }
 .items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: var(--s-4); }
 .items button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 16px 20px 18px; border-radius: var(--round-l); background: var(--surface); text-align: left; transition: background-color var(--quick); }
 .items button:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
-.itemTitle { font: var(--question); font-size: 1.1875rem; overflow-wrap: anywhere; }
+.itemTitle { font: var(--question); font-size: 1.0625rem; overflow-wrap: anywhere; }
 .itemSub { margin: 4px 0 10px; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; text-wrap: pretty; }
 .items button > :last-child { margin-top: auto; }
 
@@ -74,7 +74,7 @@
 .external { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--accent); font-weight: var(--w-label); }
 .external svg { width: 16px; height: 16px; }
 .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 10px 0; font-size: var(--size-small); }
-.packages li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 6px 0; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.packages li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 6px 0; color: var(--text-dim); font-family: var(--figures); }
 .packages li > :first-child { color: var(--text); overflow-wrap: anywhere; }
 .end { margin: var(--s-6) 0 0 -12px; }
 /* Read aloud, not shown. */
@@ -93,7 +93,7 @@
 @media (max-width: 860px) {
   .library { padding: var(--s-3) 16px calc(var(--s-7) + var(--safe-bottom)); }
   .tools { flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-4); }
-  .tools > .search { flex: 1 1 100%; order: 1; }
+  .tools > .search { flex: 1 1 100%; min-width: 0; order: 1; }
   .tools > .back { min-height: 44px; }
   .equations li { padding: 12px 14px; }
   .equations :global(.katex) { font-size: 1.05em; }

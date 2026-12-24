@@ -46,7 +46,7 @@
 .popoverHead span { font-size: var(--size-body); color: var(--accent); }
 .here { margin-top: 12px; padding: 10px 14px; border-radius: var(--round-m); background: var(--well); }
 .here h4 { margin: 0 0 2px; font-size: var(--size-small); font-weight: var(--w-label); color: var(--text-dim); }
-.figures { display: flex; flex-wrap: wrap; gap: 0 16px; font: var(--figure); font-variant-numeric: tabular-nums; color: var(--text); }
+.figures { display: flex; flex-wrap: wrap; gap: 0 16px; font: var(--figure); color: var(--text); }
 .popoverLinks { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 8px -10px 0; }
 .popoverLinks button { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px; border-radius: 18px; color: var(--accent); transition: background-color var(--quick), color var(--quick); }
 .popoverLinks button:hover { color: var(--text); background: var(--hover); }
@@ -93,7 +93,7 @@
 .symbolValue { color: var(--text-dim); font-size: var(--size-tiny); white-space: nowrap; }
 .computation { margin: 12px 0; }
 .computation .equation { font-size: 0.875rem; }
-.outcome { color: var(--accent); font: var(--w-strong) var(--size-lead)/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.outcome { color: var(--accent); font: var(--w-strong) var(--size-lead)/1.5 var(--figures); }
 
 /* --- Figures --- */
 .figure { margin: 18px 0 6px; }
@@ -153,7 +153,7 @@ article { padding: 0 8px; }
 .reference span { display: block; color: var(--text-dim); }
 .equivalents { margin-top: 20px; padding: 12px 16px; border-radius: var(--round-m); background: var(--well); font-size: var(--size-small); }
 .equivalents dt { color: var(--text-dim); }
-.equivalents dd { margin: 4px 0 0; font: 400 var(--size-small) / 1.6 var(--mono); }
+.equivalents dd { margin: 4px 0 0; font: var(--w-text) var(--size-small) / 1.6 var(--figures); }
 
 @media (max-width: 860px) {
   .atlasBody { padding: 14px 14px 20px; }

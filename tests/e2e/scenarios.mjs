@@ -347,7 +347,7 @@ export const scenarios = {
         assert(await page.evaluate(() => window.canvas === document.querySelector('canvas')), 'the canvas was replaced');
 
         await page.reload();
-        await page.locator('main button').first().waitFor();
+        await page.locator('main [aria-describedby]').waitFor();
         await explore(page);
         await page.keyboard.press('i');
         assert((await level('Expert').getAttribute('aria-checked')) === 'true', 'the level is not saved');
@@ -512,7 +512,7 @@ export const scenarios = {
       assert((await card.count()) === 0, 'the tour does not end');
       assert((await page.evaluate(() => JSON.parse(localStorage.getItem('aether.guide')).state.tutorial)) === 'done', 'the end is not saved');
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.waitForTimeout(2500);
       assert((await card.count()) === 0, 'the tour is offered again');
@@ -778,7 +778,7 @@ export const scenarios = {
       await page.getByRole('button', { name: 'Afficher les mesures' }).click();
       await page.getByRole('button', { name: 'Horloge locale' }).waitFor();
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.getByRole('button', { name: 'Horloge locale' }).waitFor();
     }),
@@ -866,7 +866,7 @@ export const scenarios = {
       assert((await choice.getByRole('radio').count()) === 4, 'delays missing');
       await choice.getByRole('radio', { name: 'Jamais' }).click();
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.mouse.move(400, 300);
       await page.waitForTimeout(15_000);
@@ -885,7 +885,7 @@ export const scenarios = {
       await page.keyboard.press('Escape');
       assert((await blurred()) >= 3, 'glass changes nothing');
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       assert((await blurred()) >= 2, 'the choice is lost');
       await page.emulateMedia({ contrast: 'more' });
@@ -948,6 +948,143 @@ export const scenarios = {
     }),
 
   // --- INTEGRITY ---
+
+  'version: the open build says what it is, by mouse, keyboard and touch, and can be copied': async () => {
+    const { version, release } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    const words = {
+      fr: { mark: 'Version de développement • ', copy: 'Copier ces informations', done: 'Copié.', settings: 'Paramètres', group: 'Version d’AETHER' },
+      en: { mark: 'Development version • ', copy: 'Copy these details', done: 'Copied.', settings: 'Settings', group: 'Version of AETHER' },
+    };
+    for (const [language, t] of Object.entries(words)) {
+      await withApp({ width: 1440, height: 900, language, permissions: ['clipboard-read', 'clipboard-write'] }, async (page) => {
+        // The line of the first screen fades out over that of the interface: the last one is the one that stays.
+        const mark = page.getByRole('button', { name: `${t.mark}v${version}` }).last();
+        const card = page.getByRole('group', { name: t.group });
+        // On the first screen already, before anything has been chosen.
+        await mark.waitFor();
+        await explore(page);
+        await mark.waitFor();
+        assert((await card.count()) === 0, 'the details are open before being asked for');
+        await mark.hover();
+        await card.waitFor();
+        for (const part of [`v${version}`, release.name, release.phase]) assert((await card.innerText()).includes(part), `${part} is missing`);
+        // From the line to its details without losing them, then away.
+        await card.getByRole('button', { name: t.copy }).hover();
+        await page.waitForTimeout(500);
+        assert(await card.isVisible(), 'the details vanish on the way to them');
+        await page.mouse.move(720, 300);
+        await card.waitFor({ state: 'detached' });
+        // By keyboard: shown when reached, the button next, Escape closes them and nothing else.
+        await page.keyboard.press('i');
+        await page.locator('aside').waitFor();
+        await mark.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        await card.waitFor();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Enter');
+        await card.getByText(t.done).waitFor();
+        const text = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '');
+        assert(text.startsWith('AETHER\n') && text.includes(`v${version}`) && text.includes(release.phase) && /\d{4}-\d\d-\d\d \d\d:\d\d UTC/.test(text) && text.split('\n').length === 7, `copied: ${text}`);
+        assert(!/[/\\](home|root|Users|tmp)|@/.test(text), 'the copy gives away something of the machine');
+        await page.keyboard.press('Escape');
+        await card.waitFor({ state: 'detached' });
+        assert(await page.locator('aside').isVisible(), 'Escape closed the panel as well');
+        assert(await mark.evaluate((e) => e === document.activeElement), 'the focus is lost');
+        // Also in the settings, where a stable version keeps it.
+        await page.getByRole('button', { name: t.settings }).first().click();
+        const settings = page.getByRole('dialog', { name: t.settings });
+        await settings.getByRole('heading', { name: t.group }).waitFor();
+        assert((await settings.getByText(`v${version}`, { exact: true }).count()) === 1, 'the settings do not name the version');
+        await page.keyboard.press('Escape');
+        // Hidden with the rest.
+        await page.keyboard.press('h');
+        await page.locator('header').waitFor({ state: 'detached' });
+        assert((await mark.count()) === 0, 'the version stays on a hidden interface');
+      });
+    }
+    await withApp({ width: 390, height: 844, hasTouch: true }, async (page) => {
+      const mark = page.getByRole('button', { name: `Version de développement • v${version}` }).last();
+      const card = page.getByRole('group', { name: 'Version d’AETHER' });
+      await explore(page);
+      await mark.tap();
+      await card.waitFor();
+      const box = await card.boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= 390, 'the details leave the screen');
+      await page.touchscreen.tap(195, 600);
+      await card.waitFor({ state: 'detached' });
+    });
+  },
+
+  'version: the line covers nothing and is covered by nothing, from phone to ultrawide': () =>
+    withApp({ width: 1440, height: 900 }, async (page) => {
+      await explore(page);
+      // With the measurements on display, the corner is as full as it can be.
+      await page.getByRole('button', { name: 'Afficher les mesures' }).click();
+      for (const [width, height] of [[3440, 1440], [1920, 1080], [1440, 900], [1241, 800], [1100, 760], [1041, 700], [900, 700], [861, 700], [768, 1024], [390, 844], [320, 568], [844, 390]]) {
+        await page.setViewportSize({ width, height });
+        for (const panel of [false, true]) {
+          if (panel) { await page.keyboard.press('e'); await page.locator('aside').waitFor(); }
+          await page.waitForTimeout(500);
+          const faults = await page.evaluate(() => {
+            const mark = document.querySelector('[class*=mark][aria-expanded]');
+            const a = mark.getBoundingClientRect();
+            const out = [];
+            if (a.width < 60 || a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight) out.push(`off the screen ${a.left} ${a.top} ${a.right} ${a.bottom}`);
+            const top = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2);
+            if (!mark.contains(top)) out.push(`covered by ${top?.className}`);
+            for (const other of document.querySelectorAll('header button, header [class*=placeTitle], aside, [class*=dock], [class*=telemetry]')) {
+              const b = other.getBoundingClientRect();
+              if (b.width > 0 && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) out.push(`over ${other.className}`);
+            }
+            return out;
+          });
+          assert(faults.length === 0, `${width} x ${height}${panel ? ', panel open' : ''}: ${faults.join('; ')}`);
+          if (panel) { await page.keyboard.press('e'); await page.locator('aside').waitFor({ state: 'detached' }); }
+        }
+      }
+    }),
+
+  'type: one family, served from here, and values that do not move': () =>
+    withApp({ width: 1440, height: 900 }, async (page) => {
+      await explore(page);
+      await page.keyboard.press('e');
+      await page.locator('aside').waitFor();
+      const seen = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const families = new Set([...document.querySelectorAll('header *, aside *, [class*=telemetry] *, [class*=dock] *')].filter((e) => e.textContent && !e.closest('.katex')).map((e) => getComputedStyle(e).fontFamily.split(',')[0].replaceAll('"', '')));
+        const line = document.createElement('p');
+        line.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:var(--figure)';
+        document.body.append(line);
+        const width = (text) => { line.innerHTML = `<span>${text}</span>`; return line.firstChild.getBoundingClientRect().width; };
+        const widths = ['0', '1', '4', '7', '8'].map((d) => width(d.repeat(8)));
+        line.remove();
+        return { families: [...families], widths, loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`) };
+      });
+      assert(seen.families.every((f) => f === 'Poppins' || f === 'AETHER Figures'), `other families: ${seen.families}`);
+      assert(Math.max(...seen.widths) - Math.min(...seen.widths) < 0.01, `figures of several widths: ${seen.widths}`);
+      assert(seen.loaded.some((f) => f.includes('Poppins 400')) && seen.loaded.some((f) => f.includes('Poppins 500')), `loaded: ${seen.loaded}`);
+      // Twice the zoom of the browser, or half the room: nothing is cut.
+      for (const [width, height] of [[720, 450], [360, 450]]) {
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(400);
+        const cut = await page.evaluate(() => {
+          const out = [];
+          const words = document.createTreeWalker(document.querySelector('header').parentElement, NodeFilter.SHOW_TEXT);
+          for (let t = words.nextNode(); t; t = words.nextNode()) {
+            const button = t.parentElement.closest('button');
+            // Tips wait outside their button, on purpose; a word kept for screen readers alone is one pixel wide.
+            if (!button || !t.data.trim() || t.parentElement.offsetWidth <= 1 || t.parentElement.closest('[class*=tip]') || !t.parentElement.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+            const range = document.createRange();
+            range.selectNodeContents(t);
+            const [a, b] = [range.getBoundingClientRect(), button.getBoundingClientRect()];
+            if (a.width > 1 && (a.left < b.left - 1 || a.right > b.right + 1)) out.push(t.data);
+          }
+          return out;
+        });
+        assert(cut.length === 0, `cut at ${width}: ${cut}`);
+      }
+    }),
 
   'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>
     withApp({ width: 1100, height: 720, init: countGpu }, async (page) => {
@@ -1024,10 +1161,10 @@ export const scenarios = {
       await back();
       await back();
       await room.getByRole('button', { name: /Licences and credits/ }).click();
-      await room.getByRole('button', { name: /Newsreader/ }).waitFor();
+      await room.getByRole('button', { name: /Poppins typeface/ }).waitFor();
       const href = await room.getByRole('link', { name: /licence notices/ }).getAttribute('href');
       const notices = await page.evaluate(async (h) => (await fetch(h)).text(), href);
-      for (const part of ['HYG Database v4.1', 'CC BY-SA 4.0', 'SIL OPEN FONT LICENSE', 'Newsreader', 'react-dom', 'three']) assert(notices.includes(part), `${part} is missing from the notices shipped with the build`);
+      for (const part of ['HYG Database v4.1', 'CC BY-SA 4.0', 'SIL OPEN FONT LICENSE', 'Poppins', 'react-dom', 'three']) assert(notices.includes(part), `${part} is missing from the notices shipped with the build`);
       const french = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] *')].filter((e) => e.children.length === 0 && /[éèàç]|\b(les|une|des)\b/.test(e.textContent)).map((e) => e.textContent));
       assert(french.length === 0, `French in the English version: ${french.slice(0, 3).join(' | ')}`);
     }),
@@ -1237,7 +1374,7 @@ export const scenarios = {
       await room.getByLabel('Nature de l’erreur').selectOption('source');
       await room.getByLabel('Que faut-il corriger ?').fill('Une <balise> & un doute.');
       const text = await room.getByLabel('Votre signalement').inputValue();
-      for (const part of ['SINGULARITY', 'Ombre du trou noir', 'Source absente ou inadaptée', 'Une <balise> & un doute.', '0.2.']) assert(text.includes(part), `${part} is missing from the report`);
+      for (const part of ['SINGULARITY', 'Ombre du trou noir', 'Source absente ou inadaptée', 'Une <balise> & un doute.', JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version]) assert(text.includes(part), `${part} is missing from the report`);
       await room.getByRole('button', { name: 'Copier' }).click();
       await room.getByText('il n’a pas été envoyé').waitFor();
       assert((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '') === text, 'the clipboard holds something else');
@@ -1282,7 +1419,7 @@ export const scenarios = {
       const seen = new Set();
       page.on('request', (r) => seen.add(r.url()));
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.keyboard.press('s');
       await page.keyboard.press('i');
@@ -1410,7 +1547,7 @@ export const scenarios = {
 
       sounds.length = 0;
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.waitForTimeout(800);
       assert((await untouched()).join() === '0,0,0' && sounds.length === 0, 'a page loaded again plays by itself');
@@ -1510,7 +1647,7 @@ export const scenarios = {
       const kept = await stored();
       assert(kept.music === 1 && kept.ambience === 0 && kept.signs === 0 && kept.volume === 0.6, `stored: ${JSON.stringify(kept)}`);
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await open();
       assert((await slider('Ambiances').getAttribute('aria-valuetext')) === 'Muet', 'volumes are not kept');
@@ -1533,7 +1670,7 @@ export const scenarios = {
         localStorage.setItem('aether.settings', JSON.stringify({ ...s, state: { ...s.state, music: 0, ambience: 0 } }));
       });
       await page.reload();
-      await page.locator('main button').first().waitFor();
+      await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await page.keyboard.press('s');
       // The very first sounds may still be loading: one that would come late is dropped, on purpose.

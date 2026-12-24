@@ -59,7 +59,7 @@ export async function withApp(options, scenario) {
       });
     }
     await page.goto(`${BASE}#debug`);
-    if (ready) await page.locator('main button').first().waitFor();
+    if (ready) await page.locator('main [aria-describedby]').waitFor();
     await scenario(page, problems);
     assert(problems.length === 0, `console problems:\n${problems.join('\n').slice(0, 1500)}`);
   } finally {

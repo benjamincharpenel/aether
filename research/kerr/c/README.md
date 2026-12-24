@@ -11,7 +11,6 @@
 | `light.mjs` | Lumière avalée, revenue, échappée |
 | `e17.mjs` | E-17, avec le code actuel de l'application |
 | `curves.mjs`, `figures.py` | Figures |
-| `../b/near-horizon.mjs` | E-22 |
 
 Tout se refait en deux minutes, avec un Python qui a numpy, scipy, sympy, mpmath et matplotlib :
 
@@ -20,5 +19,5 @@ python research/kerr/c/gold.py && python research/kerr/c/checks.py
 ```
 
 ```bash
-for f in compare tables light e17 curves; do node research/kerr/c/$f.mjs; done && node research/kerr/b/near-horizon.mjs && python research/kerr/c/figures.py && node research/consolidate-accretion.mjs
+for f in compare tables light e17 curves; do node research/kerr/c/$f.mjs; done && python research/kerr/c/figures.py && node research/consolidate-accretion.mjs
 ```

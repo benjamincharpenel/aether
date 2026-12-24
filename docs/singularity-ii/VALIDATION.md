@@ -74,6 +74,7 @@ Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
 | Énergie totale, sans dimension et en watts | 1 − E(r_in) ; λ L_Edd | 10⁻⁶ : précision de Simpson | Tenu |
 | Valeurs imprimées | Luminet 1979, Thorne 1974 | Leur dernier chiffre | Tenu |
 | Retour au newtonien | Loi en 1/√r | Terme suivant, en 1/r | Tenu |
+| Bord de l'ombre, de 120 GM/c² à 10⁻⁸⁰ rayon d'horizon | 7 152 bords par les orbites sphériques, 240 chiffres | Toujours dans l'encadrement ; 10⁻¹³ si la hauteur est donnée | Tenu |
 | Table | Le calcul direct | 10⁻³ sur le flux : un quart de niveau sur 255 | 4 × 10⁻⁴ |
 
 ## Graphique
@@ -83,7 +84,8 @@ Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.
 - `node research/reference/capture.mjs --check` redessine et compare. **Refait deux fois de suite : 19 sur 19 identiques au bit près.** Ailleurs, comparer les images réduites, avec une tolérance de 2 × 10⁻³.
 - En phase D : même jeu pour Kerr à spin nul face à Schwarzschild, avec des seuils fixés après examen, puisque le profil du disque aura changé.
-- Le ciel étoilé, le halo et l'interface restent contrôlés par les 49 scénarios.
+- Le ciel étoilé, le halo et l'interface restent contrôlés par les scénarios de navigateur.
+- **Matériel réel** : aucun essai avant le déploiement, par décision du fondateur. La liste est unique : [RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md). Un rendu logiciel n'est jamais présenté comme une mesure de carte.
 
 ## Ce que ces tests ne diront pas
 

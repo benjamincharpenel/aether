@@ -5,7 +5,8 @@ import { horizon } from '@/modules/singularity/physics/kerr/metric';
 import { observe, photonFrom, place, principalObserver, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
 import { lastStableOrbit, photonOrbits } from '@/core/physics/kerrOrbits';
 import { signChanges, trace, type Ray } from '@/modules/singularity/physics/kerr/rays';
-import { radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
+import { radialPotential, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
+import { located } from './kerrEdge';
 import { exactDeflection } from '@/modules/singularity/physics/geodesic';
 import { shadowAngularRadius } from '@/modules/singularity/physics/schwarzschild';
 
@@ -80,7 +81,7 @@ describe('limits and symmetries of light paths', () => {
       const far = 1e7;
       const w = 1 / far;
       const lambda = 2 * b;
-      const photon: Photon = { lambda, eta: 0, localEnergy: 1, w, dw: Math.sqrt(1 - lambda * lambda * w * w * (1 - 2 * w)), n: [1, 0, 0], dn: [0, -lambda, 0] };
+      const photon: Photon = { lambda, eta: 0, localEnergy: 1, loss: 2, w, dw: Math.sqrt(1 - lambda * lambda * w * w * (1 - 2 * w)), n: [1, 0, 0], dn: [0, -lambda, 0] };
       const ray = trace(photon, spin(0), { step: 0.02, maxSteps: 5000 });
       const [x = NaN, y = NaN] = ray.sky ?? [];
       expect(wrap(Math.atan2(-y, x) - (Math.PI + deflection - lambda / far))).toBeLessThan(1e-6);
@@ -164,7 +165,7 @@ describe('limits and symmetries of light paths', () => {
 describe('the edge of the shadow', () => {
   it('has the size of Synge (1966) without rotation, at every distance', () => {
     for (const r of [2, 8, 23, 60]) for (const angle of [0, 1, 2.5, 4]) {
-      expect(shadowEdge(observe('static', place(rsToM(lengthRs(r)), 1.1), spin(0)), angle).opening).toBeCloseTo(shadowAngularRadius(r), 10);
+      expect(located(observe('static', place(rsToM(lengthRs(r)), 1.1), spin(0)), angle).opening).toBeCloseTo(shadowAngularRadius(r), 10);
     }
   });
 
@@ -174,7 +175,7 @@ describe('the edge of the shadow', () => {
       const o = observe(frame, place(rsToM(lengthRs(r)), rad(deg)), a);
       const [inner, outer] = photonOrbits(a);
       for (const angle of [0.2, 1.7, 2.9, 4.4]) {
-        const { lambda, eta } = photonFrom(o, shadowEdge(o, angle).look);
+        const { lambda, eta } = photonFrom(o, located(o, angle).look);
         // Radius whose circling ray has this angular momentum: lambda falls steadily with the radius for a > 0.
         let [lo, hi]: [number, number] = [inner, outer];
         const sense = Math.sign(sphericalOrbit(inner, a).lambda - sphericalOrbit(outer, a).lambda);
@@ -195,7 +196,7 @@ describe('the edge of the shadow', () => {
       for (const angle of [0.3, 2, 3.4, 5]) {
         // The half-planes are those of the principal frame, where each meets the edge once.
         const p = principalObserver(o, a);
-        const { opening } = shadowEdge(p, angle);
+        const { opening } = located(p, angle);
         const at = (x: number): Ray =>
           trace(photonFrom(p, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
         expect(at(opening * (1 - 1e-5)).fate).toBe('captured');
@@ -206,7 +207,7 @@ describe('the edge of the shadow', () => {
 
   it('is displaced to the receding side, and flattened on the other, when the hole turns with the disk', () => {
     const o = observe('static', place(lengthM(46), rad(89)), spin(0.998));
-    const [right, left, top] = [0, Math.PI, Math.PI / 2].map((angle) => shadowEdge(o, angle).opening * 46);
+    const [right, left, top] = [0, Math.PI, Math.PI / 2].map((angle) => located(o, angle).opening * 46);
     expect(right).toBeGreaterThan(6.5);
     expect(left).toBeLessThan(2.5);
     expect(top).toBeGreaterThan(4);
@@ -323,7 +324,7 @@ describe('events inside a step', () => {
     const a = spin(0.5);
     const counts = new Set<number>();
     const o = observe('static', place(lengthM(46), rad(80)), a);
-    const { opening, look: edge } = shadowEdge(o, 1.4);
+    const { opening, look: edge } = located(o, 1.4);
     const side = Math.atan2(edge.up, edge.right);
     for (const x of [1.4, 1.02, 1.0004, 1.0000003]) {
       const look = { right: Math.sin(opening * x) * Math.cos(side), up: Math.sin(opening * x) * Math.sin(side), forward: Math.cos(opening * x) };
@@ -339,7 +340,7 @@ describe('rays that are not followed to their end', () => {
   /** On the radius of a circling ray, with its constants: a double root of the potential. */
   const critical = (r: LengthM): Photon => {
     const { lambda, eta } = sphericalOrbit(r, a);
-    return { lambda, eta, localEnergy: 1, w: 1 / r, dw: 0, n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
+    return { lambda, eta, localEnergy: 1, loss: 2, w: 1 / r, dw: 0, n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
   };
 
   it('says so, instead of calling them captured', () => {

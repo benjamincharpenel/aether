@@ -31,7 +31,7 @@ La variante Kerr-Schild consulte le disque à chaque pas, comme le shader actuel
 
 `research/kerr/gpu/bench.html` : un fichier, sans installation ni réseau. Il mesure neuf variantes, deux vues, en 1920 × 1080 et 3440 × 1440, et rend un résultat à copier.
 
-**À faire sur la RTX 4070 Ti Super**, puis si possible sur une carte intégrée et un téléphone :
+**À faire juste avant le déploiement** (essai M2 de la [liste](../RELEASE_CHECKLIST.md)), sur la RTX 4070 Ti Super, puis si possible sur une carte intégrée et un téléphone. Rien n'attend cette mesure d'ici là :
 
 1. Fermer les autres applications, brancher l'alimentation.
 2. Ouvrir le fichier dans Chrome ou Edge. Vérifier que la ligne « Carte » nomme bien la carte graphique.
@@ -44,7 +44,7 @@ Décision attendue de cette mesure :
 | --- | --- |
 | Moins de 8 ms | Qualité Ultra par défaut possible |
 | 8 à 16 ms | Conforme à l'objectif de 60 images par seconde |
-| Plus de 16 ms | Demi-définition hors de l'anneau, à étudier avant la phase D |
+| Plus de 16 ms | Demi-définition hors de l'anneau, à étudier avant publication |
 
 ## Trois coûts à distinguer
 

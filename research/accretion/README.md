@@ -10,6 +10,8 @@
 | `capture.mjs` | Images sans perte, mesures, séquences animées. Écrit `results/` |
 | `flux.mjs` | Le flux : calcul complet, table, shader de diagnostic, shader de l'application |
 | `plates.py` | Planches |
+| `highlights.py` | C.2.1 : hautes lumières des images de `capture.mjs` |
+| `local.mjs` | C.2.1 : part du profil, du halo et de la courbe dans les blancs ; stabilité par zone |
 
 ```bash
 node research/accretion/build.mjs && node research/accretion/capture.mjs SORTIE && node research/accretion/capture.mjs SORTIE motion

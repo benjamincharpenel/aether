@@ -1,7 +1,7 @@
 .catalogue { max-width: 1180px; margin: 0 auto; padding: var(--s-5) var(--s-6) calc(var(--s-7) + var(--safe-bottom)); }
 .catalogue h3 { margin-top: 40px; font: var(--title-l); }
 .sub { margin-top: 2px; color: var(--text-dim); font-size: var(--size-body); }
-.name { display: block; font-family: var(--serif); text-transform: lowercase; }
+.name { display: block; text-transform: lowercase; }
 .name::first-letter { text-transform: uppercase; }
 
 /* --- Where one can go today --- */
@@ -45,7 +45,7 @@
 .card { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 22px; /* opaque: the scene must not mingle with a drawing */ background: var(--surface); text-align: left; cursor: default; }
 .art { display: block; width: 100%; height: 132px; opacity: 0.72; }
 .cardText { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 18px; }
-.card .name { font: var(--title-m); font-size: 1.5625rem; color: var(--text); }
+.card .name { font: var(--title-m); font-size: 1.25rem; color: var(--text); }
 .card .tagline { margin-top: 2px; color: var(--text-dim); font-size: var(--size-body); line-height: 1.5; }
 .card .status { margin-top: auto; padding-top: 12px; color: var(--text-dim); font-size: var(--size-small); font-weight: var(--w-label); }
 
@@ -69,5 +69,5 @@
   .card { flex-direction: row; }
   .art { flex: none; width: 118px; height: auto; }
   .cardText { padding: 14px 18px; }
-  .card .name { font-size: 1.375rem; }
+  .card .name { font-size: 1.125rem; }
 }
