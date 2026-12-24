@@ -1,6 +1,6 @@
 # Profil relativiste du disque : préparation
 
-> **Orientation confirmée par le fondateur pour SINGULARITY II (v0.3.0) : profil thermique et rendement énergétique seront traités ensemble, sous réserve de validation scientifique et technique. Rien n'est implémenté.** Ce document prépare le travail et répond à l'écart E-17, qui reste ouvert jusqu'à la réalisation et à la validation de la correction.
+> **Le modèle est écrit et testé depuis la phase C.1** : [singularity-ii/ACCRETION.md](singularity-ii/ACCRETION.md), qui fait foi pour les calculs. **L'image n'a pas changé**, et E-17 reste ouvert jusqu'à C.2 et à la validation du fondateur. Ce document garde la préparation, et la liste des huit comparaisons.
 
 Rayons en rayons de Schwarzschild, r_s = 2GM/c². Trou noir sans rotation. Chiffres recalculés le 22 décembre 2026.
 
@@ -115,6 +115,6 @@ Mêmes réglages, même exposition, puis exposition ajustée si nécessaire, à 
 | **7** | **De près** | **8 r_s** | **6 r_s** |
 | **8** | **Presque par la tranche, même caméra que la 6** | **Idem** | **6 r_s** |
 
-Chaque vue est ainsi montrée avec les deux bords.
+Chaque vue est ainsi montrée avec les deux bords. *Prévision de C.1* : avec un bord à 6 r_s, la répartition de la lumière change de 3 % au plus. Ces quatre vues serviront surtout de témoin.
 
 Pour chaque configuration, à **exposition identique** : avant, après, et la différence amplifiée, avec le facteur d'amplification écrit sur l'image. Une **série complémentaire**, Doppler et décalage coupés, isole l'effet du profil thermique. Les trois traitements de l'éclat n'en font pas partie : ils restent en phase D. L'écart E-17 se ferme quand les tests passent **et** que le fondateur a validé ces images.

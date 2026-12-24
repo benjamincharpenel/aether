@@ -1,0 +1,325 @@
+{
+ "algebra": {
+  "E' = Omega L'": true,
+  "(E - Omega L) L_x = N / (x D)": true,
+  "N = x D - 3 (x - a)^2": true,
+  "-Omega_r / (E - Omega L)^2 / (4 pi r) = 3 / (8 pi x^4 D)": true,
+  "N = (x - q)(x^3 + q x^2 + (q^2 - 6) x + q^3 - 6 q + 8 a) when N(q) = 0": true,
+  "N'(q) = 4 D(q)": true,
+  "3 - Z1 = (p + q)(p - q)^2 when p^3 + q^3 = 2": true
+ },
+ "published": [
+  {
+   "what": "Place of the greatest flux, no rotation, GM/c^2",
+   "source": "Luminet 1979",
+   "published": 9.55,
+   "here": 9.550928075385164
+  },
+  {
+   "what": "Greatest flux, no rotation, in 3 Mdot c^6 / (8 pi G^2 M^2)",
+   "source": "Luminet 1979",
+   "published": 0.0001146,
+   "here": 0.00011458947324417217
+  },
+  {
+   "what": "Greatest flux, no rotation, in Mdot / M^2",
+   "source": "Thorne 1974, fig. 4",
+   "published": 1.37e-05,
+   "here": 1.3678110819829865e-05
+  },
+  {
+   "what": "Greatest flux, a = 0.9982, in Mdot / M^2",
+   "source": "Thorne 1974, fig. 3",
+   "published": 0.00498,
+   "here": 0.004983436742841909
+  },
+  {
+   "what": "Greatest flux over 3 Mdot M / (8 pi r^3) there, no rotation",
+   "source": "Thorne 1974, eq. 9",
+   "published": 0.1,
+   "here": 0.0998346837882133
+  },
+  {
+   "what": "The same, a = 0.9982",
+   "source": "Thorne 1974, eq. 9",
+   "published": 0.16,
+   "here": 0.15946305178531198
+  },
+  {
+   "what": "Share of the energy sent from inside the ergosphere, a = 0.9982",
+   "source": "Thorne 1974, p. 512",
+   "published": 0.14,
+   "here": 0.14412063855200483
+  },
+  {
+   "what": "1 - E at the last stable orbit, a = 0",
+   "source": "Thorne 1974, table 1",
+   "published": 0.0572,
+   "here": 0.05719095841793664
+  },
+  {
+   "what": "The same, a = 0.9978",
+   "source": "Thorne 1974, table 1",
+   "published": 0.318,
+   "here": 0.31814850101925735
+  },
+  {
+   "what": "The same, a = 0.9982",
+   "source": "Thorne 1974, table 1",
+   "published": 0.324,
+   "here": 0.3240648648951774
+  },
+  {
+   "what": "The same, a = 1 (limit; outside the model)",
+   "source": "BPT 1972, 2.23 ; Thorne 1974",
+   "published": 0.423,
+   "here": 0.4226497308103742
+  },
+  {
+   "what": "Energy radiated over binding energy released, at 10^6 GM/c^2, no rotation",
+   "source": "Thorne 1974, fig. 5",
+   "published": 3,
+   "here": 2.988092731672993
+  }
+ ],
+ "decay": [
+  {
+   "spin": 0.0,
+   "inner": 6.0,
+   "K": 1.5265838331670776,
+   "rows": [
+    {
+     "r": 60.0,
+     "temperature_gap": 0.048465091312605714,
+     "law": 0.04927028135371311
+    },
+    {
+     "r": 200.0,
+     "temperature_gap": 0.026350298945597077,
+     "law": 0.026986444512054845
+    },
+    {
+     "r": 2000.0,
+     "temperature_gap": 0.00844413393699264,
+     "law": 0.00853386306078446
+    },
+    {
+     "r": 20000.0,
+     "temperature_gap": 0.002688927041840387,
+     "law": 0.0026986444512054845
+    },
+    {
+     "r": 2000000.0,
+     "temperature_gap": 0.00026976426237049515,
+     "law": 0.0002698644451205484
+    }
+   ]
+  },
+  {
+   "spin": 0.0,
+   "inner": 12.0,
+   "K": 0.951426150896346,
+   "rows": [
+    {
+     "r": 60.0,
+     "temperature_gap": 0.022292720269918905,
+     "law": 0.03070714697973144
+    },
+    {
+     "r": 200.0,
+     "temperature_gap": 0.014232118595891513,
+     "law": 0.01681899707742554
+    },
+    {
+     "r": 2000.0,
+     "temperature_gap": 0.0050542245654715,
+     "law": 0.005318633872438005
+    },
+    {
+     "r": 20000.0,
+     "temperature_gap": 0.0016552629955900362,
+     "law": 0.0016818997077425542
+    },
+    {
+     "r": 2000000.0,
+     "temperature_gap": 0.00016792276424493647,
+     "law": 0.0001681899707742554
+    }
+   ]
+  },
+  {
+   "spin": 0.998,
+   "inner": 1.2369706551751842,
+   "K": 1.5585024644692163,
+   "rows": [
+    {
+     "r": 60.0,
+     "temperature_gap": 0.039592702262963846,
+     "law": 0.05030045074927076
+    },
+    {
+     "r": 200.0,
+     "temperature_gap": 0.02424968499188012,
+     "law": 0.02755069152805323
+    },
+    {
+     "r": 2000.0,
+     "temperature_gap": 0.008373345666715729,
+     "law": 0.008712293634135296
+    },
+    {
+     "r": 20000.0,
+     "temperature_gap": 0.002720862186462642,
+     "law": 0.002755069152805323
+    },
+    {
+     "r": 2000000.0,
+     "temperature_gap": 0.0002751634964160783,
+     "law": 0.0002755069152805323
+    }
+   ]
+  },
+  {
+   "spin": -0.998,
+   "inner": 8.99437445480357,
+   "K": 1.6476912566883881,
+   "rows": [
+    {
+     "r": 60.0,
+     "temperature_gap": 0.060651874246374256,
+     "law": 0.05317900664038081
+    },
+    {
+     "r": 200.0,
+     "temperature_gap": 0.030553441564328078,
+     "law": 0.029127341522653588
+    },
+    {
+     "r": 2000.0,
+     "temperature_gap": 0.009307643271766579,
+     "law": 0.009210874139718227
+    },
+    {
+     "r": 20000.0,
+     "temperature_gap": 0.0029212266594270597,
+     "law": 0.002912734152265359
+    },
+    {
+     "r": 2000000.0,
+     "temperature_gap": 0.0002913537109801047,
+     "law": 0.00029127341522653587
+    }
+   ]
+  }
+ ],
+ "decay_no_rotation_K": 1.5265838331670776,
+ "truncated": [
+  {
+   "spin": 0.0,
+   "inner": 12.0,
+   "eta": 0.037749551350623724,
+   "eta_from_flux": 0.037749551350623724,
+   "eta_last": 0.05719095841793664,
+   "extra_if_torque": 0.012207060835662356,
+   "torque_profile_equals_whole_disk": 1.0842021724855044e-19,
+   "peak": 16.346734998760272,
+   "temperature_at_peak_whole_over_truncated": 1.1957645311913194,
+   "temperature_far": 1.0157448345761206
+  },
+  {
+   "spin": 0.0,
+   "inner": 18.0,
+   "eta": 0.026271008879704686,
+   "eta_from_flux": 0.026271008879704686,
+   "eta_last": 0.05719095841793664,
+   "extra_if_torque": 0.014594317707754477,
+   "torque_profile_equals_whole_disk": 2.168404344971009e-19,
+   "peak": 24.44306342532258,
+   "temperature_at_peak_whole_over_truncated": 1.2867936036536034,
+   "temperature_far": 1.0281976510747002
+  },
+  {
+   "spin": 0.5,
+   "inner": 12.0,
+   "eta": 0.03914869895798961,
+   "eta_from_flux": 0.03914869895798961,
+   "eta_last": 0.08211799333922426,
+   "extra_if_torque": 0.020594094311627925,
+   "torque_profile_equals_whole_disk": 0.0,
+   "peak": 16.240373234562902,
+   "temperature_at_peak_whole_over_truncated": 1.2777191938448536,
+   "temperature_far": 1.0260743156162293
+  },
+  {
+   "spin": 0.9,
+   "inner": 6.0,
+   "eta": 0.07740037372037831,
+   "eta_from_flux": 0.07740037372037831,
+   "eta_last": 0.15575299199446402,
+   "extra_if_torque": 0.037263219347226394,
+   "torque_profile_equals_whole_disk": 0.0,
+   "peak": 8.032707577099101,
+   "temperature_at_peak_whole_over_truncated": 1.2652193848150333,
+   "temperature_far": 1.0222289201863066
+  },
+  {
+   "spin": 0.998,
+   "inner": 6.0,
+   "eta": 0.0787649173310547,
+   "eta_from_flux": 0.0787649173310547,
+   "eta_last": 0.32099416561619887,
+   "extra_if_torque": 0.05761015506239161,
+   "torque_profile_equals_whole_disk": 0.0,
+   "peak": 8.015254913022495,
+   "temperature_at_peak_whole_over_truncated": 1.352618753448997,
+   "temperature_far": 1.0338181320978355
+  },
+  {
+   "spin": 0.998,
+   "inner": 12.0,
+   "eta": 0.04027246082852054,
+   "eta_from_flux": 0.04027246082852054,
+   "eta_last": 0.32099416561619887,
+   "extra_if_torque": 0.03978763963208112,
+   "torque_profile_equals_whole_disk": 0.0,
+   "peak": 16.188063491204232,
+   "temperature_at_peak_whole_over_truncated": 1.420578368856214,
+   "temperature_far": 1.0486659317893052
+  },
+  {
+   "spin": -0.9,
+   "inner": 12.0,
+   "eta": 0.03446252770776907,
+   "eta_from_flux": 0.03446252770776907,
+   "eta_last": 0.03899834564528205,
+   "extra_if_torque": 0.0037028365445091597,
+   "torque_profile_equals_whole_disk": 2.168404344971009e-19,
+   "peak": 16.826799474530546,
+   "temperature_at_peak_whole_over_truncated": 1.0793071711549136,
+   "temperature_far": 1.0049132478266363
+  }
+ ],
+ "torque_term_against_agol_krolik": 1.6046192152785466e-17,
+ "too_near": [
+  {
+   "spin": 0,
+   "inner": 5.4,
+   "flux_just_outside": -1.9164779067744226e-06
+  },
+  {
+   "spin": 0,
+   "inner": 5.9399999999999995,
+   "flux_just_outside": -5.621803611685284e-08
+  },
+  {
+   "spin": 0.9,
+   "inner": 2.0887947375856983,
+   "flux_just_outside": -9.937166780885343e-05
+  },
+  {
+   "spin": 0.9,
+   "inner": 2.297674211344268,
+   "flux_just_outside": -2.25496458179305e-06
+  }
+ ]
+}

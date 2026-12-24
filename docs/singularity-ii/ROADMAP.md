@@ -1,11 +1,11 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase B a reçu une **validation conditionnelle** ; ses corrections (B.1) sont faites : [KERR_B1.md](KERR_B1.md). **La phase C n'est pas commencée** : elle attend la validation de la B.1.
+> Phases A et B terminées. La phase C est coupée en deux : **C.1, le modèle, est terminée et à valider** : [ACCRETION.md](ACCRETION.md). **C.2, l'image, n'est pas commencée.**
 
 ```mermaid
 flowchart LR
-  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>corrigée, à valider]
-  B --> C[C. ACCRETION<br/>E-17]
+  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
+  B --> C[C. ACCRETION<br/>C.1 faite, C.2 à venir]
   B --> D[D. VISUALIZATION<br/>shader]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
 ```
@@ -49,6 +49,8 @@ flowchart LR
 | 3. Interprétation artistique AETHER | Une compression des contrastes choisie, propre à AETHER | Choix artistique, réglable, séparé du modèle |
 
 À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
+
+**À résoudre avant la phase D** : E-22, le bord de l'ombre tout contre l'horizon.
 
 **Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; si un rayon est arrêté tôt grâce au verdict, le décider par le côté de la barrière et jamais par le signe d'un potentiel presque nul, avec une tolérance refaite pour la simple précision ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 
@@ -112,3 +114,5 @@ flowchart LR
 4. **Ordre** : les nombres d'abord, l'image ensuite. L'image à spin nul changera : liseré interne plus sombre, disque externe plus clair.
 5. **Décidé** : les huit configurations de comparaison sont arrêtées dans [DISK_PROFILE.md](../DISK_PROFILE.md), à exposition identique, avec une série qui isole le profil thermique.
 6. **À remplacer** : le test « moins de 1 % au-delà d'un certain rayon », qui n'est vrai que très loin, par une loi de décroissance.
+
+**Les points 1 à 4 et 6 sont faits en C.1.** Préparation de C.2 : [ACCRETION.md](ACCRETION.md), § 13.

@@ -72,6 +72,18 @@ tests/unit/
 research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 ```
 
+**Ajouté en C.1**, isolé de la même façon :
+
+```
+src/modules/singularity/
+  physics/accretion/
+    pageThorne.ts     bord interne, flux sans dimension
+    disk.ts           le même disque en unités SI
+  rendering/
+    diskTable.ts      table pour le futur shader ; ne connaît ni three.js ni React
+research/kerr/c/      références, comparaisons, shader de diagnostic, figures
+```
+
 | Écart avec la proposition | Raison |
 | --- | --- |
 | `mino.ts` s'appelle `rays.ts` | Le nom dit ce que l'on obtient, pas la variable employée |
@@ -82,7 +94,7 @@ research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 | L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
 | Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
 
-**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr` ou `physics/units`. La phase D devra le retirer, consciemment.
+**Garde-fou** : un test lit tous les fichiers de `src` et échoue si l'un d'eux importe `physics/kerr`, `physics/units`, `physics/accretion` ou `rendering/diskTable`. C.2 devra l'ouvrir pour le disque seul. La phase D devra le retirer, consciemment.
 
 ## Interfaces proposées
 

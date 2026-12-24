@@ -204,3 +204,15 @@ Trois statuts là où il y en avait un : extraits lus, citée par d'autres sans 
 
 ### 67. Huit configurations de comparaison pour la phase C
 Demande du fondateur, 24 décembre 2026. Les six existantes, plus la vue rapprochée et la vue par la tranche avec un bord interne à 6 r_s. Exposition identique avant et après.
+
+### 68. Le flux du disque se calcule sans rien soustraire
+La formule publiée retranche des nombres presque égaux près du bord, et rend des flux négatifs en simple précision. Une intégrale dont tous les termes sont positifs donne le même résultat, sans écrêtage. La formule publiée sert de contrôle.
+
+### 69. Un disque tronqué est une hypothèse de plus, pas une formule de plus
+Les équations valent pour tout bord au-delà de la dernière orbite stable. Annuler le couple à cet endroit est un choix, chiffré et à annoncer. Un bord plus proche est refusé, jamais corrigé en silence.
+
+### 70. La table range ce qui est lisse, le shader écrit ce qui s'annule
+Aucune table de la température ne suit sa pente verticale au bord. Séparer les deux donne un zéro exact et tient le critère avec 256 valeurs.
+
+### 71. La luminosité compte la lumière avalée
+C'est la définition des articles et du réglage actuel. La part avalée et celle qui revient sur le disque sont mesurées et écrites, non corrigées.

@@ -17,11 +17,19 @@ export function photonOrbits(a: Spin): readonly [inner: LengthM, outer: LengthM]
   return [photonOrbit(size), photonOrbit((-1 * size) as Spin)];
 }
 
-/** Last stable circular orbit (BPT 2.21): 6 M without rotation. */
+/**
+ * Last stable circular orbit (BPT 2.21): 6 M without rotation.
+ *
+ * With p, q = cbrt(1 + a), cbrt(1 - a), BPT write Z1 = 1 + p q (p + q) and take the root of 3 - Z1, which loses
+ * every digit when the spin is nearly zero. As p^3 + q^3 = 2, 3 - Z1 is (p + q)(p - q)^2 exactly, and p - q is
+ * 2 a / (p^2 + p q + q^2): nothing is subtracted, and the sign of the spin comes by itself.
+ */
 export function lastStableOrbit(a: Spin): LengthM {
-  const z1 = 1 + Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
+  const p = Math.cbrt(1 + a);
+  const q = Math.cbrt(1 - a);
+  const z1 = 1 + p * q * (p + q);
   const z2 = Math.sqrt(3 * a * a + z1 * z1);
-  return m(3 + z2 - Math.sign(a) * Math.sqrt((3 - z1) * (3 + z1 + 2 * z2)));
+  return m(3 + z2 - ((2 * a) / (p * p + p * q + q * q)) * Math.sqrt((p + q) * (3 + z1 + 2 * z2)));
 }
 
 /** r^(3/2) - 3 r^(1/2) + 2 a: positive where circular orbits exist (BPT 2.17). */

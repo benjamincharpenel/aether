@@ -28,6 +28,11 @@ export type RateM = Quantity<'rate 1/M'>;
 export type RateRs = Quantity<'rate 1/r_s'>;
 /** Mass in solar masses. */
 export type SolarMasses = Quantity<'solar masses'>;
+export type KilogramsPerSecond = Quantity<'kilograms per second'>;
+export type Watts = Quantity<'watts'>;
+export type WattsPerSquareMetre = Quantity<'watts per square metre'>;
+/** Effective temperature of the gas. The colour shown on screen is another number, in another place. */
+export type Kelvins = Quantity<'kelvins'>;
 /** Dimensionless spin J c / (G M^2). Positive when the hole turns the same way as the disk. */
 export type Spin = Quantity<'spin'>;
 

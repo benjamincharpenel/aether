@@ -1,0 +1,9 @@
+{
+ "disks": 72,
+ "values": 864,
+ "compared": 504,
+ "routes_median": 1.237343560944737e-13,
+ "routes_p99": 1.8501032927886465e-11,
+ "routes_worst": 2.1037838138227016e-11,
+ "energy_law_worst": 2.788658193253468e-12
+}

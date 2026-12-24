@@ -1,0 +1,567 @@
+{
+ "criterion": 0.001,
+ "cases": 59,
+ "far": 60,
+ "ways": [
+  {
+   "way": "temperature, even in r",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0008077671961865818,
+    "p99": 0.9999999999999993,
+    "max": 1
+   },
+   "temperatureMax": 0.906875419091433,
+   "where": {
+    "spin": 0,
+    "inner": 6.300000000000001,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in r",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0001959514908633775,
+    "p99": 0.9999999999999908,
+    "max": 1
+   },
+   "temperatureMax": 0.8155651257431954,
+   "where": {
+    "spin": 0.9,
+    "inner": 2.344091872179506,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in r",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000048130914451771645,
+    "p99": 0.9999999999999056,
+    "max": 1
+   },
+   "temperatureMax": 0.7004010265915128,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2493403617269365,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in r",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000011952563981232345,
+    "p99": 0.999999999999188,
+    "max": 0.9999999999999999
+   },
+   "temperatureMax": 0.585234056784703,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in r",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000029700523287434777,
+    "p99": 0.9999999999939344,
+    "max": 0.999999999999999
+   },
+   "temperatureMax": 0.4891671872247001,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in log r",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0007491812055580027,
+    "p99": 0.9999999999999114,
+    "max": 0.9999999999999997
+   },
+   "temperatureMax": 0.5475807197836309,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in log r",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0001812458228320768,
+    "p99": 0.9999999999992933,
+    "max": 0.9999999999999964
+   },
+   "temperatureMax": 0.4560729345100707,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in log r",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00004454893840155627,
+    "p99": 0.999999999994707,
+    "max": 0.999999999999967
+   },
+   "temperatureMax": 0.3812446958405081,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in log r",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00001108640297053931,
+    "p99": 0.9999999999620564,
+    "max": 0.999999999999718
+   },
+   "temperatureMax": 0.31955414608257227,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in log r",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000027593089342303756,
+    "p99": 0.9999999997330712,
+    "max": 0.9999999999976772
+   },
+   "temperatureMax": 0.268252260178641,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, crowded at the edge",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.001081978594837496,
+    "p99": 0.9995739353996012,
+    "max": 0.9999822971682143
+   },
+   "temperatureMax": 0.23056156646441753,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, crowded at the edge",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0002627218311959112,
+    "p99": 0.9984636205717564,
+    "max": 0.9999153764321973
+   },
+   "temperatureMax": 0.15552077192293196,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, crowded at the edge",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00006449521551399329,
+    "p99": 0.9945019166095864,
+    "max": 0.9996461260207156
+   },
+   "temperatureMax": 0.10842575965445721,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.298819187933944,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, crowded at the edge",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000015895459419601465,
+    "p99": 0.9809607639387856,
+    "max": 0.9985831243932569
+   },
+   "temperatureMax": 0.07632265478041049,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2493403617269365,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, crowded at the edge",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00000401664823090897,
+    "p99": 0.9297828376651319,
+    "max": 0.994412894279063
+   },
+   "temperatureMax": 0.053881606319671246,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2493403617269365,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in xi",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.001308767013057821,
+    "p99": 0.9999999999999064,
+    "max": 0.9999999999999973
+   },
+   "temperatureMax": 0.4672365780538178,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.4843647862102216,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in xi",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0003172583221279224,
+    "p99": 0.9999999999992709,
+    "max": 0.9999999999999738
+   },
+   "temperatureMax": 0.38964934596124434,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.4843647862102216,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in xi",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00007767434520555838,
+    "p99": 0.9999999999945414,
+    "max": 0.9999999999997655
+   },
+   "temperatureMax": 0.32620423566342355,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.4843647862102216,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in xi",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000019255047721267182,
+    "p99": 0.9999999999606191,
+    "max": 0.9999999999980166
+   },
+   "temperatureMax": 0.2736901181661858,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.4843647862102216,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "temperature, even in xi",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000047955817031875014,
+    "p99": 0.9999999997101996,
+    "max": 0.9999999999836839
+   },
+   "temperatureMax": 0.22988224458418288,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.4843647862102216,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio to Newton, even in xi",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00006666649932629554,
+    "p99": 0.12080344962069833,
+    "max": 0.5138323627254753
+   },
+   "temperatureMax": 0.05825100651450804,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio to Newton, even in xi",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000016693487169261445,
+    "p99": 0.06182721685251091,
+    "max": 0.31995484717711253
+   },
+   "temperatureMax": 0.023913986095368933,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio to Newton, even in xi",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000004197826469543031,
+    "p99": 0.025886768128498217,
+    "max": 0.1812939931040094
+   },
+   "temperatureMax": 0.009181443754190444,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio to Newton, even in xi",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000010614056800140048,
+    "p99": 0.012819508557789572,
+    "max": 0.0969431225412507
+   },
+   "temperatureMax": 0.0033901572878844433,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio to Newton, even in xi",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 2.7062905993968656e-7,
+    "p99": 0.005687260681778827,
+    "max": 0.05018656495746865
+   },
+   "temperatureMax": 0.0012256434305037978,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 9.999999999177334e-7
+   }
+  },
+  {
+   "way": "ratio less its zero, even in xi",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00019447510918846334,
+    "p99": 0.006529870449117459,
+    "max": 0.09932952859596478
+   },
+   "temperatureMax": 0.016040524927637745,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.035075187395256835
+   }
+  },
+  {
+   "way": "ratio less its zero, even in xi",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00004939067991727164,
+    "p99": 0.0018537009399421933,
+    "max": 0.02762775080079294
+   },
+   "temperatureMax": 0.0036190122879287134,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.01640589773199541
+   }
+  },
+  {
+   "way": "ratio less its zero, even in xi",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000012627097192963177,
+    "p99": 0.0005232648971027487,
+    "max": 0.007374872871810378
+   },
+   "temperatureMax": 0.0008912738322169877,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.00794328234724273
+   }
+  },
+  {
+   "way": "ratio less its zero, even in xi",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000032433265246822884,
+    "p99": 0.00014500670831674167,
+    "max": 0.0019127037208761521
+   },
+   "temperatureMax": 0.0002222412584762523,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.0039810717055350775
+   }
+  },
+  {
+   "way": "ratio less its zero, even in xi",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 8.330664376110519e-7,
+    "p99": 0.00006485714004078602,
+    "max": 0.0004874178103724258
+   },
+   "temperatureMax": 0.000054319989764128884,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.0019952623149688264
+   }
+  },
+  {
+   "way": "smooth part only, even in xi",
+   "values": 32,
+   "samples": 118000,
+   "flux": {
+    "median": 0.00005354634069854036,
+    "p99": 0.0010055884506511292,
+    "max": 0.014090641766921763
+   },
+   "temperatureMax": 0.002280497589296604,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.03162277660168389
+   }
+  },
+  {
+   "way": "smooth part only, even in xi",
+   "values": 64,
+   "samples": 118000,
+   "flux": {
+    "median": 0.000013933857460290966,
+    "p99": 0.00036949885259651705,
+    "max": 0.004052434439351993
+   },
+   "temperatureMax": 0.0005210635941453878,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.01584893192461112
+   }
+  },
+  {
+   "way": "smooth part only, even in xi",
+   "values": 128,
+   "samples": 118000,
+   "flux": {
+    "median": 0.0000036318906049270794,
+    "p99": 0.00019170973117577095,
+    "max": 0.001094687361346658
+   },
+   "temperatureMax": 0.000129866013672153,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2369706551751847,
+    "overEdge": 0.00794328234724273
+   }
+  },
+  {
+   "way": "smooth part only, even in xi",
+   "values": 256,
+   "samples": 118000,
+   "flux": {
+    "median": 9.35723136530342e-7,
+    "p99": 0.00008776612730232447,
+    "max": 0.0003998716776525413
+   },
+   "temperatureMax": 0.00003242472965947485,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2382076258303598,
+    "overEdge": 0.0017988709151288695
+   }
+  },
+  {
+   "way": "smooth part only, even in xi",
+   "values": 512,
+   "samples": 118000,
+   "flux": {
+    "median": 2.4101930962139306e-7,
+    "p99": 0.000035830662489910736,
+    "max": 0.00029477836921998346
+   },
+   "temperatureMax": 0.000014090667945443336,
+   "where": {
+    "spin": 0.998,
+    "inner": 1.2382076258303598,
+    "overEdge": 0.0013182567385563448
+   }
+  }
+ ]
+}

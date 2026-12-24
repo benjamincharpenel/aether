@@ -62,6 +62,20 @@ La matrice des 168 configurations ne pouvait pas voir les défauts de la revue :
 | Bord de l'ombre, 7 spins, jusqu'à 1,02 rayon d'horizon | Capturé d'un côté, échappé de l'autre, à 10⁻⁶ rad | Aucune exception | 0 |
 | Frontières `stop` et `until` | Règles de [CONVENTIONS.md](CONVENTIONS.md) ; shader contre TypeScript | Même issue, à un pas près | 324 départs sur 324 |
 
+## Disque relativiste, phase C.1
+
+Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
+
+| Test | Référence indépendante | Critère, et pourquoi | Obtenu |
+| --- | --- | --- | --- |
+| Flux, 11 spins, 72 disques | Équation 12 en 34 chiffres, depuis la métrique | 10⁻¹² + 32 × 2⁻⁵² / distance relative au bord : ce que le rayon lui-même permet | Tenu, 864 valeurs |
+| Flux, contre 15n | Formule fermée | 10⁻¹⁰, à plus de 5 % du bord : elle perd ses chiffres plus près | 7 × 10⁻¹⁴ |
+| Lois de conservation | Dérivées numériques | 10⁻⁷ : précision des dérivées | Tenu |
+| Énergie totale, sans dimension et en watts | 1 − E(r_in) ; λ L_Edd | 10⁻⁶ : précision de Simpson | Tenu |
+| Valeurs imprimées | Luminet 1979, Thorne 1974 | Leur dernier chiffre | Tenu |
+| Retour au newtonien | Loi en 1/√r | Terme suivant, en 1/r | Tenu |
+| Table | Le calcul direct | 10⁻³ sur le flux : un quart de niveau sur 255 | 4 × 10⁻⁴ |
+
 ## Graphique
 
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.

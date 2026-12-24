@@ -227,6 +227,21 @@ describe('the edge of the shadow, everywhere outside the horizon', () => {
     }
   });
 
+  it('is precise wherever AETHER looks from, and down to a millionth above the horizon (gap E-22 beyond)', () => {
+    for (const a of SPINS) for (const r of [4, 16, 46, 120]) for (const theta of [0.01, 0.8, PLANE]) for (let angle = 0; angle < 6.2; angle += 0.4) {
+      const { look } = shadowEdge(at(lengthM(r), a, theta), angle);
+      expect(verdict(photonFrom(at(lengthM(r), a, theta), look), a).margin).toBeLessThan(1e-12);
+      expect(Math.abs(Math.hypot(look.right, look.up, look.forward) - 1)).toBeLessThan(1e-14);
+    }
+    // Next to the horizon the sky is a small window behind the observer. Closer than this, digits run out:
+    // at 1e-14 the answer is wrong by a factor of millions, and nothing says so. Not yet solved.
+    for (const e of [1e-2, 1e-4, 1e-6]) {
+      const r = 2 * (1 + e);
+      const window = Math.PI - shadowEdge(at(lengthM(r), still, 1, 'zamo'), 0).opening;
+      expect(Math.abs(window / Math.asin(Math.sqrt((27 * (r - 2)) / r) / r) - 1)).toBeLessThan(1e-6);
+    }
+  });
+
   it('meets the photon region: an observer on a circular orbit of light sees the edge straight to the side', () => {
     for (const a of SPINS) {
       const [inner, outer] = photonOrbits(a);

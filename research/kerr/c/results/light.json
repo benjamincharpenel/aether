@@ -1,0 +1,270 @@
+{
+ "raysPerRing": 3872,
+ "rings": 20,
+ "thorne1974": {
+  "0": [
+   0.0572,
+   0.057
+  ],
+  "0.9978": [
+   0.318,
+   0.302
+  ],
+  "0.9982": [
+   0.324,
+   0.308
+  ]
+ },
+ "rows": [
+  {
+   "spin": -0.998,
+   "inner": 8.994374454803571,
+   "binding": 0.03777362529209327,
+   "fromFlux": 0.0377736252920934,
+   "even": {
+    "afterCapture": 0.037720164842355006,
+    "swallowed": 0.0014152851182539254,
+    "backOnDisk": 0.009220187292736813,
+    "swallowedAtOnce": 0.0014152851182539254,
+    "awayAtOnce": 0.9893645275890098
+   },
+   "limb": {
+    "afterCapture": 0.03774206537928585,
+    "swallowed": 0.0008355012939188351,
+    "backOnDisk": 0.006477693375100312,
+    "swallowedAtOnce": 0.0008355012939188351,
+    "awayAtOnce": 0.9926868053309813
+   },
+   "brightestRing": {
+    "r": 14.542783878872083,
+    "backOnDisk": 0.029633932097048125,
+    "swallowedAtOnce": 0.007178924067248918
+   }
+  },
+  {
+   "spin": -0.5,
+   "inner": 7.554584714512359,
+   "binding": 0.04514222695272363,
+   "fromFlux": 0.04514222695272384,
+   "even": {
+    "afterCapture": 0.045037491882677284,
+    "swallowed": 0.0023201130541529893,
+    "backOnDisk": 0.012158326989084957,
+    "swallowedAtOnce": 0.0023201130541529893,
+    "awayAtOnce": 0.9855215599567623
+   },
+   "limb": {
+    "afterCapture": 0.045078574167983526,
+    "swallowed": 0.0014100497258802249,
+    "backOnDisk": 0.00880528088013534,
+    "swallowedAtOnce": 0.0014100497258802249,
+    "awayAtOnce": 0.9897846693939844
+   },
+   "brightestRing": {
+    "r": 12.140206657902457,
+    "backOnDisk": 0.03659995038007048,
+    "swallowedAtOnce": 0.011327936222658966
+   }
+  },
+  {
+   "spin": 0,
+   "inner": 6,
+   "binding": 0.057190958417936755,
+   "fromFlux": 0.05719095841793662,
+   "even": {
+    "afterCapture": 0.056952791063756086,
+    "swallowed": 0.004164423202004676,
+    "backOnDisk": 0.016756661633629478,
+    "swallowedAtOnce": 0.004164423202004676,
+    "awayAtOnce": 0.9790789151643657
+   },
+   "limb": {
+    "afterCapture": 0.05703869733104534,
+    "swallowed": 0.002662327946641393,
+    "backOnDisk": 0.012690940769501549,
+    "swallowedAtOnce": 0.002662327946641393,
+    "awayAtOnce": 0.9846467312838568
+   },
+   "brightestRing": {
+    "r": 9.550928115081849,
+    "backOnDisk": 0.0497222501200005,
+    "swallowedAtOnce": 0.01930792020867329
+   }
+  },
+  {
+   "spin": 0.5,
+   "inner": 4.233002529530825,
+   "binding": 0.0821179933392242,
+   "fromFlux": 0.08211799333922425,
+   "even": {
+    "afterCapture": 0.08140560462818608,
+    "swallowed": 0.008675184110933251,
+    "backOnDisk": 0.02730649921307663,
+    "swallowedAtOnce": 0.008675184110933251,
+    "awayAtOnce": 0.9640183166759906
+   },
+   "limb": {
+    "afterCapture": 0.08162625191173241,
+    "swallowed": 0.005988229954188997,
+    "backOnDisk": 0.022087423390638915,
+    "swallowedAtOnce": 0.005988229954188997,
+    "awayAtOnce": 0.9719243466551721
+   },
+   "brightestRing": {
+    "r": 6.615087613854891,
+    "backOnDisk": 0.07660862618622502,
+    "swallowedAtOnce": 0.03838795630420347
+   }
+  },
+  {
+   "spin": 0.9,
+   "inner": 2.320883041761887,
+   "binding": 0.15575299199446402,
+   "fromFlux": 0.1557529919944636,
+   "even": {
+    "afterCapture": 0.15194704664711195,
+    "swallowed": 0.024435776793853985,
+    "backOnDisk": 0.060536927359238636,
+    "swallowedAtOnce": 0.02271032115608927,
+    "awayAtOnce": 0.9167527514846721
+   },
+   "limb": {
+    "afterCapture": 0.15275819669398785,
+    "swallowed": 0.019227850856195387,
+    "backOnDisk": 0.05479849244605113,
+    "swallowedAtOnce": 0.01780757596382309,
+    "awayAtOnce": 0.9273939315901257
+   },
+   "brightestRing": {
+    "r": 3.441843330086379,
+    "backOnDisk": 0.15910723738636462,
+    "swallowedAtOnce": 0.08430376477528091
+   }
+  },
+  {
+   "spin": 0.9978,
+   "inner": 1.2459230283602132,
+   "binding": 0.3181485010192552,
+   "fromFlux": 0.31814850044644255,
+   "even": {
+    "afterCapture": 0.3016633672639347,
+    "swallowed": 0.051815844360023705,
+    "backOnDisk": 0.17000443016232927,
+    "swallowedAtOnce": 0.03951068892381598,
+    "awayAtOnce": 0.7904848809138542
+   },
+   "limb": {
+    "afterCapture": 0.3031668832296438,
+    "swallowed": 0.04709001361243489,
+    "backOnDisk": 0.16978655015977062,
+    "swallowedAtOnce": 0.034772609776876844,
+    "awayAtOnce": 0.7954408400633518
+   },
+   "brightestRing": {
+    "r": 1.5981136689111315,
+    "backOnDisk": 0.5214481937169512,
+    "swallowedAtOnce": 0.09404438518549725
+   }
+  },
+  {
+   "spin": 0.998,
+   "inner": 1.2369706551751833,
+   "binding": 0.32099416561620353,
+   "fromFlux": 0.3209941648657223,
+   "even": {
+    "afterCapture": 0.30427324994649657,
+    "swallowed": 0.052091024540026794,
+    "backOnDisk": 0.17238115566699802,
+    "swallowedAtOnce": 0.03959886985843152,
+    "awayAtOnce": 0.78801997447457
+   },
+   "limb": {
+    "afterCapture": 0.30576206158406605,
+    "swallowed": 0.04745289774357149,
+    "backOnDisk": 0.17226065035971183,
+    "swallowedAtOnce": 0.03489347324920039,
+    "awayAtOnce": 0.7928458763910884
+   },
+   "brightestRing": {
+    "r": 1.5811845899021073,
+    "backOnDisk": 0.5307574969113028,
+    "swallowedAtOnce": 0.09383559789769261
+   }
+  },
+  {
+   "spin": 0.9982,
+   "inner": 1.2274945929143901,
+   "binding": 0.3240648648951796,
+   "fromFlux": 0.3240648638877101,
+   "even": {
+    "afterCapture": 0.30702622747579217,
+    "swallowed": 0.05257785804826371,
+    "backOnDisk": 0.17561118886993118,
+    "swallowedAtOnce": 0.039596658475300854,
+    "awayAtOnce": 0.7847921526547685
+   },
+   "limb": {
+    "afterCapture": 0.3085046587517091,
+    "swallowed": 0.048015711883509435,
+    "backOnDisk": 0.17567345427616038,
+    "swallowedAtOnce": 0.034945120817525196,
+    "awayAtOnce": 0.7893814249063139
+   },
+   "brightestRing": {
+    "r": 1.563162661142568,
+    "backOnDisk": 0.5449037656056008,
+    "swallowedAtOnce": 0.09313839281974946
+   }
+  },
+  {
+   "spin": 0,
+   "inner": 12,
+   "binding": 0.037749551350623634,
+   "fromFlux": 0.037749551350623724,
+   "even": {
+    "afterCapture": 0.03771124972665175,
+    "swallowed": 0.0010146246141106235,
+    "backOnDisk": 0.0076237641000034065,
+    "swallowedAtOnce": 0.0010146246141106235,
+    "awayAtOnce": 0.9913616112858858
+   },
+   "limb": {
+    "afterCapture": 0.0377279454542083,
+    "swallowed": 0.0005723484291174705,
+    "backOnDisk": 0.005170932056684295,
+    "swallowedAtOnce": 0.0005723484291174705,
+    "awayAtOnce": 0.9942567195141984
+   },
+   "brightestRing": {
+    "r": 16.346734988220522,
+    "backOnDisk": 0.02165694033378081,
+    "swallowedAtOnce": 0.004836644048736042
+   }
+  },
+  {
+   "spin": 0.998,
+   "inner": 3.71091196552555,
+   "binding": 0.1245865725600851,
+   "fromFlux": 0.12458657256008505,
+   "even": {
+    "afterCapture": 0.1229787131509358,
+    "swallowed": 0.01290555937216931,
+    "backOnDisk": 0.037976545630739406,
+    "swallowedAtOnce": 0.01285484133700361,
+    "awayAtOnce": 0.9491686130322569
+   },
+   "limb": {
+    "afterCapture": 0.12342485198245187,
+    "swallowed": 0.009324605001657844,
+    "backOnDisk": 0.032223431618485704,
+    "swallowedAtOnce": 0.009295418577148076,
+    "awayAtOnce": 0.9584811498043656
+   },
+   "brightestRing": {
+    "r": 4.892492623083427,
+    "backOnDisk": 0.0930542869241855,
+    "swallowedAtOnce": 0.04787539249251213
+   }
+  }
+ ]
+}

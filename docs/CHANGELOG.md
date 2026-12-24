@@ -2,6 +2,20 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [Non publié] SINGULARITY II, phase C.1 : modèle du disque d'accrétion
+
+**L'application construite est identique au bit près.** Rien n'est branché.
+
+### Ajouté
+
+- Disque mince relativiste de Page et Thorne : spin signé, bord interne à la dernière orbite stable ou plus loin, débit, luminosité, rendement, flux et température. Un bord trop proche est refusé.
+- Table du profil pour le futur shader : 256 valeurs, erreur de flux sous un millième.
+- Écart E-22 : bord de l'ombre imprécis tout contre l'horizon.
+
+### Corrigé
+
+- Dernière orbite stable : la formule publiée perdait ses chiffres à spin presque nul.
+
 ## [Non publié] SINGULARITY II, phase B.1 : corrections de KERR
 
 **L'image, le son et les shaders n'ont pas changé.** Seuls textes visibles modifiés : le statut de cinq sources, dans l'Atlas et Open Knowledge.

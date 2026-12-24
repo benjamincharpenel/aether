@@ -6,7 +6,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
-**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 faites le 24 décembre 2026, en attente de validation** ([KERR_B1.md](singularity-ii/KERR_B1.md)) : unités, métrique, orbites, observateurs, trajets de la lumière et ombre d'un trou noir en rotation, testés mais **branchés sur rien**. L'image, le son et les shaders sont ceux de la 0.2.4. Seul Open Knowledge change : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
+**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque d'accrétion, terminée le 24 décembre 2026 et en attente de validation** ([ACCRETION.md](singularity-ii/ACCRETION.md)) : unités, métrique, orbites, observateurs, trajets de la lumière et ombre d'un trou noir en rotation, disque relativiste, testés mais **branchés sur rien**. L'image, le son et les shaders sont ceux de la 0.2.4. Seul Open Knowledge change : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
 
 ## Fonctionne
 
@@ -26,7 +26,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 367 sur 367, dont 75 pour la physique de Kerr |
+| Tests unitaires | 390 sur 390, dont 76 pour la physique de Kerr et 22 pour le disque relativiste |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
 | Scénarios de bout en bout, Chromium | 51 sur 51 |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
@@ -46,6 +46,7 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Image 3D depuis la 0.2.4 | 19 vues de référence identiques au bit près ; code de la scène inchangé dans le build |
 | Physique de Kerr, non branchée | 25 200 rayons sur 168 configurations : aucun mal classé au pas 0,1. Jusqu'à 4 GM/c², 5 030 rayons de plus : aucun. Détail et maximums dans [singularity-ii/KERR.md](singularity-ii/KERR.md) |
+| Disque relativiste, non branché | 864 valeurs face à une référence en 34 chiffres : 2 × 10⁻¹⁴ au pire, hors du ras du bord. Application construite identique au bit près |
 | Shaders, moteur, physique | Aucun fichier modifié par AURA, INTEGRITY ni RESONANCE, hors déclaration du son et version |
 | Performances | Même outil, rendu logiciel : identiques à AURA, son éteint ou allumé. Voir [PERFORMANCE.md](PERFORMANCE.md). **Cela ne dit rien d'une vraie carte graphique** |
 | Téléchargement ajouté par RESONANCE | 11 ko compressés. **Aucun son avant de l'activer** ; ensuite jusqu'à 9,2 Mo, lus en flux |
@@ -81,4 +82,4 @@ Version **0.2.4 RESONANCE**. **Définitivement validée par le fondateur le 22 d
 
 ## Prochaine étape conseillée
 
-Revue de la phase B par ChatGPT, puis validation du fondateur. **La phase C n'est pas commencée.** La mesure sur la RTX 4070 Ti Super, avec `research/kerr/gpu/bench.html`, reste attendue. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de l'étape C.1 par ChatGPT, puis validation du fondateur. **L'étape C.2, l'image, n'est pas commencée.** La mesure sur la RTX 4070 Ti Super, avec `research/kerr/gpu/bench.html`, reste attendue. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

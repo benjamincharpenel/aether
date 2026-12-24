@@ -15,6 +15,8 @@
 | [ROADMAP.md](ROADMAP.md) | Phases B à E, expérience, extensions |
 | [KERR.md](KERR.md), [KERR_MATRIX.md](KERR_MATRIX.md) | **Phase B** : ce qui est construit, et les 168 configurations |
 | [KERR_B1.md](KERR_B1.md) | **Phase B.1** : contre-exemples de la revue, causes, corrections |
+| [ACCRETION.md](ACCRETION.md) | **Phase C.1** : disque d'accrétion relativiste, E-17, E-22 |
+| `AETHER-SINGULARITY-II-ACCRETION.md` | La phase C.1 en un seul fichier, pour la prochaine revue |
 | `AETHER-SINGULARITY-II-FOUNDATIONS.md` | La phase A en un seul fichier, telle qu'elle a été relue |
 | `AETHER-SINGULARITY-II-KERR.md` | La phase B en un seul fichier, pour la prochaine revue |
 

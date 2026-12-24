@@ -129,7 +129,7 @@ Ce que cela apporte :
 
 ### Le sort d'un rayon, sans le suivre
 
-> **Réécrit en phase B.1**, après la revue de ChatGPT. La première version cherchait le minimum de W *entre la caméra et l'horizon* et regardait son signe. Quand un rayon part tangentiellement, ce minimum est au départ même et vaut zéro : le signe était celui d'un arrondi. Comme plus haut, c'est un raisonnement interne, contrôlé par le calcul, **sans relecture humaine**.
+> **Réécrit en phase B.1**, après la revue de ChatGPT. La première version cherchait le minimum de W *entre la caméra et l'horizon* et regardait son signe. Quand un rayon part tangentiellement, ce minimum est au départ même et vaut zéro : le signe était celui d'un arrondi. Comme plus haut, c'est un raisonnement interne, contrôlé par le calcul. **Avis favorable de ChatGPT, décembre 2026, dans son domaine physique ; aucune relecture humaine.**
 
 Écrire W′(w) = 2w(A + Bw + Cw²), avec A = a² − λ² − η, B = 3k, C = −2a²η et **k = (λ − a)² + η**.
 
@@ -140,7 +140,9 @@ Ce que cela apporte :
 - si η < 0, g est convexe et sa pente en 0 est B ≥ 0 : elle ne fait que croître ;
 - dans les deux cas, si A ≥ 0, elle part déjà positive : aucun minimum.
 
-    w* = −2A / (B + √(B² + 8a²ηA)),   existe si A < 0, si la racine est réelle et si w* < 1/r₊
+    w* = −2A / (B + √(B² + 8a²ηA)),   existe si A < 0, si B² + 8a²ηA > 0 et si w* < 1/r₊
+
+Le discriminant doit être **strictement** positif. S'il est nul, g touche zéro sans changer de signe : W a un point d'inflexion à tangente horizontale, pas un minimum, et ne barre rien.
 
 **3. Aux deux bouts, W n'est pas négatif.** W(0) = 1. À l'horizon, W = (r₊² + a² − aλ)²/r₊⁴ : un carré.
 
@@ -161,6 +163,8 @@ Ce que cela apporte :
 **Éviter la soustraction.** Au voisinage de w*, exactement : W(w) = W* + (w − w*)² S(w). À la caméra W = w′², donc W* < 0 revient à |w′| < h, avec h = |w − w*| √S. Le code compare |w′| à h : rien ne s'annule, et un départ tangentiel a w′ = 0 exactement.
 
 **La tolérance, et pourquoi elle n'est pas arbitraire.** Seul doute possible : |w′| et h égaux à l'arrondi près. L'arrondi se propage selon deux pertes de chiffres connues, r² − 2r + a² près de l'horizon (facteur r²/Δ) et l'énergie à l'infini (facteur : l'énergie locale). Une fois ces deux facteurs comptés, le pire de 12 000 rayons, de 1,01 à 100 rayons d'horizon, face à 40 chiffres, est de **2,1 unités** de 2⁻⁵³. La borne est fixée à 16, soit une marge de presque huit. En deçà, la réponse est `undecided`, jamais un sort au hasard. *C'est une borne mesurée et motivée, pas une preuve d'analyse d'erreur.* Premier essai rejeté : 64 unités sans ces facteurs, dépassées jusqu'à 1 200 près de l'horizon.
+
+**Deux conditions implicites, écrites à la demande de la seconde revue.** λ et η sont divisés par l'énergie à l'infini : tout ceci suppose E ≠ 0, et en pratique E > 0. Dans l'ergosphère, un photon peut avoir E ≤ 0. C'est **une branche distincte**, traitée avant ce raisonnement et non par lui : cette lumière ne peut venir du ciel, `photonFrom` la refuse et `shadowEdge` la compte dans l'ombre.
 
 **Une limite reste.** Au bord de l'ombre, à moins de 10⁻¹² près en direction, ce sont λ et η eux-mêmes qui sont arrondis : le verdict est alors celui du rayon arrondi.
 
@@ -199,7 +203,7 @@ Les rayons qui tournent sans fin sont sur des orbites sphériques de rayon r_p, 
 
 La recherche se fait donc dans le **repère principal** (observateur de Carter, vitesse angulaire a/(r² + a²)), puis la direction trouvée est ramenée à l'observateur. Dans ce repère, d'après Perlick et Tsupko 2022, texte entre leurs équations 45 et 46 : droit devant est le rayon principal entrant, droit derrière le rayon principal sortant, et à chaque angle autour de cet axe correspond exactement une orbite sphérique, donc un seul bord. Contrôlé sur 8 736 demi-plans, de 1,01 rayon d'horizon à 120 GM/c² : aucune exception. Conséquence pour l'appelant : l'angle demandé se compte dans ce repère, et le résultat donne la direction dans celui de l'observateur. À spin nul, les deux coïncident.
 
-**Domaine** : tout observateur hors de l'horizon, ergosphère comprise pour un ZAMO. Une partie de la lumière que ce dernier reçoit n'a pas d'énergie positive au loin : elle ne peut venir du ciel, et compte dans l'ombre.
+**Domaine** : par la géométrie, tout observateur hors de l'horizon, ergosphère comprise pour un ZAMO. **Par le calcul, non** : à moins d'un millionième de rayon d'horizon au-dessus de lui, les chiffres manquent peu à peu, puis la réponse devient fausse sans avertir. C'est l'écart E-22, [ACCRETION.md](ACCRETION.md), § 8. Aux distances d'AETHER, ce n'est pas le cas. Une partie de la lumière que ce dernier reçoit n'a pas d'énergie positive au loin : elle ne peut venir du ciel, et compte dans l'ombre.
 
 Le bord de l'ombre est l'ensemble des directions qui portent ces constantes. Pour un observateur lointain (Perlick et Tsupko, 57) : α = −λ/sin i, β = ±√(η + a²cos²i − λ²cot²i). **Exact**, à distance finie aussi, à condition de passer par le repère local de l'observateur.
 
@@ -259,6 +263,8 @@ L'intensité totale varie comme g⁴ et la température comme g, inchangé.
 **Retard de la lumière** : dt/dτ = (r² + a²)(r² + a² − aλ)/Δ + a(λ − a sin²θ). Une variable de plus. Extension possible, non retenue pour les phases B à D.
 
 ## 6. Le disque relativiste
+
+> **Réalisé en phase C.1** : démonstration, cas tronqué, contrôles et limites dans [ACCRETION.md](ACCRETION.md), qui fait foi. Ce qui suit est l'étude de la phase A.
 
 ### Cinq grandeurs à ne pas confondre
 
@@ -376,8 +382,8 @@ Les mêmes mots qu'au registre de l'application, et un test les compare. *Vérif
 | Référence | Statut | Ce qui y a été lu |
 | --- | --- | --- |
 | J. M. Bardeen, W. H. Press, S. A. Teukolsky 1972, ApJ 178, 347, [10.1086/151796](https://doi.org/10.1086/151796) | **Vérifiée** | 2.1 à 2.21, 3.1, 3.2, dans le document numérisé |
-| D. N. Page, K. S. Thorne 1974, ApJ 191, 499, [10.1086/152990](https://doi.org/10.1086/152990) | **Vérifiée** | Hypothèses (§ II), 7 à 12, 15n, 21 à 29 |
-| K. S. Thorne 1974, ApJ 191, 507, [10.1086/152991](https://doi.org/10.1086/152991) | **Vérifiée** | Limite 0,998, tableau 1, flux maximal de la figure 3. *DOI déduit de la série, non contrôlé* |
+| D. N. Page, K. S. Thorne 1974, ApJ 191, 499, [10.1086/152990](https://doi.org/10.1086/152990) | **Vérifiée** | Hypothèses (§ II), 7 à 12, 15n, 21 à 34 et les étapes i à vi, note 2 |
+| K. S. Thorne 1974, ApJ 191, 507, [10.1086/152991](https://doi.org/10.1086/152991) | **Vérifiée** | Limite 0,998, équations 4 à 9, tableau 1, figures 3 à 5. *DOI déduit de la série, non contrôlé* |
 | C. T. Cunningham 1975, ApJ 202, 788, [10.1086/154033](https://doi.org/10.1086/154033) | **Vérifiée** | A5 à A14 |
 | V. Perlick, O. Yu. Tsupko 2022, arXiv [2105.07101](https://arxiv.org/abs/2105.07101) | **Vérifiée** | 44 à 58, tableau I. Déjà au registre |
 | S. E. Gralla, A. Lupsasca 2020, « Null geodesics of the Kerr exterior », arXiv [1910.12881](https://arxiv.org/abs/1910.12881) v3 | **Vérifiée** | 19, 38, 95, B13, B35 à B59 : programmées et comparées |
@@ -390,7 +396,7 @@ Les mêmes mots qu'au registre de l'application, et un test les compare. *Vérif
 | C. Chan, D. Psaltis, F. Özel 2013, GRay, arXiv [1303.5057](https://arxiv.org/abs/1303.5057) | Partielle | Méthode, difficulté au pôle, mesures |
 | H.-Y. Pu et al. 2016, Odyssey, arXiv [1601.02063](https://arxiv.org/abs/1601.02063) | Partielle | Méthode, mesures |
 | L.-X. Li et al. 2005, KERRBB, arXiv [astro-ph/0411583](https://arxiv.org/abs/astro-ph/0411583) | Partielle | Résumé, § 2 : couple au bord, durcissement |
-| E. Agol, J. H. Krolik 1999, arXiv [astro-ph/9908049](https://arxiv.org/abs/astro-ph/9908049) | Partielle | Résumé, § 2.2 |
+| E. Agol, J. H. Krolik 1999, arXiv [astro-ph/9908049](https://arxiv.org/abs/astro-ph/9908049) | **Vérifiée** | § 2.1, équations 1 à 9, programmées et comparées en C.1 ; résumé, § 2.2. Lue en partie seulement |
 | M. Visser 2007, arXiv [0706.0622](https://arxiv.org/abs/0706.0622) | Partielle | Forme de Kerr-Schild |
 | S. E. Gralla, A. Lupsasca 2020, « Lensing by Kerr black holes », arXiv [1910.12873](https://arxiv.org/abs/1910.12873) | Partielle | Résumé, 37 à 43 |
 | A. Cárdenas-Avendaño et al. 2022, AART, arXiv [2211.07469](https://arxiv.org/abs/2211.07469) ; A. Riazuelo, arXiv [1511.06025](https://arxiv.org/abs/1511.06025) | Partielle | Résumés, et le rendu des étoiles chez Riazuelo |

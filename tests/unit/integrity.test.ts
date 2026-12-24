@@ -196,10 +196,12 @@ describe('models', () => {
 
   it('says of the rotating black hole that nothing on screen uses it, and means it', () => {
     expect(MODEL_IDS.filter((id) => MODELS[id].prepared)).toEqual(['kerrOrbits', 'kerrObservers', 'kerrLight']);
-    // Nothing of the application imports it: only the models above and their tests know it.
-    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !f.includes('physics/kerr/'));
+    // Nothing of the application imports it: only the models above and their tests know it. The same for the
+    // relativistic disk and its table, which are not even announced.
+    const ISOLATED = ['physics/kerr/', 'physics/accretion/', 'singularity/rendering/'];
+    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !ISOLATED.some((d) => f.includes(d)));
     expect(sources.length).toBeGreaterThan(80);
-    for (const f of sources) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/from '[^']*(physics\/kerr|physics\/units|\/kerr\/)/);
+    for (const f of sources) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/(from|import\() ?'[^']*(physics\/kerr|physics\/units|\/kerr\/|\/accretion\/|rendering\/diskTable)/);
   });
 
   it('describes sound as it behaves: from the entrance, announced, and refusable', () => {

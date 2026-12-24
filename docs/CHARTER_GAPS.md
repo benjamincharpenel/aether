@@ -29,6 +29,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-19 | 13, 14 | Disponibilité du nom AETHER non établie | Haute | Avant publication | Bloqué |
 | E-20 | 13 | Musique : ressemblance avec une œuvre existante non vérifiée | Haute | Avant publication | Ouvert |
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
+| E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, avant la phase D | Ouvert |
 
 ## Détail
 
@@ -129,6 +130,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Fait** : préparation complète dans [DISK_PROFILE.md](DISK_PROFILE.md) ; écart écrit dans l'Atlas et dans la fiche du modèle.
 - **Reste** : la réalisation, les tests, les images avant et après, et leur validation. **L'écart reste ouvert jusque-là.**
 - **22 décembre 2026** : les trois écarts (+23 %, +12 %, −17 %) sont recalculés de façon indépendante par ChatGPT, et retrouvés à l'identique. La phase B de SINGULARITY II fournit les orbites nécessaires. **Toujours ouvert** : la correction appartient à la phase C.
+- **24 décembre 2026, phase C.1** : le disque relativiste est écrit et testé, sans être branché. Les trois écarts sont retrouvés avec le code de l'application, et leurs deux causes séparées : profil trop chaud, débit calculé avec un rendement fixe. Détail dans [ACCRETION.md](singularity-ii/ACCRETION.md). **Toujours ouvert** : la fermeture dépend de l'intégration visuelle (C.2) et de la validation du fondateur.
 
 ### E-18. Contenus produits avec une IA (nouveau)
 
@@ -151,6 +153,15 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Constat** : la fiche « Musique et ambiances » (`src/knowledge/models.ts`) porte encore « Coupés par défaut ». C'est faux depuis la v0.2.4 : le son commence à l'entrée, annoncé et refusable. Le reste de l'application le dit correctement.
 - **Corrigé en phase B**, dans les deux langues, après relecture du code du son et des scénarios de RESONANCE : départ au geste d'entrée, annonce, entrée en silence retenue, page rechargée muette. Un test unitaire et un scénario empêchent le retour de l'ancienne phrase.
 
+### E-22. Bord de l'ombre imprécis tout contre l'horizon (nouveau)
+
+- **Constat**, seconde revue de ChatGPT, reproduit le 24 décembre 2026 : `shadowEdge` répond 0,785 rad au lieu de 2,6 × 10⁻⁷ pour un observateur à 10⁻¹⁴ rayon d'horizon au-dessus de lui.
+- **Domaine** : l'erreur relative dépasse un millième à partir de 3 × 10⁻¹⁰ au-dessus de l'horizon à spin ±0,998, et de 3 × 10⁻¹² à spin nul. Elle grandit ensuite, et **la fonction ne le signale pas**.
+- **Causes** : r² − 2r + a² perd ses chiffres près de l'horizon ; puis une réponse « indécidable » est prise pour une position précise du bord.
+- **Gravité** : basse. Rien n'utilise cette fonction dans l'application, et la caméra ne descend pas sous 2 r_s. À cette distance et au-delà, 12 600 directions contrôlées, aucune en défaut. **La précision n'est en revanche pas garantie pour tout observateur hors de l'horizon**, et les documents ne le disent plus.
+- **Solutions envisagées**, de la plus simple à la plus complète : refuser un observateur trop proche, à une distance écrite ; donner la distance à l'horizon elle-même, et calculer Δ = (r − r₊)(r − r₋) sans soustraction ; rendre un encadrement au lieu d'un point quand le verdict est indécidable ; remplacer la dichotomie par l'équation 48 de Perlick et Tsupko. Proposition : les deux premières.
+- **Échéance** : avant la phase D. Non corrigé en C.1, comme demandé. Un test fixe le domaine sûr.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -159,7 +170,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours, E-17 ouvert, prévu en 0.3.0 |
+| 05 Rigueur scientifique | E-06 en cours ; E-17 et E-22 ouverts, prévus en 0.3.0 |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
