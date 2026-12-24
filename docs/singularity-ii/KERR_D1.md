@@ -214,7 +214,7 @@ Millisecondes par image, 860 × 360, médiane de cinq :
 | --- | --- |
 | Types, ESLint, build, licences, vulnérabilités | Corrects, 0 vulnérabilité, aucune dépendance ajoutée |
 | Tests unitaires | **436 sur 436** ; 422 avant |
-| Scénarios Chromium | **@@E2E@@** ; 55 avant |
+| Scénarios Chromium | **57 sur 57** ; 55 avant |
 | Shader en service, 19 vues du nouveau disque et 19 vues d'avant C.2 | 38 sur 38 identiques au bit près |
 | GitHub Actions | **Non lancé** |
 
