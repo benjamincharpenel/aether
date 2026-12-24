@@ -11,7 +11,7 @@ Ce document détaille l'article 04 de la [charte](../AETHER_CHARTER.md), qui fix
 - Des instruments crédibles et des textures organiques.
 - Aucun son strident, robotique ou agressif.
 
-> **À venir**, décision du 24 décembre 2026 : les musiques d'ambiance seront créées avec Suno. Rôles et conditions dans [ROADMAP.md](ROADMAP.md).
+> **Depuis le 24 décembre 2026**, la musique est générée avec Suno, sur décision du fondateur. Rôles et conditions dans [ROADMAP.md](ROADMAP.md). Elle n'est jamais présentée comme composée ou enregistrée par des musiciens.
 
 ## Trois familles, trois volumes
 
@@ -44,7 +44,7 @@ Chaque famille a son propre réglage, indépendant des autres. Une quatrième, l
 
 ## Droits et traçabilité
 
-Aucune ressource n'entre dans le dépôt sans une fiche complète, et sans vérification de ses droits **avant** l'intégration :
+Aucune ressource n'est **diffusée** sans une fiche complète et sans vérification de ses droits. Tant qu'elle ne l'est pas, elle reste hors de toute version diffusée, et `npm run build` la refuse :
 
 | Champ | Contenu |
 | --- | --- |

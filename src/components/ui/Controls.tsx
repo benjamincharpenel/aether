@@ -9,6 +9,9 @@ interface IconButtonProps {
   onClick: () => void;
   children: ReactNode;
   pressed?: boolean;
+  /** For a button that opens something next to itself: whether it is open, and its identifier. */
+  expanded?: boolean;
+  controls?: string | undefined;
   disabled?: boolean;
   /** One word always visible under the icon. */
   caption?: string | undefined;
@@ -25,7 +28,7 @@ const spoken = (label: string, caption?: string): string =>
   !caption || label.toLowerCase().includes(caption.toLowerCase()) ? label : `${caption}, ${label}`;
 
 /** An icon never stands alone: it has a tooltip, and a caption where there is room for one. */
-export function IconButton({ label, onClick, children, pressed, disabled, caption, shortcut, tip = 'below', guide }: IconButtonProps) {
+export function IconButton({ label, onClick, children, pressed, expanded, controls, disabled, caption, shortcut, tip = 'below', guide }: IconButtonProps) {
   return (
     <button
       type="button"
@@ -33,6 +36,8 @@ export function IconButton({ label, onClick, children, pressed, disabled, captio
       aria-label={spoken(label, caption)}
       data-guide={guide}
       aria-pressed={pressed}
+      aria-expanded={expanded}
+      aria-controls={controls}
       disabled={disabled}
       onClick={onClick}
     >

@@ -21,6 +21,8 @@ interface SessionState {
   moduleSection: ModuleSection;
   overlay: Overlay;
   soundOn: boolean;
+  /** The music alone is paused, for this visit. The way to do without it for good is its volume. */
+  musicPaused: boolean;
   set: (patch: Partial<Omit<SessionState, 'set'>>) => void;
 }
 
@@ -35,5 +37,6 @@ export const useSession = create<SessionState>()((set) => ({
   moduleSection: 'observe',
   overlay: null,
   soundOn: false,
+  musicPaused: false,
   set: (patch) => set(patch),
 }));

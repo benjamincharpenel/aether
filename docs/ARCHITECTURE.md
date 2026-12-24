@@ -119,7 +119,7 @@ Un test, un build, un rechargement ou un serveur ne l'avancent jamais. **Deux bu
 
 ## Son
 
-`src/core/audio` ne connaît ni React ni les réglages ; `src/hooks/useSound.ts` l'y relie. Un module déclare ce que l'on y entend dans `soundscape` (`ModuleBundle`), avec des adresses de `src/data/recordings.ts`. L'interface annonce ses gestes par `sign('open')`, sans savoir si quelqu'un écoute. Détail dans [AUDIO.md](AUDIO.md) ; production dans `tools/score`.
+`src/core/audio` ne connaît ni React ni les réglages ; `src/hooks/useSound.ts` l'y relie. La musique appartient à toute l'application : son catalogue est `src/data/music.ts`, et `tools/music.ts` décide quels morceaux un build contient (module virtuel `virtual:aether-music`). Un module déclare son ambiance dans `soundscape` (`ModuleBundle`), avec des adresses de `src/data/recordings.ts`. L'interface annonce ses gestes par `sign('open')`, sans savoir si quelqu'un écoute. Détail dans [AUDIO.md](AUDIO.md) ; production dans `tools/score`.
 
 ## Traçabilité et Open Knowledge
 

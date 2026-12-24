@@ -29,7 +29,9 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 21 | Performances sur de vraies cartes graphiques | Reporté | Section suivante |
 | 22 | Stabilité sur plusieurs heures | Non réalisé | Endurance courte seulement |
 | 23 | Essais avec de vraies personnes | Non réalisé | |
-| 24 | Musique, ambiances et interactions écoutées | Réussi | Validées par le fondateur le 22 décembre 2026. Safari, Firefox et vrais téléphones : lignes 19 et 20 |
+| 24 | Musique, ambiances et interactions écoutées | Non réalisé | Morceaux approuvés seuls, ambiances et interactions validées le 22 décembre 2026. Leur enchaînement dans l'application n'a pas été écouté : M8 bis |
+| 24 ter | Droits des compositions Suno, formule et autorisation de diffusion | Bloqué | Fondateur et ChatGPT : E-26. D'ici là, `npm run build` les exclut |
+| 24 quater | Visibilité du dépôt GitHub décidée | Bloqué | Fondateur : E-25 |
 | 24 bis | Musique sans ressemblance avec une œuvre existante | Non réalisé | Oreille d'un musicien : E-20 |
 | 25 | Adresse pour les signalements | Bloqué | À choisir par le fondateur |
 | 26 | Documentation à jour | Réussi | Quatre documents écrits depuis les registres |
@@ -57,6 +59,7 @@ Pour chaque essai : noter la version avec « Copier ces informations », la mach
 | M6 | **Scintillement** : caméra en mouvement rapide, filaments, anneau, bord interne | RTX | Rien de gênant à l'œil |
 | M7 | **Mac** : Safari et Chrome, trackpad, son | Mac du fondateur | Parcours complet sans défaut |
 | M8 | **Téléphones** : iPhone et Android si possible, dix minutes | Appareils réels | Lisible, tactile, son, chaleur acceptable |
+| M8 bis | **Écoute** : AETHER, GENESIS et leurs deux transitions, au casque, sur enceintes et sur téléphone ; niveau face aux sons d'interaction ; lecture sur Safari et Firefox | Tous | Aucun trou, aucun choc, volume à ne pas retoucher. Protocole : [LISTENING.md](LISTENING.md) |
 | M9 | **Lecture** : Poppins, chiffres, exposants, symboles, version affichée | Chaque écran | Rien de coupé, rien de flou, chiffres stables |
 | M10 | **Coup d'œil final** du fondateur | Écran habituel | Son accord |
 

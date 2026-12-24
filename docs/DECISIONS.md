@@ -120,7 +120,7 @@ Sans adresse pour le recevoir, un bouton « Envoyer » mentirait. L'application 
 Le profil newtonien donne une température 23 % trop haute. Le remplacer change l'image : c'est au fondateur de choisir. En attendant, l'application le dit.
 
 ### 40. L'intégration continue ne tourne pas à chaque envoi
-Le dépôt est privé et les minutes sont décomptées. Elle s'exécute sur les demandes de fusion, sur `main` et à la main.
+Le dépôt était privé et les minutes décomptées (il est public au 24 décembre 2026 : E-25). Elle s'exécute sur les demandes de fusion, sur `main` et à la main.
 
 ### 41. La nature d'un modèle n'est pas l'étiquette d'une affirmation
 Les fiches de modèles reprenaient les cinq étiquettes, et le disque mince devenait une « hypothèse ». Elles disent maintenant ce qu'est le modèle. Les étiquettes restent pour les affirmations.
@@ -258,3 +258,18 @@ Elle y est lue au chargement, fonction par fonction, au lieu d'être recopiée o
 
 ### 85. Un moteur en préparation ne s'offre pas
 Ni curseur, ni réglage, ni téléchargement : la console d'une page ouverte avec `#debug`, et une phrase à l'écran tant qu'il dessine.
+
+### 86. Le défaut est la version sans morceaux
+Un build ordinaire ne contient que les morceaux dont les droits et la diffusion sont confirmés. L'inverse, retirer la musique avant de publier, aurait reposé sur la mémoire de quelqu'un. Un build privé va dans un autre dossier, le dit dans l'application, et ne se fait ni par un service ni pour un aperçu.
+
+### 87. La musique et l'ambiance se relaient
+Les morceaux ont été approuvés seuls. Une nappe par-dessus les aurait changés, et aurait coûté 3 Mo et deux lecteurs. L'ambiance garde son rôle : que le lieu ne soit pas muet quand la musique se tait.
+
+### 88. La musique appartient à AETHER, l'ambiance au lieu
+La playlist traversera les futurs modules sans s'interrompre. Chaque module garde son ambiance.
+
+### 89. Deux lecteurs, quel que soit le nombre de morceaux
+L'un joue, l'autre se prépare 45 secondes avant. Un changement à la main ne croise pas : il attend que le premier soit sorti. Dix clics ne peuvent donc ni se superposer, ni tout télécharger.
+
+### 90. Un lieu se contrôle là où l'on s'en sert
+Une copie d'objet avec un champ changé garde le bon type. Plutôt que d'interdire la copie, le seul passage vers la métrique vérifie que les nombres décrivent un même lieu. Quelques additions par photon, rien par pas.

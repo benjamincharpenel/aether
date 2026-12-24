@@ -26,6 +26,8 @@ La référence suprême du projet est [AETHER_CHARTER.md](AETHER_CHARTER.md), à
 | `npm run docs` | Réécrit `SOURCES`, `MODELS`, `SCIENTIFIC_CORRECTIONS` et `ASSETS` depuis les registres |
 | `npm run notices` | Met à jour les avis de licence après un changement de dépendance, puis **lire la différence** |
 | `npm run measure` | Mesure les performances sur la machine utilisée, voir `docs/PERFORMANCE.md` |
+| `npm run build:private` | Build avec la musique non autorisée, dans `dist-private`. **Ne jamais le publier.** Les scénarios `music:` en ont besoin |
+| `npm run music` | État des morceaux ; avec un nom de fichier, le mesure et écrit son entrée. Voir `music/README.md` |
 | `npm run release -- dev "PHASE"` | Donne son numéro à la livraison, juste avant son commit. Voir « Version » dans `docs/ARCHITECTURE.md` |
 | `npm run capture:destinations` | Refait les images d'Explorer depuis le build, si les vues d'un module changent |
 

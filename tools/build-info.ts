@@ -42,6 +42,6 @@ export function buildInfo(root: string, command: 'build' | 'serve', env: Env = p
     commit,
     modified: status === null ? null : status !== '',
     date: new Date(env.SOURCE_DATE_EPOCH && Number.isFinite(epoch) ? epoch * 1000 : now).toISOString(),
-    kind: command === 'serve' ? 'server' : env.AETHER_BUILD === 'preview' ? 'preview' : env.CI ? 'ci' : 'local',
+    kind: command === 'serve' ? 'server' : env.AETHER_BUILD === 'preview' || env.AETHER_BUILD === 'private' ? env.AETHER_BUILD : env.CI ? 'ci' : 'local',
   };
 }

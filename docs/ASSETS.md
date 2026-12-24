@@ -81,17 +81,49 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Questions ouvertes**
   - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
 
+## Musique « AETHER »
+
+- **Auteur** : Suno ; **version** : non renseignée ; **livrée** : non, gardée dans le projet
+- **Origine** : Morceau de 4 min 44 s généré avec Suno, un outil d’intelligence artificielle, sur une direction musicale du fondateur et de ChatGPT, puis choisi par le fondateur. Ni composé ni enregistré par des musiciens. Date et identifiant lus dans le fichier : 2026-12-24T17:47:50Z, 684ee1fc-8df1-4b03-bd77-dbce51e47e2d.
+- **Licence** : Non vérifiée. Aucune diffusion n’est autorisée à ce jour : le fichier reste hors du dépôt public et des versions diffusées.
+- **Modifications** : Aucune : le fichier est lu tel qu’il a été fourni. Seul son niveau est abaissé à la lecture.
+- **Fichiers** : `music/AETHER.m4a`
+- **Fabrication** : Généré par Suno, un service d’intelligence artificielle. Consignes et réglages non transmis au projet.
+- **Outils** : Suno
+- **Vérification** : 24 décembre 2026 : format, durée, niveau, crêtes et silences mesurés. Aucune écoute par l’assistant.
+- **Validation artistique** : Approuvé par le fondateur, le 24 décembre 2026. Cette approbation est artistique, pas juridique.
+- **Questions ouvertes**
+  - Conditions de Suno, et formule de l’abonnement au moment de la génération : à vérifier par le fondateur avec ChatGPT. Non renseignées ici.
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+  - Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.
+
+## Musique « GENESIS »
+
+- **Auteur** : Suno ; **version** : non renseignée ; **livrée** : non, gardée dans le projet
+- **Origine** : Morceau de 4 min 48 s généré avec Suno, un outil d’intelligence artificielle, sur une direction musicale du fondateur et de ChatGPT, puis choisi par le fondateur. Ni composé ni enregistré par des musiciens. Date et identifiant lus dans le fichier : 2026-12-24T17:53:01Z, b274869f-f42d-4ccb-93e6-6bbcbe9b0f94.
+- **Licence** : Non vérifiée. Aucune diffusion n’est autorisée à ce jour : le fichier reste hors du dépôt public et des versions diffusées.
+- **Modifications** : Aucune : le fichier est lu tel qu’il a été fourni. Seul son niveau est abaissé à la lecture.
+- **Fichiers** : `music/GENESIS.m4a`
+- **Fabrication** : Généré par Suno, un service d’intelligence artificielle. Consignes et réglages non transmis au projet.
+- **Outils** : Suno
+- **Vérification** : 24 décembre 2026 : format, durée, niveau, crêtes et silences mesurés. Aucune écoute par l’assistant.
+- **Validation artistique** : Approuvé par le fondateur, le 24 décembre 2026. Cette approbation est artistique, pas juridique.
+- **Questions ouvertes**
+  - Conditions de Suno, et formule de l’abonnement au moment de la génération : à vérifier par le fondateur avec ChatGPT. Non renseignées ici.
+  - Le statut des contenus produits avec une assistance par IA, et ce que le fondateur peut revendiquer dessus, relèvent d’un avis juridique.
+  - Aucune recherche de ressemblance avec des œuvres existantes n’a pu être faite : à confier à une oreille musicienne avant publication.
+
 ## Musique « Beyond the Horizon », variation en apesanteur
 
-- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : oui
+- **Auteur** : AETHER ; **version** : celle de l’application ; **livrée** : non, gardée dans le projet
 - **Origine** : Variation plus douce de la pièce originale, 6 min 32 s, écrite après la première écoute du fondateur, avec une assistance par IA. Même thème, même harmonie. Aucune mélodie, aucun arrangement ni enregistrement d’une autre œuvre n’a été utilisé.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
-- **Fichiers** : `src/assets/audio/beyond-the-horizon-weightless.{webm,mp3}`
+- **Fichiers** : `archive/audio/beyond-the-horizon-weightless.{webm,mp3}`
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul. Refaite à l’identique par les commandes du dépôt.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
 - **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.
-- **Validation artistique** : Version choisie par le fondateur après écoute, le 22 décembre 2026.
+- **Validation artistique** : Version choisie par le fondateur après écoute, le 22 décembre 2026. Archivée le 24 décembre 2026, quand AETHER et GENESIS l’ont remplacée.
 - **Obligations**
   - Instruments sous CC0 : voir les deux banques, citées par courtoisie. L’encodeur et les outils n’imposent rien au résultat.
 - **Questions ouvertes**
@@ -104,7 +136,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 - **Origine** : La pièce originale, 6 min 32 s, écrite pour SINGULARITY avec une assistance par IA. Gardée telle quelle pour être comparée.
 - **Licence** : Création du projet. Aucune licence publique choisie : tous droits réservés.
 - **Modifications** : Aucune.
-- **Fichiers** : `src/assets/audio/beyond-the-horizon.{webm,mp3}`
+- **Fichiers** : `archive/audio/beyond-the-horizon.{webm,mp3}`
 - **Fabrication** : Partition écrite en code, jouée par des instruments enregistrés, mélangée et réverbérée par calcul.
 - **Outils** : Python 3, numpy 2.5.3, ffmpeg 6.1.1 (libopus, libmp3lame), tools/score
 - **Vérification** : 22 décembre 2026 : licences lues, durée, niveau, crêtes, clics et frottements d’harmonie mesurés.

@@ -3,6 +3,7 @@
  * call these, so that the same intention always has the same effect.
  */
 import { sign } from '@/core/audio/signs';
+import { skipTo } from '@/core/audio/transport';
 import { rig } from '@/core/camera/OrbitRig';
 import { TourPath } from '@/core/camera/TourPath';
 import type { ModuleBundle } from '@/core/modules/registry';
@@ -73,6 +74,14 @@ export function setSound(on: boolean): void {
   useSession.setState({ soundOn: on });
 }
 export const toggleSound = (): void => setSound(!useSession.getState().soundOn);
+
+/** The music alone: neither the scene, nor its clock, nor the other sounds. */
+export const setMusicPaused = (paused: boolean): void => useSession.setState({ musicPaused: paused });
+/** Asking for a piece is asking to hear it. */
+export function changeTrack(by: 1 | -1): void {
+  skipTo(by);
+  setMusicPaused(false);
+}
 
 // --- Contemplation ---
 

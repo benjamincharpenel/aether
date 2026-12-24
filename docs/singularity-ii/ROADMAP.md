@@ -1,12 +1,12 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est terminée et à valider : [KERR_D1.md](KERR_D1.md). **D.2 n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est validée comme étape de diagnostic le 24 décembre 2026 : [KERR_D1.md](KERR_D1.md). **RESONANCE 0** s'intercale avant D.2 : [AUDIO.md](../AUDIO.md). **D.2 n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
 
 ```mermaid
 flowchart LR
   A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
   B --> C[C. ACCRETION<br/>validée]
-  B --> D[D. VISUALIZATION<br/>D.1 à valider]
+  B --> D[D. VISUALIZATION<br/>D.1 validée]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
 ```
 
@@ -44,8 +44,8 @@ flowchart LR
 
 | Étape | Contenu | État |
 | --- | --- | --- |
-| **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Terminée, à valider |
-| **D.2** | Anneau et contours lissés, stables en mouvement ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Proposée |
+| **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Validée comme diagnostic, avec E-24 corrigé |
+| **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Proposée |
 | **D.3** | Passage du moteur principal, si les images le justifient ; repères, étiquettes et mesures qui suivent la rotation | Proposée |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :

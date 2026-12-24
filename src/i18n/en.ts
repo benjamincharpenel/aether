@@ -5,6 +5,7 @@ export const en: Copy = {
   intro: {
     begin: 'Begin exploration',
     sound: 'Entering turns on music and sound.',
+    soundWithoutMusic: 'Entering turns on ambience and sound.',
     withoutSound: 'Enter in silence',
     silent: 'In silence, like last time.',
     withSound: 'Enter with sound',
@@ -16,8 +17,7 @@ export const en: Copy = {
   top: {
     home: 'Back to the introduction',
     modules: 'Choose a module',
-    soundOn: 'Turn sound on',
-    soundOff: 'Turn sound off',
+    sound: 'Sound',
     language: 'Passer en français',
     settings: 'Settings',
     fullscreen: 'Full screen',
@@ -250,9 +250,14 @@ export const en: Copy = {
     language: 'Language',
     audio: {
       title: 'Sound',
-      note: 'Music, ambience and interaction sounds composed for AETHER. A work, not a signal: sound does not travel through a vacuum.',
+      note: 'Music generated with Suno and chosen for AETHER; ambience and interaction sounds created for it. A work, not a signal: sound does not travel through a vacuum.',
+      noteWithoutMusic: 'Ambience and interaction sounds created for AETHER. A work, not a signal: sound does not travel through a vacuum.',
+      ambienceHint: 'Heard when the music stops.',
       volume: 'Overall volume', music: 'Music', ambience: 'Ambience', signs: 'Interaction sounds', none: 'Silent',
       fault: 'A sound could not be loaded. Everything else works normally.',
+      noMusic: 'No piece in this version.',
+      madeWith: 'Generated with Suno',
+      pause: 'Pause the music', resume: 'Resume the music', previous: 'Previous piece', next: 'Next piece',
     },
     credits: 'Credits',
     creditsText:
@@ -342,7 +347,7 @@ export const en: Copy = {
     about: 'Which version is open here, and where it comes from.',
     version: 'Version', name: 'Name', phase: 'Phase', commit: 'Commit', built: 'Built on', started: 'Server started on', kind: 'Build', status: 'Status',
     statuses: { development: 'In development', candidate: 'Candidate for release', stable: 'Stable version' },
-    kinds: { local: 'Optimised local build', ci: 'Optimised automatic build', preview: 'Optimised build, for a preview', server: 'Development server, not optimised' },
+    kinds: { local: 'Optimised local build', ci: 'Optimised automatic build', preview: 'Optimised build, for a preview', private: 'Private build: carries music that must not be shared', server: 'Development server, not optimised' },
     modified: 'modified since',
     unknown: 'not available',
     copy: 'Copy these details', copied: 'Copied.', copyFailed: 'The browser refuses to copy. The text above can be selected.',

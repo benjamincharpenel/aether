@@ -3,6 +3,7 @@ export const fr = {
   intro: {
     begin: 'Commencer l’exploration',
     sound: 'En entrant, vous activez la musique et les sons.',
+    soundWithoutMusic: 'En entrant, vous activez l’ambiance et les sons.',
     withoutSound: 'Entrer en silence',
     silent: 'En silence, comme la dernière fois.',
     withSound: 'Entrer avec le son',
@@ -14,8 +15,7 @@ export const fr = {
   top: {
     home: 'Revenir à l’introduction',
     modules: 'Choisir un module',
-    soundOn: 'Activer le son',
-    soundOff: 'Couper le son',
+    sound: 'Son',
     language: 'Switch to English',
     settings: 'Paramètres',
     fullscreen: 'Plein écran',
@@ -248,9 +248,14 @@ export const fr = {
     language: 'Langue',
     audio: {
       title: 'Son',
-      note: 'Musique, ambiances et sons d’interaction composés pour AETHER. Une œuvre, pas un signal : le son ne se propage pas dans le vide.',
+      note: 'Musique générée avec Suno et choisie pour AETHER ; ambiances et sons d’interaction créés pour lui. Une œuvre, pas un signal : le son ne se propage pas dans le vide.',
+      noteWithoutMusic: 'Ambiances et sons d’interaction créés pour AETHER. Une œuvre, pas un signal : le son ne se propage pas dans le vide.',
+      ambienceHint: 'S’entendent quand la musique se tait.',
       volume: 'Volume général', music: 'Musique', ambience: 'Ambiances', signs: 'Sons d’interaction', none: 'Muet',
       fault: 'Un son n’a pas pu être chargé. Le reste fonctionne normalement.',
+      noMusic: 'Aucun morceau dans cette version.',
+      madeWith: 'Généré avec Suno',
+      pause: 'Mettre la musique en pause', resume: 'Reprendre la musique', previous: 'Morceau précédent', next: 'Morceau suivant',
     },
     credits: 'Crédits',
     creditsText:
@@ -340,7 +345,7 @@ export const fr = {
     about: 'Quelle version est ouverte ici, et d’où elle vient.',
     version: 'Version', name: 'Nom', phase: 'Phase', commit: 'Commit', built: 'Compilée le', started: 'Serveur lancé le', kind: 'Compilation', status: 'Statut',
     statuses: { development: 'En développement', candidate: 'Candidate à la publication', stable: 'Version stable' },
-    kinds: { local: 'Compilation locale optimisée', ci: 'Compilation automatique optimisée', preview: 'Compilation optimisée, pour un aperçu', server: 'Serveur de développement, non optimisé' },
+    kinds: { local: 'Compilation locale optimisée', ci: 'Compilation automatique optimisée', preview: 'Compilation optimisée, pour un aperçu', private: 'Compilation privée : contient de la musique qui ne doit pas être diffusée', server: 'Serveur de développement, non optimisé' },
     modified: 'modifié depuis',
     unknown: 'non disponible',
     copy: 'Copier ces informations', copied: 'Copié.', copyFailed: 'Le navigateur refuse la copie. Le texte ci-dessus peut être sélectionné.',

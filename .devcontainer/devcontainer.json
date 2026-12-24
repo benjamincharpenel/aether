@@ -1,0 +1,13 @@
+// GitHub Codespaces, for previewing AETHER. Commands: docs/CODESPACES.md.
+// Ports stay private, which is the default of Codespaces: only the account that owns the codespace can open them.
+{
+  "name": "AETHER",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:4-22-bookworm",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "AETHER, développement", "onAutoForward": "notify" },
+    "4173": { "label": "AETHER, version optimisée", "onAutoForward": "notify" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" }
+}

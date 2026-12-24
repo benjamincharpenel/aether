@@ -1,0 +1,19 @@
+accepté  1. contre-exemple 3.1, rayon remplacé : {"r":1.5,"above":0.1,"bord":"located","opening":2.699543403387844}
+accepté  2. le même, par principalObserver : {"r":1.5,"above":0.1,"bord":"located","opening":2.699543403387844}
+accepté  3. rayon remplacé, hors de l’horizon : {"r":30,"above":0.1,"bord":"located","opening":0.0026835818442748497}
+accepté  4. rayon modifié sur place : {"r":1.5,"above":0.1,"bord":"located","opening":2.699543403387844}
+accepté  5. hauteur remplacée : {"r":2.1,"above":5,"bord":"located","opening":1.6909622446570332}
+accepté  6. contre-exemple 3.2, hauteur infinie : {"r":"Infinity","cosTheta":0.5403023058681398,"sinTheta":0.8414709848078965,"phi":0,"height":{"spin":0,"above":"Infinity","blur":0},"frame":"zamo","spin":0,"beta":0}
+refusé   7. rayon infini, puis non numérique : RangeError, no observer at r = NaN M: the horizon is at 2 M
+accepté  8. rayon infini, observateur immobile : "NaN"
+refusé   9. rayon si grand que son carré déborde : RangeError, this photon has no positive energy far away: it cannot come from the sky or the disk
+refusé   10. observateur copié, rayon remplacé, puis un photon : RangeError, this photon has no positive energy far away: it cannot come from the sky or the disk
+accepté  11. observateur copié, spin remplacé, puis un photon : {"spin":0,"lambda":-4.370467857183454,"eta":19.38961684332927}
+accepté  12. le même, pour le shader : ["NaN",0]
+accepté  13. inclinaison impossible, cos = 2 : {"lambda":-4.545322064064968,"eta":126.05773313549071}
+refusé   14. vitesse impossible, beta = 1,5 : RangeError, this photon has no positive energy far away: it cannot come from the sky or the disk
+refusé   15. direction infinie : RangeError, the line of sight has no direction
+accepté  16. photon aux constantes non finies, verdict : "captured"
+accepté  17. azimut remplacé par NaN : ["NaN","NaN",0.5403023058681398]
+accepté  18. témoin : hauteur infime, r confondu avec l’horizon : {"r":1.0632139225171164,"above":1e-60,"bord":"located","opening":3.141592653589793}
+accepté  19. témoin : incertitude gardée : [607034460449.9377,607034460449.9377,607034460449.9377]

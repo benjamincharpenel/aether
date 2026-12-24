@@ -31,6 +31,9 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
 | E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, phase C.2.1 | Corrigé et vérifié |
 | E-23 | 05 | Moteur de Kerr : une position mesurée pour un trou noir, acceptée pour un autre | Moyenne | 0.3.0, phase D.1 | Corrigé et vérifié |
+| E-24 | 05 | Moteur de Kerr : rayon, hauteur et direction qui ne décrivent pas le même lieu, valeurs non finies | Moyenne | 0.3.0, RESONANCE 0 | Corrigé et vérifié |
+| E-25 | 19 | Le dépôt GitHub est public | Haute | Décision du fondateur | Bloqué |
+| E-26 | 13 | Compositions Suno : droits non vérifiés | Haute | Avant toute diffusion | Bloqué |
 
 ## Détail
 
@@ -149,6 +152,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-20. Ressemblance de la musique avec une œuvre existante (nouveau)
 
+- **Mise à jour, 24 décembre 2026** : l'écart porte maintenant sur AETHER et GENESIS, générés avec Suno. « Beyond the Horizon » est archivée.
 - **Constat** : la partition a été écrite sans copier d'œuvre, avec une assistance par IA. Aucune recherche de ressemblance n'a pu être faite.
 - **La validation artistique du fondateur ne tranche pas cette question.** Il n'a signalé aucune ressemblance, et ne l'a pas exclue.
 - **Reste** : l'oreille d'un musicien, avant publication. Une ressemblance trouvée impose une réécriture. Le statut juridique d'une musique écrite avec une IA relève d'E-18.
@@ -180,6 +184,28 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Gravité** : moyenne. Rien n'était visible, mais le curseur de rotation à venir y serait tombé.
 - **Reste possible** : un programme qui fabriquerait un observateur à la main, en changeant un seul champ. TypeScript ne l'interdit pas.
 
+### E-24. Un lieu dont les nombres ne vont pas ensemble
+
+- **Constat**, revue de D.1 par ChatGPT, reproduit : `{ ...placeAbove(0,1 ; 0 ; 1), r: 1,5 }` donne un observateur à 1,5 GM/c², sous un horizon à 2, et une ombre « localisée ». `placeAbove(Infinity, 0, 1)` donne un observateur à l'infini.
+- **Portée** : quinze autres chemins essayés, dix acceptés à tort. Le plus grave : **un photon dont une constante n'est pas un nombre recevait un verdict certain, « capturé »**, car toute comparaison avec NaN est fausse. Un observateur copié puis modifié donnait aussi des valeurs `NaN` au shader.
+- **Rien n'était visible** : l'application ne crée ses observateurs que par `placeInScene`.
+- **Corrigé.** Le rayon et la hauteur nomment deux fois le même lieu : ils doivent s'accorder à l'arrondi d'une somme près. Ce contrôle, avec celui du spin, de la direction et de la vitesse, est au seul passage entre un observateur et la métrique, shader compris. Il coûte quelques additions par photon, **rien par pas de rayon**. Les champs sont en lecture seule. `verdict` refuse ce qui n'est pas fini.
+- **Préservé** : les hauteurs infimes, même quand le rayon se confond avec l'horizon, car on compare la somme et non la différence ; et les incertitudes.
+- **Preuve** : `kerr-coherence.test.ts`, 5 tests, 6 216 lieux valides acceptés ; `research/kerr/d/incoherent.mjs`, avant et après.
+- **Reste possible** : tout contre l'horizon, remplacer une hauteur infime par une autre infime. Le rayon ne peut plus les distinguer.
+
+### E-25. Le dépôt GitHub est public
+
+- **Constat, 24 décembre 2026** : `github.com/benjamincharpenel/aether` s'ouvre sans compte. Les documents du projet le disaient privé, et le fondateur le croyait vu par deux personnes.
+- **Conséquence** : code, charte et documents sont lisibles par tous. Aucune licence n'est choisie, donc aucun droit de réutilisation n'est donné. Aucun secret n'y a été trouvé.
+- **Reste** : la décision du fondateur, dans les réglages du dépôt. Aucun assistant ne la prend à sa place.
+
+### E-26. Droits des compositions Suno
+
+- **Constat** : la formule d'abonnement au moment de la génération et les conditions applicables ne sont pas connues du projet.
+- **Protection** : les morceaux sont hors du dépôt public et de tout build ordinaire. Un morceau interdit est reconnu à son contenu et arrête le build.
+- **Reste** : la vérification par le fondateur et ChatGPT. L'approbation artistique n'en tient pas lieu.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -188,16 +214,16 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 et E-23 corrigés |
+| 05 Rigueur scientifique | E-06 en cours ; E-17 et E-22 à E-24 corrigés |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
 | 11 Performances | E-13 reporté juste avant le déploiement |
 | 12 Qualité | E-14 corrigé et vérifié |
-| 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert |
+| 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert ; E-26 bloqué |
 | 14 Conformité juridique | E-09 et E-19 bloqués |
 | 15 Confidentialité | E-07 et E-08 corrigés |
 | 16 Intégrité | E-10 corrigé, sans adresse de réception |
-| 19 Publication | E-11 corrigé ; AETHER n'est pas prêt à être publié |
+| 19 Publication | E-11 corrigé ; E-25 bloqué ; AETHER n'est pas prêt à être publié |
 
 Aucune contradiction relevée entre la charte et les règles du dépôt.

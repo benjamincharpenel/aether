@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { buildInfo } from './tools/build-info.ts';
+import { music, PRIVATE, PRIVATE_FOLDER } from './tools/music.ts';
 import { notices } from './tools/notices.ts';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -28,13 +29,18 @@ const preloadFonts: Plugin = {
   },
 };
 
-export default defineConfig(({ command }) => ({
-  define: { __BUILD__: JSON.stringify(buildInfo(import.meta.dirname, command)) },
+const CODESPACE = { host: '127.0.0.1', strictPort: true, allowedHosts: ['.app.github.dev'] };
+
+export default defineConfig(({ command, mode }) => ({
+  define: { __BUILD__: JSON.stringify(buildInfo(import.meta.dirname, command, mode === PRIVATE ? { ...process.env, AETHER_BUILD: PRIVATE } : process.env)) },
   // Relative base: the build can be served from any sub-path or static host.
   base: './',
-  plugins: [react(), notices(), katexFonts, preloadFonts],
+  plugins: [react(), music({ root: import.meta.dirname, command, mode }), notices(), katexFonts, preloadFonts],
+  // In a codespace, the page comes through an address of GitHub, that Vite must be told to answer. Elsewhere nothing changes.
+  ...(process.env.CODESPACES === 'true' && { server: CODESPACE, preview: CODESPACE }),
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
+    outDir: mode === PRIVATE ? PRIVATE_FOLDER : 'dist',
     target: 'es2023',
     // A font written inside the style sheet would be refused by the security policy, and never cached apart.
     assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),

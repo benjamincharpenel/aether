@@ -41,18 +41,19 @@ Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 - **B. KERR** : physique du trou noir en rotation, testée, non branchée. Validée.
 - **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. À l'écran depuis C.2, validé. E-17 fermé.
 - **C.2.1** : E-22 résolu, version de développement affichée, typographie Poppins.
-- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est terminée et à valider.
+- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. **D.2 reprend après RESONANCE 0.**
+- **RESONANCE 0** : première playlist, intercalée avant D.2 par le fondateur. À valider.
 - **E. DISCOVERY** : l'expérience et les explications.
 
 ## Prochaines musiques (décision du fondateur, 24 décembre 2026)
 
-Une première playlist de **10 compositions originales, créées avec Suno**, dont les dix titres sont validés par le fondateur. Elles se travaillent une à une, dans une conversation dédiée. Rien n'est commencé dans AETHER, et le son actuel ne change pas.
+Une première playlist de **10 compositions originales, créées avec Suno**, dont les dix titres sont validés par le fondateur. Elles se travaillent une à une, dans une conversation dédiée. **Deux sont intégrées depuis RESONANCE 0 (v0.3.0-dev.8)** : AETHER et GENESIS, dans une playlist prête pour les dix ([AUDIO.md](AUDIO.md)). Les huit autres arriveront une à une. RESONANCE complète reste une étape à part.
 
 | Qui | Quoi |
 | --- | --- |
 | Benjamin | Direction artistique finale, utilisation de Suno, sélection, conservation des justificatifs |
 | ChatGPT | Direction musicale avec Benjamin, consignes, cohérence de la playlist, conditions d'utilisation vérifiées avec Benjamin |
-| Claude, plus tard | Intégration, architecture audio, transitions, niveaux, performances, préférences, traçabilité des fichiers et des droits transmis |
+| Claude | Intégration, architecture audio, transitions, niveaux, performances, préférences, traçabilité des fichiers et des droits transmis |
 
 Avant l'intégration, chaque morceau reçoit sa fiche ([AUDIO_VISION.md](AUDIO_VISION.md)). **Les essais faits avec Suno gratuit restent des expériences personnelles.** Les morceaux définitifs devront avoir des droits adaptés à leur emploi dans AETHER, justificatifs à l'appui.
 

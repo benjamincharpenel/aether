@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { onSign, sign } from '@/core/audio/signs';
+import { onSkip } from '@/core/audio/transport';
 import { SoundEngine, type Volumes } from '@/core/audio/SoundEngine';
-import { SIGN_RECORDINGS } from '@/data/recordings';
+import { HAS_MUSIC, PLAYLIST, SIGN_RECORDINGS, titleOf } from '@/data/recordings';
 import { useModules } from '@/stores/modules';
+import { changeTrack, setMusicPaused } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
@@ -21,7 +23,12 @@ const ENTRANCE_SECONDS = 7;
  */
 export function useSound(): void {
   useEffect(() => {
-    const engine = new SoundEngine(SIGN_RECORDINGS, () => useStage.getState().set({ soundFault: true }));
+    const engine = new SoundEngine(
+      SIGN_RECORDINGS,
+      PLAYLIST,
+      () => useStage.getState().set({ soundFault: true }),
+      (track) => useStage.getState().set({ track }),
+    );
     engine.setVolumes(volumes());
     engine.setScape(useModules.getState().load.bundle?.soundscape ?? null);
 
@@ -45,24 +52,58 @@ export function useSound(): void {
 
     const hide = (): void => engine.hold(document.visibilityState === 'hidden');
     document.addEventListener('visibilitychange', hide);
+    const revive = (): void => engine.revive();
+    window.addEventListener('pointerdown', revive);
+    window.addEventListener('keydown', revive);
     const release = [
       onSign((name) => engine.play(name)),
+      onSkip((by) => engine.skip(by)),
+      mediaKeys(),
       useSettings.subscribe((s, before) => {
         if (s.volume !== before.volume || s.music !== before.music || s.ambience !== before.ambience || s.signs !== before.signs) engine.setVolumes(volumes());
       }),
       useModules.subscribe((s) => engine.setScape(s.load.bundle?.soundscape ?? null)),
       useSession.subscribe((s, before) => {
         if (s.soundOn !== before.soundOn) turn(s.soundOn, before.phase !== 'explore');
+        if (s.musicPaused !== before.musicPaused) engine.setMusicPaused(s.musicPaused);
         if (s.contemplating !== before.contemplating) engine.setContemplating(s.contemplating);
         speak(s, before);
       }),
     ];
     return () => {
       document.removeEventListener('visibilitychange', hide);
+      window.removeEventListener('pointerdown', revive);
+      window.removeEventListener('keydown', revive);
       release.forEach((stop) => stop());
       engine.dispose();
     };
   }, []);
+}
+
+/**
+ * The keys of a keyboard or of a headset. Without this the browser would pause the player by itself, and the
+ * interface would go on saying that it plays.
+ */
+function mediaKeys(): () => void {
+  if (!HAS_MUSIC || !('mediaSession' in navigator)) return () => undefined;
+  const { mediaSession } = navigator;
+  const actions = { play: () => setMusicPaused(false), pause: () => setMusicPaused(true), previoustrack: () => changeTrack(-1), nexttrack: () => changeTrack(1) };
+  const each = (set: (name: keyof typeof actions) => void): void => {
+    for (const name of Object.keys(actions) as (keyof typeof actions)[]) set(name);
+  };
+  each((name) => mediaSession.setActionHandler(name, actions[name]));
+  const tell = (): void => {
+    const title = titleOf(useStage.getState().track);
+    mediaSession.metadata = title === null ? null : new MediaMetadata({ title, artist: 'AETHER' });
+    mediaSession.playbackState = useSession.getState().musicPaused ? 'paused' : 'playing';
+  };
+  tell();
+  const release = [useStage.subscribe((s, before) => s.track !== before.track && tell()), useSession.subscribe((s, before) => s.musicPaused !== before.musicPaused && tell())];
+  return () => {
+    release.forEach((stop) => stop());
+    each((name) => mediaSession.setActionHandler(name, null));
+    mediaSession.metadata = null;
+  };
 }
 
 type Session = ReturnType<typeof useSession.getState>;

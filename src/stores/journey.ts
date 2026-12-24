@@ -1,7 +1,7 @@
 import { easeCinematic, rig } from '@/core/camera/OrbitRig';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import { useModules } from '@/stores/modules';
-import { leaveContemplation, setSound } from '@/stores/navigation';
+import { leaveContemplation, setSound, setMusicPaused } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useStage } from '@/stores/stage';
 
@@ -29,6 +29,8 @@ export function beginJourney(withSound: boolean): void {
   const profile = useModules.getState().load.bundle?.camera;
   if (!profile || useSession.getState().phase !== 'intro') return;
   setSound(withSound);
+  // The screen has just promised music.
+  if (withSound) setMusicPaused(false);
   useSession.getState().set({ phase: 'transit' });
   if (prefersReducedMotion()) {
     cutTo(() => {

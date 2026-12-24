@@ -1,0 +1,26 @@
+/* The card hangs from the whole group of buttons, so that it stays on the screen of a phone. */
+.root { display: contents; }
+
+.card {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-popover);
+  width: min(316px, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 18px 14px;
+  border-radius: var(--round-l);
+  background: var(--popover-fill);
+  box-shadow: var(--lift-2);
+  --text-dim: var(--mist);
+  animation: arrive var(--t-1) ease-out;
+}
+@keyframes arrive { from { opacity: 0; } }
+
+.transport { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 2px; margin: 2px -10px 6px 0; }
+.transport p { min-width: 0; line-height: 1.35; }
+.title { display: block; font-weight: var(--w-strong); }
+.origin { display: block; color: var(--text-dim); font-size: var(--size-caption); }
+.none { margin: 4px 0 8px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); }

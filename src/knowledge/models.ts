@@ -351,10 +351,11 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     assumptions: [], validity: [], simplifications: [], uncertainties: [],
     absent: [t('Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.', 'Any real signal. Sound does not travel through a vacuum, and no data is turned into sound.')],
     artistic: [
-      t('Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Ils commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.', 'An original piece, two layers of ambience and interaction sounds, played by recorded instruments. They start with the gesture of entering, which the screen announces; one can enter in silence, and that choice is kept. A page that is loaded again stays silent until one enters.'),
-      t('Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.', 'Written for contemplation at 1×: ten bars per view. The pace of the camera never changes the tempo nor the pitch.'),
+      t('Une musique générée avec Suno, une intelligence artificielle, et choisie par le fondateur. Quand elle se tait, deux ambiances jouées par des instruments enregistrés. Des sons d’interaction, joués de même. Selon la version, la musique peut être absente.', 'Music generated with Suno, an artificial intelligence, and chosen by the founder. When it stops, two layers of ambience played by recorded instruments. Interaction sounds, played the same way. Depending on the version, the music may be absent.'),
+      t('Les sons commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.', 'Sounds start with the gesture of entering, which the screen announces; one can enter in silence, and that choice is kept. A page that is loaded again stays silent until one enters.'),
+      t('La vitesse de la caméra ne change jamais le tempo ni la hauteur de la musique.', 'The pace of the camera never changes the tempo nor the pitch of the music.'),
     ],
-    tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : elle a été jugée à l’écoute par le fondateur.', 'Tests check silence, levels and transitions, not beauty: the founder judged it by listening.')],
+    tests: [], testLimits: [t('Les tests vérifient le silence, les niveaux et les transitions, pas la beauté. Le fondateur a approuvé chaque morceau ; leur enchaînement dans l’application n’a pas encore été écouté.', 'Tests check silence, levels and transitions, not beauty. The founder approved each piece; the way they follow each other in the application has not been listened to yet.')],
     since: '0.1.0', changed: '0.3.0',
   },
   kerrOrbits: {

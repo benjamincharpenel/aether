@@ -240,6 +240,8 @@ Millisecondes par image, 860 × 360, médiane de cinq :
 
 ## 14. Arbitrages à rendre
 
+> **Rendus le 24 décembre 2026**, après la revue de ChatGPT. D.1 est validée comme étape de diagnostic. **Condition nulle : le critère absolu est gardé**, le pas 0,07 reste la référence de validation, et la mesure relative s'ajoute comme indicateur. Le traitement du pôle de χ′ est accepté sous réserve de contrôles complémentaires, et la tolérance de 64 unités sur le domaine de la caméra, en rendu logiciel. L'image de diagnostic devra montrer le doute, en D.2. Deux contre-exemples nouveaux ont été trouvés, corrigés sous E-24. L'exposition de référence reste fixe.
+
 1. **D.2 peut-elle commencer**, avec le découpage de la [feuille de route](ROADMAP.md) : lissage d'abord, puis repli, puis les trois traitements de l'éclat ?
 2. **Condition nulle** : garder le critère absolu, donc le pas 0,07 pour tous, ou le rendre relatif ?
 

@@ -1,5 +1,7 @@
 # Protocole d'écoute
 
+> **Depuis RESONANCE 0**, la musique est la playlist AETHER, GENESIS. Séance à faire **juste avant le déploiement**, pas avant : les deux morceaux en entier dans l'application, puis chaque transition, en laissant jouer. Noter : un trou, un choc, une fin coupée, un niveau à retoucher, l'ambiance qui revient quand on met en pause. Le reste de ce document date de la première musique et garde ses critères.
+
 Pour le fondateur. **Première écoute de la musique le 22 décembre 2026** : appréciée, il lui manquait de la douceur. **La variation en apesanteur a été choisie après écoute, le même jour.** **Ensemble du son validé par le fondateur, le même jour.** Les notes et les appareils n'ont pas été transmis : les tableaux restent vides, et serviront à la prochaine retouche. Les tests automatiques vérifient le silence, les niveaux et les transitions. Ils ne disent pas si c'est beau.
 
 ## Avant

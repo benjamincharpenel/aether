@@ -1,0 +1,19 @@
+refusé   1. contre-exemple 3.1, rayon remplacé : RangeError, r = 1.5 M is not 0.1 M above a horizon at 2 M: make the place again, with place() or placeAbove()
+refusé   2. le même, par principalObserver : RangeError, r = 1.5 M is not 0.1 M above a horizon at 2 M: make the place again, with place() or placeAbove()
+refusé   3. rayon remplacé, hors de l’horizon : RangeError, r = 30 M is not 0.1 M above a horizon at 2 M: make the place again, with place() or placeAbove()
+refusé   4. rayon modifié sur place : RangeError, r = 1.5 M is not 0.1 M above a horizon at 2 M: make the place again, with place() or placeAbove()
+refusé   5. hauteur remplacée : RangeError, r = 2.1 M is not 5 M above a horizon at 2 M: make the place again, with place() or placeAbove()
+refusé   6. contre-exemple 3.2, hauteur infinie : RangeError, needs a finite radius: Infinity
+refusé   7. rayon infini, puis non numérique : RangeError, needs a finite radius: Infinity
+refusé   8. rayon infini, observateur immobile : RangeError, needs a finite radius: Infinity
+refusé   9. rayon si grand que son carré déborde : RangeError, r = 1e+160 M is too far for these numbers: its fourth power overflows
+refusé   10. observateur copié, rayon remplacé, puis un photon : RangeError, r = 1.5 M is not 14.564110105645932 M above a horizon at 1.4358898943540672 M: make the place again, with place() or placeAbove()
+refusé   11. observateur copié, spin remplacé, puis un photon : RangeError, this place was measured from a hole of spin 0.9, not 0: give its radius again, with place()
+refusé   12. le même, pour le shader : RangeError, r = 1.5 M is not 14.564110105645932 M above a horizon at 1.4358898943540672 M: make the place again, with place() or placeAbove()
+refusé   13. inclinaison impossible, cos = 2 : RangeError, these are not the sine, the cosine and the azimuth of one direction
+refusé   14. vitesse impossible, beta = 1,5 : RangeError, an observer does not move at 1.5 times the speed of light
+refusé   15. direction infinie : RangeError, the line of sight has no direction
+refusé   16. photon aux constantes non finies, verdict : RangeError, this photon is not made of finite numbers
+refusé   17. azimut remplacé par NaN : RangeError, these are not the sine, the cosine and the azimuth of one direction
+accepté  18. témoin : hauteur infime, r confondu avec l’horizon : {"r":1.0632139225171164,"above":1e-60,"bord":"located","opening":3.141592653589793}
+accepté  19. témoin : incertitude gardée : [607034460449.9377,607034460449.9377,607034460449.9377]

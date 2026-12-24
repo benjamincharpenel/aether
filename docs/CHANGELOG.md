@@ -2,6 +2,30 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.8] SINGULARITY II, RESONANCE 0 : première playlist
+
+**L'image d'AETHER n'a pas changé d'un bit.**
+
+### Ajouté
+
+- Playlist AETHER, GENESIS, puis retour à AETHER, avec les fichiers tels que fournis. Prête pour dix morceaux.
+- Fondus de 10 et 8 secondes, choisis d'après la fin de chaque morceau.
+- Panneau du son : morceau, pause, précédent, suivant, volumes. Touches multimédias.
+- Exclusion des morceaux non autorisés de tout build ordinaire, vérifiée au contenu. `npm run build:private` pour les essais.
+- `npm run music` : état du catalogue, et mesure d'un nouveau morceau.
+- GitHub Codespaces : configuration et notice.
+
+### Modifié
+
+- L'ambiance ne joue plus sous la musique : elle la remplace quand elle se tait.
+- Le bouton du son ouvre le panneau. `S` coupe toujours directement.
+- « Beyond the Horizon » est archivée, plus jamais téléchargée.
+
+### Corrigé
+
+- **E-24** : un rayon, une hauteur et une direction qui ne décrivent pas un même lieu sont refusés, comme toute valeur non finie.
+- Le son suspendu par le système revient au premier geste.
+
 ## [0.3.0-dev.7] SINGULARITY II, phase D.1 : le calcul de Kerr dans le shader
 
 **L'image d'AETHER n'a pas changé d'un bit.** Le moteur en préparation ne s'ouvre que par la console, avec `#debug`.

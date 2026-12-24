@@ -10,7 +10,8 @@ export interface BuildInfo {
   modified: boolean | null;
   /** ISO 8601, in universal time. */
   date: string;
-  kind: 'local' | 'ci' | 'preview' | 'server';
+  /** `private`: carries music that may not be shared. */
+  kind: 'local' | 'ci' | 'preview' | 'private' | 'server';
 }
 
 declare const __BUILD__: BuildInfo;

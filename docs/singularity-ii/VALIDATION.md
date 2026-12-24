@@ -92,3 +92,9 @@ Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
 - Qu'un vrai disque suit ce modèle.
 - Que la dérivation sans pôle est bien *présentée*. **Relecture par un physicien demandée.**
 - Que l'image est belle : le fondateur en juge.
+
+## Condition nulle, décision du 24 décembre 2026
+
+- **Critère absolu, inchangé** : dérive sous 10⁻³.
+- **Pas de référence pour la validation : 0,07.** Il le tient sur 25 910 rayons, 3,4 × 10⁻⁴ au pire. Au pas 0,1 de la qualité Haute, 28 rayons le dépassent, 1,4 × 10⁻³ au pire : **écart connu, non masqué**.
+- **Indicateur complémentaire, sans seuil** : la même dérive, rapportée à la taille de ses termes. 3,9 × 10⁻⁵ au pire au pas 0,1. `research/kerr/d/checks.mjs` donne les deux.

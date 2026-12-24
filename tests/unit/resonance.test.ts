@@ -4,7 +4,7 @@ import { LongPlayer } from '@/core/audio/LongPlayer';
 import { SignPlayer } from '@/core/audio/SignPlayer';
 import { SoundEngine, gainOf } from '@/core/audio/SoundEngine';
 import { onSign, sign } from '@/core/audio/signs';
-import { BUSES, SIGNS, type Recording, type Sign, type Soundscape } from '@/core/audio/types';
+import { BUSES, SIGNS, type Recording, type Sign, type Soundscape, type Track } from '@/core/audio/types';
 import { COMFORT, OrbitRig } from '@/core/camera/OrbitRig';
 import { TourPath } from '@/core/camera/TourPath';
 import { CAMERA } from '@/modules/singularity/viewpoints';
@@ -15,6 +15,7 @@ import { VISTAS } from '@/modules/singularity/vistas';
 class Param {
   value = 0;
   calls: [string, ...number[]][] = [];
+  setValueAtTime(v: number): void { this.value = v; this.calls.push(['set', v]); }
   setTargetAtTime(v: number, at: number, tc: number): void { this.value = v; this.calls.push(['target', v, at, tc]); }
   setValueCurveAtTime(c: Float32Array): void { this.value = c.at(-1) ?? 0; this.calls.push(['curve', c[0] ?? 0, c.at(-1) ?? 0]); }
   cancelScheduledValues(): void { this.calls.push(['cancel']); }
@@ -44,7 +45,7 @@ class Media {
   canPlayType(t: string): string { return t.startsWith('audio/webm') ? 'probably' : ''; }
   addEventListener(name: string, run: () => void): void { this.heard.set(name, run); }
   emit(name: string): void { if (name === 'ended') this.paused = true; this.heard.get(name)?.(); }
-  play(): Promise<void> { this.paused = false; return Promise.resolve(); }
+  play(): Promise<void> { this.paused = false; this.heard.get('playing')?.(); return Promise.resolve(); }
   pause(): void { this.paused = true; }
   load(): void { /* nothing to load */ }
   removeAttribute(): void { this.removed = true; }
@@ -52,7 +53,8 @@ class Media {
 }
 const recording = (name: string): Recording => [{ url: `${name}.webm`, type: 'audio/webm; codecs="opus"' }, { url: `${name}.mp3`, type: 'audio/mpeg' }];
 const signs = Object.fromEntries(SIGNS.map((s) => [s, recording(s)])) as Record<Sign, Recording>;
-const scape: Soundscape = { music: { recording: recording('music'), rest: 60 }, ambience: [{ recording: recording('air'), overlap: 9, explore: 1, contemplate: 0.8 }] };
+const tracks: Track[] = [{ id: 'one', recording: recording('one'), gain: 0.5, overlap: 10 }, { id: 'two', recording: recording('two'), gain: 0.4, overlap: 8 }];
+const scape: Soundscape = { ambience: [{ recording: recording('air'), overlap: 9, explore: 1, contemplate: 0.8 }] };
 const playing = (): string[] => Media.made.filter((m) => !m.paused).map((m) => m.src);
 const settle = async (): Promise<void> => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
 
@@ -71,7 +73,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('sound engine', () => {
   const all = { master: 0.6, music: 0.8, ambience: 0.7, interface: 0.7 };
-  const make = (): SoundEngine => { const e = new SoundEngine(signs, () => undefined); e.setVolumes(all); e.setScape(scape); return e; };
+  const make = (list = tracks): SoundEngine => { const e = new SoundEngine(signs, list, () => undefined); e.setVolumes(all); e.setScape(scape); return e; };
 
   it('creates and downloads nothing before it is asked to', () => {
     const e = make();
@@ -83,7 +85,9 @@ describe('sound engine', () => {
     const e = make();
     await e.start(); await e.start();
     expect(Context.made.length).toBe(1);
-    expect(playing()).toEqual(['air.webm', 'music.webm']);
+    // The piece alone: neither the next one, nor the ambience, which is not even asked for.
+    expect(Media.made.filter((m) => m.src !== '').map((m) => m.src)).toEqual(['one.webm']);
+    expect(playing()).toEqual(['one.webm']);
     expect(e.active).toBe(true);
   });
 
@@ -96,7 +100,7 @@ describe('sound engine', () => {
     expect(Context.made[0]?.state).toBe('suspended');
     const made = Media.made.length;
     await e.start();
-    expect(playing()).toEqual(['air.webm', 'music.webm']);
+    expect(playing()).toEqual(['one.webm']);
     expect(Media.made.length).toBe(made);
   });
 
@@ -106,7 +110,7 @@ describe('sound engine', () => {
     e.hold(true); vi.advanceTimersByTime(1000);
     expect(playing()).toEqual([]);
     e.hold(false); await settle();
-    expect(playing().length).toBe(2);
+    expect(playing()).toEqual(['one.webm']);
     e.hold(true); vi.advanceTimersByTime(1000);
     e.stop(); e.hold(false); await settle(); vi.advanceTimersByTime(1000);
     expect(playing()).toEqual([]);
@@ -115,18 +119,43 @@ describe('sound engine', () => {
   it('keeps the families apart; one at zero is paused, not merely unheard', async () => {
     const e = make();
     await e.start();
-    e.setVolumes({ ...all, music: 0 });
+    e.setVolumes({ ...all, music: 0 }); vi.advanceTimersByTime(5000);
     expect(playing()).toEqual(['air.webm']);
-    e.setVolumes({ ...all, ambience: 0 });
-    expect(playing()).toEqual(['music.webm']);
-    e.setVolumes({ ...all, master: 0 });
+    e.setVolumes({ ...all, music: 0, ambience: 0 }); vi.advanceTimersByTime(5000);
     expect(playing()).toEqual([]);
-    e.setVolumes(all);
-    expect(playing().length).toBe(2);
+    e.setVolumes({ ...all, ambience: 0 }); vi.advanceTimersByTime(5000);
+    expect(playing()).toEqual(['one.webm']);
+    e.setVolumes({ ...all, master: 0 }); vi.advanceTimersByTime(5000);
+    expect(playing()).toEqual([]);
+    e.setVolumes(all); vi.advanceTimersByTime(5000);
+    expect(playing()).toEqual(['one.webm']);
+  });
+
+  it('gives the place back to the ambience when the music is paused, and takes it again', async () => {
+    const e = make();
+    await e.start();
+    e.setMusicPaused(true); vi.advanceTimersByTime(1000);
+    expect(playing()).toEqual(['air.webm']);
+    e.setMusicPaused(false);
+    // One recedes under the other: no hole, then nothing left running for nobody.
+    expect(playing().toSorted()).toEqual(['air.webm', 'one.webm']);
+    vi.advanceTimersByTime(5000);
+    expect(playing()).toEqual(['one.webm']);
+    // A pause outlives silence, a hidden page and a change of volume.
+    e.setMusicPaused(true); e.stop(); vi.advanceTimersByTime(1000);
+    await e.start(); e.hold(true); vi.advanceTimersByTime(1000); e.hold(false); await settle(); e.setVolumes({ ...all, music: 1 });
+    expect(playing()).toEqual(['air.webm']);
+  });
+
+  it('has a place to be in even without a single composition', async () => {
+    const e = make([]);
+    await e.start();
+    e.skip(1); vi.advanceTimersByTime(5000);
+    expect(playing()).toEqual(['air.webm']);
   });
 
   it('lets go of a destination when another comes, and of everything at the end', async () => {
-    const e = make();
+    const e = make([]);
     await e.start();
     const files = (): Media[] => Media.made.filter((m) => m.src !== '');
     const old = files();
@@ -147,7 +176,7 @@ describe('sound engine', () => {
 });
 
 describe('long recordings', () => {
-  const player = (overlap: number, rest = 0, onError = (): void => undefined): LongPlayer => new LongPlayer(new Context() as unknown as AudioContext, new Node() as unknown as AudioNode, { recording: recording('x'), overlap, rest, onError });
+  const player = (overlap: number, onError = (): void => undefined): LongPlayer => new LongPlayer(new Context() as unknown as AudioContext, new Node() as unknown as AudioNode, { recording: recording('x'), overlap, onError });
 
   it('crosses its end with its start, again and again', () => {
     const p = player(9);
@@ -174,26 +203,9 @@ describe('long recordings', () => {
     expect([a.paused, b.paused]).toEqual([false, false]);
   });
 
-  it('leaves a silence after the piece, which contemplation may shorten', () => {
-    const p = player(0, 60);
-    p.play();
-    const [a] = Media.made.filter((m) => m.src !== '') as [Media];
-    p.cue();
-    a.currentTime = 100; a.emit('ended');
-    vi.advanceTimersByTime(59_000);
-    expect(a.paused).toBe(true);
-    vi.advanceTimersByTime(1500);
-    expect([a.paused, a.currentTime]).toEqual([false, 0]);
-    a.currentTime = 100; a.emit('ended');
-    p.cue();
-    expect([a.paused, a.currentTime]).toEqual([false, 0]);
-    vi.advanceTimersByTime(70_000);
-    expect(a.paused).toBe(false);
-  });
-
   it('reports a file that cannot be read, once, and gives up', () => {
     const failed = vi.fn();
-    const p = player(9, 0, failed);
+    const p = player(9, failed);
     p.play();
     Media.made.forEach((m) => m.emit('error'));
     p.play();
@@ -309,7 +321,7 @@ describe('pace of contemplation', () => {
   it('leaves the physics and the music alone', () => {
     const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(ts|tsx)$/.test(f));
     const users = files.filter((f) => /\bpace\b/.test(readFileSync(`src/${f}`, 'utf8')) && !f.startsWith('i18n/')).map((f) => f.replaceAll('\\', '/')).toSorted();
-    expect(users.filter((f) => f.startsWith('modules/') || f.startsWith('core/audio/') || f.startsWith('core/physics/'))).toEqual(['modules/singularity/soundscape.ts']); // a comment
+    expect(users.filter((f) => f.startsWith('modules/') || f.startsWith('core/audio/') || f.startsWith('core/physics/'))).toEqual([]);
     expect(files.filter((f) => /playbackRate|detune/.test(readFileSync(`src/${f}`, 'utf8')))).toEqual([]);
   });
 });
@@ -318,20 +330,20 @@ describe('sound files', () => {
   const files = readdirSync('src/assets/audio', { recursive: true, encoding: 'utf8' }).filter((f) => /\.\w+$/.test(f));
 
   it('exist in both formats, and nothing else does', () => {
-    const names = [...SIGNS.map((s) => `signs/${s}`), 'beyond-the-horizon', 'beyond-the-horizon-weightless', 'horizon-air', 'horizon-depth'];
+    const names = [...SIGNS.map((s) => `signs/${s}`), 'horizon-air', 'horizon-depth'];
     expect(files.map((f) => f.replaceAll('\\', '/')).toSorted()).toEqual(names.flatMap((n) => [`${n}.mp3`, `${n}.webm`]).toSorted());
   });
 
-  it('ships the softer version, and keeps the first one out of the build', () => {
-    const used = readFileSync('src/data/recordings.ts', 'utf8');
-    expect(used).toContain("from '@/assets/audio/beyond-the-horizon-weightless.webm'");
-    expect(used).not.toMatch(/from '@\/assets\/audio\/beyond-the-horizon\.(webm|mp3)'/);
+  it('keeps the first music of AETHER whole, and out of the application', () => {
+    const kept = readdirSync('archive/audio').filter((f) => /\.(webm|mp3)$/.test(f)).toSorted();
+    expect(kept).toEqual(['beyond-the-horizon-weightless.mp3', 'beyond-the-horizon-weightless.webm', 'beyond-the-horizon.mp3', 'beyond-the-horizon.webm']);
+    const code = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(ts|tsx)$/.test(f));
+    expect(code.filter((f) => /import .*(archive\/|beyond-the-horizon)/.test(readFileSync(`src/${f}`, 'utf8')))).toEqual([]);
   });
 
   it('stay within a stated weight', () => {
     const weigh = (pattern: RegExp): number => files.filter((f) => pattern.test(f)).reduce((sum, f) => sum + statSync(`src/assets/audio/${f}`).size, 0) / 1e6;
-    // One version of the piece is shipped, the other is kept to be compared.
-    expect(weigh(/(?<!the-horizon)\.webm$/)).toBeLessThan(9.5);
+    expect(weigh(/\.webm$/)).toBeLessThan(3.5);
     expect(weigh(/signs.*\.webm$/)).toBeLessThan(0.2);
   });
 });

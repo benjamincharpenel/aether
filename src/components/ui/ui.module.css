@@ -41,6 +41,7 @@
 .tip[data-side='below'] { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
 .tip[data-side='below-end'] { top: calc(100% + 8px); right: 0; }
 .tip[data-side='above'] { bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
+.iconButton[aria-expanded='true'] > .tip { display: none; }
 .iconButton:focus-visible > .tip { opacity: 1; visibility: visible; transition: none; }
 @media (hover: hover) {
   .iconButton:hover > .tip { opacity: 1; visibility: visible; transition: opacity var(--t-1) 420ms, visibility 0s 420ms; }

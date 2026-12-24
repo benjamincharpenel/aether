@@ -1,18 +1,19 @@
-import { CircleHelp, Maximize, Minimize, Settings, Volume2, VolumeX } from 'lucide-react';
+import { CircleHelp, Maximize, Minimize, Settings } from 'lucide-react';
 import { IconButton } from '@/components/ui/Controls';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { returnToIntro } from '@/stores/journey';
 import { toggleFullscreen, useFullscreen } from '@/hooks/useFullscreen';
 import { useCopy } from '@/i18n';
-import { openOverlay, toggleSound } from '@/stores/navigation';
+import { openOverlay } from '@/stores/navigation';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { IntentNav } from './IntentNav';
+import { SoundPanel } from './SoundPanel';
 import css from './shell.module.css';
 
 export function TopBar() {
   const copy = useCopy();
-  const { activeModule, soundOn } = useSession();
+  const activeModule = useSession((s) => s.activeModule);
   const language = useSettings((s) => s.language);
   const setSettings = useSettings((s) => s.set);
   const fullscreen = useFullscreen();
@@ -36,9 +37,7 @@ export function TopBar() {
           <span data-on={language === 'fr'}>FR</span>{' '}
           <span data-on={language === 'en'}>EN</span>
         </button>
-        <IconButton label={soundOn ? copy.top.soundOff : copy.top.soundOn} shortcut="S" pressed={soundOn} onClick={toggleSound}>
-          {soundOn ? <Volume2 /> : <VolumeX />}
-        </IconButton>
+        <SoundPanel />
         {fullscreen.supported && (
           <IconButton label={fullscreen.active ? copy.top.exitFullscreen : copy.top.fullscreen} shortcut="F" onClick={toggleFullscreen}>
             {fullscreen.active ? <Minimize /> : <Maximize />}

@@ -10,7 +10,7 @@ export const STORAGE_KEYS = ['aether.settings', 'aether.guide'] as const;
  * the same origin is touched: another application may share it. Sound, which is off to begin with, stops.
  */
 export function resetPreferences(): void {
-  useSession.setState({ soundOn: false });
+  useSession.setState({ soundOn: false, musicPaused: false });
   useSettings.setState(useSettings.getInitialState(), true);
   useGuide.setState(useGuide.getInitialState(), true);
   // After the states, whose change writes the entries again.

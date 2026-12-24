@@ -3,8 +3,8 @@
  * the pixel. The shader is left with sums and products of numbers that single precision can hold.
  */
 import { lengthM, type LengthM, type Spin } from '@/core/physics/units';
-import { halfGap, horizon, metricFunctions } from '../physics/kerr/metric';
-import { lookInScene, type Observer } from '../physics/kerr/observer';
+import { halfGap, horizon } from '../physics/kerr/metric';
+import { lookInScene, metricAt, type Observer } from '../physics/kerr/observer';
 
 /** Fraction of the horizon radius kept as a margin, as in rays.ts. */
 const HORIZON_MARGIN = 1e-3;
@@ -33,7 +33,7 @@ export interface Ends {
 /** Holes and observers of `observer.ts`, `received`: the same formulas, with the direction of the light left open. */
 export function kerrView(o: Observer, ends: Ends = {}): KerrView {
   const { r, cosTheta: c, sinTheta: s, spin: a, beta } = o;
-  const { sigma, delta, bigA, omega } = metricFunctions(r, c, a, o.height.above);
+  const { sigma, delta, bigA, omega } = metricAt(o);
   const g = 1 / Math.sqrt(1 - beta * beta);
   const lapse = Math.sqrt((sigma * delta) / bigA);
   const round = Math.sqrt(bigA / sigma) * g;

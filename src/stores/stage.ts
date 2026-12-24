@@ -1,6 +1,7 @@
 import type { WebGLCubeRenderTarget } from 'three';
 import { create } from 'zustand';
 import type { CameraMode, Orbit } from '@/core/camera/OrbitRig';
+import { PLAYLIST } from '@/data/recordings';
 
 interface StageState {
   /** Baked celestial sphere, null until ready. */
@@ -27,6 +28,8 @@ interface StageState {
   paceHeld: boolean;
   /** A sound could not be loaded; the rest goes on. */
   soundFault: boolean;
+  /** The composition chosen, or null when this build has none, or none that can be read. */
+  track: string | null;
   orbit: Orbit;
   set: (patch: Partial<Omit<StageState, 'set'>>) => void;
 }
@@ -47,6 +50,7 @@ export const useStage = create<StageState>()((set) => ({
   tourView: 0,
   paceHeld: false,
   soundFault: false,
+  track: PLAYLIST[0]?.id ?? null,
   orbit: { azimuth: 0, polar: Math.PI / 2, distance: 30 },
   set: (patch) => set(patch),
 }));

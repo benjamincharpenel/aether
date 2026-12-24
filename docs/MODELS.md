@@ -259,11 +259,12 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Absent**
   - Tout signal réel. Le son ne se propage pas dans le vide, et aucune donnée n’est convertie en son.
 - **Choix artistiques**
-  - Une pièce originale, deux ambiances et des sons d’interaction, joués par des instruments enregistrés. Ils commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.
-  - Écrite pour la contemplation à 1× : dix mesures par vue. La vitesse de la caméra ne change jamais le tempo ni la hauteur.
+  - Une musique générée avec Suno, une intelligence artificielle, et choisie par le fondateur. Quand elle se tait, deux ambiances jouées par des instruments enregistrés. Des sons d’interaction, joués de même. Selon la version, la musique peut être absente.
+  - Les sons commencent avec le geste d’entrée, que l’écran annonce ; on peut entrer en silence, et ce choix est retenu. Une page rechargée reste muette jusqu’à l’entrée.
+  - La vitesse de la caméra ne change jamais le tempo ni la hauteur de la musique.
 - **Tests** : aucun
 - **Ce que les tests ne disent pas**
-  - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté : elle a été jugée à l’écoute par le fondateur.
+  - Les tests vérifient le silence, les niveaux et les transitions, pas la beauté. Le fondateur a approuvé chaque morceau ; leur enchaînement dans l’application n’a pas encore été écouté.
 
 ## Orbites autour d’un trou noir en rotation (`kerrOrbits`)
 

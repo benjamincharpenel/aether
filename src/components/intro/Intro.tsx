@@ -6,6 +6,7 @@ import { Wordmark } from '@/components/ui/Wordmark';
 import { beginJourney, skipToExploration } from '@/stores/journey';
 import { setSound } from '@/stores/navigation';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { HAS_MUSIC } from '@/data/recordings';
 import { useCopy } from '@/i18n';
 import { useModules } from '@/stores/modules';
 import { useSettings } from '@/stores/settings';
@@ -56,7 +57,7 @@ export function Intro() {
             <p className={css.sound}>
               <span id={about}>
                 {quiet ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
-                {quiet ? copy.intro.silent : copy.intro.sound}
+                {quiet ? copy.intro.silent : HAS_MUSIC ? copy.intro.sound : copy.intro.soundWithoutMusic}
               </span>{' '}
               <button type="button" onClick={() => beginJourney(quiet)}>
                 {quiet ? copy.intro.withSound : copy.intro.withoutSound}

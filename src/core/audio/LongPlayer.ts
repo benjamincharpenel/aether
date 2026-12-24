@@ -3,10 +3,8 @@ import type { Recording } from './types';
 
 interface LongPlayerOptions {
   recording: Recording;
-  /** Seconds during which the end and the start overlap; 0 for a piece that ends. */
+  /** Seconds during which the end and the start overlap. */
   overlap: number;
-  /** Seconds of silence before starting again. */
-  rest: number;
   onError: () => void;
 }
 
@@ -23,7 +21,6 @@ export class LongPlayer {
   private deck = 0;
   private crossing = false;
   private wanted = false;
-  private resting: ReturnType<typeof setTimeout> | undefined;
   private failed = false;
 
   constructor(
@@ -31,7 +28,8 @@ export class LongPlayer {
     destination: AudioNode,
     private readonly options: LongPlayerOptions,
   ) {
-    this.out = new GainNode(context, { gain: 1 });
+    // Raised by whoever wants it heard.
+    this.out = new GainNode(context, { gain: 0 });
     this.out.connect(destination);
   }
 
@@ -44,12 +42,9 @@ export class LongPlayer {
     if (this.wanted || this.failed) return;
     this.wanted = true;
     if (this.decks.length === 0) this.build();
-    if (this.resting !== undefined) this.restart();
-    else {
-      this.run(this.deck);
-      // Stopped in the middle of an overlap: the end of the other one still has to be heard.
-      if (this.crossing) this.run(1 - this.deck);
-    }
+    this.run(this.deck);
+    // Stopped in the middle of an overlap: the end of the other one still has to be heard.
+    if (this.crossing) this.run(1 - this.deck);
   }
 
   pause(): void {
@@ -57,14 +52,8 @@ export class LongPlayer {
     for (const { media } of this.decks) media.pause();
   }
 
-  /** During the silence between two plays, comes back now. Never cuts what is playing. */
-  cue(): void {
-    if (this.wanted && this.resting !== undefined) this.restart();
-  }
-
   dispose(): void {
     this.wanted = false;
-    clearTimeout(this.resting);
     for (const { media, gain } of this.decks) {
       media.pause();
       // Lets go of the connection and of what was buffered.
@@ -78,7 +67,7 @@ export class LongPlayer {
   }
 
   private build(): void {
-    for (let i = 0; i < (this.options.overlap > 0 ? 2 : 1); i++) {
+    for (let i = 0; i < 2; i++) {
       const media = new Audio();
       media.preload = i === 0 ? 'auto' : 'metadata';
       media.src = addressOf(this.options.recording);
@@ -102,7 +91,7 @@ export class LongPlayer {
     const { overlap } = this.options;
     const from = this.decks[i];
     const to = this.decks[1 - i];
-    if (overlap === 0 || i !== this.deck || this.crossing || !from || !to || !this.wanted) return;
+    if (i !== this.deck || this.crossing || !from || !to || !this.wanted) return;
     if (!(from.media.duration - from.media.currentTime < overlap)) return;
     this.crossing = true;
     this.deck = 1 - i;
@@ -116,29 +105,15 @@ export class LongPlayer {
   }
 
   private ended(i: number): void {
-    if (this.options.overlap > 0) {
-      this.crossing = false;
-      const deck = this.decks[i];
-      // The other never started (some browsers refuse a second one): goes on alone.
-      if (this.decks[1 - i]?.media.paused && deck && this.wanted) {
-        this.deck = i;
-        deck.gain.gain.cancelScheduledValues(this.context.currentTime);
-        deck.gain.gain.setTargetAtTime(1, this.context.currentTime, 1);
-        this.run(i);
-      }
-      return;
+    this.crossing = false;
+    const deck = this.decks[i];
+    // The other never started (some browsers refuse a second one): goes on alone.
+    if (this.decks[1 - i]?.media.paused && deck && this.wanted) {
+      this.deck = i;
+      deck.gain.gain.cancelScheduledValues(this.context.currentTime);
+      deck.gain.gain.setTargetAtTime(1, this.context.currentTime, 1);
+      this.run(i);
     }
-    this.resting = setTimeout(() => {
-      if (this.wanted) this.restart();
-    }, this.options.rest * 1000);
-  }
-
-  private restart(): void {
-    clearTimeout(this.resting);
-    this.resting = undefined;
-    const deck = this.decks[0];
-    if (deck) deck.media.currentTime = 0;
-    this.run(0);
   }
 
   private fail(): void {

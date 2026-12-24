@@ -66,6 +66,8 @@ const ROUNDING = 32 * 2 ** -53;
  */
 export function verdict(photon: Photon): Verdict {
   const { spin: a, lambda, eta, w, dw } = photon;
+  // Every comparison below is false for NaN, and would end in a verdict that sounds certain.
+  if (!Number.isFinite(lambda + eta + w + dw + photon.loss)) throw new RangeError('this photon is not made of finite numbers');
   const inwards: Verdict['fate'] = dw > 0 ? 'captured' : 'escaped';
   const found = barrier(photon, a);
   if (found === null) return { fate: inwards, margin: Infinity, towards: false };

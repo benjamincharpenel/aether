@@ -62,10 +62,11 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 
 ## Son et vitesse
 
-- **Jamais de son sans geste.** L'entrée active le son, l'écran le dit avant, et « Entrer en silence » est juste à côté. Pas de fenêtre. Le bouton et la touche `S` suffisent ensuite.
+- **Jamais de son sans geste.** L'entrée active le son, l'écran le dit avant, et « Entrer en silence » est juste à côté. Pas de fenêtre. La touche `S` coupe et remet ; le bouton ouvre un petit panneau, dont l'interrupteur est la première commande.
 - Le dernier choix fait foi : qui a choisi le silence entre en silence.
 - Un son accompagne un geste qui ouvre, choisit ou change de mode. Survoler, déplacer, régler ou taper reste silencieux. Aucune information n'existe seulement par le son.
-- Un interrupteur, un volume, puis trois pour qui veut. Pas de table de mixage, pas de visualiseur.
+- Un interrupteur, un volume, puis trois pour qui veut. Pas de table de mixage, pas de visualiseur, pas de pochette.
+- **Le morceau joué se lit dans le panneau, et nulle part ailleurs.** Aucun message quand il change. La contemplation garde un seul bouton.
 - La vitesse de contemplation se règle là où l'on contemple. Sa valeur est un bouton qui ramène à 1×. Quand le confort limite la caméra, une phrase le dit.
 
 ## Interface au repos

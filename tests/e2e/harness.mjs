@@ -2,6 +2,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 export const BASE = 'http://localhost:4183/';
+/** The private build, with the real compositions; served only when it exists. */
+export const PRIVATE_BASE = 'http://localhost:4184/';
 export const OUTPUT = new URL('./output/', import.meta.url).pathname;
 mkdirSync(OUTPUT, { recursive: true });
 
@@ -14,7 +16,7 @@ export function assert(condition, message) {
 
 /** Opens the application in its own browser and fails on any console error. */
 export async function withApp(options, scenario) {
-  const { width = 640, height = 400, quality = 'low', motion = 'full', language = 'fr', firstVisit = false, ready = true, init, headers, tolerate = [], ...context } = options;
+  const { width = 640, height = 400, quality = 'low', motion = 'full', language = 'fr', firstVisit = false, ready = true, base = BASE, init, headers, tolerate = [], ...context } = options;
   const browser = await chromium.launch({
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
@@ -53,12 +55,12 @@ export async function withApp(options, scenario) {
     }
     if (init) await page.addInitScript(init);
     if (headers) {
-      await page.route(`${BASE}**`, async (route) => {
+      await page.route(`${base}**`, async (route) => {
         const response = await route.fetch();
         await route.fulfill({ response, headers: { ...response.headers(), ...headers } });
       });
     }
-    await page.goto(`${BASE}#debug`);
+    await page.goto(`${base}#debug`);
     if (ready) await page.locator('main [aria-describedby]').waitFor();
     await scenario(page, problems);
     assert(problems.length === 0, `console problems:\n${problems.join('\n').slice(0, 1500)}`);

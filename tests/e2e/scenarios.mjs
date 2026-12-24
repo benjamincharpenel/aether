@@ -84,8 +84,10 @@ export const scenarios = {
       await page.getByRole('radio', { name: 'Medium' }).click();
       await page.getByText('FPS').waitFor();
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: 'Turn sound on' }).click();
-      await page.getByRole('button', { name: 'Turn sound off' }).waitFor();
+      await page.getByRole('button', { name: 'Sound', exact: true }).click();
+      await page.getByRole('switch', { name: 'Sound' }).click();
+      await page.getByRole('switch', { name: 'Sound', checked: true }).waitFor();
+      await page.keyboard.press('Escape');
       await page.reload();
       await page.getByText('Begin exploration').waitFor();
       const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('aether.settings')).state);
@@ -1615,9 +1617,10 @@ export const scenarios = {
       const untouched = () => page.evaluate(() => [window.heard.contexts.length, window.heard.media.length, window.heard.sources]);
       assert((await untouched()).join() === '0,0,0' && sounds.length === 0, `something moved before being asked: ${await untouched()} ${sounds}`);
 
-      await page.getByRole('button', { name: 'Activer le son' }).click();
+      await page.getByRole('button', { name: 'Son', exact: true }).click();
+      await page.getByRole('switch', { name: 'Son' }).click();
       await until(page, () => window.heard.level() > -60, 'nothing is heard');
-      await until(page, () => window.heard.playing().join() === 'horizon-air,horizon-depth,beyond-the-horizon-weightless', 'the soundscape is incomplete');
+      await until(page, () => window.heard.playing().join() === 'horizon-air,horizon-depth', 'the soundscape is incomplete');
       assert(sounds.length > 0 && sounds.every((u) => u.endsWith('.webm') && new URL(u).origin === new URL(BASE).origin), `wrong files: ${sounds}`);
 
       await page.keyboard.press('s');
@@ -1638,25 +1641,39 @@ export const scenarios = {
       assert((await untouched()).join() === '0,0,0' && sounds.length === 0, 'a page loaded again plays by itself');
     }),
 
+  'resonance: the build that may be shared has no music, asks for none, and says so': () =>
+    withApp({ width: 900, height: 640, init: listen }, async (page) => {
+      const pieces = [];
+      page.on('request', (r) => /\.m4a|beyond-the-horizon|suno/i.test(r.url()) && pieces.push(r.url()));
+      await explore(page);
+      await page.getByRole('button', { name: 'Son', exact: true }).click();
+      const card = page.getByRole('group', { name: 'Son', exact: true });
+      await card.getByText('Aucun morceau dans cette version.').waitFor();
+      assert((await card.getByRole('button', { name: /morceau|musique/i }).count()) === 0, 'controls for a music that is not there');
+      await card.getByRole('switch', { name: 'Son' }).click();
+      await until(page, () => window.heard.playing().length === 2, 'no ambience');
+      assert(pieces.length === 0, `asked for ${pieces}`);
+      assert((await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => !e.name.startsWith(location.origin) && !/^(blob|data):/.test(e.name)).length)) === 0, 'something comes from elsewhere');
+    }),
+
   'resonance: entering brings the sound in, slowly, and says so before': () =>
     withApp({ width: 900, height: 640, init: listen, locale: 'fr-FR' }, async (page) => {
       const begin = page.getByRole('button', { name: 'Commencer l’exploration' });
       const nothing = async () => assert((await page.evaluate(() => [window.heard.contexts.length, window.heard.media.length].join())) === '0,0', 'sound before the visitor enters');
       const quiet = () => page.evaluate(() => JSON.parse(localStorage.getItem('aether.settings')).state.quiet);
-      await page.getByText('En entrant, vous activez la musique et les sons.').waitFor();
+      await page.getByText('En entrant, vous activez l’ambiance et les sons.').waitFor();
       // Whoever listens to the page rather than looks at it is told as well.
-      assert((await begin.evaluate((b) => document.getElementById(b.getAttribute('aria-describedby'))?.textContent)) === 'En entrant, vous activez la musique et les sons.', 'the button does not say it');
+      assert((await begin.evaluate((b) => document.getElementById(b.getAttribute('aria-describedby'))?.textContent)) === 'En entrant, vous activez l’ambiance et les sons.', 'the button does not say it');
       await page.mouse.move(200, 200);
       await page.waitForTimeout(600);
       await nothing();
       await begin.click();
-      await until(page, () => window.heard.playing().length === 3, 'entering brings no music');
+      await until(page, () => window.heard.playing().length === 2, 'entering brings no music');
       const first = await page.evaluate(() => new Promise((done) => setTimeout(() => done(window.heard.peak()), 150)));
       assert(first < 0.08, `it starts at ${first}: that is no fade`);
       assert((await page.evaluate(() => window.heard.sources)) === 0, 'a sign on top of the music');
       await until(page, () => window.heard.level() > -60, 'the music never comes');
       await landed(page);
-      await page.getByRole('button', { name: 'Couper le son' }).waitFor();
 
       // Silence is one key away, and is remembered at the next entrance.
       await page.keyboard.press('s');
@@ -1674,7 +1691,7 @@ export const scenarios = {
       // And the way back to sound is on the same screen.
       await page.reload();
       await page.getByRole('button', { name: 'Entrer avec le son' }).click();
-      await until(page, () => window.heard.playing().length === 3, 'the other way in brings no sound');
+      await until(page, () => window.heard.playing().length === 2, 'the other way in brings no sound');
       assert((await quiet()) === false, 'the change of mind is not kept');
       await page.reload();
       await page.waitForTimeout(800);
@@ -1687,13 +1704,13 @@ export const scenarios = {
 
   'resonance: every way in keeps its promise, on a small screen and without motion': () =>
     withApp({ width: 320, height: 568, init: listen, language: 'en', motion: 'reduced', locale: 'en-GB' }, async (page) => {
-      const said = page.getByText('Entering turns on music and sound.');
+      const said = page.getByText('Entering turns on ambience and sound.');
       await said.waitFor();
       const wide = await page.evaluate(() => [...document.querySelectorAll('main button, main p, main p span')].filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map((e) => e.textContent));
       assert(wide.length === 0, `out of the screen: ${wide.join(' | ')}`);
       // By keys alone.
       await page.getByRole('button', { name: 'Begin exploration' }).press('Enter');
-      await until(page, () => window.heard.playing().length === 3, 'the keyboard brings no music');
+      await until(page, () => window.heard.playing().length === 2, 'the keyboard brings no music');
       // The key that skips everything is no consent: it enters in silence, and changes no choice.
       await page.reload();
       await said.waitFor();
@@ -1705,7 +1722,7 @@ export const scenarios = {
       // Skipping the introduction is entering: it follows what the screen says.
       await page.reload();
       await page.getByRole('button', { name: 'Skip introduction' }).click();
-      await until(page, () => window.heard.playing().length === 3, 'skipping brings no music');
+      await until(page, () => window.heard.playing().length === 2, 'skipping brings no music');
     }),
 
   'resonance: every family has its own volume, kept, reset, and never a barrier': () =>
@@ -1717,28 +1734,27 @@ export const scenarios = {
       const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('aether.settings')).state);
       await open();
       await dialog.getByRole('switch', { name: /^Son/ }).click();
-      await until(page, () => window.heard.playing().length === 3, 'the switch of the settings does nothing');
-      await slider('Musique').press('Home');
-      await until(page, () => !window.heard.playing().includes('beyond-the-horizon-weightless'), 'music at zero still plays');
+      await until(page, () => window.heard.playing().length === 2, 'the switch of the settings does nothing');
+      // No slider for what this build does not have.
+      assert((await slider('Musique').count()) === 0, 'a volume for a music that is not there');
       await slider('Ambiances').press('Home');
       await until(page, () => window.heard.playing().length === 0, 'ambience at zero still plays');
-      assert((await slider('Musique').getAttribute('aria-valuetext')) === 'Muet', 'zero is not said');
-      await slider('Musique').press('End');
-      await until(page, () => window.heard.playing().join() === 'beyond-the-horizon-weightless', 'music does not come back alone');
+      assert((await slider('Ambiances').getAttribute('aria-valuetext')) === 'Muet', 'zero is not said');
       await slider('Sons d’interaction').press('Home');
       const quiet = await page.evaluate(() => window.heard.sources);
       for (let i = 0; i < 3; i++) await dialog.getByRole('switch', { name: /verre/ }).click();
       assert((await page.evaluate(() => window.heard.sources)) === quiet, 'a sound of the interface at zero');
       const kept = await stored();
-      assert(kept.music === 1 && kept.ambience === 0 && kept.signs === 0 && kept.volume === 0.6, `stored: ${JSON.stringify(kept)}`);
+      assert(kept.music === 0.8 && kept.ambience === 0 && kept.signs === 0 && kept.volume === 0.6, `stored: ${JSON.stringify(kept)}`);
       await page.reload();
       await page.locator('main [aria-describedby]').waitFor();
       await explore(page);
       await open();
       assert((await slider('Ambiances').getAttribute('aria-valuetext')) === 'Muet', 'volumes are not kept');
       assert((await dialog.getByRole('switch', { name: /^Son/ }).getAttribute('aria-checked')) === 'false', 'sound is on after a reload');
+      await slider('Ambiances').press('End');
       await dialog.getByRole('switch', { name: /^Son/ }).click();
-      await until(page, () => window.heard.playing().length === 1, 'sound does not start');
+      await until(page, () => window.heard.playing().length === 2, 'sound does not start');
       await dialog.getByRole('button', { name: 'Réinitialiser les préférences' }).click();
       await dialog.getByRole('button', { name: 'Oui, réinitialiser' }).click();
       await dialog.getByText('C’est fait.').waitFor();
@@ -1795,11 +1811,11 @@ export const scenarios = {
         document.dispatchEvent(new Event('visibilitychange'));
       }, state);
       await page.keyboard.press('s');
-      await until(page, () => window.heard.playing().length === 3, 'nothing plays');
+      await until(page, () => window.heard.playing().length === 2, 'nothing plays');
       await show('hidden');
       await until(page, () => window.heard.playing().length === 0, 'a hidden page keeps playing');
       await show('visible');
-      await until(page, () => window.heard.playing().length === 3, 'the sound does not come back');
+      await until(page, () => window.heard.playing().length === 2, 'the sound does not come back');
       await page.keyboard.press('s');
       await show('hidden');
       await show('visible');
@@ -1807,16 +1823,16 @@ export const scenarios = {
       assert((await page.evaluate(() => window.heard.playing().length)) === 0, 'coming back turns on what was off');
     }),
 
-  'resonance: the ambience comes round without a hole, the piece ends and rests': () =>
+  'resonance: the ambience comes round without a hole': () =>
     withApp({ width: 480, height: 300, init: listen }, async (page) => {
       await explore(page);
       await page.keyboard.press('s');
-      await until(page, () => window.heard.playing().length === 3, 'nothing plays');
+      await until(page, () => window.heard.playing().length === 2, 'nothing plays');
       await until(page, () => window.heard.media.filter((m) => !m.paused).every((m) => m.duration > 100), 'unknown lengths');
       const lowest = await page.evaluate(
         () =>
           new Promise((done) => {
-            for (const m of window.heard.media) if (!m.paused) m.currentTime = m.duration - (/beyond/.test(m.currentSrc) ? 2 : 10);
+            for (const m of window.heard.media) if (!m.paused) m.currentTime = m.duration - 10;
             let low = 0;
             const start = performance.now();
             const look = () => {
@@ -1832,21 +1848,18 @@ export const scenarios = {
       assert(lowest > -75, `a hole at ${lowest} dB`);
       const now = await page.evaluate(() => ({ playing: window.heard.playing(), at: window.heard.media.filter((m) => !m.paused).map((m) => m.currentTime), players: window.heard.media.filter((m) => m.src).length }));
       assert(now.playing.toSorted().join() === 'horizon-air,horizon-depth' && now.at.every((t) => t < 20), `after the loop: ${JSON.stringify(now)}`);
-      assert(now.players === 5, `${now.players} players`);
-      // Contemplation ends the rest: the piece and the first view start together.
-      await page.keyboard.press('c');
-      await until(page, () => window.heard.playing().includes('beyond-the-horizon-weightless'), 'contemplation does not bring the music back');
+      assert(now.players === 4, `${now.players} players`);
     }),
 
   'resonance: missing files never stop the rest': () =>
     withApp({ width: 900, height: 700, init: listen, tolerate: [/Failed to load resource/, /interface sounds unavailable/] }, async (page) => {
-      await page.route(/beyond-the-horizon|\/open-/, (route) => route.fulfill({ status: 404, body: '' }));
+      await page.route(/horizon-air|\/open-/, (route) => route.fulfill({ status: 404, body: '' }));
       await explore(page);
       await page.getByRole('button', { name: 'Paramètres' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('switch', { name: /^Son/ }).click();
       await dialog.getByText('Un son n’a pas pu être chargé').waitFor();
-      await until(page, () => window.heard.playing().join() === 'horizon-air,horizon-depth', 'the ambience stops too');
+      await until(page, () => window.heard.playing().join() === 'horizon-depth', 'the other layer stops too');
       await page.keyboard.press('Escape');
       await page.keyboard.press('i');
       await page.locator('aside').waitFor();
@@ -1856,7 +1869,7 @@ export const scenarios = {
     withApp({ width: 900, height: 600, init: listen }, async (page) => {
       await explore(page);
       await page.keyboard.press('s');
-      await until(page, () => window.heard.playing().includes('beyond-the-horizon-weightless'), 'no music');
+      await until(page, () => window.heard.playing().includes('horizon-air'), 'no music');
       await page.keyboard.press('c');
       const bar = page.getByRole('group', { name: 'Commandes de contemplation' });
       const pace = bar.getByRole('slider', { name: 'Vitesse' });
@@ -1896,7 +1909,7 @@ export const scenarios = {
       await until(page, () => window.aether.rig.mode === 'free', 'the hand does not take over');
       await page.keyboard.press('Escape');
       await page.locator('header').waitFor();
-      assert((await page.evaluate(() => window.heard.playing().includes('beyond-the-horizon-weightless'))), 'leaving stops the music');
+      assert((await page.evaluate(() => window.heard.playing().includes('horizon-air'))), 'leaving stops the music');
     }),
 
   'resonance: without motion, the pace sets how long a view stays': () =>

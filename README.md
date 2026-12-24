@@ -69,7 +69,7 @@ Si l'image est lente : Paramètres, puis qualité Basse. La fréquence d'images 
 - [Science : modèle, approximations, sources](docs/SCIENCE.md) · [Pédagogie](docs/EDUCATION.md) · [Unités](docs/UNITS.md)
 - [Charte fondatrice](AETHER_CHARTER.md) · [Écarts avec la charte](docs/CHARTER_GAPS.md)
 - [Sources](docs/SOURCES.md) · [Modèles](docs/MODELS.md) · [Corrections scientifiques](docs/SCIENTIFIC_CORRECTIONS.md) · [Profil du disque, 0.3.0](docs/DISK_PROFILE.md) · [Ressources](docs/ASSETS.md) · [Licences](docs/LICENSES.md)
-- [Son](docs/AUDIO.md) · [Principes sonores](docs/AUDIO_VISION.md) · [Protocole d'écoute](docs/LISTENING.md) · [Refaire la musique](tools/score/README.md)
+- [Son](docs/AUDIO.md) · [Principes sonores](docs/AUDIO_VISION.md) · [Protocole d'écoute](docs/LISTENING.md) · [Prévisualiser dans Codespaces](docs/CODESPACES.md) · [Les morceaux](music/README.md) · [Refaire la musique](tools/score/README.md)
 - [Gouvernance](docs/GOVERNANCE.md) · [Qualité](docs/QUALITY.md) · [Avant de publier](docs/RELEASE_CHECKLIST.md)
 - [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Accessibilité](docs/ACCESSIBILITY.md) · [Performances](docs/PERFORMANCE.md) · [Base juridique](docs/LEGAL.md)
 - [Règles de développement](CLAUDE.md)

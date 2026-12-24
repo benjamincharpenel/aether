@@ -35,6 +35,8 @@ const STATIC_MARGIN = 1.05;
 export class ImpossibleObserver extends RangeError {}
 /** Two halves of one situation that belong to two different holes. */
 export class MismatchedSpin extends RangeError {}
+/** Numbers that each make sense, and do not describe one place together. */
+export class IncoherentPlace extends RangeError {}
 
 /**
  * Height above a horizon. It means nothing without the hole it was measured from, nor without how well it is
@@ -48,15 +50,16 @@ export interface Height {
 }
 
 export interface Place {
-  r: LengthM;
-  cosTheta: number;
-  sinTheta: number;
-  phi: number;
+  readonly r: LengthM;
+  readonly cosTheta: number;
+  readonly sinTheta: number;
+  readonly phi: number;
   /** Height above the horizon, when it is what was given; null when only r is known. */
-  height: Height | null;
+  readonly height: Height | null;
 }
 
 export function place(r: LengthM, theta: number, phi = 0): Place {
+  if (!Number.isFinite(r)) throw new ImpossibleObserver(`needs a finite radius: ${r}`);
   if (!Number.isFinite(theta) || !Number.isFinite(phi) || theta < 0 || theta > Math.PI) throw new RangeError('needs 0 <= theta <= pi');
   const cos = Math.cos(theta);
   return { r, cosTheta: Math.abs(cos) < IN_PLANE ? 0 : cos, sinTheta: Math.sin(theta), phi, height: null };
@@ -86,12 +89,28 @@ export function placeInScene(position: Vec3): Place {
 }
 
 export interface Observer extends Place {
-  frame: Frame;
-  spin: Spin;
+  readonly frame: Frame;
+  readonly spin: Spin;
   /** Velocity along phi with respect to the zero-angular-momentum observer, in units of c. */
-  beta: number;
+  readonly beta: number;
   /** Always known, and always that of `spin`. */
-  height: Height;
+  readonly height: Height;
+}
+
+/** The radius and the height name one place twice: they agree to the rounding of one sum, or one was changed alone. */
+const SAME = 4 * Number.EPSILON;
+
+/**
+ * Lets through what describes one place around one hole. A copy with one field changed is a valid object of the
+ * right type: only its numbers can tell. It costs a few sums per observer or photon, and nothing per step of a ray.
+ * The height itself is never compared with r - r+, which has no digits left next to the horizon: the sum r+ + above
+ * is, and any height too small to change it agrees with it.
+ */
+function coherent(at: Place, { spin, above, blur }: Height, a: Spin): void {
+  if (spin !== a) throw new MismatchedSpin(`this place was measured from a hole of spin ${spin}, not ${a}: give its radius again, with place()`);
+  // Written so that anything that is not a number fails.
+  if (!(above > 0) || !(blur >= 0) || !Number.isFinite(at.r) || !(Math.abs(horizon(a) + above - at.r) <= SAME * at.r)) throw new IncoherentPlace(`r = ${at.r} M is not ${above} M above a horizon at ${horizon(a)} M: make the place again, with place() or placeAbove()`);
+  if (!(Math.abs(at.cosTheta ** 2 + at.sinTheta ** 2 - 1) <= SAME) || !Number.isFinite(at.phi)) throw new IncoherentPlace('these are not the sine, the cosine and the azimuth of one direction');
 }
 
 /**
@@ -101,7 +120,7 @@ export interface Observer extends Place {
  */
 function heightOf(at: Place, a: Spin): Height {
   if (at.height !== null) {
-    if (at.height.spin !== a) throw new MismatchedSpin(`this place was measured from a hole of spin ${at.height.spin}, not ${a}: give its radius again, with place()`);
+    coherent(at, at.height, a);
     return at.height;
   }
   const above = heightAbove(at.r, a);
@@ -109,7 +128,14 @@ function heightOf(at: Place, a: Spin): Height {
   return { spin: a, above, blur: heightBlur(above, a) };
 }
 
-const metricAt = (o: Observer): MetricFunctions => metricFunctions(o.r, o.cosTheta, o.spin, o.height.above);
+/** The hole as this observer finds it: the only way from an observer to the metric, for the shader too. */
+export function metricAt(o: Observer): MetricFunctions {
+  coherent(o, o.height, o.spin);
+  if (!(Math.abs(o.beta) < 1)) throw new IncoherentPlace(`an observer does not move at ${o.beta} times the speed of light`);
+  const found = metricFunctions(o.r, o.cosTheta, o.spin, o.height.above);
+  if (!Number.isFinite(found.bigA)) throw new ImpossibleObserver(`r = ${o.r} M is too far for these numbers: its fourth power overflows`);
+  return found;
+}
 
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
@@ -164,21 +190,21 @@ export interface Look {
 /** A photon that reaches the observer, ready to be followed backwards. Energy at infinity is one. */
 export interface Photon {
   /** Of the hole it was received near. Its constants mean nothing around another: whoever follows it reads the spin here. */
-  spin: Spin;
+  readonly spin: Spin;
   /** Angular momentum along the axis, over energy. */
-  lambda: number;
+  readonly lambda: number;
   /** Carter constant over energy squared. */
-  eta: number;
+  readonly eta: number;
   /** Energy measured by the observer. */
-  localEnergy: number;
+  readonly localEnergy: number;
   /** Relative rounding error of the numbers below, in units of 2^-53: digits lost next to the horizon and to a vanishing energy. */
-  loss: number;
+  readonly loss: number;
   /** 1 / r and its backward derivative in Mino time. */
-  w: number;
-  dw: number;
+  readonly w: number;
+  readonly dw: number;
   /** Direction from the centre, on the unit sphere, and its backward derivative without dragging. */
-  n: Vec3;
-  dn: Vec3;
+  readonly n: Vec3;
+  readonly dn: Vec3;
 }
 
 /** Momentum of a photon received with a local energy of one, along regular components. */

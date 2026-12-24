@@ -6,7 +6,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **INTEGRITY : définitivement approuvée par le fondateur le 22 décembre 2026, dans son périmètre de développement**, et fusionnée dans `main` à sa demande. Sont validés : Open Knowledge et ses finitions, l'intégration de KaTeX, la navigation, la présentation des sources et la direction artistique. Cette validation n'est ni une autorisation de publication, ni une certification scientifique, juridique ou d'accessibilité.
 
-**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque, validée. Étapes C.2 et C.2.1, disque relativiste, E-22, version affichée et Poppins : validées définitivement le 24 décembre 2026** ([ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md), [C21.md](singularity-ii/C21.md)). **Étape D.1, v0.3.0-dev.7, terminée et en attente de validation** ([KERR_D1.md](singularity-ii/KERR_D1.md)) : le shader d'un trou noir en rotation existe et ses calculs sont vérifiés. **Il n'est accessible que par la console d'une page ouverte avec `#debug`** ; un visiteur ne le télécharge même pas. **Le disque, lui, a changé à l'écran** : profil et rendement relativistes, à spin nul. Trajets de la lumière, ombre, exposition, halo et son sont ceux de la 0.2.4. La phase B n'avait changé qu'Open Knowledge : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
+**SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque, validée. Étapes C.2 et C.2.1, disque relativiste, E-22, version affichée et Poppins : validées définitivement le 24 décembre 2026** ([ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md), [C21.md](singularity-ii/C21.md)). **Étape D.1 validée comme diagnostic** ([KERR_D1.md](singularity-ii/KERR_D1.md)) : le shader d'un trou noir en rotation existe et ses calculs sont vérifiés. **Il n'est accessible que par la console d'une page ouverte avec `#debug`** ; un visiteur ne le télécharge même pas. **Le disque, lui, a changé à l'écran** : profil et rendement relativistes, à spin nul. Trajets de la lumière, ombre, exposition, halo et son sont ceux de la 0.2.4. La phase B n'avait changé qu'Open Knowledge : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
+
+**RESONANCE 0, v0.3.0-dev.8, terminée et en attente de validation** ([AUDIO.md](AUDIO.md)) : AETHER et GENESIS en playlist, panneau du son, E-24 corrigé, Codespaces ([CODESPACES.md](CODESPACES.md)). **Les deux morceaux ne sont ni dans le dépôt, qui est public (E-25), ni dans les versions diffusables (E-26).**
 
 ## Fonctionne
 
@@ -18,7 +20,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 75 articles. Voir [EDUCATION.md](EDUCATION.md).
 - **Open Knowledge** : 49 sources, 15 modèles dont trois en préparation, 9 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
-- **Son** : une pièce originale en deux versions, deux ambiances, huit sons d'interaction, quatre volumes. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
+- **Son** : playlist de deux morceaux générés avec Suno, deux ambiances quand elle se tait, huit sons d'interaction, quatre volumes, un panneau. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
 - **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
 
@@ -27,10 +29,10 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 436 sur 436, dont 99 pour Kerr, 29 pour le disque relativiste et 11 pour la version |
+| Tests unitaires | 460 sur 460, dont 104 pour Kerr, 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 57 sur 57 |
-| Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation |
+| Scénarios de bout en bout, Chromium | 65 sur 65, dont 7 avec les vrais morceaux |
+| Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation, ni pendant les transitions |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
 | Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
@@ -70,7 +72,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt-trois écarts suivis, dont quinze corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt-six écarts suivis, dont seize corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -86,4 +88,4 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 ## Prochaine étape conseillée
 
-Revue de D.1 par ChatGPT, puis validation. **D.2 n'est pas commencée** : lissage de l'anneau et des contours, repli, et trois traitements de l'éclat à comparer. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de RESONANCE 0 par ChatGPT, puis validation. **D.2 reprend ensuite, et n'est pas commencée** : lissage de l'anneau et des contours, repli, et trois traitements de l'éclat à comparer. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

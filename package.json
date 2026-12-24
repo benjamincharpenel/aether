@@ -1,10 +1,10 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.3.0-dev.7",
+  "version": "0.3.0-dev.8",
   "release": {
     "name": "SINGULARITY II",
-    "phase": "KERR D.1"
+    "phase": "RESONANCE 0"
   },
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",
@@ -18,6 +18,9 @@
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
+    "build:private": "tsc -b && vite build --mode private",
+    "preview:private": "vite preview --mode private",
+    "music": "node scripts/measure-music.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "capture:destinations": "node scripts/capture-destinations.mjs",
