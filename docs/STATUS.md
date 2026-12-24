@@ -8,7 +8,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **SINGULARITY II (0.3.0)**, sur la branche `singularity-ii-v0.3.0`. **Phase A validée par le fondateur. Phase B, KERR, validée sous conditions ; corrections B.1 acceptées. Étape C.1, modèle du disque, validée. Étapes C.2 et C.2.1, disque relativiste, E-22, version affichée et Poppins : validées définitivement le 24 décembre 2026** ([ACCRETION_VISUAL.md](singularity-ii/ACCRETION_VISUAL.md), [C21.md](singularity-ii/C21.md)). **Étape D.1 validée comme diagnostic** ([KERR_D1.md](singularity-ii/KERR_D1.md)) : le shader d'un trou noir en rotation existe et ses calculs sont vérifiés. **Il n'est accessible que par la console d'une page ouverte avec `#debug`** ; un visiteur ne le télécharge même pas. **Le disque, lui, a changé à l'écran** : profil et rendement relativistes, à spin nul. Trajets de la lumière, ombre, exposition, halo et son sont ceux de la 0.2.4. La phase B n'avait changé qu'Open Knowledge : trois fiches « en préparation », sept sources, une phrase corrigée sur le son, et le statut de cinq sources citées sans avoir été consultées. Voir [singularity-ii/KERR.md](singularity-ii/KERR.md).
 
-**RESONANCE 0, v0.3.0-dev.8, terminée et en attente de validation** ([AUDIO.md](AUDIO.md)) : AETHER et GENESIS en playlist, panneau du son, E-24 corrigé, Codespaces ([CODESPACES.md](CODESPACES.md)). **Les deux morceaux sont dans le dépôt, public (E-25), par décision du fondateur, et exclus des versions diffusables (E-26).**
+**RESONANCE 0, v0.3.0-dev.8, validée par le fondateur le 24 décembre 2026** ([AUDIO.md](AUDIO.md)) : AETHER et GENESIS en playlist, panneau du son, E-24 corrigé, Codespaces ([CODESPACES.md](CODESPACES.md)). **Les deux morceaux sont dans le dépôt, public (E-25), par décision du fondateur, et exclus des versions diffusables (E-26).**
 
 ## Fonctionne
 
@@ -88,4 +88,4 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 ## Prochaine étape conseillée
 
-Revue de RESONANCE 0 par ChatGPT, puis validation. **D.2 reprend ensuite, et n'est pas commencée** : lissage de l'anneau et des contours, repli, et trois traitements de l'éclat à comparer. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+**D.2, dont RESONANCE 0 validée ouvre la voie, et qui n'est pas commencée** : lissage de l'anneau et des contours, repli, et trois traitements de l'éclat à comparer. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

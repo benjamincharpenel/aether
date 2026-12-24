@@ -42,7 +42,7 @@ Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 - **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. À l'écran depuis C.2, validé. E-17 fermé.
 - **C.2.1** : E-22 résolu, version de développement affichée, typographie Poppins.
 - **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. **D.2 reprend après RESONANCE 0.**
-- **RESONANCE 0** : première playlist, intercalée avant D.2 par le fondateur. À valider.
+- **RESONANCE 0** : première playlist, intercalée avant D.2 par le fondateur. Validée le 24 décembre 2026.
 - **E. DISCOVERY** : l'expérience et les explications.
 
 ## Prochaines musiques (décision du fondateur, 24 décembre 2026)

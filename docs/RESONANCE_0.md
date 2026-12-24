@@ -93,7 +93,9 @@ On ne sait pas si la date est celle de la génération ou du téléchargement.
 
 Écarts de temps dans le bruit de la mesure. Changer seize fois de morceau ajoute 88 Mo : c'est la réserve de Chromium, plafonnée, reproduite sans le code d'AETHER. Détail dans [AUDIO.md](AUDIO.md).
 
-## 7. Choix faits, à confirmer
+## 7. Choix faits
+
+> **RESONANCE 0 validée par le fondateur le 24 décembre 2026**, avec ces choix. Il n'a pas transmis de notes d'écoute : la séance prévue avant le déploiement reste à faire. Cette validation ne porte pas sur les droits (E-26).
 
 1. **L'ambiance s'efface sous la musique.** Le brief demandait de garder les effets ; les nappes n'en sont pas vraiment, et elles auraient modifié des morceaux approuvés seuls. Une ligne à changer si l'on préfère les superposer.
 2. **Le bouton du son ouvre le panneau** au lieu de couper. Couper demande donc deux clics, ou la touche `S`.
