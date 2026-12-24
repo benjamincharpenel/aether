@@ -203,7 +203,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 ### E-26. Droits des compositions Suno
 
 - **Constat** : la formule d'abonnement au moment de la génération et les conditions applicables ne sont pas connues du projet.
-- **Protection** : les morceaux sont hors du dépôt public et de tout build ordinaire. Un morceau interdit est reconnu à son contenu et arrête le build.
+- **Décision du fondateur, 24 décembre 2026** : il déclare avoir créé ces morceaux, et les place dans le dépôt en le sachant public.
+- **Protection** : les morceaux restent hors de tout build ordinaire. Un morceau interdit est reconnu à son contenu et arrête le build.
 - **Reste** : la vérification par le fondateur et ChatGPT. L'approbation artistique n'en tient pas lieu.
 
 ## Les vingt articles

@@ -2,15 +2,7 @@
 
 Les fichiers fournis par le fondateur, tels quels : ni convertis, ni recompressés, ni coupés.
 
-> **Ces fichiers n'entrent dans Git que si le dépôt est privé.** Leurs droits n'ont pas été vérifiés. Au 24 décembre 2026 le dépôt est public : `.gitignore` les écarte. Une fois le dépôt privé, le fondateur a donné son accord pour les y mettre :
->
-> ```bash
-> git add -f music/AETHER.m4a music/GENESIS.m4a
-> ```
->
-> Avant de rendre public un dépôt qui les contient, il faut les retirer **de tout l'historique** : les supprimer dans un nouveau commit ne suffit pas.
-
-D'ici là, déposer ici les fichiers fournis par le fondateur, sous ces noms exacts : `AETHER.m4a` et `GENESIS.m4a`. Relancer ensuite `npm run dev` : le dossier est lu au démarrage.
+> **Décision du fondateur, 24 décembre 2026** : il déclare avoir créé ces morceaux, et les garde dans le dépôt, en le sachant public. Les conditions de Suno n'ont pas été vérifiées par le projet (E-26). Pour les retirer un jour, il faut nettoyer **tout l'historique** : les supprimer dans un nouveau commit ne suffit pas, et une copie déjà faite par quelqu'un ne se rattrape pas.
 
 ```bash
 npm run music
@@ -22,7 +14,7 @@ Cette commande dit si chaque fichier est présent et conforme.
 
 | Commande | Musique | Peut être diffusé |
 | --- | --- | --- |
-| `npm run dev` | Oui, si les fichiers sont là | Non |
+| `npm run dev` | Oui | Non |
 | `npm run build` | **Seulement les morceaux autorisés : aucun aujourd'hui** | Oui |
 | `npm run build:private`, puis `npm run preview:private` | Oui, dans `dist-private` | **Non** |
 

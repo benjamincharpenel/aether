@@ -7,7 +7,5 @@ tests/e2e/output
 .DS_Store
 measures/
 
-# Music whose rights are not confirmed: only in Git once the repository is private. See music/README.md.
-music/*.m4a
-# Carries that music: never shared.
+# Build with every composition, for private listening. See music/README.md.
 dist-private

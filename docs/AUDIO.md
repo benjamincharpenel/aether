@@ -78,7 +78,7 @@ Chaque morceau est abaissé **à la lecture** à −20 LUFS : −6,4 dB pour AET
 
 | Quoi | Droits |
 | --- | --- |
-| **AETHER, GENESIS** | **Non vérifiés.** Hors du dépôt public et de toute version diffusée. [music/README.md](../music/README.md) |
+| **AETHER, GENESIS** | Créés avec Suno par le fondateur, selon sa déclaration. Conditions de Suno **non vérifiées** : hors de toute version diffusée. [music/README.md](../music/README.md) |
 | Partition et mixage des ambiances | Création du projet, avec une assistance par IA. Statut juridique à confirmer (E-18) |
 | Violons, altos, violoncelles, contrebasse, cor, flûte | VSCO 2 Community Edition, Versilian Studios, CC0 1.0 |
 | Piano, harpe, vibraphone, carillon, verres, gong | VCSL, Versilian Studios, CC0 1.0 |

@@ -62,7 +62,7 @@ const composition = (id: 'aether' | 'genesis', length: string): Asset => {
     id: `music-${id}`, kind: 'sound', shipped: mayBeShared(piece), title: t(`Musique « ${piece.title} »`, `Music, “${piece.title}”`), author: 'Suno',
     origin: t(`Morceau de ${length} généré avec Suno, un outil d’intelligence artificielle, sur une direction musicale du fondateur et de ChatGPT, puis choisi par le fondateur. Ni composé ni enregistré par des musiciens. Date et identifiant lus dans le fichier : ${dated}, ${sunoId}.`, `Piece of ${length} generated with Suno, an artificial intelligence tool, under the musical direction of the founder and ChatGPT, then chosen by the founder. Neither composed nor recorded by musicians. Date and identifier read in the file: ${dated}, ${sunoId}.`),
     version: null,
-    license: t('Non vérifiée. Aucune diffusion n’est autorisée à ce jour : le fichier reste hors du dépôt public et des versions diffusées.', 'Not checked. No distribution is allowed to date: the file stays out of the public repository and of the versions that are shared.'),
+    license: t('Conditions de Suno non vérifiées. Le fondateur déclare avoir créé ce morceau, et a décidé de le garder dans le dépôt du projet. Il reste hors des versions diffusées de l’application.', 'Terms of Suno not checked. The founder states that they created this piece, and decided to keep it in the repository of the project. It stays out of the versions of the application that are shared.'),
     changes: t('Aucune : le fichier est lu tel qu’il a été fourni. Seul son niveau est abaissé à la lecture.', 'None: the file is played as it was provided. Only its level is lowered on playback.'),
     duties: [],
     open: [

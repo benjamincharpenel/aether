@@ -5,7 +5,7 @@
 ## 1. En bref
 
 - **Les deux morceaux sont intégrés et décodés pour de vrai** par un navigateur, dans l'application : AETHER, GENESIS, puis AETHER.
-- **Ils ne sont pas dans GitHub.** Le dépôt est public, alors que tout le projet le croyait privé. Ils restent sur la machine de développement et dans les fichiers du fondateur.
+- **Ils sont dans le dépôt GitHub, qui est public**, par décision du fondateur, informé de cette visibilité. Il déclare les avoir créés.
 - **Un build ordinaire ne peut pas les contenir.** L'ambiance prend leur place, et le panneau le dit.
 - Les deux contre-exemples scientifiques sont confirmés et corrigés, avec dix autres trouvés en chemin : E-24.
 - L'image de référence est identique au bit près.
@@ -30,7 +30,8 @@ Tout est dans [AUDIO.md](AUDIO.md), repris intégralement dans la partie 2 du do
 | Identifiant | `684ee1fc-8df1-4b03-bd77-dbce51e47e2d` | `b274869f-f42d-4ccb-93e6-6bbcbe9b0f94` |
 | Formule Suno à la génération | **Inconnue** | **Inconnue** |
 | Droits vérifiés | **Non** | **Non** |
-| Autorisation de diffusion | **Aucune** | **Aucune** |
+| Autorisation de diffusion dans l'application | **Aucune** | **Aucune** |
+| Présence dans le dépôt | Décision du fondateur, 24 décembre 2026 | Idem |
 
 On ne sait pas si la date est celle de la génération ou du téléchargement.
 

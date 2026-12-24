@@ -85,7 +85,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 - **Auteur** : Suno ; **version** : non renseignée ; **livrée** : non, gardée dans le projet
 - **Origine** : Morceau de 4 min 44 s généré avec Suno, un outil d’intelligence artificielle, sur une direction musicale du fondateur et de ChatGPT, puis choisi par le fondateur. Ni composé ni enregistré par des musiciens. Date et identifiant lus dans le fichier : 2026-12-24T17:47:50Z, 684ee1fc-8df1-4b03-bd77-dbce51e47e2d.
-- **Licence** : Non vérifiée. Aucune diffusion n’est autorisée à ce jour : le fichier reste hors du dépôt public et des versions diffusées.
+- **Licence** : Conditions de Suno non vérifiées. Le fondateur déclare avoir créé ce morceau, et a décidé de le garder dans le dépôt du projet. Il reste hors des versions diffusées de l’application.
 - **Modifications** : Aucune : le fichier est lu tel qu’il a été fourni. Seul son niveau est abaissé à la lecture.
 - **Fichiers** : `music/AETHER.m4a`
 - **Fabrication** : Généré par Suno, un service d’intelligence artificielle. Consignes et réglages non transmis au projet.
@@ -101,7 +101,7 @@ Les obligations et les questions juridiques sont dans [LICENSES.md](LICENSES.md)
 
 - **Auteur** : Suno ; **version** : non renseignée ; **livrée** : non, gardée dans le projet
 - **Origine** : Morceau de 4 min 48 s généré avec Suno, un outil d’intelligence artificielle, sur une direction musicale du fondateur et de ChatGPT, puis choisi par le fondateur. Ni composé ni enregistré par des musiciens. Date et identifiant lus dans le fichier : 2026-12-24T17:53:01Z, b274869f-f42d-4ccb-93e6-6bbcbe9b0f94.
-- **Licence** : Non vérifiée. Aucune diffusion n’est autorisée à ce jour : le fichier reste hors du dépôt public et des versions diffusées.
+- **Licence** : Conditions de Suno non vérifiées. Le fondateur déclare avoir créé ce morceau, et a décidé de le garder dans le dépôt du projet. Il reste hors des versions diffusées de l’application.
 - **Modifications** : Aucune : le fichier est lu tel qu’il a été fourni. Seul son niveau est abaissé à la lecture.
 - **Fichiers** : `music/GENESIS.m4a`
 - **Fabrication** : Généré par Suno, un service d’intelligence artificielle. Consignes et réglages non transmis au projet.

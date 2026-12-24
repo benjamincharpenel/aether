@@ -8,7 +8,7 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 
 ### Ajouté
 
-- Playlist AETHER, GENESIS, puis retour à AETHER, avec les fichiers tels que fournis. Prête pour dix morceaux.
+- Playlist AETHER, GENESIS, puis retour à AETHER, avec les fichiers tels que fournis, gardés dans le dépôt. Prête pour dix morceaux.
 - Fondus de 10 et 8 secondes, choisis d'après la fin de chaque morceau.
 - Panneau du son : morceau, pause, précédent, suivant, volumes. Touches multimédias.
 - Exclusion des morceaux non autorisés de tout build ordinaire, vérifiée au contenu. `npm run build:private` pour les essais.

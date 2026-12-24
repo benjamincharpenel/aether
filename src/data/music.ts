@@ -1,7 +1,7 @@
 /**
  * The compositions of AETHER: one entry per piece, and the order in which they are heard. Everything else is
- * deduced from here. The recordings go in the folder `music`, whose README says when Git may hold them;
- * `tools/music.ts` says which builds may carry them. No import, so that the build can read this file too.
+ * deduced from here. The recordings are in the folder `music`; `tools/music.ts` says which builds may
+ * carry them. No import, so that the build can read this file too.
  */
 export interface Composition {
   id: string;

@@ -38,11 +38,10 @@ Relancer AETHER et cliquer sur le numéro de version, en bas à gauche (sous le 
 npm run music
 ```
 
-- **Conforme** : la musique joue.
-- **Absent** : AETHER joue l'ambiance, et le panneau du son dit « Aucun morceau dans cette version ». Glisser `AETHER.m4a` et `GENESIS.m4a`, sous ces noms exacts, dans le dossier `music` de l'éditeur, puis relancer le serveur. Pourquoi ils n'arrivent pas toujours seuls : [music/README.md](../music/README.md).
+Les deux morceaux arrivent avec le dépôt : rien à déposer. « Présent et conforme » veut dire que la musique joue. « Absent » : le Codespace n'est pas à jour, relancer `git pull`.
 
 ## Bon à savoir
 
-- **Ne jamais passer un port en Public** tant que les droits de la musique ne sont pas confirmés.
+- **Laisser les ports en Private** : rien n'est publié, comme demandé par le fondateur.
 - Un Codespace ouvert consomme le quota du compte GitHub. L'arrêter après usage : github.com/codespaces, **Stop codespace**. La configuration ne demande aucune machine particulière : la plus petite suffit.
 - Ces pages d'aide changent chez GitHub : les noms de boutons n'ont pas été vérifiés à l'écran.
