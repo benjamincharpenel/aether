@@ -7,7 +7,13 @@
  *
  *   w''  = w [ a^2 - lambda^2 - eta + 3 ((lambda - a)^2 + eta) w - 2 a^2 eta w^2 ]
  *   n''  = a^2 u z - (eta + lambda^2 + 2 a^2 u^2) n
- *   chi' = a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)            phi = angle of n + chi
+ *   chi' = + a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)   along the photon, towards the future
+ *   chi' = - a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)   as computed here, backwards from the camera
+ *   phi  = angle of n + chi
+ *
+ * The first two do not depend on the sense, being of the second order: going backwards only reverses the
+ * first derivatives given by `observer.ts`. chi is of the first order, so its sign is reversed here. lambda
+ * and eta are always those of the photon itself.
  *
  * An internal derivation, checked in research/kerr/symbolic.py: not a published result, and not
  * claimed to be new. What it does and does not do:
@@ -18,7 +24,12 @@
  *   the number of turns. No step size cures that.
  *
  * EVENTS. A step can hold several: crossings of the plane, arrival at infinity, fall. They are located
- * on the same cubics, sorted, and a crossing counts if it comes before the end of the ray.
+ * on the same cubics, sorted, and a crossing counts if it comes before the end of the ray, or with it.
+ *
+ * BOUNDARIES. A ray lives between two spheres, `stop` and `until`, both included. Starting on one of them:
+ * if it goes out, it ends there, after no step; if it comes in, it is followed, and ends when it returns.
+ * Without radial speed, the acceleration tells. Starting outside is a mistake of the caller, and an error:
+ * the question has no answer, and running out of steps would hide it.
  */
 import type { LengthM, Spin } from '../units';
 import { horizon } from './metric';
@@ -53,9 +64,9 @@ export interface TraceOptions {
   /** Step, close to an angle in radians. */
   step: number;
   maxSteps: number;
-  /** Radius where a leaving ray is stopped; infinity by default. */
+  /** Radius where a leaving ray is stopped; infinity by default. The ray must start inside, or on it. */
   until?: LengthM;
-  /** Radius where a falling ray is stopped; just above the horizon by default. */
+  /** Radius where a falling ray is stopped; just above the horizon by default. The ray must start outside, or on it. */
   stop?: LengthM;
 }
 
@@ -141,6 +152,7 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
   const h = step / Math.sqrt(Math.max(K, 0) + a2 + 1);
   const wOut = options.until === undefined ? 0 : 1 / options.until;
   const wIn = 1 / (options.stop ?? horizon(a) * (1 + HORIZON_MARGIN));
+  if (!(wIn > wOut) || !(wIn < 1 / horizon(a))) throw new RangeError('needs horizon < stop < until');
   const coplanar = photon.n[2] === 0 && photon.dn[2] === 0;
 
   const fall = (w: number): number => w * (c1 + w * (c2 - c3 * w));
@@ -155,6 +167,12 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
   const crossings: Crossing[] = [];
   let y: State = { w: photon.w, dw: photon.dw, n: photon.n, dn: photon.dn, chi: 0 };
   if (![y.w, y.dw, ...y.n, ...y.dn, lambda, eta, h].every(Number.isFinite)) return ray('unresolved', 0, null, 'not finite');
+  if (y.w < wOut || y.w > wIn) throw new RangeError(`the ray starts at r = ${1 / y.w} M, outside the space between ${1 / wIn} and ${1 / wOut} M`);
+  if (y.w === wOut || y.w === wIn) {
+    const heading = y.dw || fall(y.w);
+    if (y.w === wOut && heading < 0) return ray('escaped', 0, turned(y.n, 0));
+    if (y.w === wIn && heading > 0) return ray('captured', 0);
+  }
 
   for (let i = 1; i <= maxSteps; i++) {
     const w1 = y.dw;
@@ -187,7 +205,7 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
     const chiAt = (f: number): number => from.chi + ((f * h) / 6) * (drag(from.w) + 4 * drag(wAt(0.5 * f)) + drag(wAt(f)));
     const nAt = (f: number): Vec3 => AXES.map((k) => cubic(from.n[k], next.n[k], h * from.dn[k], h * next.dn[k], f)) as unknown as Vec3;
 
-    const leaves = signChanges(from.w - wOut, next.w - wOut, h * from.dw, h * next.dw).find((f) => wAt(Math.max(0, f - 1e-6)) > wOut) ?? Infinity;
+    const leaves = signChanges(from.w - wOut, next.w - wOut, h * from.dw, h * next.dw)[0] ?? Infinity;
     const falls = signChanges(from.w - wIn, next.w - wIn, h * from.dw, h * next.dw)[0] ?? Infinity;
     const end = Math.min(leaves, falls);
 

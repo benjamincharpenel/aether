@@ -1,6 +1,6 @@
 # SINGULARITY II, phase B : KERR
 
-> 22 décembre 2026. Fondations physiques et numériques du trou noir en rotation. **L'image d'AETHER n'a pas changé** : rien de ce qui suit n'y est branché. Dans l'attente de la revue de ChatGPT et de la validation du fondateur.
+> 22 décembre 2026. Fondations physiques et numériques du trou noir en rotation. **L'image d'AETHER n'a pas changé** : rien de ce qui suit n'y est branché. **Validation conditionnelle** après revue de ChatGPT. Corrigé le 24 décembre 2026 (phase B.1), dans l'attente de la validation du fondateur.
 
 ## Ce qui existe maintenant
 
@@ -11,7 +11,7 @@
 | `physics/kerr/orbits.ts` | Orbites, dernière orbite stable, orbites de la lumière, décalage de fréquence, énergie de liaison |
 | `physics/kerr/observer.ts` | Observateur statique et ZAMO, tétrades, photon reçu, aller et retour, axes de la scène |
 | `physics/kerr/rays.ts` | Trajets de la lumière, événements ordonnés, rayon non résolu |
-| `physics/kerr/shadow.ts` | Sort d'un rayon sans le suivre, bord de l'ombre |
+| `physics/kerr/shadow.ts` | Sort d'un rayon sans le suivre (échappé, capturé ou indécidable), bord de l'ombre |
 
 Équations, conditions initiales et démonstrations : [PHYSICS.md](PHYSICS.md). Conventions : [CONVENTIONS.md](CONVENTIONS.md).
 
@@ -35,9 +35,15 @@ Le code et sa référence ont divergé trois fois. J'ai chaque fois cherché laq
 2. **5 rayons sur 36 000** classés échappés à tort par Kerr-Schild, au bord même de l'ombre. Tranché en trente chiffres par le signe du potentiel radial de Bardeen et al. (`arbitrate.py`). Les propres résultats de Kerr-Schild à deux pas différents ne s'accordaient pas.
 3. **2 rayons sur 336** mal intégrés par la première version du calcul en trente chiffres, près de l'axe. Quadrature resserrée ; l'écart est retombé sur la valeur du code.
 
-Le seul défaut trouvé du côté du code nouveau l'a été dans le shader de diagnostic : sa recherche du point de passage rejetait la bonne réponse une fois atteinte. Corrigé.
+Du côté du code nouveau, la phase B avait trouvé un défaut, dans le shader de diagnostic : sa recherche du point de passage rejetait la bonne réponse une fois atteinte.
+
+**La revue de ChatGPT en a trouvé trois autres, que ces références ne pouvaient pas voir** : aucun rayon tiré ne partait tangentiellement, et aucune caméra n'était sous 4 GM/c². Détail dans [KERR_B1.md](KERR_B1.md). Une troisième référence couvre depuis cette région :
+
+- 5 030 rayons, dont 1 632 tangentiels : 0 mal classé par le verdict, 0 par le trajet. Direction du ciel : 2,6 × 10⁻⁹ rad en médiane, 9,1 × 10⁻⁶ au maximum, pas 0,02.
 
 ## Les 168 configurations
+
+*Refaites en B.1, après les corrections : tous les résultats de la phase B sont identiques, chiffre pour chiffre.*
 
 7 spins × 6 inclinaisons × 4 distances, 150 rayons chacune, soit **25 200 rayons**. Détail ligne à ligne : [KERR_MATRIX.md](KERR_MATRIX.md).
 
@@ -94,7 +100,7 @@ Le verdict analytique, qui ne suit pas le rayon, ne se trompe sur aucun des 36�
 
 ### Déplacement réel dans l'image
 
-Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ?
+Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ? C'est une **estimation linéaire**, en pixels du centre de l'image ; méthode et limites dans [NUMERICAL_METHODS.md](NUMERICAL_METHODS.md). Elle ne mesure pas ce qu'une personne percevrait. Vérifiée en suivant chaque rayon depuis la direction déplacée, elle rend compte de l'erreur à un dixième près dans presque tous les cas. Ciel : 9 258 sur 9 278. Disque : 10 948 sur 10 987.
 
 | Ce que l’on voit | Zone | Points | Médiane (pixels) | Centile 95 | Centile 99 | Maximum |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -105,42 +111,42 @@ Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ?
 
 ![Erreur sur le ciel et déplacement dans l'image](../../research/kerr/figures/b-errors.png)
 
-*Chaque point est un rayon. À gauche, l'erreur grandit en approchant du bord de l'ombre. À droite, le même rayon : la lentille comprime si fort le ciel à cet endroit que l'erreur disparaît de l'image.*
+*Chaque point est un rayon. À gauche, l'erreur grandit en approchant du bord de l'ombre. À droite, le même rayon : la lentille comprime si fort le ciel à cet endroit que l'erreur devient un déplacement minuscule. Estimation linéaire : les points les plus hauts à droite sont hors de son domaine.*
 
 ### Analyse des maximums
 
-**Sur le ciel, 7 rayons sur 9 278 se déplacent de plus d'un dixième de pixel.** Les voici tous :
+**Sur le ciel, 7 rayons sur 9 278 dépassent un dixième de pixel dans cette estimation.** Les voici tous, avec le déplacement résolu pas à pas quand la ligne droite ne suffit pas :
 
-| Déplacement (pixels) | Erreur sur le ciel (rad) | Étirement du ciel | Spin | Distance | Zone |
-| --- | --- | --- | --- | --- | --- |
-| 5,2 | 1,5 × 10⁻⁶ | × 33 000 | 0,9 | 23 r_s | champ |
-| 0,3 | 0,0013 | × 150 | 0,5 | 2 r_s | bord |
-| 0,16 | 0,014 | × 1,3 | 0,9 | 2 r_s | bord |
-| 0,15 | 9,7 × 10⁻⁵ | × 8 200 | 0,9 | 2 r_s | bord |
-| 0,13 | 1,9 × 10⁻⁶ | × 120 | −0,998 | 2 r_s | bord |
-| 0,11 | 0,0074 | × 4,5 | −0,5 | 2 r_s | bord |
-| 0,11 | 2,1 × 10⁻⁶ | × 600 | −0,998 | 8 r_s | champ |
+| Estimation (pixels) | Déplacement résolu | Erreur sur le ciel (rad) | Étirement du ciel | Spin | Distance | Zone |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5,2 | aucun trouvé | 1,5 × 10⁻⁶ | × 33 000 | 0,9 | 23 r_s | champ |
+| 0,3 | 7,8 × 10⁻⁴ | 0,0013 | × 150 | 0,5 | 2 r_s | bord |
+| 0,16 | 0,16 | 0,014 | × 1,3 | 0,9 | 2 r_s | bord |
+| 0,15 | 0,15 | 9,7 × 10⁻⁵ | × 8 200 | 0,9 | 2 r_s | bord |
+| 0,13 | 0,13 | 1,9 × 10⁻⁶ | × 120 | −0,998 | 2 r_s | bord |
+| 0,11 | 0,11 | 0,0074 | × 4,5 | −0,5 | 2 r_s | bord |
+| 0,11 | 0,11 | 2,1 × 10⁻⁶ | × 600 | −0,998 | 8 r_s | champ |
 
-- **Le maximum, 5,2 pixels, n'est pas une erreur du trajet** : ce rayon se trompe de 1,5 × 10⁻⁶ rad sur le ciel. Mais il sort près d'une caustique, où la lentille étire le ciel 33 000 fois : un point du ciel y devient un arc, et n'a plus de place unique dans l'image.
+- **Le « maximum » de 5,2 pixels n'est pas un déplacement.** *Rectifié en B.1.* Le rayon se trompe de 1,5 × 10⁻⁶ rad sur le ciel, tout près d'une caustique, où la lentille étire le ciel 33 000 fois. Déplacé de cette valeur, il manque le but de 27 fois l'erreur : la ligne droite n'y vaut rien. Aucune direction voisine menant au point erroné n'a été trouvée, ce qui est attendu de l'autre côté d'une caustique.
 - **Les autres** sont tous à 2 ou 8 r_s, presque tous au bord de l'ombre.
 
 **Sur le disque, 24 passages sur 10 987 dépassent un dixième de pixel, et 1 dépasse un pixel.** Les huit premiers :
 
-| Déplacement (pixels) | Erreur relative sur le disque | Étirement | Rayon | Spin | Distance | Inclinaison | Image |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 4,1 | 5,9 × 10⁻⁷ | × 4 500 | 3,5 GM/c² | 0,998 | 2 r_s | 89° | 1 |
-| 0,82 | 9,0 × 10⁻⁴ | × 8,9 | 1,3 GM/c² | 0,998 | 2 r_s | 60° | 1 |
-| 0,75 | 7,6 × 10⁻⁴ | × 8,6 | 1,3 GM/c² | 0,998 | 2 r_s | 75° | 1 |
-| 0,43 | 6,1 × 10⁻⁷ | × 570 | 2,7 GM/c² | 0,998 | 23 r_s | 89° | 1 |
-| 0,32 | 7,8 × 10⁻⁷ | × 310 | 3,1 GM/c² | 0,998 | 8 r_s | 89° | 1 |
-| 0,3 | 7,0 × 10⁻⁷ | × 270 | 3,3 GM/c² | 0,9 | 2 r_s | 89° | 1 |
-| 0,28 | 9,6 × 10⁻⁷ | × 380 | 3,4 GM/c² | 0,9 | 2 r_s | 89° | 1 |
-| 0,23 | 2,7 × 10⁻⁶ | × 270 | 3,2 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| Estimation (pixels) | Déplacement résolu | Erreur relative sur le disque | Étirement | Rayon | Spin | Distance | Inclinaison | Image |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4,1 | 3,3 | 5,9 × 10⁻⁷ | × 4 500 | 3,5 GM/c² | 0,998 | 2 r_s | 89° | 1 |
+| 0,82 | 0,82 | 9,0 × 10⁻⁴ | × 8,9 | 1,3 GM/c² | 0,998 | 2 r_s | 60° | 1 |
+| 0,75 | 0,75 | 7,6 × 10⁻⁴ | × 8,6 | 1,3 GM/c² | 0,998 | 2 r_s | 75° | 1 |
+| 0,43 | 0,42 | 6,1 × 10⁻⁷ | × 570 | 2,7 GM/c² | 0,998 | 23 r_s | 89° | 1 |
+| 0,32 | 0,32 | 7,8 × 10⁻⁷ | × 310 | 3,1 GM/c² | 0,998 | 8 r_s | 89° | 1 |
+| 0,3 | 0,3 | 7,0 × 10⁻⁷ | × 270 | 3,3 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| 0,28 | 0,28 | 9,6 × 10⁻⁷ | × 380 | 3,4 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| 0,23 | 0,23 | 2,7 × 10⁻⁶ | × 270 | 3,2 GM/c² | 0,9 | 2 r_s | 89° | 1 |
 
 Deux causes différentes :
 
 - **La vue presque par la tranche, au bord de l'ombre.** L'erreur sur le disque est celle de la simple précision, moins d'un millionième. Mais le disque y est écrasé des centaines ou des milliers de fois : bouger d'un pixel parcourt toute sa surface. Rien à corriger dans le trajet ; c'est au lissage de l'image de traiter ces zones.
-- **Le bord interne d'un trou noir presque extrême, vu de 2 r_s.** Ici l'erreur est réelle, de l'ordre du millième : l'azimut est mal intégré près de l'horizon, à 1,3 GM/c². Elle atteint 0,8 pixel au pas 0,1. **La phase D devra raccourcir le pas dans cette région**, ou intégrer à part la partie singulière de l'entraînement, connue en forme fermée.
+- **Le bord interne d'un trou noir presque extrême, vu de 2 r_s.** Ici l'erreur est réelle, de l'ordre du millième : l'azimut est mal intégré près de l'horizon, à 1,3 GM/c². Elle atteint 0,8 pixel au pas 0,1, et là l'estimation est fiable. **La phase D devra raccourcir le pas dans cette région**, ou intégrer à part la partie singulière de l'entraînement, connue en forme fermée.
 
 **Aucune garantie par rayon n'est revendiquée.** Un autre tirage trouvera d'autres maximums.
 
@@ -190,17 +196,21 @@ L'application utilisera l'observateur **statique**. Le prototype de la phase A u
 | --- | --- |
 | Passage au début ou à la fin d'un pas | Compté une fois, jamais deux ni zéro |
 | Passage et chute dans le même pas | Compté s'il vient avant. Testé en arrêtant le rayon juste avant puis juste après chaque passage |
-| Nombre de passages selon la longueur du pas | Identique de 0,01 à 0,2, sur les sept spins |
+| Nombre de passages selon la longueur du pas | Identique de 0,01 à 0,2 sur les rayons du test. **Pas toujours au bord de l'ombre** : sur 36 000 rayons, listes différentes de la référence, pas 0,2, 22 pour `rays.ts` et 1 pour le shader ; pas 0,1, 2 pour `rays.ts` et 0 pour le shader ; pas 0,05, 1 pour `rays.ts` et 0 pour le shader. *Ajouté en B.1 : la phase B ne le disait pas* |
 | Rayon dans le plan | Signalé `coplanar`, aucun passage |
 | Caméra dans le plan | Aucun passage à l'endroit de la caméra |
 | Rayon rasant ; rayon tangent | Le rasant traverse. Le tangent n'existe pas : démontré dans [PHYSICS.md](PHYSICS.md) |
 | Deux passages dans un pas | Impossible jusqu'au pas 0,2 : démontré, et vérifié |
 | Retournements en rayon et en latitude | Aucun saut, quel que soit le découpage |
 | Bord de l'ombre | À 10⁻⁵ de part et d'autre, le rayon tombe ou s'échappe comme il se doit : 84 vues |
-| Orbite critique exacte | Tourne jusqu'à épuisement, **déclarée non résolue** |
+| Orbite critique exacte | Tourne jusqu'à épuisement, **déclarée non résolue** ; `verdict` la dit `undecided` |
+| Départ sur une surface d'arrêt | Fini tout de suite s'il en sort, suivi s'il y entre. Hors du domaine : erreur. Règles dans [CONVENTIONS.md](CONVENTIONS.md) |
+| Mêmes départs dans le shader | 324 départs, 0 différence |
 | Budget épuisé | `unresolved`, raison `budget`. **Jamais « capturé »**. Les passages déjà trouvés sont gardés |
 | Valeur non finie | `unresolved`, raison `not finite` |
-| Images secondaires | Tous les passages sont rendus, dans l'ordre. Jusqu'à quatre et plus au bord de l'ombre |
+| Images secondaires, `rays.ts` | Tous les passages sont rendus, dans l'ordre |
+
+**Ce qui est contrôlé, et ce qui ne l'est pas, au-delà du troisième passage.** Le shader de diagnostic garde la place des **trois premiers** passages et se contente de compter les suivants. Leurs positions ne sont donc pas validées dans le shader. Pour `rays.ts`, les quatre premières sont comparées à une référence ; au-delà, seul le code les donne. Mesure : 192 rayons enroulés près du bord de l'ombre : 86 ont plus de trois passages, jusqu'à 9, soit 169 passages dont le shader ne garde pas la place. Leur **nombre** est celui de `rays.ts` sauf pour 3 rayons, où un passage au ras de l'horizon, à moins de 3 % de lui et donc sous tout disque, est vu par l'un et pas par l'autre. Le shader de la phase D devra décider combien d'images il trace.
 
 **Près de l'horizon**, l'azimut perd en précision, puis n'a plus de sens. Mesures dans [PHYSICS.md](PHYSICS.md). Un passage à moins de 2 % de l'horizon n'est pas comparé en azimut : c'est une limite des coordonnées, et le disque n'y descend pas.
 
@@ -236,11 +246,13 @@ L'application utilisera l'observateur **statique**. Le prototype de la phase A u
 | Nature | Quoi |
 | --- | --- |
 | **Exécuté** | Tout ce qui précède, avec ses scripts et ses résultats |
-| **Théorique, démontré sans mesure** | Pas de tangence ; pas de double passage dans un pas (aussi vérifié) |
+| **Théorique, démontré** | Pour la solution exacte : pas de tangence au plan, pas de double passage dans un pas, une seule barrière radiale. Aussi vérifié par le calcul. **Démonstrations internes, non relues par un physicien** |
 | **Demande une vraie carte graphique** | Durées ; arrondis des divisions et des racines ; qualité réelle de sa trigonométrie |
 | **Demande une personne** | Relecture de la dérivation par un physicien ; jugement artistique |
 
-## Non-régression
+## Non-régression, à la fin de la phase B
+
+*État après la B.1 : [KERR_B1.md](KERR_B1.md).*
 
 | Contrôle | Avant la phase B | Après |
 | --- | --- | --- |

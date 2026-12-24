@@ -5,7 +5,10 @@
  * AETHER; it cannot exist inside the ergosphere, and asking for one there is an error, never a value.
  * `zamo`: zero angular momentum, carried around by the hole; it exists down to the horizon and is the
  * frame in which every formula is simplest (BPT 3.2). The static one is reached from it by a Lorentz
- * boost along phi.
+ * boost along phi. The static observer is the one of the image; the other stays as a reference.
+ *
+ * A third one, `principal`, turns at a / (r^2 + a^2). It is not offered to the camera: it is the frame in which
+ * the shadow is simplest, and serves to find its edge.
  *
  * SIGNS. A photon is described by its own momentum p, which points to the future: it ARRIVES at the
  * camera. The line of sight points the other way. Rays are followed backwards in time, so the
@@ -15,7 +18,7 @@ import { lengthRs, rsToM, type LengthM, type Spin } from '../units';
 import { horizon, metricFunctions, staticLimit, type Matrix4 } from './metric';
 
 export type Vec3 = readonly [number, number, number];
-export type Frame = 'static' | 'zamo';
+export type Frame = 'static' | 'zamo' | 'principal';
 
 /** Below this height over the plane of the disk, cos(theta) is taken for zero: cos(pi/2) is not, in floating point. */
 const IN_PLANE = 1e-12;
@@ -61,6 +64,7 @@ export interface Observer extends Place {
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
 export function observe(frame: Frame, at: Place, a: Spin): Observer {
+  if (frame === 'principal') return principalObserver(at, a);
   if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
   if (frame === 'zamo') return { ...at, frame, spin: a, beta: 0 };
   if (!canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
@@ -70,7 +74,11 @@ export function observe(frame: Frame, at: Place, a: Spin): Observer {
 
 /**
  * Orthonormal frame of the observer: rows are e_t, e_r, e_theta, e_phi, columns their components on
- * (t, r, theta, phi). Singular on the axis, where phi means nothing: photons do not go through it.
+ * (t, r, theta, phi).
+ *
+ * This TABLE is singular on the axis, because the coordinate phi is: its last column divides by sin(theta).
+ * Nothing physical happens there. Observers stand on the axis and light crosses it like any other place;
+ * `photonFrom` and `rays.ts` use forms that never divide by sin(theta), so neither needs this table.
  */
 export function tetrad(o: Observer): Matrix4 {
   const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
@@ -80,6 +88,17 @@ export function tetrad(o: Observer): Matrix4 {
   // Zero-angular-momentum frame, BPT 3.2, then boost.
   const mix = (t: number, p: number): readonly [number, number, number, number] => [t * clock, 0, 0, t * omega * clock + p * round];
   return [mix(g, g * o.beta), [0, Math.sqrt(delta / sigma), 0, 0], [0, 0, 1 / Math.sqrt(sigma), 0], mix(g * o.beta, g)];
+}
+
+/**
+ * The principal observer (Carter's frame) at the same place: angular velocity a / (r^2 + a^2). The two
+ * principal rays, which neither turn back nor spiral, are straight ahead and straight behind it.
+ */
+export function principalObserver(at: Place, a: Spin): Observer {
+  const { delta } = metricFunctions(at.r, at.cosTheta, a);
+  if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
+  const { r, cosTheta, sinTheta, phi } = at;
+  return { r, cosTheta, sinTheta, phi, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
 }
 
 /** Line of sight in the frame of the observer. Need not be a unit vector. */
@@ -108,7 +127,8 @@ export interface Photon {
   dn: Vec3;
 }
 
-export function photonFrom(o: Observer, look: Look): Photon {
+/** Momentum of a photon received with a local energy of one, along regular components. */
+function received(o: Observer, look: Look): { pr: number; pTheta: number; along: number; atInfinity: number; sigma: number; delta: number } {
   const size = Math.hypot(look.right, look.up, look.forward);
   if (!Number.isFinite(size) || size === 0) throw new RangeError('the line of sight has no direction');
   const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
@@ -121,6 +141,17 @@ export function photonFrom(o: Observer, look: Look): Photon {
   const energy = g * (1 + o.beta * pPhi);
   const along = Math.sqrt(bigA / sigma) * g * (pPhi + o.beta); // p_phi / sin(theta), regular on the axis
   const atInfinity = Math.sqrt((sigma * delta) / bigA) * energy + omega * o.sinTheta * along;
+  return { pr, pTheta, along, atInfinity, sigma, delta };
+}
+
+/**
+ * Energy far away of a photon received with a local energy of one. Zero or negative only below the static
+ * limit: such light cannot have come from the sky, nor `photonFrom` describe it.
+ */
+export const energyFarAway = (o: Observer, look: Look): number => received(o, look).atInfinity;
+
+export function photonFrom(o: Observer, look: Look): Photon {
+  const { pr, pTheta, along, atInfinity, sigma, delta } = received(o, look);
   if (!(atInfinity > 0)) throw new ImpossibleObserver('this photon has no positive energy far away: it cannot come from the sky or the disk');
   const vPhi = along / atInfinity;
   const vTheta = (Math.sqrt(sigma) * pTheta) / atInfinity;

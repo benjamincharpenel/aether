@@ -52,6 +52,25 @@
 | État de mouvement | **Immobile par rapport aux étoiles lointaines** (statique), tant que r dépasse la limite statique |
 | Repère local | Tétrade orthonormée de l'observateur sans moment cinétique (ZAMO), puis poussée de Lorentz vers l'observateur voulu |
 
+**L'axe.** Le tableau des tétrades de `observer.ts` divise par sin θ : il est singulier sur l'axe parce que l'azimut l'est. C'est le tableau qui a une limite, pas la lumière ni l'observateur. `photonFrom` et `rays.ts` n'en ont pas besoin.
+
+**ZAMO** : gardé comme référence physique et numérique. **Repère principal** : outil interne de `shadowEdge`, jamais une caméra.
+
+## Frontières d'un trajet
+
+Un rayon vit entre deux surfaces r = constante, `stop` et `until`, **toutes deux comprises**. Règle fixée en phase B.1 :
+
+| Départ | Traitement |
+| --- | --- |
+| Sur une surface, vers l'extérieur du domaine | Fini tout de suite, zéro pas. `until` : échappé, avec la direction de départ. `stop` : capturé |
+| Sur une surface, vers l'intérieur | Suivi. S'il revient, il finit là |
+| Sur une surface, sans vitesse radiale | L'accélération w″ décide. Si elle est nulle aussi, orbite circulaire : suivi jusqu'à épuisement, non résolu |
+| Hors du domaine | **Erreur**. La question n'a pas de réponse, et épuiser le budget le cachait |
+| `stop` ≥ `until`, ou `stop` sur l'horizon ou dessous | Erreur |
+| Passage dans le plan exactement sur la surface | Compté : la surface est comprise. À l'arrondi près, il est vu une fois ou pas du tout, jamais deux |
+
+Le shader de diagnostic suit les mêmes règles et rend un code « départ invalide » au lieu d'une erreur. *Une limite lui est propre* : il ne regarde que la fin de chaque pas. Un rayon qui effleurerait une surface `stop` placée loin de l'horizon et ressortirait dans le même pas lui échapperait ; `rays.ts` le voit. Avec l'arrêt par défaut, au ras de l'horizon, aucun rayon ne fait cela.
+
 La forme r = constante n'est plus une sphère quand a ≠ 0 : c'est un ellipsoïde aplati. Près de l'axe, à r égal, on est plus près du centre que dans le plan, dans l'image cartésienne de Kerr-Schild.
 
 **Distance propre et distance coordonnée.** Dans le plan équatorial, entre deux rayons voisins : dℓ = r dr/√Δ. Elle dépasse toujours dr hors de l'horizon. Aucune distance propre n'est affichée aujourd'hui, et il ne faudra pas appeler « distance » autre chose que r sans le dire.

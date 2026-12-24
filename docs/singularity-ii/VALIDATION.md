@@ -49,6 +49,19 @@ Spins −0,998 ; −0,9 ; −0,5 ; 0 ; 0,5 ; 0,9 ; 0,998. Inclinaisons 0°, 30°
 
 **Près du bord de l'ombre, une tolérance fixe n'a pas de sens** : l'erreur y grandit de façon exponentielle avec le nombre de tours. On y contrôle la position du bord, pas chaque rayon.
 
+## Ajouts de la phase B.1
+
+La matrice des 168 configurations ne pouvait pas voir les défauts de la revue : **aucun de ses rayons ne partait tangentiellement, et aucune caméra n'était sous 4 GM/c²**. Ces contrôles sont permanents et indépendants d'elle (`tests/unit/kerr-review.test.ts`).
+
+| Test | Référence indépendante | Critère | Obtenu |
+| --- | --- | --- | --- |
+| Départs tangentiels, 7 spins, 7 distances, 4 hauteurs, 3 observateurs, 7 directions | Côté de l'orbite critique, et rayon suivi | Aucun désaccord ; indécis sur l'orbite seulement | 0 désaccord |
+| Jusqu'à 4 GM/c² : sort, ciel, premier passage | Kerr-Schild, ordre 8 (`inner.py`) | Aucun désaccord ; ciel à 10⁻⁵ rad | 0 sur 5 030, dont 1 632 tangentiels |
+| Un seul minimum du potentiel | Balayage du potentiel | Au plus un | Vérifié |
+| Bord de l'ombre à 2,5, 3, 4, 6, 16, 46 et 120 GM/c² | Synge 1966, avec la bonne branche | 10⁻¹¹ rad ; 10⁻⁷ à 3, où l'arc sinus est plat | Tenu |
+| Bord de l'ombre, 7 spins, jusqu'à 1,02 rayon d'horizon | Capturé d'un côté, échappé de l'autre, à 10⁻⁶ rad | Aucune exception | 0 |
+| Frontières `stop` et `until` | Règles de [CONVENTIONS.md](CONVENTIONS.md) ; shader contre TypeScript | Même issue, à un pas près | 324 départs sur 324 |
+
 ## Graphique
 
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.

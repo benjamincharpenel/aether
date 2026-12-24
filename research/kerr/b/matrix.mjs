@@ -4,8 +4,8 @@
  * number of rays it is made of.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { chromium } from 'playwright';
 import { createServer } from 'vite';
+import { DIAGNOSTIC, shade } from './shade.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const here = new URL('results/', import.meta.url);
@@ -44,72 +44,6 @@ const steps = [0.2, 0.1, 0.05];
 const results = new Map(steps.map((s) => [s, []]));
 const shaded = new Map(steps.map((s) => [s, []]));
 
-/** Runs the shader on every ray, one per pixel. */
-async function shade(source, steps) {
-  const [w, h] = [256, Math.ceil(rays.length / 256)];
-  const places = new Float32Array(w * h * 4);
-  const looks = new Float32Array(w * h * 4);
-  for (const { i, get } of rays) {
-    const cos = Math.cos(get('theta'));
-    places.set([get('spin'), get('r_obs'), Math.abs(cos) < 1e-12 ? 0 : cos, Math.sin(get('theta'))], i * 4);
-    looks.set([get('right'), get('up'), get('forward'), get('frame')], i * 4);
-  }
-  for (let i = rays.length; i < w * h; i++) { places.set([0, 46, 0, 1], i * 4); looks.set([0, 1, 0, 0], i * 4); }
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const page = await browser.newPage();
-  const found = await page.evaluate(([source, w, h, places, looks, steps, until]) => {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl.getExtension('EXT_color_buffer_float');
-    const p = gl.createProgram();
-    for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, source]]) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, text);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      gl.attachShader(p, s);
-    }
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    gl.useProgram(p);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const texture = (unit, data) => {
-      const t = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data);
-      return t;
-    };
-    texture(0, new Float32Array(places));
-    texture(1, new Float32Array(looks));
-    gl.bindFramebuffer(gl.FRAMEBUFFER, gl.createFramebuffer());
-    for (let k = 0; k < 3; k++) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + k, gl.TEXTURE_2D, texture(2 + k, null), 0);
-    gl.drawBuffers([0, 1, 2].map((k) => gl.COLOR_ATTACHMENT0 + k));
-    gl.viewport(0, 0, w, h);
-    const u = (name) => gl.getUniformLocation(p, name);
-    gl.uniform1i(u('uPlace'), 0);
-    gl.uniform1i(u('uLook'), 1);
-    gl.uniform1f(u('uUntil'), 1 / until);
-    gl.uniform1i(u('uMaxSteps'), 4000);
-    return steps.map((step) => {
-      gl.uniform1f(u('uStep'), step);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return [0, 1, 2].map((k) => {
-        const out = new Float32Array(w * h * 4);
-        gl.readBuffer(gl.COLOR_ATTACHMENT0 + k);
-        gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, out);
-        return Array.from(out);
-      });
-    });
-  }, [source, w, h, Array.from(places), Array.from(looks), steps, meta.until]);
-  await browser.close();
-  return found;
-}
-
 /** Compares one followed ray, whoever followed it, with its reference. */
 function judge(ray, t, limit) {
   const { get } = ray;
@@ -147,12 +81,45 @@ function shift(ray, row, o, a, known) {
     const [uu, uv, vv] = [u, u, v].map((x, k) => x.reduce((s, q, j) => s + q * [u, v, v][k][j], 0));
     const [ue, ve] = [u, v].map((x) => x.reduce((s, q, j) => s + q * e[j], 0));
     const det = uu * vv - uv * uv;
-    return { shift: Math.hypot((vv * ue - uv * ve) / det, (uu * ve - uv * ue) / det), weakest: Math.sqrt((uu + vv - Math.hypot(uu - vv, 2 * uv)) / 2) };
+    const move = [(vv * ue - uv * ve) / det, (uu * ve - uv * ue) / det];
+    return { move, shift: Math.hypot(...move), weakest: Math.sqrt((uu + vv - Math.hypot(uu - vv, 2 * uv)) / 2) };
+  };
+  // Is the straight line a fair picture? The ray is followed again from the moved direction: what is left of the error?
+  // On the sky only what lies along the sphere counts: single precision also rounds the length of the direction.
+  const at = (m) => fine(e1.map((x, k) => (x * m[0] + e2[k] * m[1]) / D));
+  const check = (s, now, was, e, round) => {
+    const flat = (v) => { if (!round) return v; const c = v.reduce((t, x, k) => t + x * was[k], 0); return v.map((x, k) => x - c * was[k]); };
+    const goal = flat(e);
+    const size = Math.hypot(...goal);
+    const rest = (m) => { const q = now(at(m)); return q ? flat(q.map((x, k) => x - was[k] - goal[k])) : null; };
+    const big = (v) => (v ? Math.hypot(...v) / size : Infinity);
+    s.left = big(rest(s.move));
+    s.real = s.left < 0.1 ? s.shift : NaN;
+    if (s.shift < 0.1 * PIXEL || s.left < 0.1) return;
+    // Large and not straight: solved step by step, each step shortened until it helps.
+    let m = [0, 0];
+    let v = goal.map((x) => -x);
+    for (let n = 0; n < 60 && big(v) > 1e-3; n++) {
+      const d = Math.max(1e-11, 1e-4 * Math.hypot(...m));
+      const [p, q] = [rest([m[0] + d, m[1]]), rest([m[0], m[1] + d])];
+      if (!p || !q) break;
+      const { move } = solve(p.map((x, k) => (x - v[k]) / d), q.map((x, k) => (x - v[k]) / d), v.map((x) => -x));
+      let found = null;
+      for (let f = 1; f > 1e-6 && !found; f /= 2) {
+        const next = [m[0] + f * move[0], m[1] + f * move[1]];
+        const w = rest(next);
+        if (big(w) < big(v)) found = [next, w];
+      }
+      if (!found) break;
+      [m, v] = found;
+    }
+    s.real = big(v) < 0.01 ? Math.hypot(...m) : NaN;
   };
   const out = {};
   if (known && zero.sky && one.sky && two.sky) {
     const slope = (t) => t.sky.map((x, k) => (x - zero.sky[k]) / D);
     out.sky = solve(slope(one), slope(two), row.error);
+    check(out.sky, (t) => t.sky, zero.sky, row.error, true);
   }
   // The same for each crossing of the disk, seen as a point of its plane.
   const point = (c) => [c.r * Math.cos(c.phi), c.r * Math.sin(c.phi)];
@@ -160,7 +127,9 @@ function shift(ray, row, o, a, known) {
     const [p0, p1, p2] = [zero, one, two].map((t) => point(t.crossings[c.k]));
     const slope = (p) => p.map((x, k) => (x - p0[k]) / D);
     const truth = point({ r: get(`r${c.k}`), phi: get(`phi${c.k}`) });
-    const s = solve(slope(p1), slope(p2), point(row.found[c.k]).map((x, k) => x - truth[k]));
+    const e = point(row.found[c.k]).map((x, k) => x - truth[k]);
+    const s = solve(slope(p1), slope(p2), e);
+    check(s, (t) => t.crossings[c.k] && point(t.crossings[c.k]), p0, e, false);
     return { ...s, k: c.k, r: c.r, inner: c.r / isco(a), whole: c.whole };
   });
   return out;
@@ -180,8 +149,8 @@ for (const ray of rays) {
     results.get(step).push(judge(ray, { ...t, count: t.crossings.length }, 4));
   }
 }
-const glsl = readFileSync(new URL('../diagnostic.glsl', here), 'utf8');
-const images = await shade(glsl, steps);
+const list = rays.map(({ get }) => ({ spin: get('spin'), r: get('r_obs'), theta: get('theta'), frame: get('frame') ? 'zamo' : 'static', look: [get('right'), get('up'), get('forward')] }));
+const images = await shade(DIAGNOSTIC, list, { steps, until: meta.until });
 steps.forEach((step, s) => {
   const [sky, first, third] = images[s];
   for (const ray of rays) {
@@ -200,14 +169,16 @@ steps.forEach((step, s) => {
       const seen = shift(ray, row, o, ray.get('spin'), known);
       row.screen = seen.sky?.shift;
       row.weakest = seen.sky?.weakest;
+      row.left = seen.sky?.left;
+      row.real = seen.sky?.real;
       row.diskScreen = seen.disk;
     }
     shaded.get(step).push(row);
   }
 });
 // The same shader with the sine, cosine and arc tangent of the graphics card.
-const builtin = glsl.replace('vec2 t = cosSin(CHI_AT(end));', 'float x_ = CHI_AT(end); vec2 t = vec2(cos(x_), sin(x_));').replace('azimuth(q) + CHI_AT', 'atan(q.y, q.x) + CHI_AT');
-const [[skyB, firstB]] = await shade(builtin, [0.1]);
+const builtin = DIAGNOSTIC.replace('vec2 t = cosSin(CHI_AT(end));', 'float x_ = CHI_AT(end); vec2 t = vec2(cos(x_), sin(x_));').replace('azimuth(q) + CHI_AT', 'atan(q.y, q.x) + CHI_AT');
+const [[skyB, firstB]] = await shade(builtin, list, { steps: [0.1], until: meta.until });
 const trig = { sky: [], azimuth: [] };
 for (const ray of rays) {
   const j = ray.i * 4;
@@ -240,11 +211,16 @@ function summary(rows, detail = false) {
 // The largest displacements, with what the lens does there: next to a caustic it stretches the sky so
 // much that a point has no single place.
 const largest = shaded.get(0.1).slice(0, main).filter((r) => r.screen > 0.1 * PIXEL).toSorted((a, b) => b.screen - a.screen)
-  .map((r) => ({ screenPixels: r.screen / PIXEL, skyError: r.sky, stretching: 1 / r.weakest, spin: data[r.i * width + at.spin], distance: data[r.i * width + at.r_obs] / 2, band: data[r.i * width + at.band] }));
+  .map((r) => ({ screenPixels: r.screen / PIXEL, skyError: r.sky, linearLeft: r.left, realPixels: r.real / PIXEL, stretching: 1 / r.weakest, spin: data[r.i * width + at.spin], distance: data[r.i * width + at.r_obs] / 2, band: data[r.i * width + at.band] }));
 const largestOnDisk = shaded.get(0.1).slice(0, main).flatMap((r) => (r.diskScreen ?? []).map((c) => ({
-  screenPixels: c.shift / PIXEL, relativeError: c.whole, image: c.k + 1, radius: c.r, overInnerEdge: c.inner, stretching: 1 / (c.weakest / c.r),
+  screenPixels: c.shift / PIXEL, relativeError: c.whole, linearLeft: c.left, realPixels: c.real / PIXEL, image: c.k + 1, radius: c.r, overInnerEdge: c.inner, stretching: 1 / (c.weakest / c.r),
   spin: data[r.i * width + at.spin], distance: data[r.i * width + at.r_obs] / 2, inclination: Math.round((data[r.i * width + at.theta] * 180) / Math.PI), margin: data[r.i * width + at.closest_to_critical], band: data[r.i * width + at.band],
 }))).filter((c) => c.screenPixels > 0.1).toSorted((a, b) => b.screenPixels - a.screenPixels);
+// How far the straight line can be trusted: what is left of the error once the ray is moved by the displacement.
+const fair = (list) => ({ n: list.length, underTenth: list.filter((x) => x.left < 0.1).length, left: spread(list.map((x) => (Number.isFinite(x.left) ? x.left : 1e9))) });
+const main1 = shaded.get(0.1).slice(0, main);
+const moves = { sky: main1.filter((r) => r.screen !== undefined).map((r) => ({ left: r.left, px: r.screen / PIXEL, band: data[r.i * width + at.band] })), disk: main1.flatMap((r) => (r.diskScreen ?? []).map((c) => ({ left: c.left, px: c.shift / PIXEL, band: data[r.i * width + at.band] }))) };
+const linear = Object.fromEntries(Object.entries(moves).map(([k, v]) => [k, { all: fair(v), field: fair(v.filter((x) => x.band === 1)), edge: fair(v.filter((x) => x.band === 2)), aboveTenthOfPixel: fair(v.filter((x) => x.px > 0.1)) }]));
 // Azimuth against the distance to the horizon, away from the edge of the shadow.
 const horizonBands = [[1.001, 1.01], [1.01, 1.02], [1.02, 1.05], [1.05, 1.1], [1.1, 1.2], [1.2, 1.5], [1.5, 100]].map(([lo, hi]) => ({
   from: lo, to: hi,
@@ -254,7 +230,7 @@ const horizonBands = [[1.001, 1.01], [1.01, 1.02], [1.02, 1.05], [1.05, 1.1], [1
     return a === 0 ? [] : r.crossings.filter((c) => c.sure && c.r >= lo * inner && c.r < hi * inner).map((c) => c.dphi);
   }))])),
 }));
-const out = { pixel: PIXEL, constants, analytic, rays: rays.length, contested: contested.size, largest, largestOnDisk, horizonBands, builtinTrigonometry: { sky: spread(trig.sky), azimuth: spread(trig.azimuth) }, perConfiguration: meta.per_configuration, cpu: { main: {}, limits: {}, zamo: {} }, shader: { main: {}, limits: {}, zamo: {} }, configurations: [] };
+const out = { pixel: PIXEL, constants, analytic, rays: rays.length, contested: contested.size, largest, largestOnDisk, linear, horizonBands, builtinTrigonometry: { sky: spread(trig.sky), azimuth: spread(trig.azimuth) }, perConfiguration: meta.per_configuration, cpu: { main: {}, limits: {}, zamo: {} }, shader: { main: {}, limits: {}, zamo: {} }, configurations: [] };
 for (const [who, rows] of [['cpu', results], ['shader', shaded]]) for (const step of steps) {
   const all = rows.get(step);
   out[who].main[step] = summary(all.slice(0, main), true);
@@ -307,6 +283,7 @@ console.table(largest.slice(0, 8));
 console.log(largest.length, 'rayons au-delà d’un dixième de pixel dans l’image');
 console.table(largestOnDisk.slice(0, 14));
 console.log(largestOnDisk.length, 'passages au-delà d’un dixième de pixel ;', largestOnDisk.filter((c) => c.screenPixels > 1).length, 'au-delà d’un pixel');
+console.log('linéarisation', JSON.stringify(linear));
 console.table(horizonBands.map((b) => ({ de: b.from, à: b.to, n: b.shader.n, 'cpu médiane': b.cpu.median, 'cpu max': b.cpu.max, 'shader médiane': b.shader.median, 'shader max': b.shader.max })));
 console.log('trigonométrie de la carte, champ de l’application, pas 0,1 : ciel', line(out.builtinTrigonometry.sky), '| azimut', line(out.builtinTrigonometry.azimuth));
 const say = (name, s) => console.log(`  ${name}: ${s.rays} rayons, non résolus ${s.unresolved}, mal classés ${s.wrongFate} (loin du bord ${s.wrongFarFromEdge}/${s.raysFarFromEdge}), listes ${s.otherList}, désordre ${s.disorder}\n     ciel ${line(s.sky)}\n     disque : rayon ${line(s.onDisk.radius)} | azimut ${line(s.onDisk.azimuth)} | position ${line(s.onDisk.position)}${s.screen.n ? `\n     écran ${line(s.screen)}` : ''} | pas ${line(s.steps)}`);

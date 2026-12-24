@@ -263,7 +263,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 **Nature : modèle théorique.** Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `ω = 2ar/A` ; `Ω = 1/(r√r + a)` ; `η = 1 − E`
-- **Sources** : J. M. Bardeen 1972 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; R. P. Kerr 1963 (par extraits) ; I. D. Novikov 1973 (par extraits)
+- **Sources** : J. M. Bardeen 1972 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; R. P. Kerr 1963 (citée, non consultée) ; I. D. Novikov 1973 (citée, non consultée)
 - **Hypothèses**
   - Trou noir en rotation, sans charge, dans le vide.
   - Gaz sur des orbites circulaires, dans le plan de l’équateur, toujours dans le même sens. Le signe de la rotation dit si le trou noir tourne avec lui ou contre lui.
@@ -313,7 +313,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 **Nature : modèle théorique.** Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `R = (r² + a² − aλ)² − Δ((λ − a)² + η)` ; `Θ = η + a² cos² θ − λ² cos² θ/sin² θ` ; `Δ = r² − 2r + a²`
-- **Sources** : B. Carter 1968 (par extraits) ; J. M. Bardeen 1972 (vérifiée) ; S. E. Gralla 2020 (vérifiée) ; V. Perlick 2022 (vérifiée) ; C. T. Cunningham 1975 (vérifiée) ; M. Visser 2007 (partielle)
+- **Sources** : B. Carter 1968 (citée, non consultée) ; J. M. Bardeen 1972 (vérifiée) ; S. E. Gralla 2020 (vérifiée) ; V. Perlick 2022 (vérifiée) ; C. T. Cunningham 1975 (vérifiée) ; M. Visser 2007 (partielle)
 - **Hypothèses**
   - Trou noir en rotation, sans charge, dans le vide. Le disque ne courbe pas l’espace-temps.
   - Optique géométrique : la longueur d’onde est infime devant le trou noir.

@@ -1,10 +1,10 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. **La phase B attend la revue de ChatGPT et la validation du fondateur. La phase C n'est pas commencée.**
+> Phases A et B terminées. La phase B a reçu une **validation conditionnelle** ; ses corrections (B.1) sont faites : [KERR_B1.md](KERR_B1.md). **La phase C n'est pas commencée** : elle attend la validation de la B.1.
 
 ```mermaid
 flowchart LR
-  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>faite, à valider]
+  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>corrigée, à valider]
   B --> C[C. ACCRETION<br/>E-17]
   B --> D[D. VISUALIZATION<br/>shader]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
@@ -50,7 +50,7 @@ flowchart LR
 
 À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
 
-**Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
+**Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; si un rayon est arrêté tôt grâce au verdict, le décider par le côté de la barrière et jamais par le signe d'un potentiel presque nul, avec une tolérance refaite pour la simple précision ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 
 ## E. DISCOVERY
 
@@ -110,5 +110,5 @@ flowchart LR
 2. **À écrire** : le flux de Page et Thorne (forme fermée et intégrale), le rendement selon le bord, la table du profil, la température affichée.
 3. **Références déjà figées** : Luminet 1979 (9,55 et 1,146 × 10⁻⁴), Thorne 1974 (0,00498 ; 0,0570 ; 0,302), les trois écarts d'E-17 calculés trois fois.
 4. **Ordre** : les nombres d'abord, l'image ensuite. L'image à spin nul changera : liseré interne plus sombre, disque externe plus clair.
-5. **À décider avant de toucher à l'image** : les huit vues de comparaison de [DISK_PROFILE.md](../DISK_PROFILE.md) conviennent-elles toujours ?
+5. **Décidé** : les huit configurations de comparaison sont arrêtées dans [DISK_PROFILE.md](../DISK_PROFILE.md), à exposition identique, avec une série qui isole le profil thermique.
 6. **À remplacer** : le test « moins de 1 % au-delà d'un certain rayon », qui n'est vrai que très loin, par une loi de décroissance.

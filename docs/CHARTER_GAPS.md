@@ -58,8 +58,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 
 ### E-06. Sources non ouvertes, aucune relecture spécialisée
 
-- **Preuve** : huit des dix documents restants ont été ouverts. 48 sources : 40 vérifiées, 3 partielles, 5 par extraits.
-- **Reste** : Hawking 1975, dont le site refuse la lecture automatique ; la page de l'UAI, introuvable ; et surtout **la relecture d'un astrophysicien**.
+- **Preuve** : huit des dix documents restants ont été ouverts. 48 sources : 40 vérifiées, 3 partielles, 5 citées sans avoir été consultées. *Rectifié en phase B.1 : ces cinq-là étaient dites « par extraits », alors que rien d'elles n'avait été lu.*
+- **Reste** : Hawking 1975, dont le site refuse la lecture automatique ; la page de l'UAI, introuvable ; Kerr 1963, Carter 1968 et Novikov-Thorne 1973, sans copie légale accessible d'ici ; et surtout **la relecture d'un astrophysicien**.
 
 ### E-07. Préférences non réinitialisables
 

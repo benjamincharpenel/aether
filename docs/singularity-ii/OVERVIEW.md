@@ -1,6 +1,6 @@
 # SINGULARITY II, phase A : vue d'ensemble
 
-> **Phase A validée par le fondateur le 22 décembre 2026**, comme étude de faisabilité scientifique, numérique et architecturale. Ce n'est ni une certification scientifique, ni une validation des performances sur carte graphique ou du rendu final. **Phase B terminée** : [KERR.md](KERR.md). Le texte ci-dessous est celui de la phase A ; les corrections y sont signalées.
+> **Phase A validée par le fondateur le 22 décembre 2026**, comme étude de faisabilité scientifique, numérique et architecturale. Ce n'est ni une certification scientifique, ni une validation des performances sur carte graphique ou du rendu final. **Phase B terminée**, puis corrigée après revue : [KERR.md](KERR.md), [KERR_B1.md](KERR_B1.md). Le texte ci-dessous est celui de la phase A ; les corrections y sont signalées.
 
 > 22 décembre 2026. Branche `singularity-ii-v0.3.0`, partie de `530bc1b`. **Recherche seulement : `src`, les shaders et le son n'ont pas changé.** Dans l'attente de la revue de ChatGPT et de la validation du fondateur.
 
@@ -14,6 +14,7 @@
 | [PERFORMANCE.md](PERFORMANCE.md) | Mesures logicielles, protocole pour la RTX |
 | [ROADMAP.md](ROADMAP.md) | Phases B à E, expérience, extensions |
 | [KERR.md](KERR.md), [KERR_MATRIX.md](KERR_MATRIX.md) | **Phase B** : ce qui est construit, et les 168 configurations |
+| [KERR_B1.md](KERR_B1.md) | **Phase B.1** : contre-exemples de la revue, causes, corrections |
 | `AETHER-SINGULARITY-II-FOUNDATIONS.md` | La phase A en un seul fichier, telle qu'elle a été relue |
 | `AETHER-SINGULARITY-II-KERR.md` | La phase B en un seul fichier, pour la prochaine revue |
 

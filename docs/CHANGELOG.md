@@ -2,6 +2,20 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [Non publié] SINGULARITY II, phase B.1 : corrections de KERR
+
+**L'image, le son et les shaders n'ont pas changé.** Seuls textes visibles modifiés : le statut de cinq sources, dans l'Atlas et Open Knowledge.
+
+### Corrigé
+
+- Trou noir en rotation, non branché : un rayon parti tangentiellement pouvait être classé à tort par le calcul sans trajet ; le bord de l'ombre était faux sous la sphère des photons ; un rayon parti sur sa surface d'arrêt épuisait son budget.
+- Cinq sources dites « par extraits » n'avaient pas été consultées du tout : Kerr 1963, Carter 1968, Novikov et Thorne 1973, Hawking 1975 et une page de l'UAI. Elles sont dites « citées, non consultées », et les documents ouverts qui les citent sont nommés.
+- Dossier scientifique : le déplacement maximal « de 5,2 pixels » n'en était pas un ; la conclusion sur les sinus et cosinus ne vaut que pour le rendu logiciel.
+
+### Ajouté
+
+- Tests permanents tirés de la revue, et une référence indépendante sous 4 GM/c².
+
 ## [Non publié] SINGULARITY II, phase B : KERR
 
 **L'image, le son et les shaders n'ont pas changé.**

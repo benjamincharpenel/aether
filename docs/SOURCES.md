@@ -2,13 +2,13 @@
 
 > Écrit à partir de `src/data/sources.ts` par `npm run docs`. Ne pas modifier à la main : corriger le registre.
 
-48 sources. Vérifiée : 40. Partielle : 3. Par extraits : 5.
+48 sources. Vérifiée : 40. Partielle : 3. Citée, non consultée : 5.
 
-« Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : le document n’a jamais été ouvert.
+« Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : des passages du document ont été lus, pas le document. « Citée, non consultée » : rien du document n’a été lu ; d’autres, qui ont été ouverts, le citent et sont nommés. « Non consultée » : rien n’a été lu, et rien d’ouvert ne dit ce qu’il contient.
 
 « Licence », « Droits » et « Utilisation par AETHER » sont trois choses différentes. « Non relevé » veut dire que l’information n’a pas été lue, pas qu’elle n’existe pas.
 
-**Champ `access`.** Avant la v0.2.3, une source ne portait que `opened` ou `excerpt`. Ce champ garde son sens et se déduit maintenant du statut : `opened` pour une source vérifiée ou partielle, `excerpt` sinon.
+**Champ `access`.** Avant la v0.2.3, une source ne portait que `opened` ou `excerpt`. Il se déduit maintenant du statut : `opened` si le document a été ouvert, `excerpt` si seuls des extraits en ont été lus, `unconsulted` sinon.
 
 ## K. Schwarzschild 1916 (`schwarzschild1916`)
 
@@ -132,7 +132,8 @@ R. P. Kerr. *Gravitational field of a spinning mass as an example of algebraical
 
 - **Lien** : <https://doi.org/10.1103/PhysRevLett.11.237>
 - **DOI** : 10.1103/PhysRevLett.11.237 ; **arXiv** : non renseigné ; **version** : non renseignée
-- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : J. M. Bardeen 1972
 - **Licence** : non relevée
 - **Droits** : titulaire non relevé
 - **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
@@ -148,7 +149,8 @@ B. Carter. *Global structure of the Kerr family of gravitational fields*. Physic
 
 - **Lien** : <https://doi.org/10.1103/PhysRev.174.1559>
 - **DOI** : 10.1103/PhysRev.174.1559 ; **arXiv** : non renseigné ; **version** : non renseignée
-- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : J. M. Bardeen 1972 ; S. E. Gralla 2020 ; V. Perlick 2022
 - **Licence** : non relevée
 - **Droits** : titulaire non relevé
 - **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
@@ -164,7 +166,8 @@ I. D. Novikov, K. S. Thorne. *Astrophysics of black holes*. Black Holes (Les Ast
 
 - **Lien** : <https://ui.adsabs.harvard.edu/abs/1973blho.conf..343N/abstract>
 - **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
-- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : D. N. Page 1974 ; M. A. Abramowicz 2013
 - **Licence** : non relevée
 - **Droits** : titulaire non relevé
 - **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
@@ -295,7 +298,8 @@ S. W. Hawking. *Particle creation by black holes*. Commun. Math. Phys. 43, 199, 
 
 - **Lien** : <https://doi.org/10.1007/BF02345020>
 - **DOI** : 10.1007/BF02345020 ; **arXiv** : non renseigné ; **version** : non renseignée
-- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : D. N. Page 2004
 - **Licence** : non relevée
 - **Droits** : titulaire non relevé
 - **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
@@ -551,7 +555,8 @@ International Astronomical Union. *Measuring the Universe: the IAU and astronomi
 
 - **Lien** : <https://iauarchive.eso.org/public/themes/measuring/>
 - **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
-- **Statut** : Par extraits ; **consultée** : jamais ; **lu** : Document jamais ouvert
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : BIPM 2019 ; A. Prša et al. 2016
 - **Licence** : non relevée
 - **Droits** : titulaire non relevé
 - **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré

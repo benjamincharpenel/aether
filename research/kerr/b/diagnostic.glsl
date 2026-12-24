@@ -7,12 +7,14 @@ precision highp int;
 uniform highp sampler2D uPlace; // spin, r, cos(theta), sin(theta)
 uniform highp sampler2D uLook;  // right, up, forward, frame (0 static, 1 zamo)
 uniform float uStep;
-uniform float uUntil;           // 1 / radius of the sphere where leaving rays stop, 0 for infinity
+uniform float uUntil;           // radius of the sphere where leaving rays stop, 0 for infinity
+uniform float uStop;            // radius where falling rays stop, 0 for just above the horizon
 uniform int uMaxSteps;
 
-layout(location = 0) out vec4 outSky;    // direction, fate: 0 escaped, 1 captured, 2 budget, 3 not finite
+layout(location = 0) out vec4 outSky;    // direction, fate: 0 escaped, 1 captured, 2 budget, 3 not finite, 4 invalid start
 layout(location = 1) out vec4 outFirst;  // r and phi of the first two crossings of the plane
-layout(location = 2) out vec4 outThird;  // r and phi of the third, number of crossings, steps
+// Only the first three crossings have their coordinates kept; the count goes on beyond them.
+layout(location = 2) out vec4 outThird;  // r and phi of the third, number of ALL crossings, steps
 
 struct Photon { float lambda; float eta; float energy; float w; float dw; vec3 n; vec3 dn; };
 
@@ -47,10 +49,12 @@ float cubic(float p0, float p1, float d0, float d1, float f) {
 }
 // One sign change at most: two crossings of the plane are always more than pi / uStep steps apart.
 float root(float p0, float p1, float d0, float d1) {
-  float lo = 0.0, hi = 1.0, f = p0 / (p0 - p1);
+  // A step can start on zero, when the ray starts on a boundary: the derivative gives the side.
+  float before = p0 != 0.0 ? sign(p0) : sign(d0);
+  float lo = 0.0, hi = 1.0, f = p0 != 0.0 ? p0 / (p0 - p1) : 0.5;
   for (int i = 0; i < 6; i++) {
     float v = cubic(p0, p1, d0, d1, f);
-    if (sign(v) == sign(p0)) lo = f; else hi = f;
+    if (sign(v) == before) lo = f; else hi = f;
     float g = 1.0 - f;
     float slope = 6.0 * f * g * (p1 - p0) + d0 * g * (1.0 - 3.0 * f) + d1 * f * (3.0 * f - 2.0);
     float next = f - v / slope;
@@ -59,8 +63,9 @@ float root(float p0, float p1, float d0, float d1) {
   return f;
 }
 
-// A graphics card may answer sin, cos and atan with an error of some 5e-4: too much here. These are
-// good to about 1e-7 (coefficients of the Cephes library, single precision), and used only at events.
+// The GLSL specification lets sin, cos and atan be wrong by some 5e-4, and the software renderer used here
+// is, enough to matter. What real cards do was not measured. These are good to about 1e-7 (coefficients of
+// the Cephes library, single precision), and used only at events.
 vec2 cosSin(float x) {
   float k = floor(x * 0.63661977 + 0.5);
   float y = (x - k * 1.5707964) + k * 4.3711388e-8;
@@ -88,7 +93,9 @@ void main() {
   float a = at.x, a2 = a * a, K = ph.eta + ph.lambda * ph.lambda;
   vec3 c = vec3(a2 - K, 3.0 * ((ph.lambda - a) * (ph.lambda - a) + ph.eta), 2.0 * a2 * ph.eta);
   float h = uStep / sqrt(max(K, 0.0) + a2 + 1.0);
-  float wIn = 1.0 / ((1.0 + sqrt(1.0 - a2)) * 1.001);
+  // The same division as photonFrom: a ray that starts on a boundary starts exactly on it.
+  float wIn = uStop > 0.0 ? 1.0 / uStop : 1.0 / ((1.0 + sqrt(1.0 - a2)) * 1.001);
+  float wOut = uUntil > 0.0 ? 1.0 / uUntil : 0.0;
   float w = ph.w, dw = ph.dw, chi = 0.0;
   vec3 n = ph.n, dn = ph.dn;
   vec4 first = vec4(0.0);
@@ -99,6 +106,13 @@ void main() {
   #define FALL(W) ((W) * (c.x + (W) * (c.y - c.z * (W))))
   #define PULL(N) (vec3(0.0, 0.0, a2 * (N).z) - (K + 2.0 * a2 * (N).z * (N).z) * (N))
   #define DRAG(W) (-a * (W) * (2.0 - a * ph.lambda * (W)) / (1.0 - (W) * (2.0 - a2 * (W))))
+  outFirst = first;
+  outThird = vec4(0.0);
+  if (w < wOut || w > wIn) { outSky.w = 4.0; return; }
+  float heading = dw != 0.0 ? dw : FALL(w);
+  if (w == wOut && heading < 0.0) { outSky = vec4(normalize(n), 0.0); return; }
+  if (w == wIn && heading > 0.0) { outSky.w = 1.0; return; }
+
   #define W_AT(F) cubic(w, w9, h * dw, h * dw9, F)
   #define CHI_AT(F) (chi + (F) * h / 6.0 * (DRAG(w) + 4.0 * DRAG(W_AT(0.5 * (F))) + DRAG(W_AT(F))))
 
@@ -114,9 +128,9 @@ void main() {
     if (isnan(w9) || isinf(w9) || isnan(n9.x + n9.y + n9.z)) { outSky.w = 3.0; break; }
 
     // The end of the ray first, only to know where it is: what comes before it still counts.
-    bool leaves = w9 <= uUntil && w > uUntil, falls = w9 >= wIn;
+    bool leaves = w9 <= wOut && (w > wOut || dw > 0.0), falls = w9 >= wIn && (w < wIn || dw < 0.0);
     float end = 1.0;
-    if (leaves) end = root(w - uUntil, w9 - uUntil, h * dw, h * dw9);
+    if (leaves) end = root(w - wOut, w9 - wOut, h * dw, h * dw9);
     if (falls) end = root(w - wIn, w9 - wIn, h * dw, h * dw9);
     if (n.z * n9.z < 0.0 || (n9.z == 0.0 && n.z != 0.0)) {
       float f = n9.z == 0.0 ? 1.0 : root(n.z, n9.z, h * dn.z, h * dn9.z);

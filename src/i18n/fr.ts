@@ -183,8 +183,9 @@ export const fr = {
     sources: 'Sources',
     conversions: 'Équivalences',
     unopened:
-      '« Par extraits » : existence et chiffres confirmés par un moteur de recherche, sans avoir pu ouvrir le document.',
+      '« Non consultée » : AETHER n’a pas lu ce document. Il est cité ici d’après d’autres, qui ont été ouverts.',
     excerpt: 'par extraits',
+    unconsulted: 'non consultée',
     value: 'Valeur',
     entries: 'entrées',
     categories: {
@@ -281,12 +282,13 @@ export const fr = {
       methods: { name: 'Méthodes et transparence', hint: 'Comment AETHER travaille, et ses limites' },
     },
     filter: 'Vérification',
-    status: { all: 'Toutes', verified: 'Vérifiées', partial: 'Partielles', excerpts: 'Par extraits', unverified: 'Non vérifiées', recheck: 'À revoir', superseded: 'Remplacées' },
+    status: { all: 'Toutes', verified: 'Vérifiées', partial: 'Partielles', excerpts: 'Par extraits', indirect: 'Citées, non consultées', unread: 'Non consultées', recheck: 'À revoir', superseded: 'Remplacées' },
     statusOne: {
       verified: 'Document ouvert, éléments utilisés retrouvés',
       partial: 'Document ouvert, vérification partielle',
-      excerpts: 'Document jamais ouvert, vérifié par extraits',
-      unverified: 'Non vérifiée',
+      excerpts: 'Extraits du document lus, pas le document entier',
+      indirect: 'Document non consulté, cité par d’autres qui l’ont été',
+      unread: 'Document non consulté',
       recheck: 'À vérifier de nouveau',
       superseded: 'Remplacée par une autre source',
     },

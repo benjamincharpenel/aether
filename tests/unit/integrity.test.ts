@@ -50,11 +50,39 @@ describe('sources', () => {
     for (const id of SOURCE_IDS) {
       const { check, access } = SOURCES[id];
       const opened = check.status === 'verified' || check.status === 'partial';
-      expect(check.on !== null, id).toBe(opened);
-      expect(access, id).toBe(opened ? 'opened' : 'excerpt');
+      const consulted = opened || check.status === 'excerpts';
+      expect(check.on !== null, id).toBe(consulted);
+      expect(access, id).toBe(opened ? 'opened' : consulted ? 'excerpt' : 'unconsulted');
+      // An indirect source names who cites it, and those were opened. Nobody else has such a list.
+      expect((check.through?.length ?? 0) > 0, id).toBe(check.status === 'indirect');
+      for (const by of check.through ?? []) expect(SOURCES[by as (typeof SOURCE_IDS)[number]].access, `${id} through ${by}`).toBe('opened');
+      // The words of the sheet cannot say the contrary of its status, in either language.
+      const words = [check.read, ...check.limits];
+      const unread = words.some((t) => /(article|livre|document)[^.]* n’a (pas|jamais) été (ouvert|lu|consulté)|Rien de ce document|jamais ouvert/i.test(t.fr));
+      expect(words.some((t) => /(paper|book|document)[^.]* was (not|never) (opened|read|consulted)|Nothing of this document|never opened/i.test(t.en)), id).toBe(unread);
+      if (unread) expect(consulted, `${id} says it was not read`).toBe(false);
+      if (!consulted) expect(unread, `${id} does not say that it was not read`).toBe(true);
       if (check.on) expect(new Date(check.on).getTime(), id).toBeLessThanOrEqual(Date.now());
       if (check.status === 'partial') expect(check.limits.length, `${id}: a partial check says what is missing`).toBeGreaterThan(0);
     }
+  });
+
+  it('has the status that the scientific documents give it', () => {
+    // The review of phase B found three sources « by extracts » here and « not consulted » in PHYSICS.md.
+    const physics = readFileSync('docs/singularity-ii/PHYSICS.md', 'utf8');
+    const rows = physics.slice(physics.indexOf('## 8. Sources')).split('\n').filter((l) => l.startsWith('| ')).map((l) => l.split(' | '));
+    const expected: Record<string, readonly string[]> = { Vérifiée: ['verified'], Partielle: ['partial'], Extraits: ['excerpts'], 'Non consultée': ['indirect', 'unread'] };
+    const seen = new Set<string>();
+    for (const [reference = '', word = ''] of rows) for (const id of SOURCE_IDS) {
+      const s = SOURCES[id];
+      const volume = /\d+, \d+/.exec(s.venue)?.[0];
+      const keys = [s.doi, s.arxiv, volume, id === 'novikovThorne1973' ? 'Novikov' : undefined];
+      if (!keys.some((k) => k !== undefined && reference.includes(k))) continue;
+      seen.add(id);
+      const key = Object.keys(expected).find((k) => word.includes(k)) ?? word;
+      expect(expected[key], `${id} is « ${word} » in PHYSICS.md`).toContain(s.check.status);
+    }
+    for (const id of ['kerr1963', 'carter1968', 'novikovThorne1973', 'bardeen1972', 'pageThorne1974', 'thorne1974', 'cunningham1975', 'visser2007']) expect(seen, id).toContain(id);
   });
 
   it('is used, or says that it is not', () => {

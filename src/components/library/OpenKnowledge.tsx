@@ -16,7 +16,7 @@ import css from './library.module.css';
 import { ReportForm } from './ReportForm';
 import { Sheet } from './Sheets';
 
-const STATUSES = ['verified', 'partial', 'excerpts', 'unverified', 'recheck', 'superseded'] as const satisfies readonly SourceStatus[];
+const STATUSES = ['verified', 'partial', 'excerpts', 'indirect', 'unread', 'recheck', 'superseded'] as const satisfies readonly SourceStatus[];
 
 /** Title of a page. It takes the focus when the page opens, see `useFollowingFocus`. */
 export function Heading({ children, lang }: { children: string; lang?: string }) {

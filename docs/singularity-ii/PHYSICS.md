@@ -80,7 +80,7 @@ Séparer φ en deux : φ = ψ + χ, avec ψ′ = λ/sin²θ (mouvement sur la sp
 
     n″ = a²u ẑ − (η + λ² + 2a²u²) n
     w″ = W′(w)/2 = w[(a² − λ² − η) + 3((λ − a)² + η)w − 2a²η w²]
-    χ′ = a w(2 − aλw)/(1 − 2w + a²w²)
+    χ′ = a w(2 − aλw)/(1 − 2w + a²w²)    le long du photon, vers le futur ; signe opposé en remontant le temps
 
 *Vérification.* Pour une force dérivant d'un potentiel V sur la sphère unité : n″ = −∇V + (n·∇V)n − |n′|²n. Avec V = −a²u²/2, ∇V = −a²u ẑ, donc n″ = a²uẑ − a²u²n − |n′|²n, et |n′|² = η + λ² + a²u².
 
@@ -98,7 +98,7 @@ Ce que cela apporte :
 | --- | --- | --- |
 | **L'horizon** | Les coordonnées de Boyer-Lindquist y restent singulières. χ′ y diverge comme 1/Δ : l'azimut n'y a pas de limite, sans que rien de physique ne s'y passe | Arrêt à 1,001 fois l'horizon. Dans un pas, l'entraînement n'est jamais évalué au-delà du point cherché |
 | **L'approche de l'horizon** | L'azimut perd en précision avant même l'arrêt | Mesuré plus bas. Le disque commence à 1,16 fois l'horizon, au plus près |
-| **L'axe** | L'azimut n'a pas de sens *sur* l'axe : c'est une propriété des coordonnées sphériques | Le trajet passe sans rien remarquer. Seul l'azimut d'un point situé exactement sur l'axe reste indéfini |
+| **L'axe** | L'azimut n'a pas de sens *sur* l'axe : c'est une propriété des coordonnées sphériques. **Rien de physique n'y arrive** : un photon traverse l'axe comme n'importe quel autre endroit | Le trajet passe sans rien remarquer. Seul l'azimut d'un point situé exactement sur l'axe reste indéfini |
 | **Les orbites critiques** | Racine double du potentiel radial : toute erreur grandit de façon exponentielle à chaque tour | Aucun pas n'y remédie. Le sort du rayon se décide sans le suivre (plus bas) ; s'il faut le suivre, il peut finir « non résolu » |
 
 **Précision de l'azimut près de l'horizon**, au pas 0,1, loin du bord de l'ombre (shader, simple précision) :
@@ -129,17 +129,64 @@ Ce que cela apporte :
 
 ### Le sort d'un rayon, sans le suivre
 
-W′(w) est w fois un polynôme du second degré : son minimum sur un intervalle est donc connu en forme fermée. Un rayon qui descend fait demi-tour si W s'annule entre la caméra et l'horizon, et tombe sinon. **Aucune équation du quatrième degré à résoudre, aucun pas à choisir.** La valeur de ce minimum mesure la distance au bord de l'ombre, qu'elle annule.
+> **Réécrit en phase B.1**, après la revue de ChatGPT. La première version cherchait le minimum de W *entre la caméra et l'horizon* et regardait son signe. Quand un rayon part tangentiellement, ce minimum est au départ même et vaut zéro : le signe était celui d'un arrondi. Comme plus haut, c'est un raisonnement interne, contrôlé par le calcul, **sans relecture humaine**.
 
-*Vérification à spin nul* : le minimum est en w = 1/3, et vaut 1 − b²/27. Il s'annule pour b = √27, le paramètre critique.
+Écrire W′(w) = 2w(A + Bw + Cw²), avec A = a² − λ² − η, B = 3k, C = −2a²η et **k = (λ − a)² + η**.
 
-C'est ce verdict qui trace le bord de l'ombre dans `shadow.ts`, à toute distance et pour les deux observateurs.
+**1. k n'est jamais négatif.** k = (p_θ/E)² + (λ/sin θ − a sin θ)² : c'est la constante de Carter K, une somme de carrés.
+
+**2. Hors de l'horizon, W a au plus un minimum local, w\*.** Le crochet g(w) = A + Bw + Cw² ne peut passer du négatif au positif qu'une fois pour w > 0 :
+- si η ≥ 0, g est concave : une parabole tournée vers le bas ne remonte à travers zéro qu'une fois ;
+- si η < 0, g est convexe et sa pente en 0 est B ≥ 0 : elle ne fait que croître ;
+- dans les deux cas, si A ≥ 0, elle part déjà positive : aucun minimum.
+
+    w* = −2A / (B + √(B² + 8a²ηA)),   existe si A < 0, si la racine est réelle et si w* < 1/r₊
+
+**3. Aux deux bouts, W n'est pas négatif.** W(0) = 1. À l'horizon, W = (r₊² + a² − aλ)²/r₊⁴ : un carré.
+
+**4. Conclusion.** Poser W* = W(w*).
+
+| Cas | Racines de W hors de l'horizon | Sort du rayon, suivi vers le passé |
+| --- | --- | --- |
+| Pas de w*, ou W* > 0 | Aucune | Il ne fait jamais demi-tour : **son sens de départ décide** |
+| W* < 0 | Deux, simples, de part et d'autre de w* | w* est infranchissable : **le côté où l'on se trouve décide**, quel que soit le sens de départ. Dehors, tout vient du ciel. Dedans, tout vient du trou noir |
+| W* = 0 | Une, double | En allant vers w*, il s'en approche sans fin : ni capturé, ni échappé. En s'en éloignant : son côté décide |
+
+**Les départs tangentiels n'ont besoin d'aucun cas particulier.** Partir avec w′ = 0, c'est partir *sur* une racine. Si W* < 0, cette racine est d'un côté de w*, et la deuxième ligne répond. Il ne reste d'indécis que le départ tangentiel sur l'orbite critique elle-même : 3 GM/c² à spin nul, où le rayon tourne pour toujours.
+
+*Vérification à spin nul* : w* = 1/3 et W* = 1 − b²/27, nul pour b = √27. Départ tangentiel à r : b² = r³/(r − 2), donc W* < 0 partout sauf à r = 3, et le rayon s'échappe si r > 3, tombe si r < 3.
+
+**Que mesure `margin` ?** |W*|, donc l'écart entre **les constantes** du rayon et celles d'une orbite critique. Ce n'est *pas* W au départ, qui peut être nul loin de tout bord. Et un W* presque nul ne met le rayon au bord de l'ombre que s'il va *vers* w* : c'est le champ `towards`. Sans barrière, `margin` est infini.
+
+**Éviter la soustraction.** Au voisinage de w*, exactement : W(w) = W* + (w − w*)² S(w). À la caméra W = w′², donc W* < 0 revient à |w′| < h, avec h = |w − w*| √S. Le code compare |w′| à h : rien ne s'annule, et un départ tangentiel a w′ = 0 exactement.
+
+**La tolérance, et pourquoi elle n'est pas arbitraire.** Seul doute possible : |w′| et h égaux à l'arrondi près. L'arrondi se propage selon deux pertes de chiffres connues, r² − 2r + a² près de l'horizon (facteur r²/Δ) et l'énergie à l'infini (facteur : l'énergie locale). Une fois ces deux facteurs comptés, le pire de 12 000 rayons, de 1,01 à 100 rayons d'horizon, face à 40 chiffres, est de **2,1 unités** de 2⁻⁵³. La borne est fixée à 16, soit une marge de presque huit. En deçà, la réponse est `undecided`, jamais un sort au hasard. *C'est une borne mesurée et motivée, pas une preuve d'analyse d'erreur.* Premier essai rejeté : 64 unités sans ces facteurs, dépassées jusqu'à 1 200 près de l'horizon.
+
+**Une limite reste.** Au bord de l'ombre, à moins de 10⁻¹² près en direction, ce sont λ et η eux-mêmes qui sont arrondis : le verdict est alors celui du rayon arrondi.
 
 ### Deux passages dans le plan ne tiennent jamais dans un même pas
 
-La hauteur u obéit à u″ = −(η + λ² − a² + 2a²u²)u. La parenthèse ne dépasse pas η + λ² + a². D'après le théorème de comparaison de Sturm, deux zéros successifs de u sont donc séparés d'au moins π/√(η + λ² + a²). Or le pas vaut s/√(η + λ² + a² + 1), avec s ≤ 0,2 : il y a toujours plus de 15 pas entre deux passages. Le shader peut se contenter d'une racine par pas ; le code de référence en cherche jusqu'à trois.
+> Avis favorable de ChatGPT, décembre 2026. Hypothèses et portée précisées en phase B.1.
 
-**Un rayon ne peut pas être tangent au plan** : à u = 0, (u′)² = η. Il le traverse franchement si η > 0, reste dedans si η = 0, ne l'atteint jamais si η < 0. Les rayons rasants sont ceux où η est petit : ils traversent, très en biais.
+**Énoncé.** Sur une solution *exacte*, non contenue dans le plan, deux passages successifs sont séparés d'au moins π/√(η + λ² + a²) en temps de Mino.
+
+**Hypothèses** : |a| < 1 ; λ et η finis et constants ; rayon hors de l'horizon ; −1 ≤ u ≤ 1, avec u = cos θ.
+
+**Démonstration.** u″ = −q u avec q = η + λ² − a² + 2a²u². Comme u² ≤ 1, q ≤ M = η + λ² + a². Et M ≥ 0, car η + λ² + a²u² = |n′|². Le théorème de comparaison de Sturm, contre v″ = −Mv, donne la séparation π/√M. Le pas vaut s/√(max(η + λ², 0) + a² + 1), plus petit que s/√M : il y a donc plus de π/s pas entre deux passages, soit plus de 15 pour s ≤ 0,2.
+
+| Cas dégénéré | Ce qui se passe |
+| --- | --- |
+| **Coplanaire** : u = u′ = 0 au départ, donc η = 0 | Par unicité de la solution, u reste nul. Le théorème ne s'applique pas : pas de passages isolés. Signalé `coplanar` |
+| η = 0, hors du plan | u′ = 0 en u = 0 : le plan ne peut être atteint en un temps fini. Si \|λ\| < \|a\|, le rayon peut s'en approcher sans fin |
+| η < 0 | Le plan n'est jamais atteint : on aurait (u′)² = η < 0 |
+| η > 0 | (u′)² = η au passage : il est franc, jamais tangent. Un η très petit donne un rayon rasant, qui traverse très en biais |
+| M = 0 | Rayon couché sur l'axe (λ = 0, η = −a²), ou radial à spin nul. u ne change pas : aucun passage |
+
+**Ce que la démonstration ne couvre pas.** Elle porte sur la solution continue. Le programme, lui, relie ses points par une cubique, qui peut avoir trois racines. Pour un rayon très rasant, une erreur de calcul comparable à √η pourrait créer ou supprimer un passage. Là, seules les mesures parlent :
+
+- `rays.ts` cherche toutes les racines de la cubique, jusqu'à trois ;
+- le shader n'en cherche qu'une par pas ;
+- au pas 0,1, sur 36 000 rayons, la liste des passages est celle de la référence, sauf pour 2 dans `rays.ts` (quatre premiers passages comparés) et aucun dans le shader (trois premiers). Les deux exceptions sont un passage au ras de l'horizon, vu ou manqué. Au pas 0,2 : 22 et 1 ; au pas 0,05 : 1 et 0.
 
 ### Région photonique et ombre
 
@@ -147,6 +194,12 @@ Les rayons qui tournent sans fin sont sur des orbites sphériques de rayon r_p, 
 
     λ(r_p) = −[r_p²(r_p − 3) + a²(r_p + 1)] / [a(r_p − 1)]
     η(r_p) = r_p³[4a² − r_p(r_p − 3)²] / [a²(r_p − 1)²]
+
+**Chercher le bord, pour n'importe quel observateur.** `shadowEdge` procède par dichotomie, et une dichotomie suppose un début dans l'ombre, une fin hors de l'ombre et **un seul** bord entre les deux. Autour de la direction « avant » d'un observateur immobile, c'est faux près de la limite statique : le trou noir peut y occuper même la direction opposée. Mesuré sur 7 440 demi-plans : 384 exceptions, toutes là.
+
+La recherche se fait donc dans le **repère principal** (observateur de Carter, vitesse angulaire a/(r² + a²)), puis la direction trouvée est ramenée à l'observateur. Dans ce repère, d'après Perlick et Tsupko 2022, texte entre leurs équations 45 et 46 : droit devant est le rayon principal entrant, droit derrière le rayon principal sortant, et à chaque angle autour de cet axe correspond exactement une orbite sphérique, donc un seul bord. Contrôlé sur 8 736 demi-plans, de 1,01 rayon d'horizon à 120 GM/c² : aucune exception. Conséquence pour l'appelant : l'angle demandé se compte dans ce repère, et le résultat donne la direction dans celui de l'observateur. À spin nul, les deux coïncident.
+
+**Domaine** : tout observateur hors de l'horizon, ergosphère comprise pour un ZAMO. Une partie de la lumière que ce dernier reçoit n'a pas d'énergie positive au loin : elle ne peut venir du ciel, et compte dans l'ombre.
 
 Le bord de l'ombre est l'ensemble des directions qui portent ces constantes. Pour un observateur lointain (Perlick et Tsupko, 57) : α = −λ/sin i, β = ±√(η + a²cos²i − λ²cot²i). **Exact**, à distance finie aussi, à condition de passer par le repère local de l'observateur.
 
@@ -318,7 +371,7 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 
 ## 8. Sources
 
-*Vérifiée* : document ouvert, équations retrouvées. *Partielle* : ouvert, seules les parties citées ont été lues. *Non consultée* : rien n'en est tiré directement.
+Les mêmes mots qu'au registre de l'application, et un test les compare. *Vérifiée* : document ouvert, ce qui est utilisé y a été retrouvé ; cela ne veut pas dire lu en entier. *Partielle* : document ouvert, une partie seulement de ce qui est utilisé a été retrouvée, ou une partie seulement a été lue sans tout contrôler. *Extraits* : des passages du document lus, pas le document ; aucun ici. *Non consultée* : rien du document n'a été lu ; il est connu par ceux, ouverts, qui le citent.
 
 | Référence | Statut | Ce qui y a été lu |
 | --- | --- | --- |
@@ -330,8 +383,8 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 | S. E. Gralla, A. Lupsasca 2020, « Null geodesics of the Kerr exterior », arXiv [1910.12881](https://arxiv.org/abs/1910.12881) v3 | **Vérifiée** | 19, 38, 95, B13, B35 à B59 : programmées et comparées |
 | Récit de R. P. Kerr 2007, « Discovering the Kerr and Kerr-Schild metrics », arXiv [0706.1109](https://arxiv.org/abs/0706.1109) | Partielle | Début, jusqu'à la forme de Kerr-Schild (1.27), par l'auteur de la solution |
 | J.-P. Luminet 1979, A&A 75, 228 | **Vérifiée** en v0.2.3 | Valeurs du maximum. Coquille √3/3 dans son équation 15 |
-| M. A. Abramowicz, P. C. Fragile 2013, arXiv [1104.5499](https://arxiv.org/abs/1104.5499) | Partielle | § 5.3, conditions au bord interne |
-| O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne 2015, arXiv [1502.03808](https://arxiv.org/abs/1502.03808) | Partielle | § 1 et 2, annexe A.1 à A.3 |
+| M. A. Abramowicz, P. C. Fragile 2013, arXiv [1104.5499](https://arxiv.org/abs/1104.5499) | **Vérifiée** | § 5.3, conditions au bord interne. Lue en partie seulement |
+| O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne 2015, arXiv [1502.03808](https://arxiv.org/abs/1502.03808) | **Vérifiée** | § 1 et 2, annexe A.1 à A.3. Lue en partie seulement |
 | C. T. Cunningham, J. M. Bardeen 1973, ApJ 183, 237 | Partielle | Résumé |
 | J. Dexter, E. Agol 2009, arXiv [0903.0620](https://arxiv.org/abs/0903.0620) | Partielle | Introduction, § 5 (précision et vitesse) |
 | C. Chan, D. Psaltis, F. Özel 2013, GRay, arXiv [1303.5057](https://arxiv.org/abs/1303.5057) | Partielle | Méthode, difficulté au pôle, mesures |

@@ -18,7 +18,7 @@ const NOTE = (from: string): string => `> Écrit à partir de \`${from}\` par \`
 const cell = (s: string): string => s.replaceAll('|', '\\|').replaceAll('\n', ' ');
 const list = (title: string, items: readonly Localized<string>[]): string[] => (items.length ? [`- **${title}**`, ...items.map((i) => `  - ${i.fr}`)] : []);
 const STATUS: Record<SourceStatus, string> = {
-  verified: 'Vérifiée', partial: 'Partielle', excerpts: 'Par extraits', unverified: 'Non vérifiée', recheck: 'À vérifier de nouveau', superseded: 'Remplacée',
+  verified: 'Vérifiée', partial: 'Partielle', excerpts: 'Par extraits', indirect: 'Citée, non consultée', unread: 'Non consultée', recheck: 'À vérifier de nouveau', superseded: 'Remplacée',
 };
 const USE = { cited: 'citée comme référence ; le document n’est pas livré', shipped: 'données transformées et livrées avec l’application', tests: 'extrait utilisé par les tests, non livré' };
 const NATURE: Record<Nature, string> = { theory: 'modèle théorique', approximation: 'approximation', observation: 'données observées', artistic: 'choix artistique' };
@@ -38,11 +38,11 @@ function sources(): string {
     '# Sources', '', NOTE('src/data/sources.ts'),
     `${SOURCE_IDS.length} sources. ${(Object.keys(STATUS) as SourceStatus[]).filter((s) => count(s) > 0).map((s) => `${STATUS[s]} : ${count(s)}`).join('. ')}.`,
     '',
-    '« Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : le document n’a jamais été ouvert.',
+    '« Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : des passages du document ont été lus, pas le document. « Citée, non consultée » : rien du document n’a été lu ; d’autres, qui ont été ouverts, le citent et sont nommés. « Non consultée » : rien n’a été lu, et rien d’ouvert ne dit ce qu’il contient.',
     '',
     '« Licence », « Droits » et « Utilisation par AETHER » sont trois choses différentes. « Non relevé » veut dire que l’information n’a pas été lue, pas qu’elle n’existe pas.',
     '',
-    '**Champ `access`.** Avant la v0.2.3, une source ne portait que `opened` ou `excerpt`. Ce champ garde son sens et se déduit maintenant du statut : `opened` pour une source vérifiée ou partielle, `excerpt` sinon.',
+    '**Champ `access`.** Avant la v0.2.3, une source ne portait que `opened` ou `excerpt`. Il se déduit maintenant du statut : `opened` si le document a été ouvert, `excerpt` si seuls des extraits en ont été lus, `unconsulted` sinon.',
     '',
     ...SOURCE_IDS.flatMap((id) => {
       const s = SOURCES[id];
@@ -52,6 +52,7 @@ function sources(): string {
         `- **Lien** : <${s.url}>`,
         `- **DOI** : ${s.doi ?? 'non renseigné'} ; **arXiv** : ${s.arxiv ?? 'non renseigné'} ; **version** : ${s.version ?? 'non renseignée'}`,
         `- **Statut** : ${STATUS[s.check.status]} ; **consultée** : ${s.check.on ?? 'jamais'} ; **lu** : ${s.check.read.fr}`,
+        ...(s.check.through ? [`- **Connue par** : ${s.check.through.map((x) => short(x as (typeof SOURCE_IDS)[number])).join(' ; ')}`] : []),
         `- **Licence** : ${s.license ? `${s.license.name.fr}. ${s.license.covers.fr}` : 'non relevée'}`,
         `- **Droits** : ${s.owner ?? 'titulaire non relevé'}`,
         `- **Utilisation par AETHER** : ${USE[ASSETS.find((a) => a.source === id)?.shipped === undefined ? 'cited' : ASSETS.find((a) => a.source === id)?.shipped ? 'shipped' : 'tests']}`,

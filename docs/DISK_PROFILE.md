@@ -102,11 +102,19 @@ Changeront aussi : la température maximale et la longueur d'onde affichées dan
 
 Mêmes réglages, même exposition, puis exposition ajustée si nécessaire, à qualité Ultra sur une vraie carte graphique :
 
-| Vue | Bord interne |
-| --- | --- |
-| De face, 23 r_s | 3 et 6 r_s |
-| De près, 8 r_s | 3 r_s |
-| D'en haut, 30 r_s | 3 et 6 r_s |
-| Presque par la tranche | 3 r_s |
+**Les huit configurations**, arrêtées le 24 décembre 2026. Les six premières étaient déjà là ; les deux dernières viennent de la revue de la phase B.
 
-Pour chaque vue : avant, après, et la différence amplifiée. Une série avec Doppler et décalage coupés isole l'effet du profil. L'écart E-17 se ferme quand les tests passent **et** que le fondateur a validé ces images.
+| N° | Vue | Distance | Bord interne |
+| --- | --- | --- | --- |
+| 1 | De face | 23 r_s | 3 r_s |
+| 2 | De face | 23 r_s | 6 r_s |
+| 3 | De près | 8 r_s | 3 r_s |
+| 4 | D'en haut | 30 r_s | 3 r_s |
+| 5 | D'en haut | 30 r_s | 6 r_s |
+| 6 | Presque par la tranche | Celle de la vue existante | 3 r_s |
+| **7** | **De près** | **8 r_s** | **6 r_s** |
+| **8** | **Presque par la tranche, même caméra que la 6** | **Idem** | **6 r_s** |
+
+Chaque vue est ainsi montrée avec les deux bords.
+
+Pour chaque configuration, à **exposition identique** : avant, après, et la différence amplifiée, avec le facteur d'amplification écrit sur l'image. Une **série complémentaire**, Doppler et décalage coupés, isole l'effet du profil thermique. Les trois traitements de l'éclat n'en font pas partie : ils restent en phase D. L'écart E-17 se ferme quand les tests passent **et** que le fondateur a validé ces images.

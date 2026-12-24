@@ -1,3 +1,5 @@
 __pycache__/
 *.bin
 gpu-rays.json
+inner.json
+rounding-input.json

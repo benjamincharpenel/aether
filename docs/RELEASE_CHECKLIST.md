@@ -9,7 +9,7 @@ Réussi : preuve disponible. Échoué. Non réalisé : personne ne l'a fait. Blo
 | 1 | Validation du fondateur pour cette version | Réussi | RESONANCE v0.2.4 validée le 22 décembre 2026. N'autorise pas la publication |
 | 2 | Autorisation explicite de publier | Bloqué | AETHER reste privé |
 | 3 | Respect de la charte | Non réalisé | Écarts ouverts : [CHARTER_GAPS.md](CHARTER_GAPS.md) |
-| 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI restent par extraits |
+| 4 | Sources vérifiées | Réussi, avec deux réserves | 39 sur 41 ouvertes ; Hawking 1975 et la page de l'UAI n'ont pas été consultées, seulement citées d'après d'autres |
 | 5 | Relecture scientifique externe | Non réalisé | Aucun spécialiste |
 | 6 | Température du disque | Non réalisé | Profil relativiste retenu pour la 0.3.0 : [DISK_PROFILE.md](DISK_PROFILE.md) |
 | 7 | Avis de licence livrés | Réussi | Contrôlé à chaque build |

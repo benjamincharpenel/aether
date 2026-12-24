@@ -38,21 +38,41 @@ Sept mesures différentes, à ne jamais confondre :
 | Erreur angulaire | Écart sur la direction du ciel, *après* la lentille |
 | Erreur d'intersection | Écart sur le point du disque : rayon et azimut |
 | Erreur de classement | Un rayon capturé dit échappé, ou l'inverse |
-| **Déplacement dans l'image** | De combien il faut bouger à l'écran pour annuler l'erreur. **C'est ce que l'œil verrait** |
+| **Déplacement dans l'image** | De combien il faut bouger à l'écran pour annuler l'erreur. Une grandeur géométrique : **elle ne dit pas si une personne le verrait** |
 | Rayons non résolus | Ni capturés, ni échappés : on ne sait pas |
 | Taille de l'échantillon et conditions | Sans elles, les autres nombres ne veulent rien dire |
 
-**L'erreur angulaire et le déplacement dans l'image diffèrent beaucoup.** Au bord de l'ombre, la lentille comprime tout le ciel dans une bande plus fine qu'un pixel : une grande erreur sur le ciel y est un déplacement invisible. Près d'un point où la lentille étire le ciel, c'est l'inverse.
+**L'erreur angulaire et le déplacement dans l'image diffèrent beaucoup.** Au bord de l'ombre, la lentille comprime tout le ciel dans une bande plus fine qu'un pixel : une grande erreur sur le ciel y est un très petit déplacement. Près d'un point où la lentille étire le ciel, c'est l'inverse.
+
+### Comment une erreur devient un déplacement
+
+`research/kerr/b/matrix.mjs`, fonction `shift`. Pour chaque rayon du champ et du bord :
+
+1. **L'erreur** e : sur le ciel, la différence des deux directions unitaires ; sur le disque, celle des deux points (r cos φ, r sin φ).
+2. **La dérivée** J : le rayon est suivi de nouveau, en double précision et au pas 0,05, depuis deux directions voisines, écartées de 10⁻⁷ rad.
+3. **Le déplacement** δ : la plus petite solution de J δ = e, au sens des moindres carrés. |δ| est un angle, divisé par **6,46 × 10⁻⁴ rad, la taille d'un pixel au centre de l'image** en 1080p.
+
+**Ce que cette méthode suppose, et où elle cède** :
+
+| Limite | Conséquence |
+| --- | --- |
+| Elle remplace la lentille par sa tangente | Contrôlé en B.1 : le rayon est suivi depuis la direction déplacée, et l'on regarde ce qui reste de l'erreur. **Moins d'un dixième pour 9 258 rayons sur 9 278 et 10 948 passages sur 10 987** |
+| Près d'une caustique, J devient presque singulière | Le nombre obtenu n'est plus un déplacement mais le signe d'un point mal conditionné. Au-dessus d'un dixième de pixel, la solution est alors cherchée pas à pas, et les deux nombres sont donnés |
+| De l'autre côté d'une caustique | Aucune direction voisine ne mène au point erroné : pas de déplacement du tout. Un cas |
+| Le pixel est celui du centre | Dans un coin de l'image, un pixel couvre un angle jusqu'à 1,5 fois plus petit : le déplacement y est sous-estimé d'autant |
+| Une image a des centaines de milliers de rayons | Un tirage de quelques milliers ne montre pas ses pires pixels |
+
+**Ce n'est pas une mesure de perception.** Un déplacement d'un dixième de pixel peut scintiller en mouvement, un déplacement d'un pixel peut passer inaperçu dans une zone unie. En juger demande des images et des personnes, en phase D.
 
 ### Où étaient les erreurs
 
 La phase B a trouvé trois causes, corrigées dans le shader de diagnostic :
 
-1. **Les sinus et cosinus de la carte graphique.** La norme leur permet une erreur de l'ordre de 5 × 10⁻⁴. Le même calcul, avec eux puis avec des polynômes, passe de 9,2 × 10⁻⁵ à 5,2 × 10⁻⁶ rad au centile 99. **C'était l'essentiel du 9,1 × 10⁻⁵ de la phase A.**
+1. **Les sinus et cosinus du rendu logiciel.** La norme leur permet une erreur de l'ordre de 5 × 10⁻⁴, et SwiftShader, seul environnement mesuré, s'en approche assez pour que cela compte. **Une vraie carte peut être meilleure ou pire : ce n'est pas mesuré.** Les polynômes, eux, ne dépendent que des additions et des multiplications. Le même calcul, avec eux puis avec des polynômes, passe de 9,2 × 10⁻⁵ à 5,2 × 10⁻⁶ rad au centile 99. **C'était l'essentiel du 9,1 × 10⁻⁵ de la phase A.**
 2. **L'entraînement interpolé en ligne droite** à l'intérieur d'un pas. Il est maintenant intégré.
 3. **L'ordre des événements** : un rayon pouvait s'arrêter sans compter un passage dans le plan situé plus tôt dans le même pas.
 
-![Sinus et cosinus de la carte, ou polynômes](../../research/kerr/figures/b-trigonometry.png)
+![Sinus et cosinus du rendu logiciel, ou polynômes](../../research/kerr/figures/b-trigonometry.png)
 
 Les résultats de la phase B, sur 168 configurations, sont dans [KERR.md](KERR.md).
 

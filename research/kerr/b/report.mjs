@@ -6,6 +6,8 @@ const load = (name) => JSON.parse(readFileSync(new URL(`results/${name}.json`, h
 const m = load('matrix');
 const cross = load('crosscheck');
 const observers = load('observers');
+const inner = load('inner-summary');
+const borders = load('boundaries');
 const up = (n) => [...String(n)].map((d) => (d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])).join('');
 const fr = (x, digits = 2) => {
   if (x === null || x === undefined) return '';
@@ -38,10 +40,10 @@ const fill = {
   AZIMUTH: `shader, champ de l'application, ${fr(field.onDisk.azimuth.median)} rad en médiane, ${fr(field.onDisk.azimuth.p99)} au centile 99, ${fr(field.onDisk.azimuth.max)} au maximum ; bord de l'ombre, ${fr(edge.onDisk.azimuth.median)}, ${fr(edge.onDisk.azimuth.p99)} et ${fr(edge.onDisk.azimuth.max)}.`,
   IMAGES: `${main01.byImage.map((s, k) => `${['première', 'deuxième', 'troisième'][k]}, ${int(s.n)} passages, centile 99 de ${fr(s.p99)}`).join(' ; ')}.`,
   SCREEN: table(['Ce que l’on voit', 'Zone', 'Points', 'Médiane (pixels)', 'Centile 95', 'Centile 99', 'Maximum'], [['Ciel', 'screen'], ['Disque, toutes images', 'diskScreen']].flatMap(([what, k]) => [['Champ de l’application', field], ['Bord de l’ombre', edge]].map(([label, s]) => [what, label, ...four(s[k], m.pixel)]))),
-  OVER: m.largest.length, N_SCREEN: int(main01.screen.n), MAXPX: fr(m.largest[0].screenPixels), STRETCH: int(Math.round(m.largest[0].stretching / 1000) * 1000),
-  LARGEST: table(['Déplacement (pixels)', 'Erreur sur le ciel (rad)', 'Étirement du ciel', 'Spin', 'Distance', 'Zone'], m.largest.map((x) => [fr(x.screenPixels), fr(x.skyError), `× ${fr(x.stretching)}`, comma(x.spin), `${x.distance} r_s`, x.band === 1 ? 'champ' : 'bord'])),
+  OVER: m.largest.length, N_SCREEN: int(main01.screen.n), MAXPX: fr(m.largest[0].screenPixels), REST: fr(m.largest[0].linearLeft), STRETCH: int(Math.round(m.largest[0].stretching / 1000) * 1000),
+  LARGEST: table(['Estimation (pixels)', 'Déplacement résolu', 'Erreur sur le ciel (rad)', 'Étirement du ciel', 'Spin', 'Distance', 'Zone'], m.largest.map((x) => [fr(x.screenPixels), x.realPixels === null ? 'aucun trouvé' : fr(x.realPixels), fr(x.skyError), `× ${fr(x.stretching)}`, comma(x.spin), `${x.distance} r_s`, x.band === 1 ? 'champ' : 'bord'])),
   DISK_OVER: m.largestOnDisk.length, DISK_OVER1: m.largestOnDisk.filter((c) => c.screenPixels > 1).length, N_DISK: int(field.diskScreen.n + edge.diskScreen.n),
-  LARGEST_DISK: table(['Déplacement (pixels)', 'Erreur relative sur le disque', 'Étirement', 'Rayon', 'Spin', 'Distance', 'Inclinaison', 'Image'], m.largestOnDisk.slice(0, 8).map((x) => [fr(x.screenPixels), fr(x.relativeError), `× ${fr(x.stretching)}`, `${fr(x.radius)} GM/c²`, comma(x.spin), `${x.distance} r_s`, `${x.inclination}°`, x.image])),
+  LARGEST_DISK: table(['Estimation (pixels)', 'Déplacement résolu', 'Erreur relative sur le disque', 'Étirement', 'Rayon', 'Spin', 'Distance', 'Inclinaison', 'Image'], m.largestOnDisk.slice(0, 8).map((x) => [fr(x.screenPixels), x.realPixels === null ? 'aucun trouvé' : fr(x.realPixels), fr(x.relativeError), `× ${fr(x.stretching)}`, `${fr(x.radius)} GM/c²`, comma(x.spin), `${x.distance} r_s`, `${x.inclination}°`, x.image])),
   OBSERVERS: table(['Distance', 'Spin', 'Vitesse du statique vu par le ZAMO', 'Écart maximal', 'En pixels de 1080p', 'Bords de l’ombre, statique', 'Bords de l’ombre, ZAMO', 'Énergie reçue, ZAMO sur statique'],
     observers.filter((o) => o.inclination === 89).map((o) => [`${o.distance} r_s`, comma(o.spin), `${fr(Math.abs(o.beta))} c`, `${fr(o.shiftDeg.max)}°`, fr(o.shiftPixels1080.max), ...[o.shadowDeg.static, o.shadowDeg.zamo].map((s) => `${s[1].toFixed(2).replace('.', ',').replace('-', '−')}° et +${s[0].toFixed(2).replace('.', ',')}°`), o.energyRatio.map((x) => x.toFixed(3).replace('.', ',')).join(' à ')])),
   CRITERIA: [
@@ -52,6 +54,11 @@ const fill = {
     ['Valeurs non finies, 36 000 rayons', 'Aucune', String(steps.reduce((n, s) => n + all('shader', s).reduce((k, g) => k + g.unresolved, 0), 0)), true],
     ['Bord de l’ombre contre les orbites sphériques', '10⁻³ GM/c²', 'moins de 2 × 10⁻⁶, 576 directions', true],
   ].map(([a, b, c, ok]) => `| ${a} | ${b} | ${c} | ${ok ? 'Tenu' : '**Dépassé**'} |`).join('\n'),
+  LINEAR: Object.entries({ Ciel: 'sky', Disque: 'disk' }).map(([name, k]) => `${name} : ${int(m.linear[k].all.underTenth)} sur ${int(m.linear[k].all.n)}`).join('. '),
+  INNER: `${int(inner.rays)} rayons, dont ${int(inner.tangential)} tangentiels : ${inner.verdict_wrong} mal classé par le verdict, ${inner.trace_wrong} par le trajet. Direction du ciel : ${fr(inner.sky.median)} rad en médiane, ${fr(inner.sky.worst)} au maximum, pas 0,02`,
+  BOUNDARY: `${borders.boundary_rays} départs, ${borders.different.length} différence`,
+  BEYOND: `${borders.wound_rays} rayons enroulés près du bord de l'ombre : ${borders.more_than_three} ont plus de trois passages, jusqu'à ${borders.most}, soit ${borders.crossings_beyond} passages dont le shader ne garde pas la place. Leur **nombre** est celui de \`rays.ts\` sauf pour ${borders.other_count} rayons, où un passage au ras de l'horizon, à moins de 3 % de lui et donc sous tout disque, est vu par l'un et pas par l'autre`,
+  LISTS: `${steps.map((s) => `pas ${comma(s)}, ${all('cpu', s).reduce((n, g) => n + g.otherList, 0)} pour \`rays.ts\` et ${all('shader', s).reduce((n, g) => n + g.otherList, 0)} pour le shader`).join(' ; ')}`,
   WRONG02: m.shader.main['0.2'].wrongFate,
 };
 void lost;

@@ -10,7 +10,12 @@
 | `arbitrate.py` | Rayons au bord de l'ombre, tranchés en trente chiffres |
 | `matrix.mjs` | Le TypeScript de l'application et le shader contre les références. Écrit la matrice |
 | `diagnostic.glsl` | `observer.ts` et `rays.ts`, en simple précision |
+| `shade.mjs` | Exécute le shader de diagnostic sur une liste de rayons |
 | `observers.mjs` | Statique contre ZAMO |
+| `inner.py`, `inner.mjs` | Phase B.1 : rayons de référence sous 4 GM/c², puis le TypeScript contre eux |
+| `boundaries.mjs` | Phase B.1 : départs sur les surfaces d'arrêt, shader contre TypeScript ; passages au-delà du troisième |
+| `halfplanes.py` | Phase B.1 : chaque demi-plan rencontre-t-il le bord de l'ombre une seule fois ? |
+| `rounding.mjs`, `rounding.py` | Phase B.1 : arrondi réel des grandeurs comparées par `verdict`, face à 40 chiffres |
 | `figures.py`, `report.mjs` | Figures, puis `KERR.md` à partir de `KERR.template.md` |
 
 ## Refaire
@@ -27,6 +32,16 @@ node --max-old-space-size=6000 research/kerr/b/matrix.mjs && node research/kerr/
 
 ```bash
 python research/kerr/b/figures.py && node research/kerr/b/report.mjs
+```
+
+Phase B.1 :
+
+```bash
+cd research/kerr/b && python -W ignore inner.py && python -W ignore halfplanes.py
+```
+
+```bash
+node research/kerr/b/inner.mjs && node research/kerr/b/boundaries.mjs && node research/kerr/b/rounding.mjs && python research/kerr/b/rounding.py
 ```
 
 `gold.py` demande une demi-heure environ et n'a pas à être relancé : ses valeurs sont figées. Les tirages ont une graine fixe.

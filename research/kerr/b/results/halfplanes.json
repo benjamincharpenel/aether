@@ -1,0 +1,39 @@
+{
+ "static": {
+  "half_planes": 7440,
+  "ok": 7056,
+  "backward falls": 384,
+  "first_exceptions": [
+   [
+    [
+     -0.998,
+     2.11,
+     60,
+     0
+    ],
+    [
+     -0.998,
+     2.11,
+     60,
+     15
+    ],
+    [
+     -0.998,
+     2.11,
+     60,
+     30
+    ]
+   ]
+  ]
+ },
+ "zamo": {
+  "half_planes": 8736,
+  "ok": 8736,
+  "first_exceptions": []
+ },
+ "principal": {
+  "half_planes": 8736,
+  "ok": 8736,
+  "first_exceptions": []
+ }
+}

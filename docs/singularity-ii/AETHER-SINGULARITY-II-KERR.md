@@ -1,20 +1,125 @@
-# AETHER — SINGULARITY II v0.3.0 — Phase B : KERR
+# AETHER — SINGULARITY II v0.3.0 — Phase B : KERR, corrigée (B.1)
 
 > Dossier autonome, pour revue indépendante. Écrit par un assistant, sans relecture humaine à ce jour. Branche `singularity-ii-v0.3.0`, partie de `b300878` (phase A). Fichier produit par `research/consolidate-kerr.mjs` : corriger les documents d'origine, pas celui-ci.
 
-## Ce qui est demandé à la revue
+## Ce qui est demandé à cette seconde revue
 
-1. **Conditions initiales, signes et sens d'intégration** (partie 2, § 3) : une ambiguïté subsiste-t-elle ?
-2. **L'observateur statique** (partie 1, et `observer.ts`) : la poussée depuis le ZAMO et la forme régulière sur l'axe sont-elles justes ?
-3. **Le verdict sans suivre le rayon** (partie 2, § 3, et `shadow.ts`) : le raisonnement sur le minimum du potentiel couvre-t-il tous les cas utiles, rayons sortants compris ?
-4. **L'ordre des événements** (partie 1, et `rays.ts`) : un cas échappe-t-il encore ?
-5. **La démonstration par Sturm** qu'un pas ne contient jamais deux passages (partie 2, § 3) tient-elle ?
-6. **La rectification des affirmations de précision** (partie 4) est-elle complète ?
-7. **La fiche affichée au public** (annexe A) : distingue-t-elle bien le publié du dérivé, et le préparé du disponible ?
+La première revue a donné une validation conditionnelle. La partie 1 y répond.
 
-## Partie 1. SINGULARITY II, phase B : KERR
+1. **La barrière unique** (partie 3, § 3) : les quatre étapes de la démonstration tiennent-elles, le cas η < 0 et l'ergosphère compris ?
+2. **La tolérance du verdict** (partie 3, § 3, et `shadow.ts`) : le raisonnement sur les deux pertes de chiffres est-il recevable, sachant qu'il est mesuré et non prouvé ?
+3. **Le bord de l'ombre dans le repère principal** : reste-t-il une position hors de l'horizon où la recherche serait mal posée ?
+4. **Les frontières** (partie 4) : une situation manque-t-elle au tableau ?
+5. **La conversion en pixels** (partie 5) : ses limites sont-elles toutes dites ?
+6. **Les statuts des sources** (annexe A, et partie 3, § 8) : la distinction entre lue, lue par extraits, citée et non consultée est-elle claire ?
 
-> 22 décembre 2026. Fondations physiques et numériques du trou noir en rotation. **L'image d'AETHER n'a pas changé** : rien de ce qui suit n'y est branché. Dans l'attente de la revue de ChatGPT et de la validation du fondateur.
+## Partie 1. SINGULARITY II, phase B.1 : corrections de KERR
+
+> 24 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `a775b55` (phase B). Réponse à la revue de ChatGPT, qui a donné une validation conditionnelle à la phase B. **L'image, le son et les shaders d'AETHER n'ont pas changé**, et rien n'est branché. La phase C n'est pas commencée.
+
+### En bref
+
+- **Les contre-exemples de la revue sont tous exacts.** Reproduits avant toute modification.
+- **Le défaut principal était plus large que signalé.** Face à une référence indépendante, l'ancien verdict se trompait pour 480 rayons sur 5 030 près du trou noir, tous des départs tangentiels. Il n'en reste aucun.
+- **`trace`, qui suit le rayon, n'avait pas ce défaut** : 0 erreur sur les mêmes 5 030 rayons, avant comme après.
+- **Aucun résultat de la matrice des 168 configurations n'a changé.** Elle ne pouvait pas voir ces défauts : aucun rayon n'y partait tangentiellement, aucune caméra n'y était sous 4 GM/c².
+- En cherchant, **cinq autres défauts** ont été trouvés. Ils sont dits plus bas.
+
+### Contre-exemples de la revue
+
+| Observation | Verdict | Avant | Après |
+| --- | --- | --- | --- |
+| Départ tangentiel à 6, 16 et 120 GM/c², spin nul | **Confirmée** | Capturé | Échappé, comme le rayon suivi |
+| Bord de l'ombre à 2,5 GM/c² | **Confirmée** | 90,000° | 111,640506°, valeur de Synge |
+| Départ sur la surface `until`, vers l'extérieur | **Confirmée** | Non résolu, 100 pas | Échappé, 0 pas |
+| `margin` nul ne veut pas dire « bord de l'ombre » | **Confirmée** | 2 × 10⁻¹⁶ à 16 GM/c² | 9,84 : la distance à l'orbite critique |
+| Commentaire « les photons ne passent pas par l'axe » | **Confirmée** : faux tel qu'écrit | | Corrigé |
+| Sources « par extraits », jamais consultées | **Confirmée**, et élargie | 3 signalées | 5 corrigées |
+
+**Aucune observation n'a dû être réfutée.** Deux précisions seulement :
+
+- À 46 GM/c², l'ancien code répondait juste, et à 4 aussi : l'arrondi tombait du bon côté. Le défaut n'est donc pas une question de distance, mais de hasard. Avec un spin de 0,5, c'est 16 qui était juste et 46 qui était faux.
+- À 3 GM/c², spin nul, départ tangentiel, il n'y a pas de bonne réponse à retrouver : c'est l'orbite critique. Le verdict est maintenant `undecided`, et le rayon suivi, `unresolved`.
+
+### Causes réelles
+
+1. **Verdict.** Le code cherchait le minimum du potentiel W *entre la caméra et l'horizon* et testait son signe. Pour un départ tangentiel, ce minimum est au départ même et vaut exactement zéro en théorie. Le signe testé était celui d'un arrondi.
+2. **Bord de l'ombre.** `shadowEdge` s'appuie sur ce verdict. Sous la sphère des photons, le bord est au-delà de 90° ; la dichotomie butait sur 90°, là où le verdict devenait faux.
+3. **Frontières.** Le début d'un pas appartient au pas précédent, ce qui est juste au milieu d'un trajet. Au tout premier pas, il n'y a pas de pas précédent : l'arrivée sur la surface n'était comptée par personne.
+
+### Corrections
+
+**Le verdict repose maintenant sur une propriété démontrée** : hors de l'horizon, W a au plus un minimum local, w\*. S'il est négatif, il forme une barrière infranchissable, et **le côté où se trouve la caméra décide, quel que soit le sens de départ**. S'il est positif, le rayon ne fait jamais demi-tour et son sens décide. Démonstration, racines simples et doubles, trajets asymptotiques : PHYSICS.md, § 3.
+
+**Aucun epsilon choisi pour faire passer un cas.** Les départs tangentiels tombent dans le cas général. Une tolérance n'existe que pour les rayons qui visent l'orbite critique à l'arrondi près. Elle vient d'une mesure : le pire arrondi, sur 12 000 rayons face à 40 chiffres, est de 2,1 unités, et la borne est fixée à 16. Mon premier choix, 64 unités sans tenir compte de l'horizon, était faux ; la mesure l'a montré avant qu'il ne serve.
+
+**Le bord de l'ombre se cherche dans un autre repère**, le seul où l'on sait qu'il est rencontré une fois et une seule (Perlick et Tsupko 2022, § de l'équation 45). Le domaine n'a pas été réduit : tout observateur hors de l'horizon.
+
+**Les frontières ont des règles écrites** : CONVENTIONS.md. Partir hors du domaine est désormais une erreur.
+
+### Trouvé en plus de la revue
+
+1. **Près de la limite statique, le trou noir peut couvrir jusqu'à la direction opposée.** Corriger le seul verdict n'aurait pas suffi : la recherche du bord y était mal posée pour un observateur immobile. 384 demi-plans sur 7 440 concernés, tous à 2,2 GM/c² ou moins. Aucune position de la caméra d'AETHER n'y est.
+2. **Le « maximum de 5,2 pixels » de la phase B n'était pas un déplacement.** L'estimation linéaire n'y a pas de sens, et aucune direction voisine ne mène au point erroné. Sur le disque, 4,1 devient 3,3 une fois résolu exactement. L'estimation tient à un dixième près pour 99,8 % des rayons et 99,6 % des passages.
+3. **Quelques listes de passages différaient de la référence**, ce que la phase B ne disait pas : 2 sur 36 000 au pas 0,1. Toujours un passage au ras de l'horizon, sous tout disque possible.
+4. **Hawking 1975 et la page de l'UAI** portaient le même statut inexact que les trois sources signalées.
+5. **« Partielle » avait deux sens**, l'un dans PHYSICS.md, l'autre au registre. Deux lignes de PHYSICS.md alignées.
+
+### Avant et après
+
+| Contrôle | Avant | Après |
+| --- | --- | --- |
+| Verdict jusqu'à 4 GM/c², face à Kerr-Schild, 5 030 rayons | 480 faux | **0** |
+| Dont départs tangentiels, 1 632 | 480 faux | **0** |
+| Rayon suivi, mêmes rayons | 0 faux | 0 |
+| Bord de l'ombre à spin nul, sept distances, face à Synge | Faux à 2,5 | 10⁻¹¹ rad ; 10⁻⁷ à 3 GM/c² |
+| Départs sur ou près d'une frontière, shader contre TypeScript | Non contrôlé | 324 sur 324 |
+| Matrice, 36 000 rayons, pas 0,1 | 0 mal classé, 0 non résolu | Identique, chiffre pour chiffre |
+
+149 rayons sur 5 179 ont été écartés de la référence intérieure : 64 posés exactement sur l'orbite critique, 85 dont Kerr-Schild n'était pas sûr lui-même.
+
+### Tests ajoutés
+
+`tests/unit/kerr-review.test.ts`, indépendant de la matrice : départs tangentiels, barrière unique, rayons critiques, bord de l'ombre, frontières, et 629 rayons de référence figés jusqu'à 4 GM/c². Dans `integrity.test.ts` : une source ne peut plus contredire son propre texte, ni PHYSICS.md, ni être dite « citée » sans nommer un document ouvert qui la cite.
+
+**Deux tests anciens ont été adaptés**, sans toucher à leurs seuils : ils supposaient que l'angle passé à `shadowEdge` se comptait dans le repère de l'observateur.
+
+| Non-régression | Résultat |
+| --- | --- |
+| Types, ESLint, build | Corrects, aucune dépendance ajoutée |
+| Tests unitaires | 367 sur 367 ; 341 avant |
+| Scénarios Chromium | 51 sur 51 ; 50 avant. Un ancien scénario cliquait sur le filtre « Par extraits », devenu vide : il a échoué une fois, puis réussi une fois adapté. Un nouveau contrôle les sources non consultées, accessibilité comprise |
+| 19 vues de référence | 19 sur 19 identiques au bit près |
+| Code livré : scène, shader, son | Identique, aux noms de fichiers près. Seuls changent les textes de l'Atlas et d'Open Knowledge |
+| Physique de Kerr absente de l'application | Contrôlé par un test |
+| GitHub Actions | **Non lancé**, comme demandé |
+
+**Textes visibles modifiés** : le statut de cinq sources, « Citée, non consultée » et « Cited, not consulted », dans l'Atlas et Open Knowledge. Les trois mentions « En préparation » sont conservées.
+
+### Conséquences pour la suite
+
+- **Architecture.** `verdict` a trois issues au lieu de deux, et l'appelant doit traiter la troisième. `shadowEdge` compte son angle dans le repère principal. `trace` peut lever une erreur. Rien n'utilise encore ces fonctions dans l'application : aucun coût aujourd'hui.
+- **Phase D.** Si le shader arrête un rayon tôt pour gagner du temps, il devra employer la barrière, avec une tolérance refaite pour la simple précision. Et décider combien d'images du disque il trace : le shader de diagnostic ne garde la place que des trois premières.
+- **Observateur** : statique pour la phase D, ZAMO gardé comme référence.
+
+### Incertitudes restantes
+
+- **Les démonstrations sont internes.** ChatGPT a donné un avis favorable à celle de Sturm. Celle de la barrière unique est nouvelle dans ce dossier, et aucune n'a été relue par un physicien.
+- **Un même assistant** a écrit le code, les références et ce rapport.
+- La tolérance d'arrondi est mesurée, pas prouvée.
+- **Aucune mesure sur une vraie carte graphique.** Les conclusions sur les sinus et cosinus ne valent que pour le rendu logiciel SwiftShader.
+- Les positions au-delà du troisième passage dans le shader, et du quatrième dans `rays.ts`, ne sont comparées à aucune référence.
+- L'estimation en pixels n'est pas une mesure de ce qu'une personne percevrait.
+
+### Phase C : les huit configurations
+
+Confirmées dans DISK_PROFILE.md : les six existantes, plus **8 r_s avec un bord interne à 6 r_s** et **presque par la tranche, même caméra, bord interne à 6 r_s**. Avant, après et différence amplifiée, à exposition identique ; série complémentaire pour le profil thermique. **E-17 reste ouvert.** Les trois traitements de l'éclat restent en phase D.
+
+---
+
+## Partie 2. SINGULARITY II, phase B : KERR
+
+> 22 décembre 2026. Fondations physiques et numériques du trou noir en rotation. **L'image d'AETHER n'a pas changé** : rien de ce qui suit n'y est branché. **Validation conditionnelle** après revue de ChatGPT. Corrigé le 24 décembre 2026 (phase B.1), dans l'attente de la validation du fondateur.
 
 ### Ce qui existe maintenant
 
@@ -25,7 +130,7 @@
 | `physics/kerr/orbits.ts` | Orbites, dernière orbite stable, orbites de la lumière, décalage de fréquence, énergie de liaison |
 | `physics/kerr/observer.ts` | Observateur statique et ZAMO, tétrades, photon reçu, aller et retour, axes de la scène |
 | `physics/kerr/rays.ts` | Trajets de la lumière, événements ordonnés, rayon non résolu |
-| `physics/kerr/shadow.ts` | Sort d'un rayon sans le suivre, bord de l'ombre |
+| `physics/kerr/shadow.ts` | Sort d'un rayon sans le suivre (échappé, capturé ou indécidable), bord de l'ombre |
 
 Équations, conditions initiales et démonstrations : PHYSICS.md. Conventions : CONVENTIONS.md.
 
@@ -49,9 +154,15 @@ Le code et sa référence ont divergé trois fois. J'ai chaque fois cherché laq
 2. **5 rayons sur 36 000** classés échappés à tort par Kerr-Schild, au bord même de l'ombre. Tranché en trente chiffres par le signe du potentiel radial de Bardeen et al. (`arbitrate.py`). Les propres résultats de Kerr-Schild à deux pas différents ne s'accordaient pas.
 3. **2 rayons sur 336** mal intégrés par la première version du calcul en trente chiffres, près de l'axe. Quadrature resserrée ; l'écart est retombé sur la valeur du code.
 
-Le seul défaut trouvé du côté du code nouveau l'a été dans le shader de diagnostic : sa recherche du point de passage rejetait la bonne réponse une fois atteinte. Corrigé.
+Du côté du code nouveau, la phase B avait trouvé un défaut, dans le shader de diagnostic : sa recherche du point de passage rejetait la bonne réponse une fois atteinte.
+
+**La revue de ChatGPT en a trouvé trois autres, que ces références ne pouvaient pas voir** : aucun rayon tiré ne partait tangentiellement, et aucune caméra n'était sous 4 GM/c². Détail dans KERR_B1.md. Une troisième référence couvre depuis cette région :
+
+- 5 030 rayons, dont 1 632 tangentiels : 0 mal classé par le verdict, 0 par le trajet. Direction du ciel : 2,6 × 10⁻⁹ rad en médiane, 9,1 × 10⁻⁶ au maximum, pas 0,02.
 
 ### Les 168 configurations
+
+*Refaites en B.1, après les corrections : tous les résultats de la phase B sont identiques, chiffre pour chiffre.*
 
 7 spins × 6 inclinaisons × 4 distances, 150 rayons chacune, soit **25 200 rayons**. Détail ligne à ligne : KERR_MATRIX.md.
 
@@ -108,7 +219,7 @@ Le verdict analytique, qui ne suit pas le rayon, ne se trompe sur aucun des 36�
 
 #### Déplacement réel dans l'image
 
-Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ?
+Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ? C'est une **estimation linéaire**, en pixels du centre de l'image ; méthode et limites dans NUMERICAL_METHODS.md. Elle ne mesure pas ce qu'une personne percevrait. Vérifiée en suivant chaque rayon depuis la direction déplacée, elle rend compte de l'erreur à un dixième près dans presque tous les cas. Ciel : 9 258 sur 9 278. Disque : 10 948 sur 10 987.
 
 | Ce que l’on voit | Zone | Points | Médiane (pixels) | Centile 95 | Centile 99 | Maximum |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -119,42 +230,42 @@ Shader, pas 0,1. De combien faut-il bouger à l'écran pour annuler l'erreur ?
 
 *[Figure jointe à part : Erreur sur le ciel et déplacement dans l'image, `b-errors.png`]*
 
-*Chaque point est un rayon. À gauche, l'erreur grandit en approchant du bord de l'ombre. À droite, le même rayon : la lentille comprime si fort le ciel à cet endroit que l'erreur disparaît de l'image.*
+*Chaque point est un rayon. À gauche, l'erreur grandit en approchant du bord de l'ombre. À droite, le même rayon : la lentille comprime si fort le ciel à cet endroit que l'erreur devient un déplacement minuscule. Estimation linéaire : les points les plus hauts à droite sont hors de son domaine.*
 
 #### Analyse des maximums
 
-**Sur le ciel, 7 rayons sur 9 278 se déplacent de plus d'un dixième de pixel.** Les voici tous :
+**Sur le ciel, 7 rayons sur 9 278 dépassent un dixième de pixel dans cette estimation.** Les voici tous, avec le déplacement résolu pas à pas quand la ligne droite ne suffit pas :
 
-| Déplacement (pixels) | Erreur sur le ciel (rad) | Étirement du ciel | Spin | Distance | Zone |
-| --- | --- | --- | --- | --- | --- |
-| 5,2 | 1,5 × 10⁻⁶ | × 33 000 | 0,9 | 23 r_s | champ |
-| 0,3 | 0,0013 | × 150 | 0,5 | 2 r_s | bord |
-| 0,16 | 0,014 | × 1,3 | 0,9 | 2 r_s | bord |
-| 0,15 | 9,7 × 10⁻⁵ | × 8 200 | 0,9 | 2 r_s | bord |
-| 0,13 | 1,9 × 10⁻⁶ | × 120 | −0,998 | 2 r_s | bord |
-| 0,11 | 0,0074 | × 4,5 | −0,5 | 2 r_s | bord |
-| 0,11 | 2,1 × 10⁻⁶ | × 600 | −0,998 | 8 r_s | champ |
+| Estimation (pixels) | Déplacement résolu | Erreur sur le ciel (rad) | Étirement du ciel | Spin | Distance | Zone |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5,2 | aucun trouvé | 1,5 × 10⁻⁶ | × 33 000 | 0,9 | 23 r_s | champ |
+| 0,3 | 7,8 × 10⁻⁴ | 0,0013 | × 150 | 0,5 | 2 r_s | bord |
+| 0,16 | 0,16 | 0,014 | × 1,3 | 0,9 | 2 r_s | bord |
+| 0,15 | 0,15 | 9,7 × 10⁻⁵ | × 8 200 | 0,9 | 2 r_s | bord |
+| 0,13 | 0,13 | 1,9 × 10⁻⁶ | × 120 | −0,998 | 2 r_s | bord |
+| 0,11 | 0,11 | 0,0074 | × 4,5 | −0,5 | 2 r_s | bord |
+| 0,11 | 0,11 | 2,1 × 10⁻⁶ | × 600 | −0,998 | 8 r_s | champ |
 
-- **Le maximum, 5,2 pixels, n'est pas une erreur du trajet** : ce rayon se trompe de 1,5 × 10⁻⁶ rad sur le ciel. Mais il sort près d'une caustique, où la lentille étire le ciel 33 000 fois : un point du ciel y devient un arc, et n'a plus de place unique dans l'image.
+- **Le « maximum » de 5,2 pixels n'est pas un déplacement.** *Rectifié en B.1.* Le rayon se trompe de 1,5 × 10⁻⁶ rad sur le ciel, tout près d'une caustique, où la lentille étire le ciel 33 000 fois. Déplacé de cette valeur, il manque le but de 27 fois l'erreur : la ligne droite n'y vaut rien. Aucune direction voisine menant au point erroné n'a été trouvée, ce qui est attendu de l'autre côté d'une caustique.
 - **Les autres** sont tous à 2 ou 8 r_s, presque tous au bord de l'ombre.
 
 **Sur le disque, 24 passages sur 10 987 dépassent un dixième de pixel, et 1 dépasse un pixel.** Les huit premiers :
 
-| Déplacement (pixels) | Erreur relative sur le disque | Étirement | Rayon | Spin | Distance | Inclinaison | Image |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 4,1 | 5,9 × 10⁻⁷ | × 4 500 | 3,5 GM/c² | 0,998 | 2 r_s | 89° | 1 |
-| 0,82 | 9,0 × 10⁻⁴ | × 8,9 | 1,3 GM/c² | 0,998 | 2 r_s | 60° | 1 |
-| 0,75 | 7,6 × 10⁻⁴ | × 8,6 | 1,3 GM/c² | 0,998 | 2 r_s | 75° | 1 |
-| 0,43 | 6,1 × 10⁻⁷ | × 570 | 2,7 GM/c² | 0,998 | 23 r_s | 89° | 1 |
-| 0,32 | 7,8 × 10⁻⁷ | × 310 | 3,1 GM/c² | 0,998 | 8 r_s | 89° | 1 |
-| 0,3 | 7,0 × 10⁻⁷ | × 270 | 3,3 GM/c² | 0,9 | 2 r_s | 89° | 1 |
-| 0,28 | 9,6 × 10⁻⁷ | × 380 | 3,4 GM/c² | 0,9 | 2 r_s | 89° | 1 |
-| 0,23 | 2,7 × 10⁻⁶ | × 270 | 3,2 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| Estimation (pixels) | Déplacement résolu | Erreur relative sur le disque | Étirement | Rayon | Spin | Distance | Inclinaison | Image |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4,1 | 3,3 | 5,9 × 10⁻⁷ | × 4 500 | 3,5 GM/c² | 0,998 | 2 r_s | 89° | 1 |
+| 0,82 | 0,82 | 9,0 × 10⁻⁴ | × 8,9 | 1,3 GM/c² | 0,998 | 2 r_s | 60° | 1 |
+| 0,75 | 0,75 | 7,6 × 10⁻⁴ | × 8,6 | 1,3 GM/c² | 0,998 | 2 r_s | 75° | 1 |
+| 0,43 | 0,42 | 6,1 × 10⁻⁷ | × 570 | 2,7 GM/c² | 0,998 | 23 r_s | 89° | 1 |
+| 0,32 | 0,32 | 7,8 × 10⁻⁷ | × 310 | 3,1 GM/c² | 0,998 | 8 r_s | 89° | 1 |
+| 0,3 | 0,3 | 7,0 × 10⁻⁷ | × 270 | 3,3 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| 0,28 | 0,28 | 9,6 × 10⁻⁷ | × 380 | 3,4 GM/c² | 0,9 | 2 r_s | 89° | 1 |
+| 0,23 | 0,23 | 2,7 × 10⁻⁶ | × 270 | 3,2 GM/c² | 0,9 | 2 r_s | 89° | 1 |
 
 Deux causes différentes :
 
 - **La vue presque par la tranche, au bord de l'ombre.** L'erreur sur le disque est celle de la simple précision, moins d'un millionième. Mais le disque y est écrasé des centaines ou des milliers de fois : bouger d'un pixel parcourt toute sa surface. Rien à corriger dans le trajet ; c'est au lissage de l'image de traiter ces zones.
-- **Le bord interne d'un trou noir presque extrême, vu de 2 r_s.** Ici l'erreur est réelle, de l'ordre du millième : l'azimut est mal intégré près de l'horizon, à 1,3 GM/c². Elle atteint 0,8 pixel au pas 0,1. **La phase D devra raccourcir le pas dans cette région**, ou intégrer à part la partie singulière de l'entraînement, connue en forme fermée.
+- **Le bord interne d'un trou noir presque extrême, vu de 2 r_s.** Ici l'erreur est réelle, de l'ordre du millième : l'azimut est mal intégré près de l'horizon, à 1,3 GM/c². Elle atteint 0,8 pixel au pas 0,1, et là l'estimation est fiable. **La phase D devra raccourcir le pas dans cette région**, ou intégrer à part la partie singulière de l'entraînement, connue en forme fermée.
 
 **Aucune garantie par rayon n'est revendiquée.** Un autre tirage trouvera d'autres maximums.
 
@@ -204,17 +315,21 @@ L'application utilisera l'observateur **statique**. Le prototype de la phase A u
 | --- | --- |
 | Passage au début ou à la fin d'un pas | Compté une fois, jamais deux ni zéro |
 | Passage et chute dans le même pas | Compté s'il vient avant. Testé en arrêtant le rayon juste avant puis juste après chaque passage |
-| Nombre de passages selon la longueur du pas | Identique de 0,01 à 0,2, sur les sept spins |
+| Nombre de passages selon la longueur du pas | Identique de 0,01 à 0,2 sur les rayons du test. **Pas toujours au bord de l'ombre** : sur 36 000 rayons, listes différentes de la référence, pas 0,2, 22 pour `rays.ts` et 1 pour le shader ; pas 0,1, 2 pour `rays.ts` et 0 pour le shader ; pas 0,05, 1 pour `rays.ts` et 0 pour le shader. *Ajouté en B.1 : la phase B ne le disait pas* |
 | Rayon dans le plan | Signalé `coplanar`, aucun passage |
 | Caméra dans le plan | Aucun passage à l'endroit de la caméra |
 | Rayon rasant ; rayon tangent | Le rasant traverse. Le tangent n'existe pas : démontré dans PHYSICS.md |
 | Deux passages dans un pas | Impossible jusqu'au pas 0,2 : démontré, et vérifié |
 | Retournements en rayon et en latitude | Aucun saut, quel que soit le découpage |
 | Bord de l'ombre | À 10⁻⁵ de part et d'autre, le rayon tombe ou s'échappe comme il se doit : 84 vues |
-| Orbite critique exacte | Tourne jusqu'à épuisement, **déclarée non résolue** |
+| Orbite critique exacte | Tourne jusqu'à épuisement, **déclarée non résolue** ; `verdict` la dit `undecided` |
+| Départ sur une surface d'arrêt | Fini tout de suite s'il en sort, suivi s'il y entre. Hors du domaine : erreur. Règles dans CONVENTIONS.md |
+| Mêmes départs dans le shader | 324 départs, 0 différence |
 | Budget épuisé | `unresolved`, raison `budget`. **Jamais « capturé »**. Les passages déjà trouvés sont gardés |
 | Valeur non finie | `unresolved`, raison `not finite` |
-| Images secondaires | Tous les passages sont rendus, dans l'ordre. Jusqu'à quatre et plus au bord de l'ombre |
+| Images secondaires, `rays.ts` | Tous les passages sont rendus, dans l'ordre |
+
+**Ce qui est contrôlé, et ce qui ne l'est pas, au-delà du troisième passage.** Le shader de diagnostic garde la place des **trois premiers** passages et se contente de compter les suivants. Leurs positions ne sont donc pas validées dans le shader. Pour `rays.ts`, les quatre premières sont comparées à une référence ; au-delà, seul le code les donne. Mesure : 192 rayons enroulés près du bord de l'ombre : 86 ont plus de trois passages, jusqu'à 9, soit 169 passages dont le shader ne garde pas la place. Leur **nombre** est celui de `rays.ts` sauf pour 3 rayons, où un passage au ras de l'horizon, à moins de 3 % de lui et donc sous tout disque, est vu par l'un et pas par l'autre. Le shader de la phase D devra décider combien d'images il trace.
 
 **Près de l'horizon**, l'azimut perd en précision, puis n'a plus de sens. Mesures dans PHYSICS.md. Un passage à moins de 2 % de l'horizon n'est pas comparé en azimut : c'est une limite des coordonnées, et le disque n'y descend pas.
 
@@ -250,11 +365,13 @@ L'application utilisera l'observateur **statique**. Le prototype de la phase A u
 | Nature | Quoi |
 | --- | --- |
 | **Exécuté** | Tout ce qui précède, avec ses scripts et ses résultats |
-| **Théorique, démontré sans mesure** | Pas de tangence ; pas de double passage dans un pas (aussi vérifié) |
+| **Théorique, démontré** | Pour la solution exacte : pas de tangence au plan, pas de double passage dans un pas, une seule barrière radiale. Aussi vérifié par le calcul. **Démonstrations internes, non relues par un physicien** |
 | **Demande une vraie carte graphique** | Durées ; arrondis des divisions et des racines ; qualité réelle de sa trigonométrie |
 | **Demande une personne** | Relecture de la dérivation par un physicien ; jugement artistique |
 
-### Non-régression
+### Non-régression, à la fin de la phase B
+
+*État après la B.1 : KERR_B1.md.*
 
 | Contrôle | Avant la phase B | Après |
 | --- | --- | --- |
@@ -282,7 +399,7 @@ Voir `research/kerr/b/README.md`.
 
 ---
 
-## Partie 2. Dossier scientifique
+## Partie 3. Dossier scientifique
 
 > Écrit en phase A, complété en phase B. Unités : G = c = M = 1, voir CONVENTIONS.md. Chaque équation dit d'où elle vient et ce qui a été contrôlé.
 
@@ -364,7 +481,7 @@ Séparer φ en deux : φ = ψ + χ, avec ψ′ = λ/sin²θ (mouvement sur la sp
 
     n″ = a²u ẑ − (η + λ² + 2a²u²) n
     w″ = W′(w)/2 = w[(a² − λ² − η) + 3((λ − a)² + η)w − 2a²η w²]
-    χ′ = a w(2 − aλw)/(1 − 2w + a²w²)
+    χ′ = a w(2 − aλw)/(1 − 2w + a²w²)    le long du photon, vers le futur ; signe opposé en remontant le temps
 
 *Vérification.* Pour une force dérivant d'un potentiel V sur la sphère unité : n″ = −∇V + (n·∇V)n − |n′|²n. Avec V = −a²u²/2, ∇V = −a²u ẑ, donc n″ = a²uẑ − a²u²n − |n′|²n, et |n′|² = η + λ² + a²u².
 
@@ -382,7 +499,7 @@ Ce que cela apporte :
 | --- | --- | --- |
 | **L'horizon** | Les coordonnées de Boyer-Lindquist y restent singulières. χ′ y diverge comme 1/Δ : l'azimut n'y a pas de limite, sans que rien de physique ne s'y passe | Arrêt à 1,001 fois l'horizon. Dans un pas, l'entraînement n'est jamais évalué au-delà du point cherché |
 | **L'approche de l'horizon** | L'azimut perd en précision avant même l'arrêt | Mesuré plus bas. Le disque commence à 1,16 fois l'horizon, au plus près |
-| **L'axe** | L'azimut n'a pas de sens *sur* l'axe : c'est une propriété des coordonnées sphériques | Le trajet passe sans rien remarquer. Seul l'azimut d'un point situé exactement sur l'axe reste indéfini |
+| **L'axe** | L'azimut n'a pas de sens *sur* l'axe : c'est une propriété des coordonnées sphériques. **Rien de physique n'y arrive** : un photon traverse l'axe comme n'importe quel autre endroit | Le trajet passe sans rien remarquer. Seul l'azimut d'un point situé exactement sur l'axe reste indéfini |
 | **Les orbites critiques** | Racine double du potentiel radial : toute erreur grandit de façon exponentielle à chaque tour | Aucun pas n'y remédie. Le sort du rayon se décide sans le suivre (plus bas) ; s'il faut le suivre, il peut finir « non résolu » |
 
 **Précision de l'azimut près de l'horizon**, au pas 0,1, loin du bord de l'ombre (shader, simple précision) :
@@ -413,17 +530,64 @@ Ce que cela apporte :
 
 #### Le sort d'un rayon, sans le suivre
 
-W′(w) est w fois un polynôme du second degré : son minimum sur un intervalle est donc connu en forme fermée. Un rayon qui descend fait demi-tour si W s'annule entre la caméra et l'horizon, et tombe sinon. **Aucune équation du quatrième degré à résoudre, aucun pas à choisir.** La valeur de ce minimum mesure la distance au bord de l'ombre, qu'elle annule.
+> **Réécrit en phase B.1**, après la revue de ChatGPT. La première version cherchait le minimum de W *entre la caméra et l'horizon* et regardait son signe. Quand un rayon part tangentiellement, ce minimum est au départ même et vaut zéro : le signe était celui d'un arrondi. Comme plus haut, c'est un raisonnement interne, contrôlé par le calcul, **sans relecture humaine**.
 
-*Vérification à spin nul* : le minimum est en w = 1/3, et vaut 1 − b²/27. Il s'annule pour b = √27, le paramètre critique.
+Écrire W′(w) = 2w(A + Bw + Cw²), avec A = a² − λ² − η, B = 3k, C = −2a²η et **k = (λ − a)² + η**.
 
-C'est ce verdict qui trace le bord de l'ombre dans `shadow.ts`, à toute distance et pour les deux observateurs.
+**1. k n'est jamais négatif.** k = (p_θ/E)² + (λ/sin θ − a sin θ)² : c'est la constante de Carter K, une somme de carrés.
+
+**2. Hors de l'horizon, W a au plus un minimum local, w\*.** Le crochet g(w) = A + Bw + Cw² ne peut passer du négatif au positif qu'une fois pour w > 0 :
+- si η ≥ 0, g est concave : une parabole tournée vers le bas ne remonte à travers zéro qu'une fois ;
+- si η < 0, g est convexe et sa pente en 0 est B ≥ 0 : elle ne fait que croître ;
+- dans les deux cas, si A ≥ 0, elle part déjà positive : aucun minimum.
+
+    w* = −2A / (B + √(B² + 8a²ηA)),   existe si A < 0, si la racine est réelle et si w* < 1/r₊
+
+**3. Aux deux bouts, W n'est pas négatif.** W(0) = 1. À l'horizon, W = (r₊² + a² − aλ)²/r₊⁴ : un carré.
+
+**4. Conclusion.** Poser W* = W(w*).
+
+| Cas | Racines de W hors de l'horizon | Sort du rayon, suivi vers le passé |
+| --- | --- | --- |
+| Pas de w*, ou W* > 0 | Aucune | Il ne fait jamais demi-tour : **son sens de départ décide** |
+| W* < 0 | Deux, simples, de part et d'autre de w* | w* est infranchissable : **le côté où l'on se trouve décide**, quel que soit le sens de départ. Dehors, tout vient du ciel. Dedans, tout vient du trou noir |
+| W* = 0 | Une, double | En allant vers w*, il s'en approche sans fin : ni capturé, ni échappé. En s'en éloignant : son côté décide |
+
+**Les départs tangentiels n'ont besoin d'aucun cas particulier.** Partir avec w′ = 0, c'est partir *sur* une racine. Si W* < 0, cette racine est d'un côté de w*, et la deuxième ligne répond. Il ne reste d'indécis que le départ tangentiel sur l'orbite critique elle-même : 3 GM/c² à spin nul, où le rayon tourne pour toujours.
+
+*Vérification à spin nul* : w* = 1/3 et W* = 1 − b²/27, nul pour b = √27. Départ tangentiel à r : b² = r³/(r − 2), donc W* < 0 partout sauf à r = 3, et le rayon s'échappe si r > 3, tombe si r < 3.
+
+**Que mesure `margin` ?** |W*|, donc l'écart entre **les constantes** du rayon et celles d'une orbite critique. Ce n'est *pas* W au départ, qui peut être nul loin de tout bord. Et un W* presque nul ne met le rayon au bord de l'ombre que s'il va *vers* w* : c'est le champ `towards`. Sans barrière, `margin` est infini.
+
+**Éviter la soustraction.** Au voisinage de w*, exactement : W(w) = W* + (w − w*)² S(w). À la caméra W = w′², donc W* < 0 revient à |w′| < h, avec h = |w − w*| √S. Le code compare |w′| à h : rien ne s'annule, et un départ tangentiel a w′ = 0 exactement.
+
+**La tolérance, et pourquoi elle n'est pas arbitraire.** Seul doute possible : |w′| et h égaux à l'arrondi près. L'arrondi se propage selon deux pertes de chiffres connues, r² − 2r + a² près de l'horizon (facteur r²/Δ) et l'énergie à l'infini (facteur : l'énergie locale). Une fois ces deux facteurs comptés, le pire de 12 000 rayons, de 1,01 à 100 rayons d'horizon, face à 40 chiffres, est de **2,1 unités** de 2⁻⁵³. La borne est fixée à 16, soit une marge de presque huit. En deçà, la réponse est `undecided`, jamais un sort au hasard. *C'est une borne mesurée et motivée, pas une preuve d'analyse d'erreur.* Premier essai rejeté : 64 unités sans ces facteurs, dépassées jusqu'à 1 200 près de l'horizon.
+
+**Une limite reste.** Au bord de l'ombre, à moins de 10⁻¹² près en direction, ce sont λ et η eux-mêmes qui sont arrondis : le verdict est alors celui du rayon arrondi.
 
 #### Deux passages dans le plan ne tiennent jamais dans un même pas
 
-La hauteur u obéit à u″ = −(η + λ² − a² + 2a²u²)u. La parenthèse ne dépasse pas η + λ² + a². D'après le théorème de comparaison de Sturm, deux zéros successifs de u sont donc séparés d'au moins π/√(η + λ² + a²). Or le pas vaut s/√(η + λ² + a² + 1), avec s ≤ 0,2 : il y a toujours plus de 15 pas entre deux passages. Le shader peut se contenter d'une racine par pas ; le code de référence en cherche jusqu'à trois.
+> Avis favorable de ChatGPT, décembre 2026. Hypothèses et portée précisées en phase B.1.
 
-**Un rayon ne peut pas être tangent au plan** : à u = 0, (u′)² = η. Il le traverse franchement si η > 0, reste dedans si η = 0, ne l'atteint jamais si η < 0. Les rayons rasants sont ceux où η est petit : ils traversent, très en biais.
+**Énoncé.** Sur une solution *exacte*, non contenue dans le plan, deux passages successifs sont séparés d'au moins π/√(η + λ² + a²) en temps de Mino.
+
+**Hypothèses** : |a| < 1 ; λ et η finis et constants ; rayon hors de l'horizon ; −1 ≤ u ≤ 1, avec u = cos θ.
+
+**Démonstration.** u″ = −q u avec q = η + λ² − a² + 2a²u². Comme u² ≤ 1, q ≤ M = η + λ² + a². Et M ≥ 0, car η + λ² + a²u² = |n′|². Le théorème de comparaison de Sturm, contre v″ = −Mv, donne la séparation π/√M. Le pas vaut s/√(max(η + λ², 0) + a² + 1), plus petit que s/√M : il y a donc plus de π/s pas entre deux passages, soit plus de 15 pour s ≤ 0,2.
+
+| Cas dégénéré | Ce qui se passe |
+| --- | --- |
+| **Coplanaire** : u = u′ = 0 au départ, donc η = 0 | Par unicité de la solution, u reste nul. Le théorème ne s'applique pas : pas de passages isolés. Signalé `coplanar` |
+| η = 0, hors du plan | u′ = 0 en u = 0 : le plan ne peut être atteint en un temps fini. Si \|λ\| < \|a\|, le rayon peut s'en approcher sans fin |
+| η < 0 | Le plan n'est jamais atteint : on aurait (u′)² = η < 0 |
+| η > 0 | (u′)² = η au passage : il est franc, jamais tangent. Un η très petit donne un rayon rasant, qui traverse très en biais |
+| M = 0 | Rayon couché sur l'axe (λ = 0, η = −a²), ou radial à spin nul. u ne change pas : aucun passage |
+
+**Ce que la démonstration ne couvre pas.** Elle porte sur la solution continue. Le programme, lui, relie ses points par une cubique, qui peut avoir trois racines. Pour un rayon très rasant, une erreur de calcul comparable à √η pourrait créer ou supprimer un passage. Là, seules les mesures parlent :
+
+- `rays.ts` cherche toutes les racines de la cubique, jusqu'à trois ;
+- le shader n'en cherche qu'une par pas ;
+- au pas 0,1, sur 36 000 rayons, la liste des passages est celle de la référence, sauf pour 2 dans `rays.ts` (quatre premiers passages comparés) et aucun dans le shader (trois premiers). Les deux exceptions sont un passage au ras de l'horizon, vu ou manqué. Au pas 0,2 : 22 et 1 ; au pas 0,05 : 1 et 0.
 
 #### Région photonique et ombre
 
@@ -431,6 +595,12 @@ Les rayons qui tournent sans fin sont sur des orbites sphériques de rayon r_p, 
 
     λ(r_p) = −[r_p²(r_p − 3) + a²(r_p + 1)] / [a(r_p − 1)]
     η(r_p) = r_p³[4a² − r_p(r_p − 3)²] / [a²(r_p − 1)²]
+
+**Chercher le bord, pour n'importe quel observateur.** `shadowEdge` procède par dichotomie, et une dichotomie suppose un début dans l'ombre, une fin hors de l'ombre et **un seul** bord entre les deux. Autour de la direction « avant » d'un observateur immobile, c'est faux près de la limite statique : le trou noir peut y occuper même la direction opposée. Mesuré sur 7 440 demi-plans : 384 exceptions, toutes là.
+
+La recherche se fait donc dans le **repère principal** (observateur de Carter, vitesse angulaire a/(r² + a²)), puis la direction trouvée est ramenée à l'observateur. Dans ce repère, d'après Perlick et Tsupko 2022, texte entre leurs équations 45 et 46 : droit devant est le rayon principal entrant, droit derrière le rayon principal sortant, et à chaque angle autour de cet axe correspond exactement une orbite sphérique, donc un seul bord. Contrôlé sur 8 736 demi-plans, de 1,01 rayon d'horizon à 120 GM/c² : aucune exception. Conséquence pour l'appelant : l'angle demandé se compte dans ce repère, et le résultat donne la direction dans celui de l'observateur. À spin nul, les deux coïncident.
+
+**Domaine** : tout observateur hors de l'horizon, ergosphère comprise pour un ZAMO. Une partie de la lumière que ce dernier reçoit n'a pas d'énergie positive au loin : elle ne peut venir du ciel, et compte dans l'ombre.
 
 Le bord de l'ombre est l'ensemble des directions qui portent ces constantes. Pour un observateur lointain (Perlick et Tsupko, 57) : α = −λ/sin i, β = ±√(η + a²cos²i − λ²cot²i). **Exact**, à distance finie aussi, à condition de passer par le repère local de l'observateur.
 
@@ -602,7 +772,7 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 
 ### 8. Sources
 
-*Vérifiée* : document ouvert, équations retrouvées. *Partielle* : ouvert, seules les parties citées ont été lues. *Non consultée* : rien n'en est tiré directement.
+Les mêmes mots qu'au registre de l'application, et un test les compare. *Vérifiée* : document ouvert, ce qui est utilisé y a été retrouvé ; cela ne veut pas dire lu en entier. *Partielle* : document ouvert, une partie seulement de ce qui est utilisé a été retrouvée, ou une partie seulement a été lue sans tout contrôler. *Extraits* : des passages du document lus, pas le document ; aucun ici. *Non consultée* : rien du document n'a été lu ; il est connu par ceux, ouverts, qui le citent.
 
 | Référence | Statut | Ce qui y a été lu |
 | --- | --- | --- |
@@ -614,8 +784,8 @@ Rapports de température, calcul actuel sur calcul relativiste. L'erreur s'annul
 | S. E. Gralla, A. Lupsasca 2020, « Null geodesics of the Kerr exterior », arXiv [1910.12881](https://arxiv.org/abs/1910.12881) v3 | **Vérifiée** | 19, 38, 95, B13, B35 à B59 : programmées et comparées |
 | Récit de R. P. Kerr 2007, « Discovering the Kerr and Kerr-Schild metrics », arXiv [0706.1109](https://arxiv.org/abs/0706.1109) | Partielle | Début, jusqu'à la forme de Kerr-Schild (1.27), par l'auteur de la solution |
 | J.-P. Luminet 1979, A&A 75, 228 | **Vérifiée** en v0.2.3 | Valeurs du maximum. Coquille √3/3 dans son équation 15 |
-| M. A. Abramowicz, P. C. Fragile 2013, arXiv [1104.5499](https://arxiv.org/abs/1104.5499) | Partielle | § 5.3, conditions au bord interne |
-| O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne 2015, arXiv [1502.03808](https://arxiv.org/abs/1502.03808) | Partielle | § 1 et 2, annexe A.1 à A.3 |
+| M. A. Abramowicz, P. C. Fragile 2013, arXiv [1104.5499](https://arxiv.org/abs/1104.5499) | **Vérifiée** | § 5.3, conditions au bord interne. Lue en partie seulement |
+| O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne 2015, arXiv [1502.03808](https://arxiv.org/abs/1502.03808) | **Vérifiée** | § 1 et 2, annexe A.1 à A.3. Lue en partie seulement |
 | C. T. Cunningham, J. M. Bardeen 1973, ApJ 183, 237 | Partielle | Résumé |
 | J. Dexter, E. Agol 2009, arXiv [0903.0620](https://arxiv.org/abs/0903.0620) | Partielle | Introduction, § 5 (précision et vitesse) |
 | C. Chan, D. Psaltis, F. Özel 2013, GRay, arXiv [1303.5057](https://arxiv.org/abs/1303.5057) | Partielle | Méthode, difficulté au pôle, mesures |
@@ -635,7 +805,7 @@ Les références bibliographiques des trois documents non consultés ont été r
 
 ---
 
-## Partie 3. Conventions du moteur de Kerr
+## Partie 4. Conventions du moteur de Kerr
 
 > Validées par le fondateur et appliquées en phase B : `src/modules/singularity/physics/units.ts` et `physics/kerr/`. Aucune image n'en dépend encore.
 
@@ -689,6 +859,25 @@ Les références bibliographiques des trois documents non consultés ont été r
 | État de mouvement | **Immobile par rapport aux étoiles lointaines** (statique), tant que r dépasse la limite statique |
 | Repère local | Tétrade orthonormée de l'observateur sans moment cinétique (ZAMO), puis poussée de Lorentz vers l'observateur voulu |
 
+**L'axe.** Le tableau des tétrades de `observer.ts` divise par sin θ : il est singulier sur l'axe parce que l'azimut l'est. C'est le tableau qui a une limite, pas la lumière ni l'observateur. `photonFrom` et `rays.ts` n'en ont pas besoin.
+
+**ZAMO** : gardé comme référence physique et numérique. **Repère principal** : outil interne de `shadowEdge`, jamais une caméra.
+
+### Frontières d'un trajet
+
+Un rayon vit entre deux surfaces r = constante, `stop` et `until`, **toutes deux comprises**. Règle fixée en phase B.1 :
+
+| Départ | Traitement |
+| --- | --- |
+| Sur une surface, vers l'extérieur du domaine | Fini tout de suite, zéro pas. `until` : échappé, avec la direction de départ. `stop` : capturé |
+| Sur une surface, vers l'intérieur | Suivi. S'il revient, il finit là |
+| Sur une surface, sans vitesse radiale | L'accélération w″ décide. Si elle est nulle aussi, orbite circulaire : suivi jusqu'à épuisement, non résolu |
+| Hors du domaine | **Erreur**. La question n'a pas de réponse, et épuiser le budget le cachait |
+| `stop` ≥ `until`, ou `stop` sur l'horizon ou dessous | Erreur |
+| Passage dans le plan exactement sur la surface | Compté : la surface est comprise. À l'arrondi près, il est vu une fois ou pas du tout, jamais deux |
+
+Le shader de diagnostic suit les mêmes règles et rend un code « départ invalide » au lieu d'une erreur. *Une limite lui est propre* : il ne regarde que la fin de chaque pas. Un rayon qui effleurerait une surface `stop` placée loin de l'horizon et ressortirait dans le même pas lui échapperait ; `rays.ts` le voit. Avec l'arrêt par défaut, au ras de l'horizon, aucun rayon ne fait cela.
+
 La forme r = constante n'est plus une sphère quand a ≠ 0 : c'est un ellipsoïde aplati. Près de l'axe, à r égal, on est plus près du centre que dans le plan, dans l'image cartésienne de Kerr-Schild.
 
 **Distance propre et distance coordonnée.** Dans le plan équatorial, entre deux rayons voisins : dℓ = r dr/√Δ. Elle dépasse toujours dr hors de l'horizon. Aucune distance propre n'est affichée aujourd'hui, et il ne faudra pas appeler « distance » autre chose que r sans le dire.
@@ -708,7 +897,7 @@ Le temps de la scène est le **temps coordonné** t, celui d'une horloge très l
 
 ---
 
-## Partie 4. Méthodes de calcul
+## Partie 5. Méthodes de calcul
 
 > **Rectification, phase B.** La première version de ce document disait l'erreur « sous le pixel ». C'est vrai de 99 % des rayons, pas de chacun. Détail juste après la recommandation.
 
@@ -748,21 +937,41 @@ Sept mesures différentes, à ne jamais confondre :
 | Erreur angulaire | Écart sur la direction du ciel, *après* la lentille |
 | Erreur d'intersection | Écart sur le point du disque : rayon et azimut |
 | Erreur de classement | Un rayon capturé dit échappé, ou l'inverse |
-| **Déplacement dans l'image** | De combien il faut bouger à l'écran pour annuler l'erreur. **C'est ce que l'œil verrait** |
+| **Déplacement dans l'image** | De combien il faut bouger à l'écran pour annuler l'erreur. Une grandeur géométrique : **elle ne dit pas si une personne le verrait** |
 | Rayons non résolus | Ni capturés, ni échappés : on ne sait pas |
 | Taille de l'échantillon et conditions | Sans elles, les autres nombres ne veulent rien dire |
 
-**L'erreur angulaire et le déplacement dans l'image diffèrent beaucoup.** Au bord de l'ombre, la lentille comprime tout le ciel dans une bande plus fine qu'un pixel : une grande erreur sur le ciel y est un déplacement invisible. Près d'un point où la lentille étire le ciel, c'est l'inverse.
+**L'erreur angulaire et le déplacement dans l'image diffèrent beaucoup.** Au bord de l'ombre, la lentille comprime tout le ciel dans une bande plus fine qu'un pixel : une grande erreur sur le ciel y est un très petit déplacement. Près d'un point où la lentille étire le ciel, c'est l'inverse.
+
+#### Comment une erreur devient un déplacement
+
+`research/kerr/b/matrix.mjs`, fonction `shift`. Pour chaque rayon du champ et du bord :
+
+1. **L'erreur** e : sur le ciel, la différence des deux directions unitaires ; sur le disque, celle des deux points (r cos φ, r sin φ).
+2. **La dérivée** J : le rayon est suivi de nouveau, en double précision et au pas 0,05, depuis deux directions voisines, écartées de 10⁻⁷ rad.
+3. **Le déplacement** δ : la plus petite solution de J δ = e, au sens des moindres carrés. |δ| est un angle, divisé par **6,46 × 10⁻⁴ rad, la taille d'un pixel au centre de l'image** en 1080p.
+
+**Ce que cette méthode suppose, et où elle cède** :
+
+| Limite | Conséquence |
+| --- | --- |
+| Elle remplace la lentille par sa tangente | Contrôlé en B.1 : le rayon est suivi depuis la direction déplacée, et l'on regarde ce qui reste de l'erreur. **Moins d'un dixième pour 9 258 rayons sur 9 278 et 10 948 passages sur 10 987** |
+| Près d'une caustique, J devient presque singulière | Le nombre obtenu n'est plus un déplacement mais le signe d'un point mal conditionné. Au-dessus d'un dixième de pixel, la solution est alors cherchée pas à pas, et les deux nombres sont donnés |
+| De l'autre côté d'une caustique | Aucune direction voisine ne mène au point erroné : pas de déplacement du tout. Un cas |
+| Le pixel est celui du centre | Dans un coin de l'image, un pixel couvre un angle jusqu'à 1,5 fois plus petit : le déplacement y est sous-estimé d'autant |
+| Une image a des centaines de milliers de rayons | Un tirage de quelques milliers ne montre pas ses pires pixels |
+
+**Ce n'est pas une mesure de perception.** Un déplacement d'un dixième de pixel peut scintiller en mouvement, un déplacement d'un pixel peut passer inaperçu dans une zone unie. En juger demande des images et des personnes, en phase D.
 
 #### Où étaient les erreurs
 
 La phase B a trouvé trois causes, corrigées dans le shader de diagnostic :
 
-1. **Les sinus et cosinus de la carte graphique.** La norme leur permet une erreur de l'ordre de 5 × 10⁻⁴. Le même calcul, avec eux puis avec des polynômes, passe de 9,2 × 10⁻⁵ à 5,2 × 10⁻⁶ rad au centile 99. **C'était l'essentiel du 9,1 × 10⁻⁵ de la phase A.**
+1. **Les sinus et cosinus du rendu logiciel.** La norme leur permet une erreur de l'ordre de 5 × 10⁻⁴, et SwiftShader, seul environnement mesuré, s'en approche assez pour que cela compte. **Une vraie carte peut être meilleure ou pire : ce n'est pas mesuré.** Les polynômes, eux, ne dépendent que des additions et des multiplications. Le même calcul, avec eux puis avec des polynômes, passe de 9,2 × 10⁻⁵ à 5,2 × 10⁻⁶ rad au centile 99. **C'était l'essentiel du 9,1 × 10⁻⁵ de la phase A.**
 2. **L'entraînement interpolé en ligne droite** à l'intérieur d'un pas. Il est maintenant intégré.
 3. **L'ordre des événements** : un rayon pouvait s'arrêter sans compter un passage dans le plan situé plus tôt dans le même pas.
 
-*[Figure jointe à part : Sinus et cosinus de la carte, ou polynômes, `b-trigonometry.png`]*
+*[Figure jointe à part : Sinus et cosinus du rendu logiciel, ou polynômes, `b-trigonometry.png`]*
 
 Les résultats de la phase B, sur 168 configurations, sont dans KERR.md.
 
@@ -895,7 +1104,7 @@ Voir `research/kerr/README.md`. Tout se relance en moins de dix minutes sur quat
 
 ---
 
-## Partie 5. Architecture cible
+## Partie 6. Architecture cible
 
 > Proposée en phase A. **La partie « physique » est réalisée en phase B**, sans rien brancher sur l'image. Les écarts sont signalés.
 
@@ -962,9 +1171,9 @@ src/modules/singularity/physics/
     orbits.ts         orbites, dernière orbite stable, décalage de fréquence, énergie de liaison
     observer.ts       statique et ZAMO, tétrades, photon reçu, aller et retour, axes de la scène
     rays.ts           trajets, événements ordonnés, statut « non résolu »
-    shadow.ts         verdict sans suivre le rayon, bord de l'ombre
+    shadow.ts         barrière unique, verdict à trois issues, bord de l'ombre
 tests/unit/
-  kerr-units.test.ts, kerr.test.ts, kerr-rays.test.ts
+  kerr-units.test.ts, kerr.test.ts, kerr-rays.test.ts, kerr-review.test.ts
   fixtures/kerr-gold.json   336 rayons en trente chiffres, figés
 research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 ```
@@ -973,6 +1182,9 @@ research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 | --- | --- |
 | `mino.ts` s'appelle `rays.ts` | Le nom dit ce que l'on obtient, pas la variable employée |
 | Pas d'interface `Spacetime` commune à Schwarzschild et Kerr | À spin nul, Kerr *est* Schwarzschild, et les tests le comparent au moteur actuel. Une interface sans second usage aurait été une abstraction de trop |
+| **B.1** : le verdict a trois issues, `escaped`, `captured`, `undecided`, et dit si le rayon va vers la barrière | « Indécidable » est une réponse, comme « non résolu » pour un rayon suivi. L'appelant doit la traiter : le type l'y oblige |
+| **B.1** : un troisième repère, `principal`, dans `observer.ts` | Le seul où le bord de l'ombre se cherche sans exception. Interne, jamais une caméra |
+| **B.1** : `trace` refuse un départ hors de ses frontières | Une erreur de l'appelant ne doit pas ressembler à un rayon difficile |
 | L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
 | Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
 
@@ -1045,7 +1257,7 @@ La texture du disque, l'opacité et la grille du ciel sont communes aux deux sha
 
 ---
 
-## Partie 6. Protocole de validation
+## Partie 7. Protocole de validation
 
 > Critères fixés en phase A. **Les résultats de la phase B sont dans KERR.md et KERR_MATRIX.md.** Aucun seuil n'a été relâché.
 
@@ -1096,6 +1308,19 @@ Spins −0,998 ; −0,9 ; −0,5 ; 0 ; 0,5 ; 0,9 ; 0,998. Inclinaisons 0°, 30°
 
 **Près du bord de l'ombre, une tolérance fixe n'a pas de sens** : l'erreur y grandit de façon exponentielle avec le nombre de tours. On y contrôle la position du bord, pas chaque rayon.
 
+### Ajouts de la phase B.1
+
+La matrice des 168 configurations ne pouvait pas voir les défauts de la revue : **aucun de ses rayons ne partait tangentiellement, et aucune caméra n'était sous 4 GM/c²**. Ces contrôles sont permanents et indépendants d'elle (`tests/unit/kerr-review.test.ts`).
+
+| Test | Référence indépendante | Critère | Obtenu |
+| --- | --- | --- | --- |
+| Départs tangentiels, 7 spins, 7 distances, 4 hauteurs, 3 observateurs, 7 directions | Côté de l'orbite critique, et rayon suivi | Aucun désaccord ; indécis sur l'orbite seulement | 0 désaccord |
+| Jusqu'à 4 GM/c² : sort, ciel, premier passage | Kerr-Schild, ordre 8 (`inner.py`) | Aucun désaccord ; ciel à 10⁻⁵ rad | 0 sur 5 030, dont 1 632 tangentiels |
+| Un seul minimum du potentiel | Balayage du potentiel | Au plus un | Vérifié |
+| Bord de l'ombre à 2,5, 3, 4, 6, 16, 46 et 120 GM/c² | Synge 1966, avec la bonne branche | 10⁻¹¹ rad ; 10⁻⁷ à 3, où l'arc sinus est plat | Tenu |
+| Bord de l'ombre, 7 spins, jusqu'à 1,02 rayon d'horizon | Capturé d'un côté, échappé de l'autre, à 10⁻⁶ rad | Aucune exception | 0 |
+| Frontières `stop` et `until` | Règles de CONVENTIONS.md ; shader contre TypeScript | Même issue, à un pas près | 324 départs sur 324 |
+
 ### Graphique
 
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.
@@ -1111,7 +1336,7 @@ Spins −0,998 ; −0,9 ; −0,5 ; 0 ; 0,5 ; 0,9 ; 0,998. Inclinaisons 0°, 30°
 
 ---
 
-## Partie 7. Performances : étude et protocole
+## Partie 8. Performances : étude et protocole
 
 > **Aucune mesure sur une vraie carte graphique.** Les durées ci-dessous viennent d'un rendu logiciel. Elles comparent des méthodes entre elles, sur un processeur. Elles ne prédisent pas une carte.
 
@@ -1205,13 +1430,13 @@ Un bon résultat au banc ne garantit pas 60 images par seconde dans l'applicatio
 
 ---
 
-## Partie 8. Découpage de SINGULARITY II
+## Partie 9. Découpage de SINGULARITY II
 
-> Phases A et B terminées. **La phase B attend la revue de ChatGPT et la validation du fondateur. La phase C n'est pas commencée.**
+> Phases A et B terminées. La phase B a reçu une **validation conditionnelle** ; ses corrections (B.1) sont faites : KERR_B1.md. **La phase C n'est pas commencée** : elle attend la validation de la B.1.
 
 ```mermaid
 flowchart LR
-  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>faite, à valider]
+  A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>corrigée, à valider]
   B --> C[C. ACCRETION<br/>E-17]
   B --> D[D. VISUALIZATION<br/>shader]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
@@ -1257,7 +1482,7 @@ flowchart LR
 
 À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
 
-**Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
+**Contraintes héritées de la phase B** : observateur statique, et non le ZAMO du prototype ; mêmes conventions que `observer.ts` et `rays.ts` ; trigonométrie en polynômes ; si un rayon est arrêté tôt grâce au verdict, le décider par le côté de la barrière et jamais par le signe d'un potentiel presque nul, avec une tolérance refaite pour la simple précision ; pas raccourci près du bord interne à spin élevé ; passage dans le plan cherché *avant* d'arrêter le rayon ; rayon non résolu signalé, jamais peint en noir sans le dire ; toutes les images du disque, et non la première seulement.
 
 ### E. DISCOVERY
 
@@ -1317,12 +1542,12 @@ flowchart LR
 2. **À écrire** : le flux de Page et Thorne (forme fermée et intégrale), le rendement selon le bord, la table du profil, la température affichée.
 3. **Références déjà figées** : Luminet 1979 (9,55 et 1,146 × 10⁻⁴), Thorne 1974 (0,00498 ; 0,0570 ; 0,302), les trois écarts d'E-17 calculés trois fois.
 4. **Ordre** : les nombres d'abord, l'image ensuite. L'image à spin nul changera : liseré interne plus sombre, disque externe plus clair.
-5. **À décider avant de toucher à l'image** : les huit vues de comparaison de DISK_PROFILE.md conviennent-elles toujours ?
+5. **Décidé** : les huit configurations de comparaison sont arrêtées dans DISK_PROFILE.md, à exposition identique, avec une série qui isole le profil thermique.
 6. **À remplacer** : le test « moins de 1 % au-delà d'un certain rayon », qui n'est vrai que très loin, par une loi de décroissance.
 
 ---
 
-## Partie 9. Les 168 configurations, une par une
+## Partie 10. Les 168 configurations, une par une
 
 > Écrit par `research/kerr/b/matrix.mjs`. Ne pas modifier à la main.
 
@@ -1574,7 +1799,7 @@ Texte français, tel que produit depuis le registre. La version anglaise dit la 
 **Nature : modèle théorique.** Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `ω = 2ar/A` ; `Ω = 1/(r√r + a)` ; `η = 1 − E`
-- **Sources** : J. M. Bardeen 1972 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; R. P. Kerr 1963 (par extraits) ; I. D. Novikov 1973 (par extraits)
+- **Sources** : J. M. Bardeen 1972 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; R. P. Kerr 1963 (citée, non consultée) ; I. D. Novikov 1973 (citée, non consultée)
 - **Hypothèses**
   - Trou noir en rotation, sans charge, dans le vide.
   - Gaz sur des orbites circulaires, dans le plan de l’équateur, toujours dans le même sens. Le signe de la rotation dit si le trou noir tourne avec lui ou contre lui.
@@ -1624,7 +1849,7 @@ Texte français, tel que produit depuis le registre. La version anglaise dit la 
 **Nature : modèle théorique.** Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `R = (r² + a² − aλ)² − Δ((λ − a)² + η)` ; `Θ = η + a² cos² θ − λ² cos² θ/sin² θ` ; `Δ = r² − 2r + a²`
-- **Sources** : B. Carter 1968 (par extraits) ; J. M. Bardeen 1972 (vérifiée) ; S. E. Gralla 2020 (vérifiée) ; V. Perlick 2022 (vérifiée) ; C. T. Cunningham 1975 (vérifiée) ; M. Visser 2007 (partielle)
+- **Sources** : B. Carter 1968 (citée, non consultée) ; J. M. Bardeen 1972 (vérifiée) ; S. E. Gralla 2020 (vérifiée) ; V. Perlick 2022 (vérifiée) ; C. T. Cunningham 1975 (vérifiée) ; M. Visser 2007 (partielle)
 - **Hypothèses**
   - Trou noir en rotation, sans charge, dans le vide. Le disque ne courbe pas l’espace-temps.
   - Optique géométrique : la longueur d’onde est infime devant le trou noir.
@@ -1903,7 +2128,10 @@ export const bindingEfficiency = (inner: LengthM, a: Spin): number => 1 - orbita
  * AETHER; it cannot exist inside the ergosphere, and asking for one there is an error, never a value.
  * `zamo`: zero angular momentum, carried around by the hole; it exists down to the horizon and is the
  * frame in which every formula is simplest (BPT 3.2). The static one is reached from it by a Lorentz
- * boost along phi.
+ * boost along phi. The static observer is the one of the image; the other stays as a reference.
+ *
+ * A third one, `principal`, turns at a / (r^2 + a^2). It is not offered to the camera: it is the frame in which
+ * the shadow is simplest, and serves to find its edge.
  *
  * SIGNS. A photon is described by its own momentum p, which points to the future: it ARRIVES at the
  * camera. The line of sight points the other way. Rays are followed backwards in time, so the
@@ -1913,7 +2141,7 @@ import { lengthRs, rsToM, type LengthM, type Spin } from '../units';
 import { horizon, metricFunctions, staticLimit, type Matrix4 } from './metric';
 
 export type Vec3 = readonly [number, number, number];
-export type Frame = 'static' | 'zamo';
+export type Frame = 'static' | 'zamo' | 'principal';
 
 /** Below this height over the plane of the disk, cos(theta) is taken for zero: cos(pi/2) is not, in floating point. */
 const IN_PLANE = 1e-12;
@@ -1959,6 +2187,7 @@ export interface Observer extends Place {
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
 export function observe(frame: Frame, at: Place, a: Spin): Observer {
+  if (frame === 'principal') return principalObserver(at, a);
   if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
   if (frame === 'zamo') return { ...at, frame, spin: a, beta: 0 };
   if (!canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
@@ -1968,7 +2197,11 @@ export function observe(frame: Frame, at: Place, a: Spin): Observer {
 
 /**
  * Orthonormal frame of the observer: rows are e_t, e_r, e_theta, e_phi, columns their components on
- * (t, r, theta, phi). Singular on the axis, where phi means nothing: photons do not go through it.
+ * (t, r, theta, phi).
+ *
+ * This TABLE is singular on the axis, because the coordinate phi is: its last column divides by sin(theta).
+ * Nothing physical happens there. Observers stand on the axis and light crosses it like any other place;
+ * `photonFrom` and `rays.ts` use forms that never divide by sin(theta), so neither needs this table.
  */
 export function tetrad(o: Observer): Matrix4 {
   const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
@@ -1978,6 +2211,17 @@ export function tetrad(o: Observer): Matrix4 {
   // Zero-angular-momentum frame, BPT 3.2, then boost.
   const mix = (t: number, p: number): readonly [number, number, number, number] => [t * clock, 0, 0, t * omega * clock + p * round];
   return [mix(g, g * o.beta), [0, Math.sqrt(delta / sigma), 0, 0], [0, 0, 1 / Math.sqrt(sigma), 0], mix(g * o.beta, g)];
+}
+
+/**
+ * The principal observer (Carter's frame) at the same place: angular velocity a / (r^2 + a^2). The two
+ * principal rays, which neither turn back nor spiral, are straight ahead and straight behind it.
+ */
+export function principalObserver(at: Place, a: Spin): Observer {
+  const { delta } = metricFunctions(at.r, at.cosTheta, a);
+  if (!(at.r > horizon(a))) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
+  const { r, cosTheta, sinTheta, phi } = at;
+  return { r, cosTheta, sinTheta, phi, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
 }
 
 /** Line of sight in the frame of the observer. Need not be a unit vector. */
@@ -2006,7 +2250,8 @@ export interface Photon {
   dn: Vec3;
 }
 
-export function photonFrom(o: Observer, look: Look): Photon {
+/** Momentum of a photon received with a local energy of one, along regular components. */
+function received(o: Observer, look: Look): { pr: number; pTheta: number; along: number; atInfinity: number; sigma: number; delta: number } {
   const size = Math.hypot(look.right, look.up, look.forward);
   if (!Number.isFinite(size) || size === 0) throw new RangeError('the line of sight has no direction');
   const { sigma, delta, bigA, omega } = metricFunctions(o.r, o.cosTheta, o.spin);
@@ -2019,6 +2264,17 @@ export function photonFrom(o: Observer, look: Look): Photon {
   const energy = g * (1 + o.beta * pPhi);
   const along = Math.sqrt(bigA / sigma) * g * (pPhi + o.beta); // p_phi / sin(theta), regular on the axis
   const atInfinity = Math.sqrt((sigma * delta) / bigA) * energy + omega * o.sinTheta * along;
+  return { pr, pTheta, along, atInfinity, sigma, delta };
+}
+
+/**
+ * Energy far away of a photon received with a local energy of one. Zero or negative only below the static
+ * limit: such light cannot have come from the sky, nor `photonFrom` describe it.
+ */
+export const energyFarAway = (o: Observer, look: Look): number => received(o, look).atInfinity;
+
+export function photonFrom(o: Observer, look: Look): Photon {
+  const { pr, pTheta, along, atInfinity, sigma, delta } = received(o, look);
   if (!(atInfinity > 0)) throw new ImpossibleObserver('this photon has no positive energy far away: it cannot come from the sky or the disk');
   const vPhi = along / atInfinity;
   const vTheta = (Math.sqrt(sigma) * pTheta) / atInfinity;
@@ -2081,7 +2337,13 @@ export function lookInScene(o: Observer, direction: Vec3): Look {
  *
  *   w''  = w [ a^2 - lambda^2 - eta + 3 ((lambda - a)^2 + eta) w - 2 a^2 eta w^2 ]
  *   n''  = a^2 u z - (eta + lambda^2 + 2 a^2 u^2) n
- *   chi' = a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)            phi = angle of n + chi
+ *   chi' = + a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)   along the photon, towards the future
+ *   chi' = - a w (2 - a lambda w) / (1 - 2 w + a^2 w^2)   as computed here, backwards from the camera
+ *   phi  = angle of n + chi
+ *
+ * The first two do not depend on the sense, being of the second order: going backwards only reverses the
+ * first derivatives given by `observer.ts`. chi is of the first order, so its sign is reversed here. lambda
+ * and eta are always those of the photon itself.
  *
  * An internal derivation, checked in research/kerr/symbolic.py: not a published result, and not
  * claimed to be new. What it does and does not do:
@@ -2092,7 +2354,12 @@ export function lookInScene(o: Observer, direction: Vec3): Look {
  *   the number of turns. No step size cures that.
  *
  * EVENTS. A step can hold several: crossings of the plane, arrival at infinity, fall. They are located
- * on the same cubics, sorted, and a crossing counts if it comes before the end of the ray.
+ * on the same cubics, sorted, and a crossing counts if it comes before the end of the ray, or with it.
+ *
+ * BOUNDARIES. A ray lives between two spheres, `stop` and `until`, both included. Starting on one of them:
+ * if it goes out, it ends there, after no step; if it comes in, it is followed, and ends when it returns.
+ * Without radial speed, the acceleration tells. Starting outside is a mistake of the caller, and an error:
+ * the question has no answer, and running out of steps would hide it.
  */
 import type { LengthM, Spin } from '../units';
 import { horizon } from './metric';
@@ -2127,9 +2394,9 @@ export interface TraceOptions {
   /** Step, close to an angle in radians. */
   step: number;
   maxSteps: number;
-  /** Radius where a leaving ray is stopped; infinity by default. */
+  /** Radius where a leaving ray is stopped; infinity by default. The ray must start inside, or on it. */
   until?: LengthM;
-  /** Radius where a falling ray is stopped; just above the horizon by default. */
+  /** Radius where a falling ray is stopped; just above the horizon by default. The ray must start outside, or on it. */
   stop?: LengthM;
 }
 
@@ -2215,6 +2482,7 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
   const h = step / Math.sqrt(Math.max(K, 0) + a2 + 1);
   const wOut = options.until === undefined ? 0 : 1 / options.until;
   const wIn = 1 / (options.stop ?? horizon(a) * (1 + HORIZON_MARGIN));
+  if (!(wIn > wOut) || !(wIn < 1 / horizon(a))) throw new RangeError('needs horizon < stop < until');
   const coplanar = photon.n[2] === 0 && photon.dn[2] === 0;
 
   const fall = (w: number): number => w * (c1 + w * (c2 - c3 * w));
@@ -2229,6 +2497,12 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
   const crossings: Crossing[] = [];
   let y: State = { w: photon.w, dw: photon.dw, n: photon.n, dn: photon.dn, chi: 0 };
   if (![y.w, y.dw, ...y.n, ...y.dn, lambda, eta, h].every(Number.isFinite)) return ray('unresolved', 0, null, 'not finite');
+  if (y.w < wOut || y.w > wIn) throw new RangeError(`the ray starts at r = ${1 / y.w} M, outside the space between ${1 / wIn} and ${1 / wOut} M`);
+  if (y.w === wOut || y.w === wIn) {
+    const heading = y.dw || fall(y.w);
+    if (y.w === wOut && heading < 0) return ray('escaped', 0, turned(y.n, 0));
+    if (y.w === wIn && heading > 0) return ray('captured', 0);
+  }
 
   for (let i = 1; i <= maxSteps; i++) {
     const w1 = y.dw;
@@ -2261,7 +2535,7 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
     const chiAt = (f: number): number => from.chi + ((f * h) / 6) * (drag(from.w) + 4 * drag(wAt(0.5 * f)) + drag(wAt(f)));
     const nAt = (f: number): Vec3 => AXES.map((k) => cubic(from.n[k], next.n[k], h * from.dn[k], h * next.dn[k], f)) as unknown as Vec3;
 
-    const leaves = signChanges(from.w - wOut, next.w - wOut, h * from.dw, h * next.dw).find((f) => wAt(Math.max(0, f - 1e-6)) > wOut) ?? Infinity;
+    const leaves = signChanges(from.w - wOut, next.w - wOut, h * from.dw, h * next.dw)[0] ?? Infinity;
     const falls = signChanges(from.w - wIn, next.w - wIn, h * from.dw, h * next.dw)[0] ?? Infinity;
     const end = Math.min(leaves, falls);
 
@@ -2289,50 +2563,94 @@ export function trace(photon: Photon, a: Spin, options: TraceOptions): Ray {
 /**
  * Which rays fall, decided without following any, and the edge of the shadow. G = c = M = 1.
  *
- * Along a ray (dw/dtau)^2 = W(w) = 1 + (a^2 - lambda^2 - eta) w^2 + 2 ((lambda - a)^2 + eta) w^3
- * - a^2 eta w^4. A ray turns back where W vanishes. W' is w times a polynomial of degree two, so the
- * lowest value of W on any interval is known in closed form: no quartic to solve, no step to choose.
+ * THE ONE BARRIER. Along a ray (dw/dtau)^2 = W(w) = 1 + A w^2 + (2/3) B w^3 + (C/2) w^4, with w = 1/r,
+ *   A = a^2 - lambda^2 - eta,   B = 3 ((lambda - a)^2 + eta) >= 0,   C = -2 a^2 eta.
+ * B is three times the constant K of Carter, never negative for light. Then W' = 2 w (A + B w + C w^2)
+ * goes from negative to positive at one place at most, w*: outside the horizon W has at most ONE local
+ * minimum. Besides, W(0) = 1 and W >= 0 at the horizon, where it is a square. So, with W* = W(w*):
+ *   - no minimum outside the horizon, or W* > 0: the ray never turns back. Its direction decides.
+ *   - W* < 0: light cannot cross w*. The SIDE of the observer decides, whatever the direction: from
+ *     outside every ray comes from the sky, from inside every ray comes from the hole. A ray that starts
+ *     tangentially needs no special case.
+ *   - W* = 0: a double root. A ray going towards w* winds for ever; one going away is as above.
+ * Proof and rounding analysis: docs/singularity-ii/PHYSICS.md.
  */
 import type { LengthM, Spin } from '../units';
 import { horizon } from './metric';
-import { photonFrom, type Look, type Observer, type Photon } from './observer';
-import type { Fate } from './rays';
+import { energyFarAway, lookOf, photonFrom, principalObserver, type Look, type Observer, type Photon } from './observer';
+
+type Constants = Pick<Photon, 'lambda' | 'eta'>;
 
 /** Right-hand side of (dw/dtau)^2, zero at the turning points. */
-export function radialPotential(w: number, { lambda, eta }: Pick<Photon, 'lambda' | 'eta'>, a: Spin): number {
+export function radialPotential(w: number, { lambda, eta }: Constants, a: Spin): number {
   const c = (lambda - a) ** 2 + eta;
   return 1 + w * w * (a * a - lambda * lambda - eta + w * (2 * c - a * a * eta * w));
 }
 
-/** Lowest value of the potential for lo <= w <= hi. */
-export function lowestPotential(lo: number, hi: number, constants: Pick<Photon, 'lambda' | 'eta'>, a: Spin): number {
-  const { lambda, eta } = constants;
-  // W' / w = 2 (A + B w + C w^2)
+/** The only local minimum of the potential, and W''/2 there; null when there is none outside the horizon. */
+export function barrier({ lambda, eta }: Constants, a: Spin): { w: number; curvature: number } | null {
   const A = a * a - lambda * lambda - eta;
+  if (A >= 0) return null; // W' is then positive, or positive before being negative: no minimum
   const B = 3 * ((lambda - a) ** 2 + eta);
-  const C = -2 * a * a * eta;
-  const candidates = [lo, hi];
-  const disc = B * B - 4 * A * C;
-  if (disc >= 0) {
-    const q = -0.5 * (B + (B < 0 ? -1 : 1) * Math.sqrt(disc));
-    for (const w of [q / C, A / q]) if (w > lo && w < hi) candidates.push(w);
-  }
-  return Math.min(...candidates.map((w) => radialPotential(w, constants, a)));
+  const disc = B * B + 8 * a * a * eta * A;
+  if (!(disc > 0)) return null; // falls all the way to the horizon, where it is not negative
+  // The root where W' goes from negative to positive, without cancellation: A < 0 and B >= 0.
+  const slope = Math.sqrt(disc); // of A + B w + C w^2, at that root
+  const w = (-2 * A) / (B + slope);
+  return w > 0 && w < 1 / horizon(a) ? { w, curvature: w * slope } : null;
 }
 
 export interface Verdict {
-  fate: Exclude<Fate, 'unresolved'>;
-  /** Distance to the critical rays, in units of the potential: zero on the edge of the shadow. */
+  /** `undecided`: heading for a critical orbit, closer to it than rounding can tell. Neither fate is known. */
+  fate: 'escaped' | 'captured' | 'undecided';
+  /**
+   * |W*|: how far the CONSTANTS of the ray are from those of light that circles for ever. Infinite when
+   * there is no barrier. Zero does not mean that the ray is on the edge of the shadow: see `towards`.
+   */
   margin: number;
+  /** Whether the ray heads for the barrier. The edge of the shadow is where margin is zero AND this is true. */
+  towards: boolean;
 }
 
-/** Whether a photon received by an outside observer comes from the hole or from afar. */
+/**
+ * Rounding, in units of 2^-53, of what `verdict` compares. Two subtractions lose digits next to the horizon:
+ * r^2 - 2 r + a^2, by a factor r^2 / delta, and the energy at infinity, by the local energy. Once both are
+ * counted, the worst of 12 000 rays from 1.01 to 100 horizon radii, against 40 digits, is 2.1 units
+ * (research/kerr/b/rounding.py). The bound keeps a factor of nearly eight above it.
+ */
+const ROUNDING = 16 * 2 ** -53;
+
+/**
+ * Whether a photon received by an observer comes from the hole or from afar.
+ *
+ * Near w*, W = W* + (w - w*)^2 S(w), exactly. At the observer W is dw^2, so W* < 0 means |dw| < h, with
+ * h = |w - w*| sqrt(S). Comparing |dw| with h, instead of computing W*, leaves nothing to cancel: a ray that
+ * starts tangentially has dw = 0, exactly, and is never in doubt unless it starts on the critical orbit.
+ */
 export function verdict(photon: Photon, a: Spin): Verdict {
-  const inwards = photon.dw > 0;
-  const beyond = lowestPotential(0, photon.w, photon, a);
-  if (!inwards) return beyond > 0 ? { fate: 'escaped', margin: beyond } : { fate: 'captured', margin: -beyond };
-  const below = lowestPotential(photon.w, 1 / horizon(a), photon, a);
-  return below > 0 ? { fate: 'captured', margin: below } : { fate: 'escaped', margin: -below };
+  const { lambda, eta, w, dw } = photon;
+  const inwards: Verdict['fate'] = dw > 0 ? 'captured' : 'escaped';
+  const found = barrier(photon, a);
+  if (found === null) return { fate: inwards, margin: Infinity, towards: false };
+  const at = found.w;
+  const d = w - at;
+  // S = W''(w*)/2 + W'''(w*) d/6 + W''''d^2/24, with W as above.
+  const q = a * a * eta;
+  const S = found.curvature + d * (2 * ((lambda - a) ** 2 + eta) - q * (4 * at + d));
+  const root = Math.sqrt(Math.max(0, S));
+  const h = Math.abs(d) * root;
+  const speed = Math.abs(dw);
+  const side: Verdict['fate'] = d < 0 ? 'escaped' : 'captured';
+  // Without speed the ray leaves on the side where it is: the potential rises away from its minimum.
+  const towards = dw !== 0 && d !== 0 && dw > 0 === d < 0;
+  const margin = Math.abs(speed - h) * (speed + h);
+  const unit = ROUNDING * (1 / (1 - w * (2 - a * a * w)) + photon.localEnergy);
+  const doubt = unit * (speed + h + (w + at) * root);
+  if (speed < h - doubt) return { fate: side, margin, towards };
+  if (speed > h + doubt) return { fate: inwards, margin, towards };
+  // Critical constants, to rounding. Away from the orbit both answers are the same.
+  if (!towards && Math.abs(d) > unit * (w + at)) return { fate: side, margin, towards };
+  return { fate: 'undecided', margin, towards };
 }
 
 /** Constants of the light that circles for ever at radius r (Perlick & Tsupko 2022, 58). Needs a spin. */
@@ -2344,18 +2662,37 @@ export function sphericalOrbit(r: LengthM, a: Spin): { lambda: number; eta: numb
   };
 }
 
-/** Angle between the direction of the hole and the edge of the shadow, for a direction on the screen. */
+/**
+ * A point of the edge of the shadow, for any observer outside the horizon.
+ *
+ * The search is done in the principal frame, where two facts hold everywhere: straight ahead is the
+ * ingoing principal ray, which falls, and straight behind the outgoing one, which escapes; between the two,
+ * each half-plane meets the edge exactly once (Perlick & Tsupko 2022, after their equation 45). The
+ * direction is then carried to the frame of the observer. Searching around the forward direction of the
+ * observer itself is not enough: next to the static limit, the shadow reaches behind an observer at rest.
+ *
+ * @param angle which point: 0 is on the right, pi/2 at the top, seen from the principal frame. Points on the
+ *   horizontal and symmetric pairs stay so for every observer; other angles turn a little with the frame.
+ * @returns the line of sight in the frame of `o`, and its angle to the forward direction, up to pi
+ */
 export function shadowEdge(o: Observer, angle: number): { opening: number; look: Look } {
-  const at = (opening: number): Look => ({ right: Math.sin(opening) * Math.cos(angle), up: Math.sin(opening) * Math.sin(angle), forward: Math.cos(opening) });
+  const principal = principalObserver(o, o.spin);
+  const at = (x: number): Look => ({ right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) });
   let lo = 0;
   let hi = Math.PI;
   for (let i = 0; i < 60; i++) {
     const mid = 0.5 * (lo + hi);
-    if (verdict(photonFrom(o, at(mid)), o.spin).fate === 'captured') lo = mid;
+    // Below the static limit, some light has no positive energy far away: it cannot come from the sky.
+    const fate = energyFarAway(principal, at(mid)) > 0 ? verdict(photonFrom(principal, at(mid)), o.spin).fate : 'captured';
+    if (fate === 'undecided') {
+      lo = hi = mid; // on the edge, to rounding
+      break;
+    }
+    if (fate === 'captured') lo = mid;
     else hi = mid;
   }
-  const opening = 0.5 * (lo + hi);
-  return { opening, look: at(opening) };
+  const look = lookOf(o, photonFrom(principal, at(0.5 * (lo + hi))));
+  return { opening: Math.atan2(Math.hypot(look.right, look.up), look.forward), look };
 }
 ```
 
@@ -2375,12 +2712,14 @@ precision highp int;
 uniform highp sampler2D uPlace; // spin, r, cos(theta), sin(theta)
 uniform highp sampler2D uLook;  // right, up, forward, frame (0 static, 1 zamo)
 uniform float uStep;
-uniform float uUntil;           // 1 / radius of the sphere where leaving rays stop, 0 for infinity
+uniform float uUntil;           // radius of the sphere where leaving rays stop, 0 for infinity
+uniform float uStop;            // radius where falling rays stop, 0 for just above the horizon
 uniform int uMaxSteps;
 
-layout(location = 0) out vec4 outSky;    // direction, fate: 0 escaped, 1 captured, 2 budget, 3 not finite
+layout(location = 0) out vec4 outSky;    // direction, fate: 0 escaped, 1 captured, 2 budget, 3 not finite, 4 invalid start
 layout(location = 1) out vec4 outFirst;  // r and phi of the first two crossings of the plane
-layout(location = 2) out vec4 outThird;  // r and phi of the third, number of crossings, steps
+// Only the first three crossings have their coordinates kept; the count goes on beyond them.
+layout(location = 2) out vec4 outThird;  // r and phi of the third, number of ALL crossings, steps
 
 struct Photon { float lambda; float eta; float energy; float w; float dw; vec3 n; vec3 dn; };
 
@@ -2415,10 +2754,12 @@ float cubic(float p0, float p1, float d0, float d1, float f) {
 }
 // One sign change at most: two crossings of the plane are always more than pi / uStep steps apart.
 float root(float p0, float p1, float d0, float d1) {
-  float lo = 0.0, hi = 1.0, f = p0 / (p0 - p1);
+  // A step can start on zero, when the ray starts on a boundary: the derivative gives the side.
+  float before = p0 != 0.0 ? sign(p0) : sign(d0);
+  float lo = 0.0, hi = 1.0, f = p0 != 0.0 ? p0 / (p0 - p1) : 0.5;
   for (int i = 0; i < 6; i++) {
     float v = cubic(p0, p1, d0, d1, f);
-    if (sign(v) == sign(p0)) lo = f; else hi = f;
+    if (sign(v) == before) lo = f; else hi = f;
     float g = 1.0 - f;
     float slope = 6.0 * f * g * (p1 - p0) + d0 * g * (1.0 - 3.0 * f) + d1 * f * (3.0 * f - 2.0);
     float next = f - v / slope;
@@ -2427,8 +2768,9 @@ float root(float p0, float p1, float d0, float d1) {
   return f;
 }
 
-// A graphics card may answer sin, cos and atan with an error of some 5e-4: too much here. These are
-// good to about 1e-7 (coefficients of the Cephes library, single precision), and used only at events.
+// The GLSL specification lets sin, cos and atan be wrong by some 5e-4, and the software renderer used here
+// is, enough to matter. What real cards do was not measured. These are good to about 1e-7 (coefficients of
+// the Cephes library, single precision), and used only at events.
 vec2 cosSin(float x) {
   float k = floor(x * 0.63661977 + 0.5);
   float y = (x - k * 1.5707964) + k * 4.3711388e-8;
@@ -2456,7 +2798,9 @@ void main() {
   float a = at.x, a2 = a * a, K = ph.eta + ph.lambda * ph.lambda;
   vec3 c = vec3(a2 - K, 3.0 * ((ph.lambda - a) * (ph.lambda - a) + ph.eta), 2.0 * a2 * ph.eta);
   float h = uStep / sqrt(max(K, 0.0) + a2 + 1.0);
-  float wIn = 1.0 / ((1.0 + sqrt(1.0 - a2)) * 1.001);
+  // The same division as photonFrom: a ray that starts on a boundary starts exactly on it.
+  float wIn = uStop > 0.0 ? 1.0 / uStop : 1.0 / ((1.0 + sqrt(1.0 - a2)) * 1.001);
+  float wOut = uUntil > 0.0 ? 1.0 / uUntil : 0.0;
   float w = ph.w, dw = ph.dw, chi = 0.0;
   vec3 n = ph.n, dn = ph.dn;
   vec4 first = vec4(0.0);
@@ -2467,6 +2811,13 @@ void main() {
   #define FALL(W) ((W) * (c.x + (W) * (c.y - c.z * (W))))
   #define PULL(N) (vec3(0.0, 0.0, a2 * (N).z) - (K + 2.0 * a2 * (N).z * (N).z) * (N))
   #define DRAG(W) (-a * (W) * (2.0 - a * ph.lambda * (W)) / (1.0 - (W) * (2.0 - a2 * (W))))
+  outFirst = first;
+  outThird = vec4(0.0);
+  if (w < wOut || w > wIn) { outSky.w = 4.0; return; }
+  float heading = dw != 0.0 ? dw : FALL(w);
+  if (w == wOut && heading < 0.0) { outSky = vec4(normalize(n), 0.0); return; }
+  if (w == wIn && heading > 0.0) { outSky.w = 1.0; return; }
+
   #define W_AT(F) cubic(w, w9, h * dw, h * dw9, F)
   #define CHI_AT(F) (chi + (F) * h / 6.0 * (DRAG(w) + 4.0 * DRAG(W_AT(0.5 * (F))) + DRAG(W_AT(F))))
 
@@ -2482,9 +2833,9 @@ void main() {
     if (isnan(w9) || isinf(w9) || isnan(n9.x + n9.y + n9.z)) { outSky.w = 3.0; break; }
 
     // The end of the ray first, only to know where it is: what comes before it still counts.
-    bool leaves = w9 <= uUntil && w > uUntil, falls = w9 >= wIn;
+    bool leaves = w9 <= wOut && (w > wOut || dw > 0.0), falls = w9 >= wIn && (w < wIn || dw < 0.0);
     float end = 1.0;
-    if (leaves) end = root(w - uUntil, w9 - uUntil, h * dw, h * dw9);
+    if (leaves) end = root(w - wOut, w9 - wOut, h * dw, h * dw9);
     if (falls) end = root(w - wIn, w9 - wIn, h * dw, h * dw9);
     if (n.z * n9.z < 0.0 || (n9.z == 0.0 && n.z != 0.0)) {
       float f = n9.z == 0.0 ? 1.0 : root(n.z, n9.z, h * dn.z, h * dn9.z);
@@ -3071,6 +3422,182 @@ out = dict(rays=len(rays), other_fate=int(fates), crossings=len(radius), left_ou
 print(out)
 ```
 
+### `research/kerr/b/inner.py`
+
+```python
+"""Reference rays where the matrix does not go: observers under 4 M, on both sides of the photon region.
+
+Same independent route as reference.py (Kerr-Schild, order 8, observer built with the metric). Added for the
+review of phase B: its counter-examples were there. Writes results/inner.json (not versioned)
+and one ray in eight, frozen, in tests/unit/fixtures/kerr-inner.json. Compared by inner.mjs.
+"""
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from reference import UNTIL, constants, emitter, follow, horizon
+
+np.seterr(all='ignore')
+rng = np.random.default_rng(20261224)
+rows, start = [], []
+for a in (-0.998, -0.9, -0.5, 0.0, 0.5, 0.9, 0.998):
+    for degrees in (0, 35, 75, 89):
+        th = np.radians(degrees)
+        rest = 1 + np.sqrt(1 - (a * np.cos(th)) ** 2)
+        places = [('zamo', 1.05 * horizon(a)), ('zamo', 1.3 * horizon(a)), ('zamo', 3.0), ('static', 1.06 * rest), ('static', 2.5), ('static', 3.0), ('static', 3.6), ('static', 4.0)]
+        for frame, r in places:
+            if frame == 'static' and r < 1.055 * rest:
+                continue
+            look = rng.normal(size=(3, 24))
+            look[2, 16:] = 0  # a third start tangentially
+            look /= np.linalg.norm(look, axis=0)
+            y, _ = emitter(r, th, a, frame, look)
+            # Below the static limit, part of what a ZAMO receives has no positive energy far away: no such ray here.
+            sig, dl = r * r + (a * np.cos(th)) ** 2, r * r - 2 * r + a * a
+            big = (r * r + a * a) ** 2 - a * a * dl * np.sin(th) ** 2
+            energy = np.ones(24) if frame == 'static' else np.sqrt(sig * dl / big) - 2 * a * r / big * np.sin(th) * np.sqrt(big / sig) * look[0]
+            lam, eta = constants(r, th, a, frame, look)
+            for i in np.flatnonzero(energy > 1e-6):
+                rows.append([a, r, th, frame, *look[:, i], lam[i], eta[i]])
+                start.append(y[:, i])
+start = np.array(start).T
+spin = np.array([-q[0] for q in rows])
+fine, coarse = follow(start, spin, 0.04), follow(start, spin, 0.07)
+# Light that leaves along the horizon needs shorter steps, or Kerr-Schild itself gets its fate wrong.
+known = lambda i: fine['fate'][i] == coarse['fate'][i] != 2 and not np.linalg.norm(fine['sky'][:, i] - coarse['sky'][:, i]) > 1e-7
+again = np.array([i for i in range(len(rows)) if not known(i)])
+closer = [follow(start[:, again], spin[again], h, limit=20000) for h in (0.012, 0.02)]
+for old, new in zip((fine, coarse), closer):
+    for k in old:
+        old[k][..., again] = new[k]
+out, left, why = [], 0, Counter()
+for i, q in enumerate(rows):
+    if q[0] == 0 and q[1] == 3 and q[6] == 0:
+        why['on the critical orbit itself'] += 1
+        left += 1
+        continue
+    if not known(i):
+        left += 1
+        why['fate differs' if fine['fate'][i] != coarse['fate'][i] else 'not followed to its end' if fine['fate'][i] == 2 else 'sky known to worse than 1e-7'] += 1
+        continue
+    first = [float(fine['r'][0, i]), float(np.angle(np.exp(1j * fine['phi'][0, i])))] if fine['count'][i] and abs(fine['r'][0, i] / coarse['r'][0, i] - 1) < 1e-7 else None
+    out.append(dict(spin=q[0], r=q[1], theta=q[2], frame=q[3], look=[float(x) for x in q[4:7]], fate='escaped' if fine['fate'][i] == 0 else 'captured',
+                    sky=[float(x) for x in fine['sky'][:, i]] if fine['fate'][i] == 0 else None, first=first))
+text = lambda some: '{"until": %g, "rays": [\n%s\n]}\n' % (UNTIL, ',\n'.join(json.dumps(q) for q in some))
+here = Path(__file__).resolve().parent
+(here / 'results/inner.json').write_text(text(out))
+(here.parents[2] / 'tests/unit/fixtures/kerr-inner.json').write_text(text(out[::8]))
+print(len(again), 'followed again;', len(rows), 'rays,', len(out), 'kept,', left, 'left out', dict(why), ';', sum(q['fate'] == 'escaped' for q in out), 'escaped')
+```
+
+### `research/kerr/b/halfplanes.py`
+
+```python
+"""Does each half-plane around the forward direction meet the edge of the shadow once?
+
+It must, for a search by halves to mean anything. Three observers, 7 spins, 13 distances from 1.01 horizon radii,
+4 heights, 24 half-planes, 721 directions each. Answer: always for the principal observer and the ZAMO, not for
+an observer at rest next to the static limit, whose backward direction can lie inside the shadow.
+Writes results/halfplanes.json.
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+
+OUT = {}
+
+
+def fate(lam,eta,a,w0,dw):
+    A=a*a-lam**2-eta; B=3*((lam-a)**2+eta); C=-2*a*a*eta
+    disc=B*B-4*A*C; ws=np.where((A<0)&(disc>0),2*(-A)/(B+np.sqrt(np.maximum(disc,0))),np.inf)
+    wh=1/(1+np.sqrt(1-a*a)); W=lambda w:1+w*w*(A+w*(2*B/3-a*a*eta*w))
+    bar=(ws<wh)&(W(np.where(np.isfinite(ws),ws,0))<0)
+    return np.where(bar,np.where(w0<ws,0,1),np.where(dw>0,1,0))
+def photon(r,th,a,beta,right,up,fwd):
+    c,s=np.cos(th),np.sin(th); sg=r*r+a*a*c*c; D=r*r-2*r+a*a; AA=(r*r+a*a)**2-a*a*D*s*s; om=2*a*r/AA; g=1/np.sqrt(1-beta**2)
+    pp=-right; e=g*(1+beta*pp); al=np.sqrt(AA/sg)*g*(pp+beta); E=np.sqrt(sg*D/AA)*e+om*s*al; v=al/E; vt=np.sqrt(sg)*up/E
+    return s*v,vt**2+c*c*(v**2-a*a),1/r,np.sqrt(sg*D)*fwd/E/r**2,E
+def scan(frame):
+    bad={}; n=0
+    op=np.linspace(0,np.pi,721)
+    for a in (-.998,-.9,-.5,0.,.5,.9,.998):
+        rp=1+np.sqrt(1-a*a)
+        for r in [rp*1.01,rp*1.1,rp*1.3,2.11,2.2,2.5,3,3.5,4,6,16,46,120]:
+            for th in np.radians([1,30,60,90]):
+                sg=r*r+(a*np.cos(th))**2; D=r*r-2*r+a*a; s=np.sin(th); AA=(r*r+a*a)**2-a*a*D*s*s
+                if D<=0: continue
+                if frame=='static':
+                    if r<1.05*(1+np.sqrt(1-(a*np.cos(th))**2)): continue
+                    b=-2*a*r/AA*s*AA/(sg*np.sqrt(D))
+                else: b=0. if frame=='zamo' else a*s*np.sqrt(D)/(r*r+a*a)
+                for ang in np.linspace(0,2*np.pi,24,endpoint=False):
+                    l,e,w,dw,E=photon(r,th,a,b,np.sin(op)*np.cos(ang),np.sin(op)*np.sin(ang),np.cos(op))
+                    f=np.where(E>0,fate(l,e,a,w,dw),1); n+=1; t=np.abs(np.diff(f)).sum()
+                    k=('forward escapes' if f[0]==0 else 'backward falls' if f[-1]==1 else 'several edges' if t!=1 else 'ok')
+                    bad.setdefault(k,[]).append((a,round(r,3),round(np.degrees(th)),round(np.degrees(ang))))
+    OUT[frame] = dict(half_planes=n, **{k: len(v) for k, v in bad.items()}, first_exceptions=[v[:3] for k, v in bad.items() if k != 'ok'])
+for f in ('static','zamo','principal'): scan(f)
+(Path(__file__).parent / 'results/halfplanes.json').write_text(json.dumps(OUT, indent=1))
+print(json.dumps(OUT))
+```
+
+### `research/kerr/b/rounding.py`
+
+```python
+"""How wrong the numbers compared by `verdict` really are: double precision against 40 digits.
+
+The bound in shadow.ts is 16 units u = 2^-53 of (|dw| + h + (w + w*) sqrt(S)), times the two losses of
+digits: r^2 / delta, and the local energy of a photon of unit energy. Reads the output of
+rounding.mjs, writes results/rounding.json.
+"""
+import json
+from pathlib import Path
+
+import mpmath as mp
+
+mp.mp.dps = 40
+here = Path(__file__).parent / 'results'
+rows = json.loads((here / 'rounding-input.json').read_text())
+U = mp.mpf(2) ** -53
+errors, wrong_side = [], 0
+for row in rows:
+    a, r, th, frame, right, up, fwd, w, dw, at, S, loss = map(mp.mpf, row)
+    c, s = mp.cos(th), mp.sin(th)
+    if abs(c) < mp.mpf(10) ** -12:
+        c, s = mp.mpf(0), mp.mpf(1)
+    size = mp.sqrt(right**2 + up**2 + fwd**2)
+    kp, kt, kr = -right / size, up / size, fwd / size
+    sig, dl = r * r + a * a * c * c, r * r - 2 * r + a * a
+    g_tt, g_tp = -(1 - 2 * r / sig), -2 * a * r * s * s / sig
+    g_pp = (r * r + a * a + 2 * a * a * r * s * s / sig) * s * s
+    if frame == 0:  # along d_t
+        E = mp.sqrt(-g_tt)
+        lam = (g_tp / E + kp * mp.sqrt(g_pp - g_tp**2 / g_tt)) / E
+    else:
+        L = kp * mp.sqrt(g_pp)
+        E = mp.sqrt(g_tp**2 / g_pp - g_tt) - g_tp / g_pp * L
+        lam = L / E
+    eta = sig * (kt / E) ** 2 + c * c * ((lam / s) ** 2 - a * a)
+    x_dw = mp.sqrt(sig * dl) * kr / E / r**2
+    A, k, q = a * a - lam**2 - eta, (lam - a) ** 2 + eta, a * a * eta
+    slope = mp.sqrt(9 * k * k + 8 * q * A)
+    x_at = -2 * A / (3 * k + slope)
+    d = 1 / r - x_at
+    x_S = x_at * slope + d * (2 * k - q * (4 * x_at + d))
+    h, x_h = abs(w - at) * mp.sqrt(max(S, 0)), abs(d) * mp.sqrt(max(x_S, 0))
+    scale = abs(x_dw) + x_h + (1 / r + x_at) * mp.sqrt(max(x_S, 0))
+    errors.append((float((abs(abs(dw) - abs(x_dw)) + abs(h - x_h)) / scale / U / loss), float(r / (1 + mp.sqrt(1 - a * a))), float(a)))
+errors.sort(reverse=True)
+v = [e[0] for e in errors][::-1]
+pct = lambda p: v[min(len(v) - 1, int(p * len(v)))]
+out = dict(rays=len(v), unit='2^-53, times r^2/delta + local energy', bound=16, median=pct(0.5), p99=pct(0.99), p999=pct(0.999), worst=v[-1], worst_cases=[dict(error=e, r_over_horizon=q, spin=a) for e, q, a in errors[:5]])
+(here / 'rounding.json').write_text(json.dumps(out, indent=1))
+print(json.dumps(out))
+```
+
 ### `tests/unit/kerr-units.test.ts`
 
 ```ts
@@ -3417,7 +3944,7 @@ import { describe, expect, it } from 'vitest';
 import gold from './fixtures/kerr-gold.json';
 import { lengthM, lengthRs, rsToM, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
 import { horizon } from '@/modules/singularity/physics/kerr/metric';
-import { observe, photonFrom, place, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
+import { observe, photonFrom, place, principalObserver, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
 import { lastStableOrbit, photonOrbits } from '@/modules/singularity/physics/kerr/orbits';
 import { signChanges, trace, type Ray } from '@/modules/singularity/physics/kerr/rays';
 import { radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
@@ -3608,9 +4135,11 @@ describe('the edge of the shadow', () => {
     for (const a of SPINS) for (const r of [2, 8, 23, 60]) for (const deg of [0, 60, 89]) {
       const o = observe('static', place(rsToM(lengthRs(r)), rad(deg)), a);
       for (const angle of [0.3, 2, 3.4, 5]) {
-        const { opening } = shadowEdge(o, angle);
+        // The half-planes are those of the principal frame, where each meets the edge once.
+        const p = principalObserver(o, a);
+        const { opening } = shadowEdge(p, angle);
         const at = (x: number): Ray =>
-          trace(photonFrom(o, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
+          trace(photonFrom(p, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
         expect(at(opening * (1 - 1e-5)).fate).toBe('captured');
         expect(at(opening * (1 + 1e-5)).fate).toBe('escaped');
       }
@@ -3736,9 +4265,10 @@ describe('events inside a step', () => {
     const a = spin(0.5);
     const counts = new Set<number>();
     const o = observe('static', place(lengthM(46), rad(80)), a);
-    const { opening } = shadowEdge(o, 1.4);
+    const { opening, look: edge } = shadowEdge(o, 1.4);
+    const side = Math.atan2(edge.up, edge.right);
     for (const x of [1.4, 1.02, 1.0004, 1.0000003]) {
-      const look = { right: Math.sin(opening * x) * Math.cos(1.4), up: Math.sin(opening * x) * Math.sin(1.4), forward: Math.cos(opening * x) };
+      const look = { right: Math.sin(opening * x) * Math.cos(side), up: Math.sin(opening * x) * Math.sin(side), forward: Math.cos(opening * x) };
       counts.add(trace(photonFrom(o, look), a, FINE).crossings.length);
     }
     expect(Math.max(...counts)).toBeGreaterThanOrEqual(4);
@@ -3790,6 +4320,345 @@ describe('rays that are not followed to their end', () => {
     expect(() => trace(photon, a, { step: 0, maxSteps: 10 })).toThrow(RangeError);
     expect(() => trace(photon, a, { step: 0.1, maxSteps: 0 })).toThrow(RangeError);
     expect(() => trace(photon, a, { step: NaN, maxSteps: 10 })).toThrow(RangeError);
+  });
+});
+```
+
+### `tests/unit/kerr-review.test.ts`
+
+```ts
+/**
+ * Counter-examples of the review of phase B (ChatGPT, December 2026) and their family, kept for ever and
+ * independent of the 168 configurations.
+ */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { horizon, staticLimit } from '@/modules/singularity/physics/kerr/metric';
+import { energyFarAway, observe, photonFrom, place, principalObserver, type Frame, type Look, type Observer, type Photon } from '@/modules/singularity/physics/kerr/observer';
+import { photonOrbits } from '@/modules/singularity/physics/kerr/orbits';
+import { trace } from '@/modules/singularity/physics/kerr/rays';
+import { barrier, radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
+import { lengthM, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
+
+const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
+const RADII = [2.5, 3, 4, 6, 16, 46, 120].map(lengthM);
+const deg = 180 / Math.PI;
+const PLANE = Math.PI / 2;
+const still = spin(0);
+const LONG = { step: 0.01, maxSteps: 10000 };
+const toLook = (opening: number, angle: number): Look => ({ right: Math.sin(opening) * Math.cos(angle), up: Math.sin(opening) * Math.sin(angle), forward: Math.cos(opening) });
+const at = (r: LengthM, a: Spin, theta = PLANE, frame: Frame = 'static'): Observer => observe(frame, place(r, theta), a);
+/** Every sense of the word tangential: right, left, up, down and between. */
+const TANGENT: Look[] = [0, 0.7, PLANE, 2.2, Math.PI, 4, 3 * PLANE].map((x) => ({ right: Math.cos(x), up: Math.sin(x), forward: 0 }));
+
+/** With light of no positive energy far away, which exists below the static limit, counted as what it is: not from the sky. */
+const fateOf = (o: Observer, look: Look): string => (energyFarAway(o, look) > 0 ? verdict(photonFrom(o, look), o.spin).fate : 'captured');
+
+describe('rays that start tangentially', () => {
+  it.each([6, 16, 120])('escape at %d M without rotation, which the review found called captured', (r) => {
+    const photon = photonFrom(at(lengthM(r), still), { right: 1, up: 0, forward: 0 });
+    expect(trace(photon, still, LONG).fate).toBe('escaped');
+    expect(verdict(photon, still).fate).toBe('escaped');
+  });
+
+  it('go to the side of the critical orbit where they start, for every spin, height and observer', () => {
+    let seen = 0;
+    for (const a of SPINS) for (const r of RADII) for (const theta of [0.4, 1.1, PLANE, 2.5]) for (const frame of ['static', 'zamo', 'principal'] as const) for (const look of TANGENT) {
+      const photon = photonFrom(at(r, a, theta, frame), look);
+      expect(photon.dw).toBe(0);
+      const v = verdict(photon, a);
+      const place = barrier(photon, a);
+      if (place && Math.abs(photon.w / place.w - 1) < 1e-9) {
+        expect(v.fate).toBe('undecided'); // on the critical orbit itself: 3 M without rotation
+        continue;
+      }
+      seen++;
+      expect(v.fate).not.toBe('undecided');
+      expect(v.towards).toBe(false);
+      expect(trace(photon, a, { step: 0.05, maxSteps: 4000 }).fate).toBe(v.fate);
+    }
+    expect(seen).toBeGreaterThan(3900);
+  });
+
+  it('have no margin problem: starting at a zero of the potential is not being on the edge of the shadow', () => {
+    const photon = photonFrom(at(lengthM(16), still), { right: 1, up: 0, forward: 0 });
+    expect(radialPotential(photon.w, photon, still)).toBeCloseTo(0, 14);
+    // b^2 = r^3 / (r - 2), and the lowest potential is 1 - b^2 / 27.
+    expect(verdict(photon, still).margin).toBeCloseTo(16 ** 3 / 14 / 27 - 1, 12);
+  });
+
+  it('change fate where they should when tilted by a hair, and agree with the ray that is followed', () => {
+    for (const r of [2.5, 4, 16]) for (const tilt of [-1e-3, -1e-9, -1e-15, 1e-15, 1e-9, 1e-3]) {
+      const photon = photonFrom(at(lengthM(r), still), { right: 1, up: 0, forward: tilt });
+      const expected = r > 3 ? 'escaped' : 'captured';
+      expect(verdict(photon, still).fate).toBe(expected);
+      expect(trace(photon, still, LONG).fate).toBe(expected);
+    }
+  });
+});
+
+describe('the one barrier', () => {
+  const each = (check: (photon: Photon, a: Spin, r: LengthM) => void): void => {
+    for (const a of SPINS) for (const k of [1.02, 1.2, 1.6, 2.4, 5, 30]) for (const theta of [0.3, 1.2, PLANE]) for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) {
+      const r = lengthM(k * horizon(a));
+      const o = at(r, a, theta, 'zamo');
+      const look = toLook(((i + 0.31) / 9) * Math.PI, ((j + 0.17) / 8) * 2 * Math.PI);
+      if (energyFarAway(o, look) > 0) check(photonFrom(o, look), a, r);
+      else {
+        expect(r).toBeLessThan(staticLimit(a, Math.cos(theta)));
+        expect(() => photonFrom(o, look)).toThrow(/no positive energy/);
+      }
+    }
+  };
+
+  it('is the only local minimum of the potential outside the horizon', () => {
+    each((photon, a) => {
+      const end = 1 / horizon(a);
+      const n = 400;
+      const v = Array.from({ length: n + 1 }, (_, i) => radialPotential((end * i) / n, photon, a));
+      const minima = v.flatMap((x, i) => (i > 0 && i < n && x < (v[i - 1] ?? NaN) && x <= (v[i + 1] ?? NaN) ? [i / n] : []));
+      expect(minima.length).toBeLessThanOrEqual(1);
+      const found = barrier(photon, a);
+      if (minima[0] !== undefined) expect(Math.abs((found?.w ?? NaN) / end - minima[0])).toBeLessThan(1.01 / n);
+      else if (found) expect(Math.min(found.w / end, 1 - found.w / end)).toBeLessThan(1.01 / n);
+      // Ends of the proof: one at infinity, a square at the horizon, K of Carter never negative.
+      expect(v[0]).toBe(1);
+      expect(v[n]).toBeGreaterThan(-1e-9 * (1 + photon.lambda ** 2 + Math.abs(photon.eta)));
+      expect((photon.lambda - a) ** 2 + photon.eta).toBeGreaterThan(-1e-9 * (1 + photon.lambda ** 2));
+    });
+  });
+
+  it('gives the fate of every ray, coming in or going out, on both sides of the photon region', () => {
+    let [inside, outside, open] = [0, 0, 0];
+    each((photon, a) => {
+      const v = verdict(photon, a);
+      expect(v.fate).not.toBe('undecided');
+      const found = barrier(photon, a);
+      if (!found || radialPotential(found.w, photon, a) > 0) open++;
+      else if (photon.w > found.w) inside++;
+      else outside++;
+      if (v.margin < 1e-4) return; // winds for too long
+      expect(trace(photon, a, { step: 0.05, maxSteps: 3000 }).fate).toBe(v.fate);
+    });
+    expect(Math.min(inside, outside, open)).toBeGreaterThan(500);
+  });
+
+  it('has the depth it announces, computed without cancellation', () => {
+    each((photon, a) => {
+      const found = barrier(photon, a);
+      const { margin } = verdict(photon, a);
+      if (!found) expect(margin).toBe(Infinity);
+      else expect(Math.abs(margin - Math.abs(radialPotential(found.w, photon, a)))).toBeLessThan(1e-9 * (1 + photon.lambda ** 2 + Math.abs(photon.eta)));
+    });
+  });
+});
+
+describe('critical rays', () => {
+  /** Exactly the constants of a circling ray, seen from another radius. */
+  const asymptotic = (orbit: number, a: Spin, r: number, sense: 1 | -1): Photon => {
+    const { lambda, eta } = sphericalOrbit(lengthM(orbit), a);
+    const w = 1 / r;
+    return { lambda, eta, localEnergy: 1, w, dw: sense * Math.sqrt(Math.max(0, radialPotential(w, { lambda, eta }, a))), n: [1, 0, 0], dn: [0, -lambda, Math.sqrt(eta)] };
+  };
+
+  it('are undecided when they head for the orbit, and decided when they leave it', () => {
+    const a = spin(0.9);
+    for (const orbit of [1.8, 2.4, 3.1, 3.6]) {
+      for (const [r, sense] of [[20, 1], [orbit * 1.3, 1], [Math.max(1.5, orbit * 0.85), -1]] as const) {
+        const v = verdict(asymptotic(orbit, a, r, sense), a);
+        expect(v.towards).toBe(true);
+        expect(v.margin).toBeLessThan(1e-11);
+        // Rounding of the constants themselves can tip it: then the margin still says how close it was.
+        expect(['undecided', 'captured', 'escaped']).toContain(v.fate);
+      }
+      expect(verdict(asymptotic(orbit, a, 20, -1), a)).toMatchObject({ fate: 'escaped', towards: false });
+      expect(verdict(asymptotic(orbit, a, Math.max(1.5, orbit * 0.85), 1), a)).toMatchObject({ fate: 'captured', towards: false });
+    }
+  });
+
+  it('are undecided on the orbit, where the followed ray circles until its budget is spent', () => {
+    const photon = photonFrom(at(lengthM(3), still), { right: 1, up: 0, forward: 0 });
+    expect(verdict(photon, still)).toMatchObject({ fate: 'undecided', margin: 0, towards: false });
+    expect(trace(photon, still, { step: 0.1, maxSteps: 200 })).toMatchObject({ fate: 'unresolved', why: 'budget' });
+  });
+
+  it('are the only undecided ones: a millionth of a millionth away, the answer is right', () => {
+    // Without rotation the edge is known exactly: sin(opening) = sqrt(27 (1 - 2/r)) / r.
+    for (const r of [4, 16, 120]) {
+      const edge = Math.asin(Math.sqrt(27 * (1 - 2 / r)) / r);
+      for (const e of [1e-6, 1e-9, 1e-12]) {
+        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 - e), 1)), still).fate).toBe('captured');
+        expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge * (1 + e), 1)), still).fate).toBe('escaped');
+      }
+      // Within rounding it may be undecided, never wrong by more than rounding.
+      expect(verdict(photonFrom(at(lengthM(r), still), toLook(edge, 1)), still).margin).toBeLessThan(1e-12);
+    }
+  });
+});
+
+describe('the edge of the shadow, everywhere outside the horizon', () => {
+  /** Synge (1966), with the branch that a camera below the orbit of light needs. */
+  const synge = (r: number): number => {
+    const x = Math.asin(Math.min(1, Math.sqrt(27 * (1 - 2 / r)) / r));
+    return r >= 3 ? x : Math.PI - x;
+  };
+
+  it('is that of Synge at 2.5, 3, 4, 6, 16, 46 and 120 M: 111.640506 degrees at 2.5 M', () => {
+    for (const r of RADII) for (const angle of [0, 1, PLANE, 2.5, Math.PI, 5]) for (const theta of [0, 0.8, PLANE]) {
+      // The angle itself, as good as an arc sine lets it be next to a right angle.
+      expect(Math.abs(shadowEdge(at(r, still, theta), angle).opening - synge(r))).toBeLessThan(r === 3 ? 1e-7 : 1e-11);
+    }
+    expect(shadowEdge(at(lengthM(2.5), still), 0).opening * deg).toBeCloseTo(111.640506, 6);
+  });
+
+  it('separates the rays that fall from those that leave, for both observers and every spin, at every place they can stand', () => {
+    let behind = 0;
+    for (const a of SPINS) for (const theta of [0, 0.6, 1.2, PLANE]) {
+      const near = [1.02, 1.15].map((k) => k * horizon(a));
+      const rest = 1.06 * staticLimit(a, Math.cos(theta));
+      for (const [frame, radii] of [['zamo', [...near, ...RADII]], ['static', [rest, rest * 1.05, ...RADII.filter((r) => r > rest)]]] as const) for (const r of radii) for (const angle of [0, 0.9, PLANE, 2.4, Math.PI, 5.2]) {
+        const o = at(lengthM(r), a, theta, frame);
+        const principal = principalObserver(o, a);
+        const { opening, look } = shadowEdge(o, angle);
+        const edge = photonFrom(o, look);
+        expect(verdict(edge, a).margin).toBeLessThan(1e-9 * (1 + edge.lambda ** 2 + edge.eta));
+        // Just inside and just outside, moving along the half-plane of the principal frame.
+        const own = shadowEdge(principal, angle).opening;
+        for (const [e, fate] of [[-1e-6, 'captured'], [1e-6, 'escaped']] as const) {
+          expect(fateOf(principal, toLook(own + e, angle))).toBe(fate);
+        }
+        if (opening > PLANE) behind++;
+      }
+    }
+    expect(behind).toBeGreaterThan(200);
+  });
+
+  it('covers even the direction opposite to the hole, for a camera at rest next to the static limit', () => {
+    // Found while checking the review: searching around the forward direction had no meaning there.
+    const a = spin(0.998);
+    const o = at(lengthM(1.055 * staticLimit(a, 0)), a);
+    expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }), a).fate).toBe('captured');
+    expect(trace(photonFrom(o, { right: 0, up: 0, forward: -1 }), a, LONG).fate).toBe('captured');
+    // Light comes from the sky through a window on one side only.
+    const [right, left] = [shadowEdge(o, 0), shadowEdge(o, Math.PI)];
+    expect(Math.sign(right.look.right)).toBe(Math.sign(left.look.right));
+  });
+
+  it('is met once by each half-plane between the two principal rays, which never turn back', () => {
+    for (const a of SPINS) for (const r of [1.02 * horizon(a), 2.2, 3.1, 7, 120]) for (const theta of [0.3, 1.2, PLANE]) {
+      const o = principalObserver(place(lengthM(r), theta), a);
+      expect(verdict(photonFrom(o, toLook(0, 0)), a)).toMatchObject({ fate: 'captured', margin: Infinity });
+      expect(verdict(photonFrom(o, { right: 0, up: 0, forward: -1 }), a)).toMatchObject({ fate: 'escaped', margin: Infinity });
+      for (const angle of [0, 1.3, 2.9, 4.5]) {
+        const fates = Array.from({ length: 181 }, (_, i) => fateOf(o, toLook((i * Math.PI) / 180, angle))).filter((f) => f !== 'undecided');
+        expect(fates.filter((f, i) => i > 0 && f !== fates[i - 1])).toEqual(['escaped']);
+      }
+    }
+  });
+
+  it('meets the photon region: an observer on a circular orbit of light sees the edge straight to the side', () => {
+    for (const a of SPINS) {
+      const [inner, outer] = photonOrbits(a);
+      // The outer orbit turns against the hole: light received from it comes along the plane, without radial motion.
+      for (const r of [inner, outer]) {
+        const o = at(r, a, PLANE, 'principal');
+        const sides = [0, Math.PI].map((angle) => Math.abs(shadowEdge(o, angle).opening - PLANE));
+        expect(Math.min(...sides)).toBeLessThan(2e-6);
+      }
+    }
+  });
+});
+
+describe('the spheres where a ray stops', () => {
+  const look = (forward: number, right = 0): Look => ({ right, up: 0, forward });
+  const from = (r: number, l: Look, a = still): Photon => photonFrom(at(lengthM(r), a), l);
+  const SHORT = { step: 0.1, maxSteps: 100 };
+
+  it('ends at once a ray that starts on the outer one and goes out: the case of the review', () => {
+    const ray = trace(from(16, look(-1)), still, { ...SHORT, until: lengthM(16) });
+    expect(ray).toMatchObject({ fate: 'escaped', why: null, steps: 0, crossings: [] });
+    // It has not moved: the direction is that of the camera.
+    expect(ray.sky).toEqual([1, 0, 0]);
+  });
+
+  it('ends at once a ray that starts on the inner one and goes in', () => {
+    expect(trace(from(16, look(1)), still, { ...SHORT, stop: lengthM(16) })).toMatchObject({ fate: 'captured', steps: 0 });
+  });
+
+  it('follows a ray that comes in from either of them, and ends it when it returns', () => {
+    const through = trace(from(16, look(1, 0.7)), still, { ...LONG, until: lengthM(16) });
+    expect(through.fate).toBe('escaped');
+    expect(through.steps).toBeGreaterThan(50);
+    expect(trace(from(16, look(1)), still, { ...LONG, until: lengthM(16) }).fate).toBe('captured');
+    expect(trace(from(2.6, look(-1)), still, { ...LONG, stop: lengthM(2.6) }).fate).toBe('escaped');
+    // Out from the inner sphere, turned back by the barrier, and in again.
+    const back = trace(from(2.6, look(-0.05, 1)), still, { ...LONG, stop: lengthM(2.6) });
+    expect(back.fate).toBe('captured');
+    expect(back.steps).toBeGreaterThan(2);
+  });
+
+  it('comes back within the first step if it must: a chord just under the surface', () => {
+    const ray = trace(from(16, look(1e-3, 1)), still, { step: 0.2, maxSteps: 50, until: lengthM(16) });
+    expect(ray).toMatchObject({ fate: 'escaped', steps: 1 });
+    expect(ray.sky?.[0]).toBeGreaterThan(0.99);
+  });
+
+  it('uses the acceleration when there is no radial speed', () => {
+    // Above 3 M a tangential ray leaves; below, it falls.
+    expect(trace(from(16, look(0, 1)), still, { ...SHORT, until: lengthM(16) })).toMatchObject({ fate: 'escaped', steps: 0 });
+    expect(trace(from(16, look(0, 1)), still, { ...LONG, stop: lengthM(16) }).fate).toBe('escaped');
+    expect(trace(from(2.5, look(0, 1)), still, { ...SHORT, stop: lengthM(2.5) })).toMatchObject({ fate: 'captured', steps: 0 });
+    expect(trace(from(2.5, look(0, 1)), still, { ...LONG, until: lengthM(2.5) }).fate).toBe('captured');
+    // On the circular orbit itself it stays on the sphere: neither in nor out.
+    expect(trace(from(3, look(0, 1)), still, { ...SHORT, until: lengthM(3) })).toMatchObject({ fate: 'unresolved', why: 'budget' });
+  });
+
+  it('refuses a ray that starts outside, and spheres in the wrong order, instead of running out of steps', () => {
+    for (const forward of [-1, 1]) {
+      expect(() => trace(from(16, look(forward)), still, { ...SHORT, until: lengthM(15.9) })).toThrow(/outside the space/);
+      expect(() => trace(from(16, look(forward)), still, { ...SHORT, stop: lengthM(16.1) })).toThrow(/outside the space/);
+      expect(trace(from(16, look(forward)), still, { ...SHORT, until: lengthM(16.1), stop: lengthM(15.9) }).fate).toBe(forward > 0 ? 'captured' : 'escaped');
+    }
+    expect(() => trace(from(16, look(1)), still, { ...SHORT, until: lengthM(20), stop: lengthM(20) })).toThrow(/horizon < stop < until/);
+    expect(() => trace(from(16, look(1)), still, { ...SHORT, stop: lengthM(2) })).toThrow(/horizon < stop < until/);
+  });
+
+  it('counts a crossing of the plane that happens on the sphere itself, and none beyond', () => {
+    const a = spin(0.5);
+    const photon = photonFrom(at(lengthM(23), a, 1.1), { right: 0.3, up: -0.3, forward: 1 });
+    const whole = trace(photon, a, LONG);
+    const first = whole.crossings[0];
+    expect(first).toBeDefined();
+    if (!first) return;
+    const cut = (r: number, step: number): number => trace(photon, a, { step, maxSteps: 5000, stop: lengthM(r) }).crossings.length;
+    for (const step of [0.01, 0.1]) {
+      // On either side of it, by a millionth: beyond the error of the step.
+      expect(cut(first.r * (1 - 1e-6), 0.01)).toBe(1);
+      expect(cut(first.r * (1 + 1e-6), 0.01)).toBe(0);
+      expect(cut(first.r * 0.99, step)).toBe(1);
+      expect(cut(first.r * 1.01, step)).toBe(0);
+    }
+    // Exactly together, rounding chooses: the crossing is seen once or not at all, never twice.
+    expect([0, 1]).toContain(cut(first.r, 0.01));
+  });
+});
+
+describe('close to the hole, under 4 M', () => {
+  interface Known { spin: number; r: number; theta: number; frame: Frame; look: [number, number, number]; fate: string; sky: [number, number, number] | null; first: [number, number] | null }
+  const { until, rays } = JSON.parse(readFileSync('tests/unit/fixtures/kerr-inner.json', 'utf8')) as { until: number; rays: Known[] };
+
+  it('agrees with rays followed in other coordinates, by other equations: fate, sky, first crossing', () => {
+    expect(rays.length).toBeGreaterThan(600);
+    expect(rays.filter((q) => q.look[2] === 0).length).toBeGreaterThan(150);
+    for (const q of rays) {
+      const a = spin(q.spin);
+      const photon = photonFrom(at(lengthM(q.r), a, q.theta, q.frame), { right: q.look[0], up: q.look[1], forward: q.look[2] });
+      expect(verdict(photon, a).fate).toBe(q.fate);
+      const ray = trace(photon, a, { step: 0.02, maxSteps: 8000, until: lengthM(until) });
+      expect(ray.fate).toBe(q.fate);
+      if (q.sky) expect(Math.hypot(...q.sky.map((x, i) => x - (ray.sky?.[i] ?? NaN)))).toBeLessThan(1e-5);
+      if (q.first) expect(Math.abs((ray.crossings[0]?.r ?? NaN) / q.first[0] - 1)).toBeLessThan(1e-4);
+    }
   });
 });
 ```
@@ -3872,6 +4741,196 @@ describe('rays that are not followed to their end', () => {
    "truth": "captured",
    "kerr_schild": "escaped",
    "reference_uncertainty": null
+  }
+ ]
+}
+```
+
+`inner-summary.json`
+
+```json
+{
+ "rays": 5030,
+ "tangential": 1632,
+ "verdict_wrong": 0,
+ "verdict_undecided": 0,
+ "trace_wrong": 0,
+ "trace_unresolved": 0,
+ "sky": {
+  "count": 2214,
+  "median": 2.645269839030772e-9,
+  "p99": 3.019457281769645e-8,
+  "worst": 0.000009109117840996959
+ },
+ "first": {
+  "count": 2706,
+  "median": 2.9743585372443704e-10,
+  "p99": 2.9533869683184832e-8,
+  "worst": 0.00003698063138402041
+ }
+}
+```
+
+`halfplanes.json`
+
+```json
+{
+ "static": {
+  "half_planes": 7440,
+  "ok": 7056,
+  "backward falls": 384,
+  "first_exceptions": [
+   [
+    [
+     -0.998,
+     2.11,
+     60,
+     0
+    ],
+    [
+     -0.998,
+     2.11,
+     60,
+     15
+    ],
+    [
+     -0.998,
+     2.11,
+     60,
+     30
+    ]
+   ]
+  ]
+ },
+ "zamo": {
+  "half_planes": 8736,
+  "ok": 8736,
+  "first_exceptions": []
+ },
+ "principal": {
+  "half_planes": 8736,
+  "ok": 8736,
+  "first_exceptions": []
+ }
+}
+```
+
+`boundaries.json`
+
+```json
+{
+ "step": 0.1,
+ "boundary_rays": 324,
+ "different": [],
+ "by_place": {
+  "until inside": {
+   "invalid": 54
+  },
+  "stop inside": {
+   "escaped": 31,
+   "captured": 23
+  },
+  "until on": {
+   "escaped": 36,
+   "captured": 18
+  },
+  "stop on": {
+   "escaped": 27,
+   "captured": 27
+  },
+  "until outside": {
+   "escaped": 34,
+   "captured": 20
+  },
+  "stop outside": {
+   "invalid": 54
+  }
+ },
+ "wound_rays": 192,
+ "more_than_three": 86,
+ "crossings_beyond": 169,
+ "most": 9,
+ "other_count": 3,
+ "other_count_at": [
+  {
+   "cpu": 5,
+   "gpu": 4,
+   "spin": 0,
+   "fate": "captured",
+   "lastRadii": [
+    2.9458333268067447,
+    2.0137954508208384
+   ],
+   "shaderThird": 2.99786114692688,
+   "relativeDistanceToEdge": 0.000001
+  },
+  {
+   "cpu": 3,
+   "gpu": 4,
+   "spin": 0.9,
+   "fate": "captured",
+   "lastRadii": [
+    2.79951261205395,
+    2.6528735078363628
+   ],
+   "shaderThird": 2.6530568599700928,
+   "relativeDistanceToEdge": 0.00009999999999999999
+  },
+  {
+   "cpu": 7,
+   "gpu": 6,
+   "spin": 0.998,
+   "fate": "captured",
+   "lastRadii": [
+    1.103373626394949,
+    1.0889187082279395
+   ],
+   "shaderThird": 1.1115076541900635,
+   "relativeDistanceToEdge": 0.000001
+  }
+ ],
+ "kept": 487,
+ "worst_kept_radius": 0.0004818921579250457,
+ "worst_kept_azimuth": 0.00251853572069061
+}
+```
+
+`rounding.json`
+
+```json
+{
+ "rays": 12000,
+ "unit": "2^-53, times r^2/delta + local energy",
+ "bound": 16,
+ "median": 0.11127973682283672,
+ "p99": 1.1043296001995266,
+ "p999": 1.6342299416194608,
+ "worst": 2.0511002322312546,
+ "worst_cases": [
+  {
+   "error": 2.0511002322312546,
+   "r_over_horizon": 82.83360797279623,
+   "spin": 0.5
+  },
+  {
+   "error": 1.9098297787348248,
+   "r_over_horizon": 28.457729741251377,
+   "spin": 0.5
+  },
+  {
+   "error": 1.8744412475372578,
+   "r_over_horizon": 78.49114129278254,
+   "spin": 0.9
+  },
+  {
+   "error": 1.8702074810505813,
+   "r_over_horizon": 81.07270173094895,
+   "spin": -0.998
+  },
+  {
+   "error": 1.8279500410835154,
+   "r_over_horizon": 60.7586418687924,
+   "spin": 0.998
   }
  ]
 }

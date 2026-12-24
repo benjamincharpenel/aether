@@ -36,7 +36,8 @@
 .status[data-status='verified']::before { background: var(--accent); }
 .status[data-status='partial']::before { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
 .status[data-status='excerpts']::before { border-color: var(--ember); border-style: dashed; }
-.status[data-status='unverified']::before, .status[data-status='recheck']::before { border-color: var(--ember); border-radius: 2px; }
+.status[data-status='indirect']::before { border-color: var(--ember); }
+.status[data-status='unread']::before, .status[data-status='recheck']::before { border-color: var(--ember); border-radius: 2px; }
 .status[data-status='superseded']::before { border-color: var(--text-off); border-radius: 2px; background: var(--text-off); }
 
 /* --- Sheets --- */

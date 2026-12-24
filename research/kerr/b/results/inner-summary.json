@@ -1,0 +1,20 @@
+{
+ "rays": 5030,
+ "tangential": 1632,
+ "verdict_wrong": 0,
+ "verdict_undecided": 0,
+ "trace_wrong": 0,
+ "trace_unresolved": 0,
+ "sky": {
+  "count": 2214,
+  "median": 2.645269839030772e-9,
+  "p99": 3.019457281769645e-8,
+  "worst": 0.000009109117840996959
+ },
+ "first": {
+  "count": 2706,
+  "median": 2.9743585372443704e-10,
+  "p99": 2.9533869683184832e-8,
+  "worst": 0.00003698063138402041
+ }
+}

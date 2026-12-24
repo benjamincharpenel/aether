@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import gold from './fixtures/kerr-gold.json';
 import { lengthM, lengthRs, rsToM, spin, type LengthM, type Spin } from '@/modules/singularity/physics/units';
 import { horizon } from '@/modules/singularity/physics/kerr/metric';
-import { observe, photonFrom, place, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
+import { observe, photonFrom, place, principalObserver, type Look, type Photon } from '@/modules/singularity/physics/kerr/observer';
 import { lastStableOrbit, photonOrbits } from '@/modules/singularity/physics/kerr/orbits';
 import { signChanges, trace, type Ray } from '@/modules/singularity/physics/kerr/rays';
 import { radialPotential, shadowEdge, sphericalOrbit, verdict } from '@/modules/singularity/physics/kerr/shadow';
@@ -193,9 +193,11 @@ describe('the edge of the shadow', () => {
     for (const a of SPINS) for (const r of [2, 8, 23, 60]) for (const deg of [0, 60, 89]) {
       const o = observe('static', place(rsToM(lengthRs(r)), rad(deg)), a);
       for (const angle of [0.3, 2, 3.4, 5]) {
-        const { opening } = shadowEdge(o, angle);
+        // The half-planes are those of the principal frame, where each meets the edge once.
+        const p = principalObserver(o, a);
+        const { opening } = shadowEdge(p, angle);
         const at = (x: number): Ray =>
-          trace(photonFrom(o, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
+          trace(photonFrom(p, { right: Math.sin(x) * Math.cos(angle), up: Math.sin(x) * Math.sin(angle), forward: Math.cos(x) }), a, { step: 0.05, maxSteps: 4000 });
         expect(at(opening * (1 - 1e-5)).fate).toBe('captured');
         expect(at(opening * (1 + 1e-5)).fate).toBe('escaped');
       }
@@ -321,9 +323,10 @@ describe('events inside a step', () => {
     const a = spin(0.5);
     const counts = new Set<number>();
     const o = observe('static', place(lengthM(46), rad(80)), a);
-    const { opening } = shadowEdge(o, 1.4);
+    const { opening, look: edge } = shadowEdge(o, 1.4);
+    const side = Math.atan2(edge.up, edge.right);
     for (const x of [1.4, 1.02, 1.0004, 1.0000003]) {
-      const look = { right: Math.sin(opening * x) * Math.cos(1.4), up: Math.sin(opening * x) * Math.sin(1.4), forward: Math.cos(opening * x) };
+      const look = { right: Math.sin(opening * x) * Math.cos(side), up: Math.sin(opening * x) * Math.sin(side), forward: Math.cos(opening * x) };
       counts.add(trace(photonFrom(o, look), a, FINE).crossings.length);
     }
     expect(Math.max(...counts)).toBeGreaterThanOrEqual(4);

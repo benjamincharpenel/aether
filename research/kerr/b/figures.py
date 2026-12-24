@@ -23,7 +23,7 @@ def save(fig, name):
 def errors():
     margin, sky, screen = np.array(load('cloud')).T
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True, sharex=True)
-    for x, y, c, title in ((ax[0], sky, ORANGE, 'Erreur sur la direction du ciel (pixels)'), (ax[1], screen, BLUE, 'Déplacement réel dans l’image (pixels)')):
+    for x, y, c, title in ((ax[0], sky, ORANGE, 'Erreur sur la direction du ciel (pixels)'), (ax[1], screen, BLUE, 'Déplacement dans l’image, estimé (pixels)')):
         x.plot(margin, np.maximum(y / PIXEL, 1e-6), 'o', color=c, ms=2.5, alpha=0.35, mew=0)
         x.axhline(1, color='#999999', lw=1, ls=(0, (4, 4)))
         x.annotate('un pixel', (30, 1.4), color=SOFT, fontsize=10)
@@ -55,7 +55,7 @@ def trigonometry():
     y = np.arange(4)[::-1]
     for i, (k, _) in enumerate(keys):
         ax.plot([own[k], card[k]], [y[i]] * 2, color='#cccccc', lw=2, zorder=1)
-    ax.plot([card[k] for k, _ in keys], y, 'o', color=ORANGE, ms=9, mec='white', mew=2, label='sinus et cosinus de la carte')
+    ax.plot([card[k] for k, _ in keys], y, 'o', color=ORANGE, ms=9, mec='white', mew=2, label='sinus et cosinus du rendu logiciel')
     ax.plot([own[k] for k, _ in keys], y, 'o', color=BLUE, ms=9, mec='white', mew=2, label='polynômes')
     ax.set_yticks(y, [n for _, n in keys])
     ax.set(xscale='log', title='Erreur sur le ciel, champ de l’application (rad)')

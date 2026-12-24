@@ -966,11 +966,11 @@ export const scenarios = {
       const items = room.locator('li button');
       const total = await items.count();
       assert(total >= 34, `only ${total} references`);
-      await room.getByRole('radio', { name: 'Par extraits' }).click();
-      const extracts = await items.count();
-      assert(extracts > 0 && extracts < total, 'the filter changes nothing');
-      assert((await room.getByRole('status').first().textContent()).startsWith(String(extracts)), 'the count is not announced');
-      assert((await room.getByText('Document jamais ouvert').count()) === extracts, 'the filter mixes statuses');
+      await room.getByRole('radio', { name: 'Citées, non consultées' }).click();
+      const cited = await items.count();
+      assert(cited > 0 && cited < total, 'the filter changes nothing');
+      assert((await room.getByRole('status').first().textContent()).startsWith(String(cited)), 'the count is not announced');
+      assert((await room.getByText('Document non consulté, cité par d’autres').count()) === cited, 'the filter mixes statuses');
       await room.getByRole('searchbox').fill('schwarzschild 1916');
       await room.getByRole('button', { name: /gravitational field of a mass point/ }).click();
       await room.getByRole('heading', { name: /gravitational field of a mass point/ }).waitFor();
@@ -1093,6 +1093,37 @@ export const scenarios = {
         await room.getByRole('button', { name: t.sound }).click();
         const text = await room.getByText(t.enter).first().textContent();
         assert(!text.includes(t.old), 'sound is still said to be off by default');
+      });
+    }
+  },
+
+  'integrity: a source that was not read says so, in both languages, and is accessible': async () => {
+    const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    const say = {
+      fr: { settings: 'Paramètres', from: 'D’où viennent ces connaissances', references: /Références scientifiques/, filter: 'Citées, non consultées', mark: 'Document non consulté, cité par d’autres qui l’ont été', never: 'Jamais consultée', old: /par extraits/i },
+      en: { settings: 'Settings', from: 'Where this knowledge comes from', references: /Scientific references/, filter: 'Cited, not consulted', mark: 'Document not consulted, cited by others that were', never: 'Never consulted', old: /by extracts/i },
+    };
+    for (const [language, t] of Object.entries(say)) {
+      await withApp({ width: language === 'fr' ? 390 : 1100, height: 780, language }, async (page) => {
+        await explore(page);
+        await page.getByRole('button', { name: t.settings }).first().click();
+        await page.getByRole('dialog').getByRole('button', { name: t.from }).click();
+        const room = page.getByRole('dialog', { name: 'Open Knowledge' });
+        await room.getByRole('button', { name: t.references }).click();
+        assert((await room.getByText(t.old).count()) === 0, 'a source is still said to be read by extracts');
+        await room.getByRole('button', { name: t.filter }).or(room.getByRole('radio', { name: t.filter })).first().click();
+        const listed = room.locator('[data-view^="source"]');
+        assert((await listed.count()) === 5, `${await listed.count()} sources cited without being consulted, instead of 5`);
+        await room.locator('[data-view*="kerr1963"]').click();
+        await room.getByText(t.mark, { exact: true }).waitFor();
+        await room.getByText(t.never, { exact: true }).waitFor();
+        await steady(page, 'body');
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert(wide <= 0, `the sheet overflows by ${wide} px`);
+        await page.screenshot({ path: `${OUTPUT}source-not-read-${language}.png` });
+        await page.evaluate(axe);
+        const faults = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => v.id));
+        assert(faults.length === 0, `accessibility: ${faults.join(', ')}`);
       });
     }
   },

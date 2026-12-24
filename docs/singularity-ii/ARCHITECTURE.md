@@ -65,9 +65,9 @@ src/modules/singularity/physics/
     orbits.ts         orbites, dernière orbite stable, décalage de fréquence, énergie de liaison
     observer.ts       statique et ZAMO, tétrades, photon reçu, aller et retour, axes de la scène
     rays.ts           trajets, événements ordonnés, statut « non résolu »
-    shadow.ts         verdict sans suivre le rayon, bord de l'ombre
+    shadow.ts         barrière unique, verdict à trois issues, bord de l'ombre
 tests/unit/
-  kerr-units.test.ts, kerr.test.ts, kerr-rays.test.ts
+  kerr-units.test.ts, kerr.test.ts, kerr-rays.test.ts, kerr-review.test.ts
   fixtures/kerr-gold.json   336 rayons en trente chiffres, figés
 research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 ```
@@ -76,6 +76,9 @@ research/kerr/b/      références, matrice, shader de diagnostic, comparaisons
 | --- | --- |
 | `mino.ts` s'appelle `rays.ts` | Le nom dit ce que l'on obtient, pas la variable employée |
 | Pas d'interface `Spacetime` commune à Schwarzschild et Kerr | À spin nul, Kerr *est* Schwarzschild, et les tests le comparent au moteur actuel. Une interface sans second usage aurait été une abstraction de trop |
+| **B.1** : le verdict a trois issues, `escaped`, `captured`, `undecided`, et dit si le rayon va vers la barrière | « Indécidable » est une réponse, comme « non résolu » pour un rayon suivi. L'appelant doit la traiter : le type l'y oblige |
+| **B.1** : un troisième repère, `principal`, dans `observer.ts` | Le seul où le bord de l'ombre se cherche sans exception. Interne, jamais une caméra |
+| **B.1** : `trace` refuse un départ hors de ses frontières | Une erreur de l'appelant ne doit pas ressembler à un rayon difficile |
 | L'énergie est dans `orbits.ts` | Une seule fonction. Le reste appartient à la phase C |
 | Le shader de diagnostic est dans `research/` | Il n'appartient pas à l'application. Il deviendra le cœur du shader de la phase D |
 

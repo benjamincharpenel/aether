@@ -186,3 +186,21 @@ La norme leur laisse une erreur d'environ 5 × 10⁻⁴. Des polynômes, appelé
 
 ### 61. Rien ne se branche par accident
 Un test échoue si un fichier de l'application importe la physique de Kerr. La phase D le retirera en connaissance de cause.
+
+### 62. Le côté de la barrière, pas le signe d'un arrondi
+Revue de la phase B : un rayon parti tangentiellement était dit capturé ou échappé selon l'arrondi. Le potentiel radial n'a qu'un minimum hors de l'horizon ; c'est la position de la caméra par rapport à lui qui décide. Aucun seuil ajouté pour faire passer un cas.
+
+### 63. « Indécidable » est une réponse
+Sur une orbite critique, à l'arrondi près, `verdict` le dit. La tolérance vient d'une mesure de l'arrondi, pas d'un réglage.
+
+### 64. Le bord de l'ombre se cherche dans le repère principal
+Près de la limite statique, un observateur immobile peut voir le trou noir jusque derrière lui. Chercher autour de sa direction « avant » n'y a plus de sens. Réduire le domaine aurait caché le défaut.
+
+### 65. Les frontières d'un trajet lui appartiennent
+Partir sur une surface d'arrêt et sortir : fini, zéro pas. Partir en dehors : une erreur, pas un budget épuisé.
+
+### 66. Citée n'est pas lue
+Trois statuts là où il y en avait un : extraits lus, citée par d'autres sans avoir été consultée, non consultée. Un test compare le registre à PHYSICS.md.
+
+### 67. Huit configurations de comparaison pour la phase C
+Demande du fondateur, 24 décembre 2026. Les six existantes, plus la vue rapprochée et la vue par la tranche avec un bord interne à 6 r_s. Exposition identique avant et après.

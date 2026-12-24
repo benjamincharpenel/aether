@@ -1,0 +1,75 @@
+{
+ "step": 0.1,
+ "boundary_rays": 324,
+ "different": [],
+ "by_place": {
+  "until inside": {
+   "invalid": 54
+  },
+  "stop inside": {
+   "escaped": 31,
+   "captured": 23
+  },
+  "until on": {
+   "escaped": 36,
+   "captured": 18
+  },
+  "stop on": {
+   "escaped": 27,
+   "captured": 27
+  },
+  "until outside": {
+   "escaped": 34,
+   "captured": 20
+  },
+  "stop outside": {
+   "invalid": 54
+  }
+ },
+ "wound_rays": 192,
+ "more_than_three": 86,
+ "crossings_beyond": 169,
+ "most": 9,
+ "other_count": 3,
+ "other_count_at": [
+  {
+   "cpu": 5,
+   "gpu": 4,
+   "spin": 0,
+   "fate": "captured",
+   "lastRadii": [
+    2.9458333268067447,
+    2.0137954508208384
+   ],
+   "shaderThird": 2.99786114692688,
+   "relativeDistanceToEdge": 0.000001
+  },
+  {
+   "cpu": 3,
+   "gpu": 4,
+   "spin": 0.9,
+   "fate": "captured",
+   "lastRadii": [
+    2.79951261205395,
+    2.6528735078363628
+   ],
+   "shaderThird": 2.6530568599700928,
+   "relativeDistanceToEdge": 0.00009999999999999999
+  },
+  {
+   "cpu": 7,
+   "gpu": 6,
+   "spin": 0.998,
+   "fate": "captured",
+   "lastRadii": [
+    1.103373626394949,
+    1.0889187082279395
+   ],
+   "shaderThird": 1.1115076541900635,
+   "relativeDistanceToEdge": 0.000001
+  }
+ ],
+ "kept": 487,
+ "worst_kept_radius": 0.0004818921579250457,
+ "worst_kept_azimuth": 0.00251853572069061
+}

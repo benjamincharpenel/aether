@@ -197,7 +197,7 @@ export function SourceList({ ids }: { ids: AtlasEntry['sources'] }) {
               <button type="button" lang="en" onClick={() => openLibrary({ kind: 'source', id })}>
                 {s.title}
               </button>
-              <span>{[s.authors, s.venue, s.year, s.access !== 'opened' && copy.excerpt].filter(Boolean).join(', ')}</span>
+              <span>{[s.authors, s.venue, s.year, s.access !== 'opened' && copy[s.access]].filter(Boolean).join(', ')}</span>
             </li>
           );
         })}

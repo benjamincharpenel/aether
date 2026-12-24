@@ -7,8 +7,9 @@
  *   - `check` tells what was really done. A partial reading never becomes a complete one;
  *   - identifiers are stable: a source that is no longer used is marked `superseded`, not removed.
  *
- * Before v0.2.3 there was a single field, `access: 'opened' | 'excerpt'`. It keeps its meaning and is
- * now derived from `check.status`: 'opened' when the document itself was read, in full or in part.
+ * Before v0.2.3 there was a single field, `access: 'opened' | 'excerpt'`. It is now derived from
+ * `check.status`: 'opened' when the document itself was read, in full or in part, 'excerpt' when only
+ * extracts of it were, 'unconsulted' when nothing of it was.
  */
 import type { Localized } from '@/i18n/types';
 
@@ -17,9 +18,12 @@ export type SourceStatus =
   | 'verified'
   /** Opened, but only part of what is used here was found in it. */
   | 'partial'
-  /** Never opened: confirmed by extracts of search engines or by other opened documents. */
+  /** Extracts of the document itself were read, not the document. */
   | 'excerpts'
-  | 'unverified'
+  /** Never consulted, not even by extracts: known through opened documents that cite it, named in `through`. */
+  | 'indirect'
+  /** Never consulted, and nothing opened says what it holds. */
+  | 'unread'
   /** Was checked, but the content that uses it has changed since. */
   | 'recheck'
   /** Kept for the record, replaced by a better reference. */
@@ -31,6 +35,8 @@ export interface SourceCheck {
   status: SourceStatus;
   /** Day the document was last consulted, ISO; null when it never was. */
   on: string | null;
+  /** For an indirect source: the opened sources that cite it, when they are in this registry. */
+  through?: readonly string[];
   /** What was read: version, preprint, page. */
   read: Localized<string>;
   /** What was found in it. */
@@ -70,7 +76,7 @@ interface SourceRecord {
 
 export interface Source extends SourceRecord {
   /** @see the note on the field `access` above. */
-  access: 'opened' | 'excerpt';
+  access: 'opened' | 'excerpt' | 'unconsulted';
 }
 
 const doi = (id: string): { doi: string; url: string } => ({ doi: id, url: `https://doi.org/${id}` });
@@ -82,8 +88,8 @@ const PRINTED = both('La version imprimée n’a pas été comparée à la prép
 
 const checked = (status: 'verified' | 'partial', on: string, read: Localized<string>, found: readonly Localized<string>[], limits: readonly Localized<string>[] = []): SourceCheck =>
   ({ status, on, read, found, limits });
-const extracts = (found: readonly Localized<string>[], limits: readonly Localized<string>[]): SourceCheck =>
-  ({ status: 'excerpts', on: null, read: both('Document jamais ouvert', 'Document never opened'), found, limits });
+const indirect = (through: readonly string[], found: readonly Localized<string>[], limits: readonly Localized<string>[]): SourceCheck =>
+  ({ status: 'indirect', on: null, through, read: both('Rien de ce document, ni en entier ni par extraits', 'Nothing of this document, neither whole nor by extracts'), found, limits });
 const DAY = '2026-12-22';
 
 const same = (s: string): Localized<string> => ({ fr: s, en: s });
@@ -225,7 +231,7 @@ const LIST = {
     title: 'Gravitational field of a spinning mass as an example of algebraically special metrics',
     venue: 'Physical Review Letters 11, 237',
     ...doi('10.1103/PhysRevLett.11.237'),
-    check: extracts([
+    check: indirect(['bardeen1972'], [
       both('Première solution pour une masse en rotation. Référence relevée dans des articles ouverts, et racontée par son auteur en 2007 (arXiv 0706.1109), dont le début a été lu.', 'First solution for a rotating mass. Reference taken from opened papers, and told by its author in 2007 (arXiv 0706.1109), of which the beginning was read.'),
     ], [both('L’article de 1963 n’a pas été ouvert : AETHER prend la métrique chez Bardeen et al. (1972).', 'The 1963 paper was not opened: AETHER takes the metric from Bardeen et al. (1972).')]),
   },
@@ -236,7 +242,7 @@ const LIST = {
     title: 'Global structure of the Kerr family of gravitational fields',
     venue: 'Physical Review 174, 1559',
     ...doi('10.1103/PhysRev.174.1559'),
-    check: extracts([
+    check: indirect(['bardeen1972', 'grallaLupsasca2020', 'perlick2022'], [
       both('Quatrième constante du mouvement, qui sépare les équations des trajets. Citée ainsi par Bardeen et al. (1972), Gralla et Lupsasca (2020), Perlick et Tsupko (2022).', 'Fourth constant of the motion, which separates the equations of the paths. Quoted so by Bardeen et al. (1972), Gralla and Lupsasca (2020), Perlick and Tsupko (2022).'),
     ], [both('L’article n’a pas été ouvert : les équations viennent de Bardeen et al. (1972).', 'The paper was not opened: the equations come from Bardeen et al. (1972).')]),
   },
@@ -247,7 +253,7 @@ const LIST = {
     title: 'Astrophysics of black holes',
     venue: 'Black Holes (Les Astres Occlus), Gordon and Breach, p. 343',
     url: 'https://ui.adsabs.harvard.edu/abs/1973blho.conf..343N/abstract',
-    check: extracts([
+    check: indirect(['pageThorne1974', 'abramowicz2013'], [
       both('Disque mince relativiste. Citée ainsi par Page et Thorne (1974), Abramowicz et Fragile (2013), Li et al. (2005).', 'Relativistic thin disk. Quoted so by Page and Thorne (1974), Abramowicz and Fragile (2013), Li et al. (2005).'),
     ], [both('Le livre n’a pas été ouvert. AETHER ne calcule pas encore son disque ainsi.', 'The book was not opened. AETHER does not compute its disk this way yet.')]),
   },
@@ -360,7 +366,7 @@ const LIST = {
     title: 'Particle creation by black holes',
     venue: 'Commun. Math. Phys. 43, 199',
     ...doi('10.1007/BF02345020'),
-    check: extracts([
+    check: indirect(['page2004'], [
       both('La relation T = κ/2π, lue dans Page 2004, qui l’attribue à Hawking.', 'The relation T = κ/2π, read in Page 2004, who attributes it to Hawking.'),
     ], [
       both('Ouverture tentée le 22 décembre 2026 : le site qui l’héberge refuse les lectures automatiques. Une personne peut l’ouvrir.', 'Opening attempted on 22 December 2026: the site that hosts it refuses automated reading. A person can open it.'),
@@ -556,7 +562,7 @@ const LIST = {
     title: 'Measuring the Universe: the IAU and astronomical units',
     venue: 'IAU',
     url: 'https://iauarchive.eso.org/public/themes/measuring/',
-    check: extracts([
+    check: indirect(['bipm2019', 'prsa2016'], [
       both('L’unité astronomique, retrouvée dans la brochure du SI et dans Prša 2016.', 'The astronomical unit, found in the SI Brochure and in Prša 2016.'),
     ], [
       both('Ouverture tentée le 22 décembre 2026 : page introuvable sur iau.org, en panne sur son archive.', 'Opening attempted on 22 December 2026: page not found on iau.org, out of order on its archive.'),
@@ -707,7 +713,10 @@ const LIST = {
 
 export type SourceId = keyof typeof LIST;
 export const SOURCE_IDS = Object.keys(LIST) as SourceId[];
+/** `recheck` and `superseded` say nothing of the reading: such a source was opened, or it would be `indirect`. */
+const ACCESS: Record<SourceStatus, Source['access']> = { verified: 'opened', partial: 'opened', recheck: 'opened', superseded: 'opened', excerpts: 'excerpt', indirect: 'unconsulted', unread: 'unconsulted' };
+
 export const SOURCES = Object.fromEntries(
-  Object.entries(LIST as Record<string, SourceRecord>).map(([id, s]) => [id, { ...s, ...(!s.license && s.arxiv && PREPRINT_LICENSES[s.arxiv] && { license: PREPRINT_LICENSES[s.arxiv] }), access: s.check.status === 'verified' || s.check.status === 'partial' ? 'opened' : 'excerpt' }]),
+  Object.entries(LIST as Record<string, SourceRecord>).map(([id, s]) => [id, { ...s, ...(!s.license && s.arxiv && PREPRINT_LICENSES[s.arxiv] && { license: PREPRINT_LICENSES[s.arxiv] }), access: ACCESS[s.check.status] }]),
 ) as Readonly<Record<SourceId, Source>>;
 export type Evidence = 'observed' | 'calculated' | 'hypothesis' | 'artistic' | 'approximation';

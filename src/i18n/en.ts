@@ -185,8 +185,9 @@ export const en: Copy = {
     sources: 'Sources',
     conversions: 'Equivalents',
     unopened:
-      '“Through extracts”: existence and figures confirmed by a search engine; the document could not be opened.',
+      '“Not consulted”: AETHER did not read this document. It is cited here from others, which were opened.',
     excerpt: 'through extracts',
+    unconsulted: 'not consulted',
     value: 'Value',
     entries: 'entries',
     categories: {
@@ -283,12 +284,13 @@ export const en: Copy = {
       methods: { name: 'Methods and transparency', hint: 'How AETHER works, and its limits' },
     },
     filter: 'Checking',
-    status: { all: 'All', verified: 'Checked', partial: 'Partial', excerpts: 'By extracts', unverified: 'Unchecked', recheck: 'To review', superseded: 'Replaced' },
+    status: { all: 'All', verified: 'Checked', partial: 'Partial', excerpts: 'By extracts', indirect: 'Cited, not consulted', unread: 'Not consulted', recheck: 'To review', superseded: 'Replaced' },
     statusOne: {
       verified: 'Document opened, what is used was found in it',
       partial: 'Document opened, partly checked',
-      excerpts: 'Document never opened, checked by extracts',
-      unverified: 'Unchecked',
+      excerpts: 'Extracts of the document read, not the whole of it',
+      indirect: 'Document not consulted, cited by others that were',
+      unread: 'Document not consulted',
       recheck: 'To be checked again',
       superseded: 'Replaced by another source',
     },
