@@ -164,7 +164,7 @@ Couper la courbure suit la lumière autour d'un trou noir 100 000 fois moins mas
 | --- | --- |
 | Découverte | Le gaz va vite, et il est au fond d'un creux. On peut couper l'une ou l'autre chose, pour voir ce que chacune apporte |
 | Passionné | Autour d'un trou noir qui tourne, deux mouvements s'ajoutent : le gaz sur son orbite, et l'espace qui l'emporte. Les deux vont à l'effet Doppler. C'est une convention : seul l'effet total se mesure |
-| Expert | g = α/√(−g_tt)_obs × √(1 − β²)/(1 − Ωλ) ; 1 − Ωλ = (1 − ωλ)(1 − β cos ψ). Définition du référentiel, raison du choix, limite |
+| Expert | g = (N/N_obs) × √(1 − β²)/(1 − Ωλ) ; 1 − Ωλ = (1 − ωλ)(1 − β cos ψ). N est l'horloge du ZAMO, et non α, que Poppins ne distingue pas de la rotation a. Définition du référentiel, raison du choix, limite |
 
 **Vérifié contre la métrique** : le produit des deux facteurs est le facteur total à 10⁻¹⁰ près, à sept rotations. Et la raison du choix : sous la limite statique, où le disque descend au-delà d'une rotation de 0,94, aucun observateur immobile n'existe.
 
