@@ -18,8 +18,18 @@ export const PHENOMENA = [
   'gravitationalRedshift',
   'timeDilation',
   'rotatingBlackHole',
+  'frameDragging',
+  'progradeDisk',
+  'ergosphere',
+  'shiftedShadow',
+  'retrogradeDisk',
 ] as const satisfies readonly ConceptId[];
 export type PhenomenonId = (typeof PHENOMENA)[number];
+
+/** Those that need rotation to be seen: each comes with an experiment of one gesture. See experience.ts. */
+export const ROTATION_QUESTIONS = ['rotatingBlackHole', 'frameDragging', 'progradeDisk', 'ergosphere', 'shiftedShadow', 'retrogradeDisk'] as const satisfies readonly PhenomenonId[];
+export type RotationQuestion = (typeof ROTATION_QUESTIONS)[number];
+export const isRotationQuestion = (id: PhenomenonId): id is RotationQuestion => (ROTATION_QUESTIONS as readonly PhenomenonId[]).includes(id);
 
 /** One statement, with its status and where it comes from. */
 export interface Statement {

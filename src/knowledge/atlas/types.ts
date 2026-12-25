@@ -9,10 +9,10 @@ export type Category = (typeof CATEGORIES)[number];
 
 /** Entries other than units, which come from the unit registry. */
 export const CONCEPT_IDS = [
-  'blackHole', 'eventHorizon', 'shadow', 'photonSphere', 'photonRing', 'isco', 'singularity', 'hawkingRadiation', 'rotatingBlackHole', 'ergosphere', 'frameDragging',
+  'blackHole', 'eventHorizon', 'shadow', 'photonSphere', 'photonRing', 'isco', 'singularity', 'hawkingRadiation', 'rotatingBlackHole', 'ergosphere', 'frameDragging', 'progradeDisk', 'retrogradeDisk', 'shiftedShadow',
   'generalRelativity', 'spacetime', 'schwarzschildMetric', 'geodesic', 'gravitationalLensing', 'timeDilation', 'gravitationalRedshift', 'tidalForces', 'freeFall',
   'light', 'photon', 'electromagneticSpectrum', 'blackbody', 'relativisticDoppler',
-  'accretionDisk', 'eddingtonLimit', 'eventHorizonTelescope', 'angularMomentum',
+  'accretionDisk', 'returningLight', 'eddingtonLimit', 'eventHorizonTelescope', 'angularMomentum',
   'star', 'milkyWay', 'sagittariusA', 'messier87', 'cygnusX1',
   'orderOfMagnitude', 'apparentSize', 'inverseProportion', 'logarithmicScale', 'numericalIntegration', 'modelAndApproximation',
 ] as const;

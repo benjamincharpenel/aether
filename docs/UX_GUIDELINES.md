@@ -68,6 +68,10 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - **Ce n'est pas un trou noir qui accélère** : la phrase est sous le curseur, aux trois niveaux.
 - Une valeur devenue impossible ne disparaît pas en silence : on dit ce qui était demandé, ce qui est appliqué, et que le choix reviendra.
 - Un réglage que la machine ne peut pas suivre est retiré et expliqué, jamais laissé sans effet.
+- **Comparer ne se paie d'aucun réglage** : un bouton, maintenu ou touché, et `Z`. Ce qui est montré à la place de ce qui est choisi s'annonce sur la scène, avec le chemin du retour, même panneau fermé.
+- **Une expérience prête la scène, elle ne la prend pas** : un geste pour l'avoir, un geste pour tout retrouver, et Échap.
+- Sur téléphone, cette annonce tient en une pastille, à côté de la version : le trou noir passe d'abord.
+- Un schéma s'appelle schéma, vit dans le panneau, et disparaît avec lui.
 - Le traitement de la lumière est un réglage d'image : même place dans Paramètres et dans Réglages visuels, un seul choix.
 
 ## Son et vitesse

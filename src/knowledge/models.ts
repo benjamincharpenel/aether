@@ -60,7 +60,7 @@ const eq = (text: string, tex: string, en: { text: string; tex: string } = { tex
 });
 const EYE = t('L’accord à l’œil avec des images publiées n’est pas une vérification.', 'Looking like published images is not a verification.');
 
-export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience', 'kerrOrbits', 'kerrObservers', 'kerrLight', 'lightTreatment'] as const;
+export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience', 'kerrOrbits', 'kerrObservers', 'kerrLight', 'dragging', 'lightTreatment'] as const;
 export type ModelId = (typeof MODEL_IDS)[number];
 
 export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
@@ -140,7 +140,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       eq('η = 1 − (1 − r_s/r_in)/√(1 − 3r_s/(2r_in))', String.raw`\eta=1-\frac{1-\frac{r_s}{r_\mathrm{in}}}{\sqrt{1-\frac{3\,r_s}{2\,r_\mathrm{in}}}}`),
     ],
     formulas: ['diskTemperature', 'accretionRate', 'efficiency', 'eddington', 'wien', 'stefan'],
-    sources: ['pageThorne1974', 'thorne1974', 'luminet1979', 'bardeen1972', 'abramowicz2013', 'li2005'],
+    sources: ['pageThorne1974', 'thorne1974', 'luminet1979', 'bardeen1972', 'abramowicz2013', 'li2005', 'cunningham1976'],
     assumptions: [
       t('Disque mince, opaque et stationnaire, sur des orbites circulaires.', 'Thin, opaque, steady disk, on circular orbits.'),
       t('Couple nul au bord interne : aucun frottement n’y transmet de rotation. Ce n’est pas l’absence de toute force : la gravité y agit comme ailleurs. L’hypothèse est classique, et discutée.', 'Zero torque at the inner edge: no friction passes rotation on there. This is not the absence of any force: gravity acts there as elsewhere. The assumption is classical, and debated.'),
@@ -466,6 +466,39 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       t('Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.', 'On the graphics card, the picture is compared with another method, ray by ray, but never yet on a real card: the tests run on a simulated one.'),
       t('Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne, et le diagnostic la signale dès 3 %. Au-delà, le pixel est peint en magenta.', 'Right against the edge of the shadow, several rays per pixel are averaged. When the direct verdict does not settle a small share of them, 5 % at most, that share is left out of the average, and the diagnostics point it out from 3 % on. Beyond, the pixel is painted magenta.'),
     ],
+    since: '0.3.0', changed: '0.3.0',
+  },
+  dragging: {
+    module: 'singularity', nature: 'theory',
+    title: t('Schéma de l’espace entraîné', 'Diagram of dragged space'),
+    represents: t('La vitesse à laquelle un trou noir en rotation emporte les repères autour de lui, dans le plan du disque. C’est un schéma : ses points ne sont pas des objets.', 'How fast a rotating black hole carries along the frames around it, in the plane of the disk. It is a diagram: its points are not objects.'),
+    equations: [
+      eq('ω = 2ar/((r² + a²)² − a²Δ)', String.raw`\omega=\frac{2ar}{(r^2+a^2)^2-a^2\Delta}`),
+      eq('Ω = 1/(r√r + a)', String.raw`\Omega=\frac{1}{r\sqrt{r}+a}`),
+    ],
+    formulas: ['dragging'],
+    sources: ['bardeen1972'],
+    assumptions: [
+      t('Ce qui tourne à la vitesse ω est un observateur sans moment cinétique, maintenu à distance constante. C’est le même que celui auquel AETHER compare la vitesse du gaz.', 'What turns at the rate ω is an observer without angular momentum, kept at a constant distance. It is the same one that AETHER measures the speed of the gas against.'),
+      t('Le temps est celui d’une horloge très lointaine, t. Unités : G = c = M = 1. Le signe est celui de la rotation, positif dans le sens du disque.', 'Time is that of a very distant clock, t. Units: G = c = M = 1. The sign is that of the rotation, positive in the direction of the disk.'),
+    ],
+    validity: [
+      t('Partout hors de l’horizon, ergosphère comprise : cet observateur y existe encore, alors qu’un observateur immobile n’existe plus. Sur l’horizon, sa vitesse devient celle du trou noir.', 'Everywhere outside the horizon, ergosphere included: this observer still exists there, whereas one at rest does not. On the horizon, its rate becomes that of the hole.'),
+      t('Dans le plan du disque seulement. Ailleurs, l’entraînement dépend aussi de la latitude.', 'In the plane of the disk only. Elsewhere, dragging also depends on latitude.'),
+    ],
+    simplifications: [
+      t('Le rayon dessiné est la coordonnée r, à l’échelle. Ce n’est pas une distance mesurée, et le dessin ne montre pas la courbure de l’espace.', 'The radius drawn is the coordinate r, to scale. It is not a measured distance, and the drawing does not show the curvature of space.'),
+      t('Aucune amplification : les vitesses sont celles du modèle, au rythme de la scène. La ligne repart droite toutes les 60 r_s/c, soit 12 secondes au réglage de départ.', 'No amplification: the rates are those of the model, at the pace of the scene. The line starts straight again every 60 r_s/c, 12 seconds with the starting setting.'),
+      t('Vu depuis l’axe, sans lentille gravitationnelle : la caméra de la scène ne le verrait pas ainsi.', 'Seen from the axis, without gravitational lensing: the camera of the scene would not see it that way.'),
+    ],
+    uncertainties: [t('Une vitesse angulaire dépend du temps choisi pour la mesurer. Un autre observateur en donnerait une autre valeur.', 'An angular velocity depends on the time it is measured with. Another observer would give another value.')],
+    absent: [t('La chute vers le trou noir, et les forces nécessaires pour rester à distance constante.', 'The fall towards the hole, and the forces needed to stay at a constant distance.')],
+    artistic: [t('Points, lignes, couleurs et fondus.', 'Points, lines, colours and fades.')],
+    tests: [
+      { file: 'tests/unit/dragging.test.ts', title: 'is the rate of the metric, at every radius and every rotation' },
+      { file: 'tests/unit/dragging.test.ts', title: 'draws each mark where the equation puts it' },
+    ],
+    testLimits: [t('Les tests vérifient le calcul et le dessin, pas ce qu’une personne en comprend.', 'Tests check the computation and the drawing, not what a person understands of them.')],
     since: '0.3.0', changed: '0.3.0',
   },
   lightTreatment: {

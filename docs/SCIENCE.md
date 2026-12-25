@@ -29,7 +29,9 @@ Depuis la 0.3.0-dev.10, le trou noir peut tourner. Le spin a = Jc/(GM²) va de �
 - **Disque** : dans le plan équatorial, toujours dans le même sens. Son bord suit la dernière orbite stable, ou s'arrête plus loin ; jamais plus près. Profil, rendement et température sont recalculés pour chaque rotation.
 - **Des trous noirs stationnaires, comparés l'un à l'autre.** Bouger le curseur ne simule pas une évolution.
 - **Doppler et gravitation** : leur partage est une convention (observateur sans moment cinétique). Leur produit ne l'est pas.
-- **Absent** : la lumière que le disque se renvoie. Négligeable sans rotation, elle atteint 27 % de l'énergie émise à 0,9999 d'après Li et al. (2005).
+- **Comparaison avec une rotation nulle** : même masse, même distance r, même instant t. Le bord du disque suit la limite de chaque rotation. Rien n'est interpolé : la transition passe par de vrais trous noirs intermédiaires.
+- **Espace entraîné** : schéma à part, ω = 2ar/[(r² + a²)² − a²Δ] dans le plan du disque, pour un observateur sans moment cinétique et le temps d'une horloge lointaine. Sans amplification ni lentille. Une vitesse angulaire n'a de sens qu'avec le temps qui la mesure.
+- **Absent** : la lumière que le disque se renvoie. Négligeable jusqu'à 0,9 d'après Cunningham (1976), elle atteint 27 % de l'énergie émise à 0,9999 d'après Li et al. (2005). AETHER trouve 24,6 % avec les mêmes définitions : écart inexpliqué.
 
 Trois traitements de la lumière, tous après le calcul : AETHER, par défaut, artistique ; Photographique ; Scientifique, à exposition fixe. **Le mode Scientifique reste une image** : maximum du disque ramené au même niveau à chaque rotation, teinte choisie, trois couleurs au lieu d'un spectre, halo et courbe de contraste.
 

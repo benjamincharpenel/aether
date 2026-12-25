@@ -321,3 +321,21 @@ Les types promettent, l'exécution vérifie : ni `null`, ni texte, ni objet ne d
 
 ### 106. Orbite caméra, rotation du trou noir
 Deux gestes, deux noms, dans les deux langues. Sur les téléphones de 400 pixels ou moins, « Caméra » seul.
+
+### 107. D.3.1 est validée, avec une limite acceptée
+Le fondateur valide D.3.1 le 25 décembre 2026, après contre-expertise de ChatGPT. L'écart de 2,78 % au contact, à −0,998, est accepté provisoirement et suivi (E-29). Le lissage reste une seule règle pour toutes les rotations.
+
+### 108. Comparer ne touche à aucun réglage
+La rotation nulle est *montrée à la place* de celle qui est choisie : le réglage n'est ni changé, ni sauvegardé, ni remis. Il n'y a donc rien à restaurer, ni à mal restaurer. Tout ce qui se mesure passe déjà par la rotation dessinée ; la comparaison n'est qu'une raison de plus pour qu'elle diffère de celle du curseur.
+
+### 109. Une seule commande pour comparer
+Maintenue, elle montre tant qu'elle est maintenue. Touchée, cliquée ou activée au clavier, elle garde la comparaison jusqu'à ce qu'on la rende. Ni rideau, ni double image : un seul rendu, pour le coût d'une image. Le temps du disque et l'orbite automatique attendent ; la musique, non.
+
+### 110. L'exposition s'adapte pendant la comparaison, et c'est dit
+Avec le traitement Photographique, garder l'exposition de l'image en rotation rendrait l'autre presque blanche : jusqu'à 4,3 diaphragmes d'écart, mesurés. Chaque image a donc la sienne, et l'interface précise qu'une image plus claire n'est pas un effet de la rotation. Scientifique garde la même exposition.
+
+### 111. L'espace entraîné est un schéma, hors de la scène
+Des points posés dans la scène passeraient par la lentille : leur mouvement mêlerait l'entraînement et la déviation de la lumière, et on les prendrait pour de la matière. Le schéma est à part, vu depuis l'axe, annoncé comme tel. Il montre ω(r) d'observateurs sans moment cinétique, sans amplification.
+
+### 112. Six questions, six expériences
+Chaque question sur la rotation règle la scène en un geste et rend tout ensuite, réglages et vue. Trois enrichissent des articles existants, trois en ouvrent un nouveau. « Qu'est-ce qu'une orbite stable ? » et « Pourquoi un côté est-il plus lumineux ? », prévues aussi, étaient déjà traitées : la première est complétée là où elle se posait.

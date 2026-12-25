@@ -455,10 +455,14 @@ export const scenarios = {
       const labels = page.locator('[class*=label] button');
       const topics = panel.locator('h3 button');
       const names = await topics.allTextContents();
-      assert(names.length === 11, `eleven phenomena expected, ${names.length} found`);
+      assert(names.length === 16, `ten phenomena and six questions about rotation expected, ${names.length} found`);
+      await kerrDraws(page);
       for (const [i, name] of names.entries()) {
         await topics.nth(i).click();
-        await panel.getByRole('button', { name: 'Se placer au meilleur point de vue' }).last().click();
+        // Those about rotation come with an experiment, which places the camera as well.
+        await panel.getByRole('button', { name: i < 10 ? 'Se placer au meilleur point de vue' : 'Faire l’expérience' }).last().click();
+        // Dragged space has no place on the picture: its diagram is in the panel.
+        if (name.includes('Entraînement de l’espace')) { await panel.locator('figure svg [data-line]').waitFor(); continue; }
         await page.waitForTimeout(300);
         await page.evaluate(() => { const { rig } = window.aether; rig.flyTo({ ...rig.current }, { duration: 0 }); });
         await until(page, () => [...document.querySelectorAll('[class*=label]')].some((e) => e.textContent && getComputedStyle(e).visibility === 'visible'), `nothing locates "${name}"`);

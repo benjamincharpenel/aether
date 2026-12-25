@@ -127,6 +127,7 @@ export const SYMBOLS = {
   rstatic: { tex: 'r_E', name: { fr: 'limite statique, à la latitude θ', en: 'static limit, at the latitude θ' }, entry: 'ergosphere' },
   mulat: { tex: '\\cos\\theta', name: { fr: 'position entre le plan du disque, 0, et l’axe, 1', en: 'position between the plane of the disk, 0, and the axis, 1' }, entry: 'ergosphere' },
   Tkerr: { tex: 'T_{\\mathrm{orb}}', name: { fr: 'durée d’une orbite, vue de loin', en: 'duration of one orbit, seen from afar' }, entry: 'isco', measure: (v) => ({ aspect: 'period', si: 2 * Math.PI * (Math.sqrt(v.rin ** 3 / (G * v.M)) + (v.spin * G * v.M) / C ** 3) }), unit: 's' },
+  omegad: { tex: '\\omega', name: { fr: 'vitesse angulaire de l’entraînement, vue de loin', en: 'angular velocity of the dragging, seen from afar' }, entry: 'frameDragging', measure: (v) => ({ aspect: 'multiple', si: (2 * v.spin * (G * v.M) ** 2) / (C * v.r) ** 3 }), unit: 's^{-1}' },
   Z1: { tex: 'Z_1', name: { fr: 'intermédiaire de calcul, 3 à l’arrêt', en: 'intermediate quantity, 3 at rest' }, entry: 'isco' },
   Z2: { tex: 'Z_2', name: { fr: 'intermédiaire de calcul, 3 à l’arrêt', en: 'intermediate quantity, 3 at rest' }, entry: 'isco' },
   F12: { tex: '\\frac{F_1}{F_2}', name: { fr: 'rapport des éclats', en: 'ratio of brightnesses' }, entry: 'ratio' },
@@ -183,6 +184,7 @@ export const FORMULAS = {
   staticLimit: f('Limite statique', 'Static limit', '<rstatic>', '=', '\\frac{<Rs>}{2}*\\left(1+\\sqrt{1-<a>^2*<mulat>^2}\\right)', 'r_E = (r_s/2)(1 + √(1 − a² cos²θ))', 'calculated', ['bardeen1972'], false),
   iscoKerr: f('Dernière orbite stable, avec rotation', 'Last stable orbit, with rotation', '<risco>', '=', '\\frac{<Rs>}{2}*\\left(3+<Z2>\\mp\\sqrt{(3-<Z1>)(3+<Z1>+2*<Z2>)}\\right)', 'r_isco = (r_s/2)[3 + Z₂ ∓ √((3 − Z₁)(3 + Z₁ + 2Z₂))]', 'calculated', ['bardeen1972'], false),
   periodKerr: f('Durée d’une orbite au bord interne, avec rotation', 'Duration of one orbit at the inner edge, with rotation', '<Tkerr>', '=', '2\\pi*\\left(\\sqrt{\\frac{<rin>^3}{<G>*<M>}}+\\frac{<a>*<G>*<M>}{<c>^3}\\right)', 'T = 2π(√(r³/GM) + aGM/c³)', 'calculated', ['bardeen1972']),
+  dragging: f('Entraînement de l’espace, loin du trou noir', 'Dragging of space, far from the black hole', '<omegad>', '\\approx', '\\frac{2*<a>*<G>^2*<M>^2}{<c>^3*<r>^3}', 'ω ≈ 2aG²M²/(c³r³)', 'approximation', ['bardeen1972']),
   magnitude: f('Magnitude et éclat', 'Magnitude and brightness', '<m1>', '=', '-2.5*\\log_{10}<F12>', 'm₁ − m₂ = −2,5 log₁₀(F₁/F₂)', 'calculated', ['mamajek2015'], false),
 } as const satisfies Record<string, Formula>;
 

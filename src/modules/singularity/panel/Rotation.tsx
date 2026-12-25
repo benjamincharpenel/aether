@@ -8,6 +8,7 @@ import { useSingularityCopy } from '../content';
 import { NOTABLE_SPINS } from '../derived';
 import { useEngine, useEngineName } from '../engine';
 import { useSingularity } from '../store';
+import { Compare } from './Compare';
 import css from './panel.module.css';
 
 /** So close to zero, the hand meant zero. */
@@ -71,6 +72,7 @@ export function Rotation() {
           <RotateCcw aria-hidden />
         </IconButton>
       </div>
+      <Compare />
       <p className={css.note}>{copy.notes[level]}</p>
     </div>
   );

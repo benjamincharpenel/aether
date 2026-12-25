@@ -21,6 +21,9 @@ import type { Params } from './store';
 
 /** The pattern repeats every PERIOD = 70 in the shader; wrapping keeps the uniform precise. */
 const TIME_WRAP = 7000;
+/** Explanations that draw the last stable orbit, and those that draw the static limit. */
+const ORBIT_SHOWN: readonly PhenomenonId[] = ['isco', 'rotatingBlackHole', 'progradeDisk', 'retrogradeDisk'];
+const LIMIT_SHOWN: readonly PhenomenonId[] = ['rotatingBlackHole', 'ergosphere'];
 /** Disk aspect ratio H / r. */
 const THICKNESS = 0.014;
 
@@ -124,8 +127,9 @@ export class BlackHoleMaterial {
     ease(u.uGrid, p.grid ? 1 : 0, 6);
     const k = 1 - Math.exp(-6 * dt);
     const guides = u.uGuides.value;
-    guides.x += ((p.guides || p.phenomenon === 'isco' || p.phenomenon === 'rotatingBlackHole' ? 1 : 0) - guides.x) * k;
-    guides.y += ((p.guides || p.phenomenon === 'rotatingBlackHole' ? 1 : 0) - guides.y) * k;
+    const shows = (circles: readonly PhenomenonId[]): number => (p.guides || (p.phenomenon !== null && circles.includes(p.phenomenon)) ? 1 : 0);
+    guides.x += (shows(ORBIT_SHOWN) - guides.x) * k;
+    guides.y += (shows(LIMIT_SHOWN) - guides.y) * k;
   }
 
   dispose(): void {

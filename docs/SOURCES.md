@@ -2,7 +2,7 @@
 
 > Écrit à partir de `src/data/sources.ts` par `npm run docs`. Ne pas modifier à la main : corriger le registre.
 
-49 sources. Vérifiée : 41. Partielle : 3. Citée, non consultée : 5.
+54 sources. Vérifiée : 44. Partielle : 4. Citée, non consultée : 6.
 
 « Vérifiée » : le document ou sa prépublication a été ouvert, et ce qui est utilisé ici y a été retrouvé. Cela ne vaut pas expertise. « Par extraits » : des passages du document ont été lus, pas le document. « Citée, non consultée » : rien du document n’a été lu ; d’autres, qui ont été ouverts, le citent et sont nommés. « Non consultée » : rien n’a été lu, et rien d’ouvert ne dit ce qu’il contient.
 
@@ -108,7 +108,7 @@ V. Perlick, O. Yu. Tsupko. *Calculating black hole shadows: review of analytical
   - L’ombre couvre la moitié du ciel pour un observateur placé sur la sphère de photons.
 - **Limites**
   - La date est celle de la version 2 de la prépublication.
-- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Lentille gravitationnelle » ; modèle « Trajets de la lumière, moteur sans rotation » ; modèle « Déviation au loin » ; modèle « Repères posés sur l’image » ; modèle « Lumière autour d’un trou noir en rotation » ; SC-010 ; SC-011 ; SINGULARITY `model.exact.lightPaths`
+- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Ombre d’un trou noir qui tourne » ; Atlas « Lentille gravitationnelle » ; modèle « Trajets de la lumière, moteur sans rotation » ; modèle « Déviation au loin » ; modèle « Repères posés sur l’image » ; modèle « Lumière autour d’un trou noir en rotation » ; SC-010 ; SC-011 ; SINGULARITY `model.exact.lightPaths`
 
 ## J. M. Bardeen 1972 (`bardeen1972`)
 
@@ -124,7 +124,7 @@ J. M. Bardeen, W. H. Press, S. A. Teukolsky. *Rotating black holes: locally nonr
   - Sans rotation : orbite des photons en 3M, dernière orbite stable en 6M (équations 2.18 à 2.21).
   - À rotation maximale, énergie de la dernière orbite stable égale à 1/√3 (équation 2.23), soit 42 % libérés.
   - Avec rotation : métrique, horizon, limite statique, constantes du mouvement et orbites circulaires (équations 2.1 à 2.21), observateur sans moment cinétique (équations 3.1 et 3.2).
-- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Ergosphère » ; Atlas « Entraînement de l’espace » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’au bord interne » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; formule « Horizon d’un trou noir en rotation » ; formule « Limite statique » ; formule « Dernière orbite stable, avec rotation » ; formule « Durée d’une orbite au bord interne, avec rotation » ; modèle « Température et éclat du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; modèle « Horloge locale » ; modèle « Orbites autour d’un trou noir en rotation » ; modèle « Regarder un trou noir en rotation » ; modèle « Lumière autour d’un trou noir en rotation » ; SC-010 ; SC-011 ; SINGULARITY `model.simple.image` ; SINGULARITY `model.exact.lightPaths` ; SINGULARITY `model.exact.shifts` ; SINGULARITY `model.approximated.split`
+- **Utilisée par** : Atlas « Horizon des événements » ; Atlas « Ombre du trou noir » ; Atlas « Sphère de photons » ; Atlas « Dernière orbite stable » ; Atlas « Trou noir en rotation » ; Atlas « Ergosphère » ; Atlas « Entraînement de l’espace » ; Atlas « Disque dans le sens du trou noir » ; Atlas « Disque à contresens du trou noir » ; Atlas « Ombre d’un trou noir qui tourne » ; Atlas « Dilatation temporelle » ; Atlas « Décalage gravitationnel vers le rouge » ; Atlas « Photon » ; Atlas « Effet Doppler relativiste » ; Atlas « Disque d’accrétion » ; formule « Sphère de photons » ; formule « Dernière orbite stable » ; formule « Énergie libérée jusqu’au bord interne » ; formule « Durée d’une orbite au bord interne » ; formule « Vitesse du gaz au bord interne » ; formule « Horizon d’un trou noir en rotation » ; formule « Limite statique » ; formule « Dernière orbite stable, avec rotation » ; formule « Durée d’une orbite au bord interne, avec rotation » ; formule « Entraînement de l’espace, loin du trou noir » ; modèle « Température et éclat du disque mince » ; modèle « Matière du disque » ; modèle « Décalages de la lumière » ; modèle « Horloge locale » ; modèle « Orbites autour d’un trou noir en rotation » ; modèle « Regarder un trou noir en rotation » ; modèle « Lumière autour d’un trou noir en rotation » ; modèle « Schéma de l’espace entraîné » ; SC-010 ; SC-011 ; SINGULARITY `model.simple.image` ; SINGULARITY `model.exact.lightPaths` ; SINGULARITY `model.exact.shifts` ; SINGULARITY `model.exact.dragging` ; SINGULARITY `model.approximated.split`
 
 ## R. P. Kerr 1963 (`kerr1963`)
 
@@ -190,7 +190,7 @@ K. S. Thorne. *Disk-accretion onto a black hole. II. Evolution of the hole*. ApJ
 - **Retrouvé ou confirmé**
   - Rotation limitée à 0,998 environ par la lumière du disque que le trou noir avale.
   - Tableau 1, énergie libérée sans puis avec la lumière avalée : 0,0572 et 0,0570 sans rotation ; 0,318 et 0,302 à 0,9978. Les quatre valeurs ont été recalculées ici.
-- **Utilisée par** : Atlas « Trou noir en rotation » ; modèle « Température et éclat du disque mince » ; modèle « Orbites autour d’un trou noir en rotation » ; SC-009
+- **Utilisée par** : Atlas « Trou noir en rotation » ; Atlas « Disque dans le sens du trou noir » ; modèle « Température et éclat du disque mince » ; modèle « Orbites autour d’un trou noir en rotation » ; SC-009
 
 ## C. T. Cunningham 1975 (`cunningham1975`)
 
@@ -220,7 +220,7 @@ S. E. Gralla, A. Lupsasca. *Null geodesics of the Kerr exterior*. Physical Revie
   - Solutions exactes des trajets par fonctions elliptiques. Les équations 19, 38, 95 et B35 à B59 ont été programmées et servent de contrôle.
 - **Limites**
   - La version imprimée n’a pas été comparée à la prépublication.
-- **Utilisée par** : Atlas « Ombre du trou noir » ; modèle « Lumière autour d’un trou noir en rotation »
+- **Utilisée par** : Atlas « Ombre du trou noir » ; Atlas « Ombre d’un trou noir qui tourne » ; modèle « Lumière autour d’un trou noir en rotation »
 
 ## L.-X. Li 2005 (`li2005`)
 
@@ -237,7 +237,94 @@ L.-X. Li, E. R. Zimmerman, R. Narayan, J. E. McClintock. *Multi-temperature blac
 - **Limites**
   - Seules la partie 3.1 et les définitions qu’elle utilise ont été lues. Leur disque absorbe puis réémet cette lumière, ce qu’AETHER ne fait pas.
   - La version imprimée n’a pas été comparée à la prépublication.
-- **Utilisée par** : modèle « Température et éclat du disque mince » ; SINGULARITY `model.missing.returning`
+- **Utilisée par** : Atlas « Lumière de retour » ; modèle « Température et éclat du disque mince » ; SINGULARITY `model.missing.returning`
+
+## C. Cunningham 1976 (`cunningham1976`)
+
+C. Cunningham. *Returning radiation in accretion disks around black holes*. ApJ 208, 534, 1976-09-01.
+
+- **Lien** : <https://articles.adsabs.harvard.edu/full/1976ApJ...208..534C>
+- **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Vérifiée ; **consultée** : 2026-12-25 ; **lu** : Article numérisé, NASA Astrophysics Data System
+- **Licence** : non relevée
+- **Droits** : © 1976. The American Astronomical Society. All rights reserved.
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Tableau 5 : flux qui revient sur le disque, comparé au flux produit sur place, anneau par anneau, pour 0,9, 0,99, 0,9981 et 0,9999. Négligeable jusqu’à 0,9 ; comparable ou supérieur à partir de 0,999.
+  - Le bord interne ne recule presque pas. Le spectre change au-dessus de 10 keV et au-dessous de 10 eV environ, dans son modèle.
+- **Limites**
+  - Son tableau 5 compare des flux mesurés par qui tourne avec le gaz, anneau par anneau : ce ne sont pas les parts d’énergie totale de Li et al. (2005). Les deux ne se comparent pas directement.
+  - Les parties sur le disque externe ont été parcourues, non vérifiées.
+- **Utilisée par** : Atlas « Lumière de retour » ; modèle « Température et éclat du disque mince » ; SINGULARITY `model.missing.returning`
+
+## C. W. F. Everitt et al. 2011 (`everitt2011`)
+
+C. W. F. Everitt et al.. *Gravity Probe B: Final Results of a Space Experiment to Test General Relativity*. Physical Review Letters 106, 221101, 2011.
+
+- **Lien** : <https://doi.org/10.1103/PhysRevLett.106.221101>
+- **DOI** : 10.1103/PhysRevLett.106.221101 ; **arXiv** : 1105.3456 ; **version** : v1
+- **Statut** : Vérifiée ; **consultée** : 2026-12-25 ; **lu** : Prépublication arXiv, v1
+- **Licence** : Licence de diffusion accordée à arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Quatre gyroscopes en orbite polaire autour de la Terre, à 642 km. Entraînement mesuré : −37,2 ± 7,2 millièmes de seconde d’arc par an ; prédit : −39,2.
+  - Effet géodétique, dans la même expérience : −6 601,8 ± 18,3 mesuré, −6 606,1 prédit.
+  - Des charges électriques à la surface des gyroscopes ont créé des forces imprévues, modélisées ensuite dans l’analyse.
+- **Limites**
+  - La version imprimée n’a pas été comparée à la prépublication.
+- **Utilisée par** : Atlas « Entraînement de l’espace »
+
+## I. Ciufolini et al. 2019 (`ciufolini2019`)
+
+I. Ciufolini et al.. *An improved test of the general relativistic effect of frame-dragging using the LARES and LAGEOS satellites*. Eur. Phys. J. C 79, 872, 2019.
+
+- **Lien** : <https://doi.org/10.1140/epjc/s10052-019-7386-z>
+- **DOI** : 10.1140/epjc/s10052-019-7386-z ; **arXiv** : 1910.09908 ; **version** : v2
+- **Statut** : Vérifiée ; **consultée** : 2026-12-25 ; **lu** : Prépublication arXiv, v2
+- **Licence** : Licence de diffusion accordée à arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Tirs laser sur trois satellites : 7 ans pour LARES, 26 ans pour LAGEOS et LAGEOS 2. Entraînement mesuré : 0,9910 fois la prédiction, avec 0,0006 d’erreur statistique et 0,02 à 0,04 d’erreur systématique estimée.
+- **Limites**
+  - L’erreur systématique vient surtout du champ de gravité de la Terre. Elle est estimée par les auteurs ; celle de mesures antérieures par LAGEOS a été discutée (Iorio et al. 2011).
+  - La version imprimée n’a pas été comparée à la prépublication.
+- **Utilisée par** : Atlas « Entraînement de l’espace »
+
+## L. Iorio 2011 (`iorio2011`)
+
+L. Iorio, H. I. M. Lichtenegger, M. L. Ruggiero, C. Corda. *Phenomenology of the Lense-Thirring effect in the Solar System*. Astrophysics and Space Science 331, 351, 2011.
+
+- **Lien** : <https://doi.org/10.1007/s10509-010-0489-5>
+- **DOI** : 10.1007/s10509-010-0489-5 ; **arXiv** : 1009.3225 ; **version** : v2
+- **Statut** : Partielle ; **consultée** : 2026-12-25 ; **lu** : Prépublication arXiv, v2
+- **Licence** : Licence de diffusion accordée à arXiv. Pour la prépublication, d’après sa page arXiv. Elle permet à arXiv de la diffuser et ne dit rien d’une réutilisation par d’autres.
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Pour les mesures LAGEOS de l’époque, l’incertitude totale est encore débattue : 20 à 30 % selon des évaluations prudentes, 10 à 15 % selon d’autres.
+- **Limites**
+  - Seuls le résumé et l’introduction de la partie 2 ont été lus. Antérieur à LARES, lancé en 2012.
+  - La version imprimée n’a pas été comparée à la prépublication.
+- **Utilisée par** : Atlas « Entraînement de l’espace »
+
+## J. Lense 1918 (`lenseThirring1918`)
+
+J. Lense, H. Thirring. *Über den Einfluss der Eigenrotation der Zentralkörper auf die Bewegung der Planeten und Monde nach der Einsteinschen Gravitationstheorie*. Physikalische Zeitschrift 19, 156, 1918.
+
+- **Lien** : <https://arxiv.org/abs/1105.3456>
+- **DOI** : non renseigné ; **arXiv** : non renseigné ; **version** : non renseignée
+- **Statut** : Citée, non consultée ; **consultée** : jamais ; **lu** : Rien de ce document, ni en entier ni par extraits
+- **Connue par** : C. W. F. Everitt et al. 2011 ; L. Iorio 2011 ; I. Ciufolini et al. 2019
+- **Licence** : non relevée
+- **Droits** : titulaire non relevé
+- **Utilisation par AETHER** : citée comme référence ; le document n’est pas livré
+- **Retrouvé ou confirmé**
+  - Premier calcul de l’entraînement du plan d’une orbite autour d’un corps qui tourne, d’après Everitt et al. (2011).
+- **Limites**
+  - L’article lui-même n’a pas été consulté. Le lien mène au document qui le cite.
+- **Utilisée par** : Atlas « Entraînement de l’espace »
 
 ## M. Visser 2007 (`visser2007`)
 
@@ -422,7 +509,7 @@ O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne. *Gravitational lensing b
   - Ombre aplatie d’un côté par la rotation ; décalages Doppler volontairement omis dans le film.
 - **Limites**
   - La version imprimée n’a pas été comparée à la prépublication.
-- **Utilisée par** : Atlas « Trou noir » ; Atlas « Ombre du trou noir » ; Atlas « Trou noir en rotation » ; Atlas « Entraînement de l’espace » ; Atlas « Lentille gravitationnelle » ; Atlas « Effet Doppler relativiste » ; modèle « Décalages de la lumière » ; modèle « Regarder un trou noir en rotation »
+- **Utilisée par** : Atlas « Trou noir » ; Atlas « Ombre du trou noir » ; Atlas « Trou noir en rotation » ; Atlas « Entraînement de l’espace » ; Atlas « Ombre d’un trou noir qui tourne » ; Atlas « Lentille gravitationnelle » ; Atlas « Effet Doppler relativiste » ; modèle « Décalages de la lumière » ; modèle « Regarder un trou noir en rotation »
 
 ## A. Prša et al. 2016 (`prsa2016`)
 

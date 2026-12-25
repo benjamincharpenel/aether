@@ -61,6 +61,8 @@ export interface ModuleBundle {
   experimentTip?: Localized<string>;
   /** Removes the marks of an explanation from the scene, to leave it bare. */
   clearMarks?: () => void;
+  /** Escape: gives back what the module only lends, a comparison or an experiment. False when there is nothing. */
+  undo?: () => boolean;
   /** Current values of the scene, which the formulas of the Atlas are computed with. */
   live?: {
     subscribe: (notify: () => void) => () => void;

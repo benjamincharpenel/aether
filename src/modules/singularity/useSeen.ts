@@ -19,6 +19,8 @@ export function useSeen() {
       /** Angles, in radians. */
       width: here.width,
       height: here.height,
+      /** How far the middle of the shadow is from the direction of the hole, whichever side. */
+      shift: Math.abs(here.left + here.right) / 2,
       /** In r_s: what the angles stand for at that distance. */
       farWidth: (far.width * FAR) / 2,
       farHeight: (far.height * FAR) / 2,

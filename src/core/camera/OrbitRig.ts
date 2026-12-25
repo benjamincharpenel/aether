@@ -74,6 +74,8 @@ export class OrbitRig {
   /** Damping rate in 1/s; lower is smoother. */
   private readonly rate = 5;
   onModeChange: ((mode: CameraMode) => void) | null = null;
+  /** Holds the automatic turn where it is, for as long as two pictures are compared. The hand still moves the camera. */
+  still = false;
   private readonly listeners = new Set<InputListener>();
   private tour: { path: TourPath; time: number; blend: number; base: Orbit; turns: number } | null = null;
   /** Pace asked for on a tour, and the one the camera has reached. */
@@ -114,6 +116,11 @@ export class OrbitRig {
 
   setProfile(profile: CameraProfile): void {
     this.profile = profile;
+  }
+
+  /** Where the camera is going, or stays. */
+  get destination(): Orbit {
+    return { ...(this.flight?.to ?? this.goal) };
   }
 
   /** Moves instantly, without animation. */
@@ -248,7 +255,7 @@ export class OrbitRig {
       return;
     }
     if (this._mode === 'observe') {
-      this.observe(dt);
+      if (!this.still) this.observe(dt);
       return;
     }
     const c = this.current;

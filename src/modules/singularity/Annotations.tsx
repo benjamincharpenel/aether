@@ -12,6 +12,7 @@ import type { PhenomenonId } from './content/types';
 import css from './Annotations.module.css';
 import { derive } from './derived';
 import { useActiveSpin, useEngine } from './engine';
+import { Notice } from './Notice';
 import { CLOCK_AT, placeLabel, type LabelId } from './labels';
 import { staticClock } from './physics/kerr/measures';
 import { useSingularity } from './store';
@@ -29,6 +30,12 @@ const FOR_PHENOMENON: Readonly<Record<PhenomenonId, readonly LabelId[]>> = {
   gravitationalRedshift: ['redshift'],
   timeDilation: ['clock'],
   rotatingBlackHole: ['staticLimit', 'isco'],
+  // Dragging has no place on the picture: its diagram is in the panel.
+  frameDragging: [],
+  progradeDisk: ['isco'],
+  ergosphere: ['staticLimit'],
+  shiftedShadow: ['shadow', 'shadowAtRest'],
+  retrogradeDisk: ['isco'],
 };
 /** Entry of the Atlas that explains each label. */
 const ENTRY: Record<LabelId, EntryId> = {
@@ -37,6 +44,7 @@ const ENTRY: Record<LabelId, EntryId> = {
   photonRegion: 'photonSphere',
   staticLimit: 'ergosphere',
   shadow: 'shadow',
+  shadowAtRest: 'shiftedShadow',
   photonSphere: 'photonSphere',
   ring: 'photonRing',
   lensing: 'gravitationalLensing',
@@ -54,10 +62,12 @@ function freeArea(): { right: number; top: number; bottom: number } {
   const { interfaceVisible, panelOpen } = useSession.getState();
   if (!interfaceVisible) return { right: view.width, top: 12, bottom: view.height - 12 };
   const sheet = isSheet(view.width, view.height);
+  // On small screens the dock stands above the navigation, instead of beside nothing.
+  const stacked = view.width <= 860;
   return {
     right: panelOpen && !sheet ? view.width - sideWidth(view.width) : view.width,
     top: 72,
-    bottom: panelOpen && sheet ? view.height * (1 - SHEET_HEIGHT) : view.height - 96,
+    bottom: panelOpen && sheet ? view.height * (1 - SHEET_HEIGHT) : view.height - (stacked && !panelOpen ? 150 : 96),
   };
 }
 /** Corner of the values, bottom left. */
@@ -155,6 +165,7 @@ export function Annotations() {
     <>
       <Labels />
       <EngineNote />
+      <Notice />
     </>
   );
 }
@@ -179,6 +190,6 @@ function Labels() {
     clock: staticClock(CLOCK_AT, 0, a) * 60,
   };
   return ids.map((id) => (
-    <Label key={id} id={id} outlined={phenomenon === 'shadow'} text={copy[id].replace('{v}', formatNumber(values[id] ?? 0, lang, id === 'isco' ? 3 : 2))} />
+    <Label key={id} id={id} outlined={phenomenon === 'shadow' || phenomenon === 'shiftedShadow'} text={copy[id].replace('{v}', formatNumber(values[id] ?? 0, lang, id === 'isco' ? 3 : 2))} />
   ));
 }

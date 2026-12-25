@@ -33,7 +33,7 @@ L'identité sonore : une pièce originale, deux ambiances, huit sons d'interacti
 - Relecture de l'Atlas par une personne spécialiste du domaine, et essai par des personnes qui ne connaissent rien au sujet : prise en main, contemplation, niveau Découverte.
 - Ouvrir les deux dernières sources (Hawking 1975, page de l'UAI).
 
-## 0.3.0 SINGULARITY II (phases A, B et C validées, D commencée)
+## 0.3.0 SINGULARITY II (phases A à D validées, E à valider)
 
 Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 
@@ -41,9 +41,9 @@ Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 - **B. KERR** : physique du trou noir en rotation, testée, non branchée. Validée.
 - **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. À l'écran depuis C.2, validé. E-17 fermé.
 - **C.2.1** : E-22 résolu, version de développement affichée, typographie Poppins.
-- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. D.2, anneau lissé et trois traitements de l'éclat, est validée. D.3, la rotation dans l'application, est validée. D.3.1, consolidation après contre-expertise, est terminée et à valider.
+- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. D.2, anneau lissé et trois traitements de l'éclat, est validée. D.3, la rotation dans l'application, est validée. D.3.1, consolidation après contre-expertise, est validée.
 - **RESONANCE 0** : première playlist, intercalée avant D.2 par le fondateur. Validée le 24 décembre 2026.
-- **E. DISCOVERY** : l'expérience et les explications.
+- **E. DISCOVERY** : l'expérience et les explications. Terminée, à valider : [singularity-ii/KERR_E.md](singularity-ii/KERR_E.md).
 
 ## Prochaines musiques (décision du fondateur, 24 décembre 2026)
 

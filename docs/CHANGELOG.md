@@ -2,6 +2,23 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.12] SINGULARITY II, phase E : comprendre la rotation de l'espace-temps
+
+### Ajouté
+
+- **« Voir sans rotation »** : maintenu, un coup d'œil ; touché, la comparaison reste. Touche `Z`, Échap pour revenir. Même masse, même vue, même instant ; aucun réglage n'est modifié.
+- **« Espace entraîné »** : un schéma animé de ce que la rotation emporte, avec le gaz sur demande. Aucune amplification.
+- **Six questions sur la rotation**, chacune avec une expérience d'un geste, et un bouton pour retrouver ses réglages et sa vue.
+- Quatre articles : disque dans le sens du trou noir, disque à contresens, ombre d'un trou noir qui tourne, lumière de retour. Cinq enrichis.
+- Cinq sources, dont Gravity Probe B, LARES et LAGEOS, et Cunningham 1976. Un modèle et une formule.
+
+### Modifié
+
+- La comparaison en traitement Photographique dit que l'exposition s'adapte à chaque image.
+- Sur téléphone, une étiquette de la scène ne passe plus sous la barre.
+
+**L'image n'a pas changé** : 48 vues de référence sur 48.
+
 ## [0.3.0-dev.11] SINGULARITY II, phase D.3.1 : le moteur de Kerr consolidé
 
 **L'image n'a pas changé d'un bit** : 48 vues de référence sur 48.

@@ -51,6 +51,7 @@ npm run test:e2e
 | `I` | Comprendre |
 | `A` | Atlas |
 | `L` | Annotations |
+| `Z` | Voir sans rotation, puis revenir |
 | `H` | Masquer l'interface |
 | `F` | Plein écran |
 | `S` | Son |

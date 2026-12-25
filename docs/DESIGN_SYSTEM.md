@@ -80,7 +80,7 @@ Une famille, Poppins, dans `--sans`. Aucune graisse ni police propre à un compo
 
 ## Mouvement
 
-`--t-1` 140 ms pour obéir, `--t-2` 240 ms pour apparaître, `--t-3` 420 ms pour se déplacer, `--ease` partout. Aucun rebond. Une seule boucle dans l'interface : le halo de la visite. Avec le mouvement réduit : pas de halo ni de glissement, pas d'approche ni de dérive de la caméra. Le disque continue de tourner, car c'est le sujet ; `Espace` l'arrête.
+`--t-1` 140 ms pour obéir, `--t-2` 240 ms pour apparaître, `--t-3` 420 ms pour se déplacer, `--ease` partout. Aucun rebond. Deux boucles dans l'interface : le halo de la visite, et le schéma de l'espace entraîné, tant qu'il est ouvert. Avec le mouvement réduit : pas de halo ni de glissement, un schéma fixe, pas d'approche ni de dérive de la caméra. Le disque continue de tourner, car c'est le sujet ; `Espace` l'arrête.
 
 ## Composants
 

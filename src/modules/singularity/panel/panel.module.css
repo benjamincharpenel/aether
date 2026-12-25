@@ -7,7 +7,7 @@
 .phenomenon[data-open='true'] { margin-block: 8px; background: var(--well); }
 .disclosure { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--s-3); width: 100%; padding: 15px 16px; border-radius: var(--round-l); text-align: left; transition: background-color var(--quick); }
 .disclosure:hover { background: var(--hover); }
-.question { font: var(--question); color: var(--text); text-wrap: pretty; }
+.question { font: var(--question); color: var(--text); text-wrap: balance; }
 .term { grid-column: 1; font-size: var(--size-small); line-height: 1.4; font-weight: var(--w-label); color: var(--text-dim); }
 .term[data-alone='true'] { font-size: var(--size-lead); font-weight: var(--w-strong); color: var(--text); }
 .disclosure svg { grid-column: 2; grid-row: 1 / span 2; flex: none; width: 18px; height: 18px; color: var(--text-dim); stroke-width: 1.5; transition: transform var(--t-2) var(--ease); }
@@ -51,3 +51,14 @@
 .notable { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 2px; margin: -6px -8px 2px; }
 .notable p { text-align: center; font-size: var(--size-small); color: var(--text); }
 .apart { margin-block: 18px 10px; }
+
+/* --- With and without rotation --- */
+.compare { margin: 8px 0 12px; }
+/* A finger that stays must neither select the words nor open a menu; one that slides still scrolls the panel. */
+.compareButton { width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (hover: none) { .keys { display: none; } }
+.compareButton[aria-pressed='true'] { background: var(--starlight); color: var(--text-inverse); }
+.differences { margin-top: 8px; padding: 8px 14px; border-radius: var(--round-m); background: var(--well); animation: appear var(--t-2) ease-out; }
+.chapter { margin: 26px 8px 10px; }
+.chapter h3 { font: var(--title-m); }
+.chapter p { margin-top: 4px; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); text-wrap: pretty; }

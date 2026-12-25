@@ -16,6 +16,8 @@ import { useSingularityCopy } from '../content';
 import { derive, MASS_PRESETS } from '../derived';
 import { useActiveSpin } from '../engine';
 import { DEFAULT_PARAMS, RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
+import { forgetExperience } from '../experience';
+import { Dragging } from './Dragging';
 import css from './panel.module.css';
 import { Rotation } from './Rotation';
 
@@ -106,6 +108,8 @@ export function ExperimentTab() {
         <h3 className={css.groupTitle}>{copy.physical}</h3>
         <p className={css.note}>{copy.physicalNote}</p>
         <Rotation />
+        {toggle('dragging')}
+        {params.dragging && <Dragging />}
         {slider('mass', true)}
         <div className={css.presets} role="group" aria-label={copy.presets}>
           {MASS_PRESETS.map((p) => (
@@ -189,7 +193,7 @@ export function ExperimentTab() {
         <LightPicker />
         {slider('timeRate')}
         {VISUAL.map((key) => slider(key))}
-        <Button disabled={untouched} onClick={params.resetParams}>
+        <Button disabled={untouched} onClick={() => { forgetExperience(); params.resetParams(); }}>
           <RotateCcw aria-hidden />
           {copy.reset}
         </Button>

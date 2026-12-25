@@ -178,6 +178,21 @@ export const musicScenarios = {
       await until(page, () => window.aether.engine().drawing === 'kerr', 'the engine with rotation never draws', 90_000);
       for (const name of ['Rotation remarquable suivante', 'Rotation remarquable suivante', 'Revenir à zéro', 'Rotation remarquable précédente']) { await panel.getByRole('button', { name }).click(); await page.waitForTimeout(400); }
       await panel.getByRole('switch', { name: /Suivre la dernière orbite stable/ }).click();
+      // A comparison held, one kept, dragged space, an experiment there and back.
+      const other = panel.getByRole('button', { name: 'Voir sans rotation' });
+      await other.hover();
+      await page.mouse.down();
+      await page.waitForTimeout(700);
+      await page.mouse.up();
+      await other.click();
+      await press('z', 'z', 'z');
+      await panel.getByRole('switch', { name: /^Espace entraîné/ }).click();
+      await press('i');
+      await page.evaluate(() => window.aether.useSingularity.getState().set({ phenomenon: 'retrogradeDisk' }));
+      await panel.getByRole('button', { name: 'Faire l’expérience' }).click();
+      await page.waitForTimeout(500);
+      await panel.getByRole('button', { name: 'Retrouver mes réglages' }).click();
+      await press('e');
       for (const name of ['Photographique', 'Scientifique', 'AETHER']) await panel.getByRole('radio', { name, exact: true }).click();
       await press('Escape', 'h', 'h', 'f');
       await page.waitForTimeout(500);

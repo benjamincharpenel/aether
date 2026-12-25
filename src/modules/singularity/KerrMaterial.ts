@@ -29,6 +29,8 @@ export interface KerrScene extends KerrLook, DiskEdge {
   spin: number;
   /** The circular orbits of light are drawn with the other guides. */
   guides: boolean;
+  /** How many times faster than usual it goes from one rotation to another; Infinity for at once. */
+  haste?: number;
 }
 
 /**
@@ -43,6 +45,8 @@ export class KerrMaterial {
   private written: ReturnType<typeof this.tableFor> | null = null;
   private current: number | null = null;
   private edge: number | null = null;
+  /** The picture is that of the rotation asked for, and no longer on its way to it. */
+  arrived = false;
   private readonly meter: LightMeter;
   private stops = 0;
   private aimed = 0;
@@ -103,15 +107,18 @@ export class KerrMaterial {
   /** Called after the engine without rotation has been updated: it reads its settings. */
   update(scene: KerrScene, camera: PerspectiveCamera, quality: QualityLevel, dt: number): void {
     const target = scene.spin;
-    const next = this.current === null ? target : target + (this.current - target) * Math.exp(-RATE * dt);
+    const { haste = 1 } = scene;
+    const left = (rate: number): number => (haste === Infinity ? 0 : Math.exp(-rate * haste * dt));
+    const next = this.current === null ? target : target + (this.current - target) * left(RATE);
     this.current = Math.abs(next - target) < 1e-4 ? target : next;
     const a = this.spin;
     const { uLensing, uGuides } = this.still.material.uniforms as { uLensing: { value: number }; uGuides: { value: Vector2 } };
 
     // The edge glides to where it is asked, and never below the last stable orbit of the spin on screen at this very moment.
     const wanted = appliedEdge(scene, a);
-    const edge = this.edge === null ? wanted : wanted + (this.edge - wanted) * Math.exp(-EDGE_RATE * dt);
+    const edge = this.edge === null ? wanted : wanted + (this.edge - wanted) * left(EDGE_RATE);
     this.edge = Math.max(Math.abs(edge - wanted) < 1e-4 ? wanted : edge, lastStableOrbit(a));
+    this.arrived = this.current === target && this.edge === wanted;
     const table = this.tableFor(a, this.edge as LengthM);
     if (table !== this.written) {
       this.written = table;
@@ -150,7 +157,7 @@ export class KerrMaterial {
     this.u.uShow.value = Number(scene.doubt);
     this.u.uCompression.value = scene.brightness === 'aether' ? compressionFor(table) : 1;
     if (scene.brightness !== 'camera') this.aimed = 0;
-    this.open(dt);
+    this.open(left(OPENING));
   }
 
   /**
@@ -180,8 +187,8 @@ export class KerrMaterial {
   }
 
   /** Opens or closes little by little, also when the treatment changes: light never jumps. */
-  private open(dt: number): void {
-    const next = this.aimed + (this.stops - this.aimed) * Math.exp(-OPENING * dt);
+  private open(left: number): void {
+    const next = this.aimed + (this.stops - this.aimed) * left;
     this.stops = Math.abs(next - this.aimed) < 1e-3 ? this.aimed : next;
     this.u.uGain.value = 2 ** this.stops;
   }

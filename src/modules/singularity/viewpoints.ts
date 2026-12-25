@@ -24,4 +24,9 @@ export const VIEWPOINTS: Record<PhenomenonId, Partial<Orbit>> = {
   gravitationalRedshift: { polar: deg(40), distance: 16 },
   timeDilation: { polar: deg(76), distance: 9 },
   rotatingBlackHole: { polar: deg(78), distance: 15 },
+  frameDragging: { polar: deg(30), distance: 14 },
+  progradeDisk: { polar: deg(40), distance: 15 },
+  ergosphere: { polar: deg(46), distance: 6.5 },
+  shiftedShadow: { polar: deg(84), distance: 12 },
+  retrogradeDisk: { polar: deg(50), distance: 22 },
 };

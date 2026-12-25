@@ -90,6 +90,10 @@ La forme r = constante n'est plus une sphère quand a ≠ 0 : c'est un ellipsoï
 
 Le temps de la scène est le **temps coordonné** t, celui d'une horloge très lointaine. Tout le disque est montré au même t : le retard de la lumière reste ignoré, comme aujourd'hui. La période d'une orbite est 2π/Ω, avec Ω = 1/(r^(3/2) + a).
 
+**Espace entraîné.** ω = 2ar/[(r² + a²)² − a²Δ], vitesse angulaire dφ/dt d'un observateur sans moment cinétique dans le plan équatorial. Même signe que la rotation, zéro à l'arrêt, a/(2r₊) sur l'horizon, ≈ 2a/r³ au loin. Valable sous la limite statique, où toute vitesse permise a ce signe. Le schéma de l'application dessine la coordonnée r, à l'échelle, vue du côté d'où le gaz tourne à l'envers des aiguilles d'une montre.
+
+**Comparer.** Deux rotations se comparent à même M, même r et même t. Le même r n'est pas la même distance propre : l'écart est d'ordre a² et n'est pas corrigé.
+
 ## Ce que mesure l'observateur
 
 | Quantité | Coordonnée ou mesurée |

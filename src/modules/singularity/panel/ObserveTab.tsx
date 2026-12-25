@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, ChevronDown, Focus } from 'lucide-react';
+import { BookOpen, ChevronDown, FlaskConical, Focus, Undo2 } from 'lucide-react';
 import { RadiiFigure } from '@/components/knowledge/Figures';
 import { Formulas } from '@/components/knowledge/Formula';
 import { Passages } from '@/components/knowledge/Passages';
 import { MeasureRow } from '@/components/knowledge/Quantity';
 import { Button } from '@/components/ui/Button';
 import { C, WIEN_B, YEAR } from '@/core/physics/constants';
+import { lengthM, lengthRs, rsToM } from '@/core/physics/units';
 import { formatNumber } from '@/i18n/format';
 import { ATLAS } from '@/knowledge/atlas';
 import type { EntryId } from '@/knowledge/atlas/types';
@@ -14,15 +15,19 @@ import type { Aspect } from '@/knowledge/types';
 import { openAtlas } from '@/stores/atlas';
 import { useLevel, useSettings } from '@/stores/settings';
 import { useSingularityCopy } from '../content';
-import { PHENOMENA, type PhenomenonId } from '../content/types';
+import { isRotationQuestion, PHENOMENA, ROTATION_QUESTIONS, type PhenomenonId, type RotationQuestion } from '../content/types';
 import { derive } from '../derived';
 import { showPhenomenon } from '../live';
-import { useActiveSpin } from '../engine';
+import { useActiveSpin, useEngineName } from '../engine';
 import { CLOCK_AT } from '../labels';
 import { staticClock } from '../physics/kerr/measures';
+import { draggingRate, horizonRate } from '../physics/kerr/dragging';
 import { B_CRITICAL } from '../physics/schwarzschild';
+import { EXPERIENCE_SPINS, leaveExperience, startExperience, useExperience } from '../experience';
 import { useSingularity } from '../store';
 import { useSeen } from '../useSeen';
+import { Compare } from './Compare';
+import { Dragging } from './Dragging';
 import css from './panel.module.css';
 
 interface Row {
@@ -56,6 +61,13 @@ function LiveValues({ id }: { id: PhenomenonId }) {
     { label: live.lightWith, entry: 'photonSphere', measure: inRs(d.circlingLight[0]) },
     { label: live.lightAgainst, entry: 'photonSphere', measure: inRs(d.circlingLight[1]) },
   ];
+  /** One turn at this rate, in units of GM/c^3, seen from afar. */
+  const turn = (label: string, rate: number): Row => (rate === 0 ? { label, entry: 'frameDragging', text: live.never } : { label, entry: 'frameDragging', measure: m('period', ((2 * Math.PI) / Math.abs(rate)) * (d.timeUnit / 2)) });
+  const orbitRows: Row[] = [
+    { label: live.iscoRadius, entry: 'isco', measure: inRs(d.limit) },
+    { label: live.iscoPeriod, measure: m('period', d.iscoPeriod) },
+    { label: live.efficiency, entry: 'isco', measure: m('share', d.efficiency) },
+  ];
   const rows: Record<PhenomenonId, Row[]> = {
     eventHorizon: horizonRows,
     shadow: [...sized(live.shadowFar, live.shadowFarSides, 'shadow', 'diameter', seen.farWidth * d.rs, seen.farHeight * d.rs), ...horizonRows.slice(0, 1), ...now],
@@ -85,6 +97,15 @@ function LiveValues({ id }: { id: PhenomenonId }) {
       { label: live.iscoRadius, entry: 'isco', measure: inRs(d.limit) },
       { label: live.efficiency, entry: 'isco', measure: m('share', d.efficiency) },
     ],
+    frameDragging: [turn(live.dragInner, draggingRate(rsToM(lengthRs(d.edge)), a)), turn(live.dragFar, draggingRate(lengthM(20), a)), turn(live.dragHorizon, horizonRate(a))],
+    progradeDisk: orbitRows,
+    ergosphere: [
+      { label: live.staticLimit, entry: 'ergosphere', measure: inRs(1) },
+      { label: live.horizonRadius, entry: 'eventHorizon', measure: inRs(d.horizon) },
+      { label: live.iscoRadius, entry: 'isco', measure: inRs(d.limit) },
+    ],
+    shiftedShadow: still ? now : [...now, { label: live.shadowShift, entry: 'apparentSize', measure: m('angle', seen.shift, 1) }],
+    retrogradeDisk: orbitRows,
   };
   return (
     <dl className={css.values}>
@@ -119,6 +140,30 @@ function Radii({ id }: { id: PhenomenonId }) {
   );
 }
 
+/** The experiment of a question: one gesture there, one gesture back. */
+function Experience({ id }: { id: RotationQuestion }) {
+  const { experience: copy } = useSingularityCopy();
+  const lang = useSettings((s) => s.language);
+  const engine = useEngineName();
+  const running = useExperience((s) => s.running);
+  // An engine without rotation has nothing to show here: the Experiment tab says why.
+  if (engine !== 'kerr') return null;
+  const spin = EXPERIENCE_SPINS[id];
+  const here = running === id;
+  return (
+    <>
+      <div className={css.actions}>
+        <Button tone={here ? 'plain' : 'main'} onClick={() => (here ? leaveExperience() : startExperience(id))}>
+          {here ? <Undo2 aria-hidden /> : <FlaskConical aria-hidden />}
+          {here ? copy.leave : copy.start}
+        </Button>
+      </div>
+      {!here && <p className={css.note}>{copy.does.replace('{v}', `${spin > 0 ? '+' : ''}${formatNumber(spin, lang, 3)}`)}</p>}
+      {here && <Compare />}
+    </>
+  );
+}
+
 export function ObserveTab() {
   const copy = useSingularityCopy();
   const lang = useSettings((s) => s.language);
@@ -127,7 +172,7 @@ export function ObserveTab() {
   const set = useSingularity((s) => s.set);
   const rotating = useActiveSpin() !== 0;
   const complete = useSingularity((s) => s.lensing && s.doppler && s.redshift);
-  const topics = PHENOMENA.map((id) => {
+  const topic = (id: PhenomenonId) => {
     const entry = ATLAS[id];
     const expanded = open === id;
     return (
@@ -158,16 +203,24 @@ export function ObserveTab() {
             >
               <div className={css.contentInner}>
                 <p className={css.lead}>{entry.short[lang]}</p>
-                <p className={css.where}>
-                  <span>{copy.whereLabel}</span>
-                  {(rotating ? copy.whereRotating[id] : undefined) ?? copy.where[id]}
-                </p>
-                <div className={css.actions}>
-                  <Button onClick={() => showPhenomenon(id)}>
-                    <Focus aria-hidden />
-                    {copy.frame}
-                  </Button>
-                </div>
+                {/* Before the experiment of a question about rotation, there is nothing to look at yet. */}
+                {(rotating || !isRotationQuestion(id)) && (
+                  <p className={css.where}>
+                    <span>{copy.whereLabel}</span>
+                    {(rotating ? copy.whereRotating[id] : undefined) ?? copy.where[id]}
+                  </p>
+                )}
+                {isRotationQuestion(id) ? (
+                  <Experience id={id} />
+                ) : (
+                  <div className={css.actions}>
+                    <Button onClick={() => showPhenomenon(id)}>
+                      <Focus aria-hidden />
+                      {copy.frame}
+                    </Button>
+                  </div>
+                )}
+                {id === 'frameDragging' && <Dragging />}
                 <Passages items={entry.levels[level]} />
                 <Radii id={id} />
                 <LiveValues id={id} />
@@ -185,11 +238,16 @@ export function ObserveTab() {
         </AnimatePresence>
       </section>
     );
-  });
+  };
   return (
     <>
       <div role="status">{!complete && <p className={`${css.note} ${css.caution}`}>{copy.effectOff}</p>}</div>
-      {topics}
+      {PHENOMENA.filter((id) => !isRotationQuestion(id)).map(topic)}
+      <div className={css.chapter}>
+        <h3>{copy.experience.title}</h3>
+        <p>{copy.experience.lead}</p>
+      </div>
+      {ROTATION_QUESTIONS.map(topic)}
     </>
   );
 }

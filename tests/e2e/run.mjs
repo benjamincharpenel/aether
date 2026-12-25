@@ -6,6 +6,7 @@
 import { existsSync } from 'node:fs';
 import { preview } from 'vite';
 import { musicScenarios } from './music.mjs';
+import { rotationScenarios } from './rotation.mjs';
 import { scenarios as common } from './scenarios.mjs';
 
 if (!existsSync(new URL('../../dist/index.html', import.meta.url))) {
@@ -16,7 +17,7 @@ const WORKERS = Number(process.env.E2E_WORKERS ?? 3);
 const [shard, shards] = (process.env.E2E_SHARD ?? '1/1').split('/').map(Number);
 const filter = new RegExp(process.argv[2] ?? "", "i");
 const withMusic = existsSync(new URL('../../dist-private/index.html', import.meta.url));
-const scenarios = { ...common, ...musicScenarios };
+const scenarios = { ...common, ...rotationScenarios, ...musicScenarios };
 const queue = Object.entries(scenarios).filter(([name], i) => i % shards === shard - 1 && filter.test(name));
 const serve = (outDir, port) => preview({ build: { outDir }, preview: { port, strictPort: true }, logLevel: 'error' });
 const servers = [await serve('dist', 4183)];

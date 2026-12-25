@@ -1,5 +1,5 @@
 import { G, GM_SUN } from '@/core/physics/constants';
-import { PHENOMENA, type PhenomenonId } from './content/types';
+import { isRotationQuestion, PHENOMENA, type PhenomenonId } from './content/types';
 import type { EntryId } from '@/knowledge/atlas/types';
 import type { LiveValues } from '@/knowledge/formulas';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
@@ -9,7 +9,8 @@ import { mToRs } from '@/core/physics/units';
 import { appliedEdge } from './diskEdge';
 import { activeSpin, useEngine } from './engine';
 import { schwarzschildRadius } from './physics/schwarzschild';
-import { useSingularity } from './store';
+import { startExperience } from './experience';
+import { useComparison, useSingularity } from './store';
 import { VIEWPOINTS } from './viewpoints';
 
 let last: LiveValues = { M: 0, r: 0, rin: 0, lambda: 0, spin: 0 };
@@ -31,14 +32,18 @@ function get(): LiveValues {
 }
 
 function subscribe(notify: () => void): () => void {
-  const stop = [useSingularity.subscribe(notify), useStage.subscribe(notify), useEngine.subscribe(notify)];
+  const stop = [useSingularity.subscribe(notify), useStage.subscribe(notify), useEngine.subscribe(notify), useComparison.subscribe(notify)];
   return () => stop.forEach((unsubscribe) => unsubscribe());
 }
 
 export const live = { get, subscribe };
 
-/** Goes where a phenomenon shows best and marks it on the image. */
+/** Goes where a phenomenon shows best and marks it on the image. What only rotation shows comes with its rotation. */
 export function showPhenomenon(id: PhenomenonId): void {
+  if (isRotationQuestion(id)) {
+    startExperience(id);
+    return;
+  }
   useSingularity.setState({ phenomenon: id });
   rig.flyTo(VIEWPOINTS[id], { duration: prefersReducedMotion() ? 0 : 3.4 });
 }

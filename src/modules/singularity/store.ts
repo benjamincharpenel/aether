@@ -28,6 +28,8 @@ export interface OverlayParams {
   guides: boolean;
   grid: boolean;
   labels: boolean;
+  /** The diagram of dragged space is open, under the rotation. */
+  dragging: boolean;
 }
 
 /** Purely visual parameters. */
@@ -58,6 +60,7 @@ export const DEFAULT_PARAMS: Params = {
   guides: false,
   grid: false,
   labels: false,
+  dragging: false,
   temperature: 4700,
   timeRate: 5,
   contrast: 0.85,
@@ -99,3 +102,11 @@ export const useSingularity = create<SingularityState>()((set) => ({
   set: (patch) => set(patch),
   resetParams: () => set(DEFAULT_PARAMS),
 }));
+
+/**
+ * The hole of the same mass without rotation is shown in place of the one that was chosen. `held` lasts as long as a
+ * press, `kept` until it is asked back. Kept apart from the settings, which are never written: there is nothing to
+ * restore, and so nothing to restore wrongly. See compare.ts.
+ */
+export const useComparison = create<{ how: 'held' | 'kept' | null }>()(() => ({ how: null }));
+export const comparing = (): boolean => useComparison.getState().how !== null;

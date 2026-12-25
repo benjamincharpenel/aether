@@ -1,0 +1,25 @@
+/* Diagram of dragged space. Thin lines, small lights: the scene stays the brightest thing on screen. */
+.dragging { margin: 6px 0 10px; animation: arrive var(--t-3) var(--ease); }
+@keyframes arrive { from { opacity: 0; } }
+.kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 0 8px; color: var(--text-dim); font-size: var(--size-small); line-height: 1.5; }
+.dragging figure { margin: 0; }
+.dragging svg[role='img'] { display: block; width: 100%; max-width: 344px; height: auto; margin: 0 auto; }
+.circle { fill: none; stroke: var(--line); stroke-width: 0.75; }
+.start { stroke: var(--text-off); stroke-width: 0.75; stroke-dasharray: 1 5; stroke-linecap: round; }
+.limit { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 0.5 4; stroke-linecap: round; opacity: 0.75; }
+.hole { fill: var(--black); stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.moving { opacity: var(--shown, 1); }
+.dots { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0.001 0.999; opacity: 0.5; }
+.gas { fill: none; stroke: var(--warm); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.12 0.88; opacity: 0.8; }
+.line { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.55; stroke-linejoin: round; }
+.mark { fill: var(--starlight); }
+.asked { fill: none; stroke: var(--starlight); stroke-width: 0.75; opacity: 0.6; }
+.askedMark { fill: var(--accent); stroke: var(--starlight); stroke-width: 1.25; }
+.dragging figcaption { margin-top: 10px; color: var(--text-soft); font-size: var(--size-body); line-height: var(--leading); text-wrap: pretty; }
+.dragging figcaption strong { color: var(--text); font-weight: var(--w-strong); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 4px; padding: 0; list-style: none; color: var(--text-dim); font-size: var(--size-small); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.legend li[data-of='gas']::before { width: 12px; height: 3px; border-radius: 2px; background: var(--warm); }
+.legend li[data-of='limit']::before { width: 14px; height: 0; border-radius: 0; background: none; border-top: 2px dotted var(--accent); }
+.note { margin: 8px 0 0; color: var(--text-dim); font-size: var(--size-small); line-height: var(--leading); text-wrap: pretty; }

@@ -62,7 +62,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 **Nature : modèle théorique.** La chaleur du gaz qui s’approche du trou noir, la lumière qu’il émet à chaque distance, et la couleur où il brille le plus. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Équations** : `T = [3GMṀ/(8πσr³) · 𝓡]^(1/4)` ; `𝓡 = xW/(x² − 3), x = √(2r/r_s)` ; `W = x − x_in − ∫ 3 dx/(x² − 3), entre x_in et x` ; `Ṁ = λ L_Edd/(η c²)` ; `η = 1 − (1 − r_s/r_in)/√(1 − 3r_s/(2r_in))`
-- **Sources** : D. N. Page 1974 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; L.-X. Li 2005 (vérifiée)
+- **Sources** : D. N. Page 1974 (vérifiée) ; K. S. Thorne 1974 (vérifiée) ; J.-P. Luminet 1979 (vérifiée) ; J. M. Bardeen 1972 (vérifiée) ; M. A. Abramowicz 2013 (vérifiée) ; L.-X. Li 2005 (vérifiée) ; C. Cunningham 1976 (vérifiée)
 - **Hypothèses**
   - Disque mince, opaque et stationnaire, sur des orbites circulaires.
   - Couple nul au bord interne : aucun frottement n’y transmet de rotation. Ce n’est pas l’absence de toute force : la gravité y agit comme ailleurs. L’hypothèse est classique, et discutée.
@@ -344,6 +344,34 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.
   - Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.
   - Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne, et le diagnostic la signale dès 3 %. Au-delà, le pixel est peint en magenta.
+
+## Schéma de l’espace entraîné (`dragging`)
+
+**Nature : modèle théorique.** La vitesse à laquelle un trou noir en rotation emporte les repères autour de lui, dans le plan du disque. C’est un schéma : ses points ne sont pas des objets. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
+
+- **Équations** : `ω = 2ar/((r² + a²)² − a²Δ)` ; `Ω = 1/(r√r + a)`
+- **Sources** : J. M. Bardeen 1972 (vérifiée)
+- **Hypothèses**
+  - Ce qui tourne à la vitesse ω est un observateur sans moment cinétique, maintenu à distance constante. C’est le même que celui auquel AETHER compare la vitesse du gaz.
+  - Le temps est celui d’une horloge très lointaine, t. Unités : G = c = M = 1. Le signe est celui de la rotation, positif dans le sens du disque.
+- **Domaine de validité**
+  - Partout hors de l’horizon, ergosphère comprise : cet observateur y existe encore, alors qu’un observateur immobile n’existe plus. Sur l’horizon, sa vitesse devient celle du trou noir.
+  - Dans le plan du disque seulement. Ailleurs, l’entraînement dépend aussi de la latitude.
+- **Simplifications**
+  - Le rayon dessiné est la coordonnée r, à l’échelle. Ce n’est pas une distance mesurée, et le dessin ne montre pas la courbure de l’espace.
+  - Aucune amplification : les vitesses sont celles du modèle, au rythme de la scène. La ligne repart droite toutes les 60 r_s/c, soit 12 secondes au réglage de départ.
+  - Vu depuis l’axe, sans lentille gravitationnelle : la caméra de la scène ne le verrait pas ainsi.
+- **Incertitudes**
+  - Une vitesse angulaire dépend du temps choisi pour la mesurer. Un autre observateur en donnerait une autre valeur.
+- **Absent**
+  - La chute vers le trou noir, et les forces nécessaires pour rester à distance constante.
+- **Choix artistiques**
+  - Points, lignes, couleurs et fondus.
+- **Tests**
+  - `tests/unit/dragging.test.ts` : is the rate of the metric, at every radius and every rotation
+  - `tests/unit/dragging.test.ts` : draws each mark where the equation puts it
+- **Ce que les tests ne disent pas**
+  - Les tests vérifient le calcul et le dessin, pas ce qu’une personne en comprend.
 
 ## Traitement de la lumière (`lightTreatment`)
 

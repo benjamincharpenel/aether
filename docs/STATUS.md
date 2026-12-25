@@ -14,7 +14,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **Étape D.3, v0.3.0-dev.10, validée par le fondateur le 25 décembre 2026** ([KERR_D3.md](singularity-ii/KERR_D3.md)) : **le trou noir tourne dans l'application**, sans console. Le moteur de Kerr est le moteur principal ; l'ancien sert de secours et de comparaison. 29 références nouvelles à côté des 19 ; disque plus fin par la tranche.
 
-**Étape D.3.1, v0.3.0-dev.11, terminée et en attente de validation** ([KERR_D31.md](singularity-ii/KERR_D31.md)) : contre-expertise de ChatGPT traitée. Image inchangée au bit près ; mesures refaites, E-24 et E-27 élargis, E-28 ouvert et corrigé ; deux commandes, deux noms.
+**Étape D.3.1, v0.3.0-dev.11, validée par le fondateur le 25 décembre 2026** ([KERR_D31.md](singularity-ii/KERR_D31.md)) : contre-expertise de ChatGPT traitée. Image inchangée au bit près ; mesures refaites, E-24 et E-27 élargis, E-28 ouvert et corrigé ; deux commandes, deux noms. L'écart de 2,78 % au contact est accepté provisoirement (E-29).
+
+**Phase E, v0.3.0-dev.12, terminée et en attente de validation** ([KERR_E.md](singularity-ii/KERR_E.md)) : comparer avec et sans rotation, schéma de l'espace entraîné, six questions et six expériences, lumière de retour expliquée, mesures autour de la Terre.
 
 ## Fonctionne
 
@@ -26,7 +28,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - **Version affichée** dans l'interface et dans Paramètres. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 77 articles. Voir [EDUCATION.md](EDUCATION.md).
-- **Open Knowledge** : 49 sources, 16 modèles, 11 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
+- **Open Knowledge** : 54 sources, 17 modèles, 11 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
 - **Son** : playlist de deux morceaux générés avec Suno, deux ambiances quand elle se tait, huit sons d'interaction, quatre volumes, un panneau. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
 - **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
@@ -44,7 +46,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
 | Contemplation, dix minutes en rendu logiciel | Aucune ressource graphique en plus, mémoire stable |
 | Image comparée à AURA, trois vues | Écart moyen de 1,2 à 1,4 sur 255 ; deux prises de la même version diffèrent de 1,2 (grain) |
-| Sources | 41 vérifiées, 3 partielles, 5 citées sans avoir été consultées. Détail dans [SOURCES.md](SOURCES.md) |
+| Sources | 44 vérifiées, 4 partielles, 6 citées sans avoir été consultées. Détail dans [SOURCES.md](SOURCES.md) |
 | Traçabilité | Chaque affirmation étiquetée a une source ou un fondement documenté |
 | Avis de licence | Livrés avec l'application, contrôlés à chaque build |
 | Intégration continue, GitHub | Réussie le 22 décembre 2026 sur `resonance-v0.2.4` : types, règles, tests, build, audit et 49 scénarios. |
@@ -52,7 +54,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Accessibilité automatique, axe-core, WCAG 2.2 A et AA | Aucun défaut restant sur quatorze états. **Ce n'est pas une conformité** |
 | Requêtes externes, cookies | Aucun, relevé pendant une visite |
 | Contraste des textes devant un disque blanc | Au moins 4,5:1, par le calcul, surfaces ordinaires, en verre et Open Knowledge |
-| Équations des modèles | 34, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
+| Équations des modèles | 36, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Image 3D depuis la 0.2.4 | Avec l'ancien profil remis en place, 19 vues identiques au bit près : seul le disque a changé. Nouvelles vues validées par le fondateur, devenues la référence |
 | **Shader de Kerr**, moteur principal | 364 millions de pixels, sept rotations, deux qualités : aucun sans réponse, aucun contredit. [KERR_D31.md](singularity-ii/KERR_D31.md) |
@@ -82,7 +84,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt-huit écarts suivis, dont dix-huit corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt-neuf écarts suivis, dont dix-huit corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -99,4 +101,4 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 ## Prochaine étape conseillée
 
-Revue de D.3.1 par ChatGPT, puis validation du fondateur. **La phase E n'est pas commencée.** Aucune mesure matérielle ne la bloque. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de la phase E par ChatGPT, puis validation du fondateur. **Rien n'est commencé au-delà.** En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

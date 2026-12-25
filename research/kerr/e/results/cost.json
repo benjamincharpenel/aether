@@ -1,0 +1,82 @@
+{
+ "chosen rotation, panel open": {
+  "frames": 42,
+  "msBetweenFrames": 148.6,
+  "scriptMs": 0.497,
+  "styleMs": 0,
+  "layoutMs": 0,
+  "nodes": 906,
+  "gpu": {
+   "Texture": 14,
+   "Program": 5,
+   "Buffer": 4,
+   "Framebuffer": 15,
+   "Renderbuffer": 1,
+   "VertexArray": 5
+  }
+ },
+ "compared with none, kept": {
+  "frames": 54,
+  "msBetweenFrames": 115.1,
+  "scriptMs": 0.491,
+  "styleMs": 0,
+  "layoutMs": 0,
+  "nodes": 939,
+  "gpu": {
+   "Texture": 14,
+   "Program": 5,
+   "Buffer": 4,
+   "Framebuffer": 15,
+   "Renderbuffer": 1,
+   "VertexArray": 5
+  }
+ },
+ "dragged space": {
+  "frames": 42,
+  "msBetweenFrames": 146.7,
+  "scriptMs": 0.627,
+  "styleMs": 0.09,
+  "layoutMs": 0.068,
+  "nodes": 1062,
+  "gpu": {
+   "Texture": 14,
+   "Program": 5,
+   "Buffer": 4,
+   "Framebuffer": 15,
+   "Renderbuffer": 1,
+   "VertexArray": 5
+  }
+ },
+ "dragged space, with the gas": {
+  "frames": 42,
+  "msBetweenFrames": 149.6,
+  "scriptMs": 0.745,
+  "styleMs": 0.121,
+  "layoutMs": 0.071,
+  "nodes": 955,
+  "gpu": {
+   "Texture": 14,
+   "Program": 5,
+   "Buffer": 4,
+   "Framebuffer": 15,
+   "Renderbuffer": 1,
+   "VertexArray": 5
+  }
+ },
+ "dragged space, closed again": {
+  "frames": 43,
+  "msBetweenFrames": 144.5,
+  "scriptMs": 0.424,
+  "styleMs": 0,
+  "layoutMs": 0,
+  "nodes": 831,
+  "gpu": {
+   "Texture": 14,
+   "Program": 5,
+   "Buffer": 4,
+   "Framebuffer": 15,
+   "Renderbuffer": 1,
+   "VertexArray": 5
+  }
+ }
+}

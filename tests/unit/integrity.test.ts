@@ -192,7 +192,7 @@ describe('models', () => {
       expect(html).toContain('<math');
       expect(/\d[.,]\d/.exec(text[lang])?.[0].includes(lang === 'fr' ? '.' : ',') ?? false, text[lang]).toBe(false);
     }
-    expect(count).toBe(68);
+    expect(count).toBe(72);
   });
 
   it('measures the rotation that is drawn, and downloads the engine that draws it apart', () => {
@@ -205,9 +205,9 @@ describe('models', () => {
     expect(users(/KerrMaterial'/)).toEqual(['~/BlackHoleScene.tsx']);
     expect(text('modules/singularity/BlackHoleScene.tsx')).toMatch(/import type \{ KerrMaterial \}[\s\S]*import\('\.\/KerrMaterial'\)\.then/);
     // Whatever is computed or said starts from the rotation of the engine that draws. The one asked for is read by its
-    // control, by that engine, and by the module that tells which of the two holds.
-    expect(users(/activeSpin|useActiveSpin/)).toEqual(['~/Annotations.tsx', '~/engine.ts', '~/live.ts', '~/panel/ExperimentTab.tsx', '~/panel/ObserveTab.tsx', '~/useSeen.ts']);
-    expect(users(/(\bs|getState\(\)|params|\bp|scene)\.spin\b/)).toEqual(['~/KerrMaterial.ts', '~/engine.ts', '~/panel/Rotation.tsx']);
+    // control, by that engine, by the module that tells which of the two holds, and by the comparison, which names both.
+    expect(users(/activeSpin|useActiveSpin/)).toEqual(['~/Annotations.tsx', '~/engine.ts', '~/live.ts', '~/panel/Dragging.tsx', '~/panel/ExperimentTab.tsx', '~/panel/ObserveTab.tsx', '~/useSeen.ts']);
+    expect(users(/(\bs|getState\(\)|params|\bp|scene)\.spin\b/)).toEqual(['~/KerrMaterial.ts', '~/Notice.tsx', '~/compare.ts', '~/engine.ts', '~/panel/Compare.tsx', '~/panel/Rotation.tsx']);
     for (const f of sources) for (const [, args] of text(f).matchAll(/\bderive\((.*?)\)(?:;| \{)/g)) expect(args, f).toMatch(/, a$|: PhysicalParams, a: Spin$/);
     // The console only opens with #debug, or while developing.
     expect(users(/showKerr/)).toEqual(['main.tsx', '~/engine.ts']);
@@ -226,7 +226,7 @@ describe('models', () => {
       lightPaths: 'theory', thinDisk: 'theory', shifts: 'theory', clocks: 'theory',
       farField: 'approximation', diskLayer: 'approximation', colours: 'approximation', guides: 'approximation', figures: 'approximation',
       stars: 'observation', milkyWay: 'artistic', ambience: 'artistic',
-      kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory', lightTreatment: 'artistic',
+      kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory', dragging: 'theory', lightTreatment: 'artistic',
     });
     // The outcome of a published model since version 0.3.0. The Newtonian formula before it was 23 % off.
     expect(FORMULAS.diskTemperature.evidence).toBe('calculated');
@@ -354,6 +354,7 @@ describe('dimensions of the formulas', () => {
     hawking: ({ h = 0, c = 0, G = 0, M = 0, kB = 0 }) => (h * c ** 3) / (16 * Math.PI ** 2 * G * M * kB),
     tide: ({ G = 0, M = 0, l = 0, Rs = 0 }) => (2 * G * M * l) / Rs ** 3,
     lightTime: ({ r = 0, c = 0 }) => r / c,
+    dragging: ({ a = 0, G = 0, M = 0, c = 0, r = 0 }) => (2 * a * G ** 2 * M ** 2) / (c ** 3 * r ** 3),
   };
   const values = { M: 1.7e31, r: 9e5, rin: 1.6e5, lambda: 0.1, spin: 0.4 };
 

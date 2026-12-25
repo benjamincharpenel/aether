@@ -1,13 +1,13 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est validée comme étape de diagnostic le 24 décembre 2026 : [KERR_D1.md](KERR_D1.md). **RESONANCE 0** s'intercale avant D.2 : [AUDIO.md](../AUDIO.md). **D.2** et **D.3** sont validées : [KERR_D2.md](KERR_D2.md), [KERR_D3.md](KERR_D3.md). **D.3.1** est terminée et à valider : [KERR_D31.md](KERR_D31.md). Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est validée comme étape de diagnostic le 24 décembre 2026 : [KERR_D1.md](KERR_D1.md). **RESONANCE 0** s'intercale avant D.2 : [AUDIO.md](../AUDIO.md). **D.2** et **D.3** sont validées : [KERR_D2.md](KERR_D2.md), [KERR_D3.md](KERR_D3.md). **D.3.1** est validée : [KERR_D31.md](KERR_D31.md). **E** est terminée et à valider : [KERR_E.md](KERR_E.md). Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
 
 ```mermaid
 flowchart LR
   A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
   B --> C[C. ACCRETION<br/>validée]
-  B --> D[D. VISUALIZATION<br/>D.3.1 à valider]
-  C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
+  B --> D[D. VISUALIZATION<br/>validée]
+  C --> D --> E[E. DISCOVERY<br/>à valider]
 ```
 
 ## B. KERR
@@ -47,7 +47,7 @@ flowchart LR
 | **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Validée comme diagnostic, avec E-24 corrigé |
 | **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Validée, traitement AETHER par défaut : [KERR_D2.md](KERR_D2.md) |
 | **D.3** | Moteur de Kerr au cœur de l'application ; curseur Rotation ; bord du disque ; repères, mesures et textes qui suivent la rotation ; E-24 consolidé, E-27 | Validée : [KERR_D3.md](KERR_D3.md) |
-| **D.3.1** | Contre-expertise : scintillement et convergence refaits, états du moteur, E-24 et E-27 élargis, E-28, noms des commandes, textes | Terminée, à valider : [KERR_D31.md](KERR_D31.md) |
+| **D.3.1** | Contre-expertise : scintillement et convergence refaits, états du moteur, E-24 et E-27 élargis, E-28, noms des commandes, textes | Validée : [KERR_D31.md](KERR_D31.md) |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
 
@@ -74,7 +74,7 @@ flowchart LR
 
 ## Spécifications de l'expérience (phase E)
 
-> D.3 a déjà livré le curseur, ses six rotations remarquables, le retour à zéro, les repères et les articles de base. **Restent à faire ici** : la comparaison avant et après, le schéma de l'entraînement, et les questions du niveau Découverte qui n'ont pas encore leur article.
+> D.3 a déjà livré le curseur, ses six rotations remarquables, le retour à zéro, les repères et les articles de base. La phase E a livré le reste : comparaison, schéma de l'entraînement, questions et lumière de retour. Voir [KERR_E.md](KERR_E.md).
 
 **Lumière de retour, à dire au visiteur à rotation élevée.** Référence : Li, Zimmerman, Narayan et McClintock 2005, arXiv astro-ph/0411583, partie 3.1 lue. 1,7 % de l'énergie émise revient sur le disque à spin nul, 27 % à 0,9999. AETHER retrouve 1,68 % et 24,6 %, sans réémission. Ne jamais mélanger énergie et nombre de photons, ni première interception et disque transparent : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md), § 8.
 

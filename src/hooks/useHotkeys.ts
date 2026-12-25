@@ -19,6 +19,7 @@ export function escape(): void {
   else if (overlay) closeOverlay();
   else if (contemplating) leaveContemplation();
   else if (!interfaceVisible) set({ interfaceVisible: true });
+  else if (useModules.getState().load.bundle?.undo?.()) return;
   else if (panelOpen && section === 'atlas' && useAtlas.getState().query) useAtlas.getState().setQuery('');
   else if (panelOpen) closePanel();
   else if (guide.step) guide.skip();

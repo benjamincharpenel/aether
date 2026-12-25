@@ -1,10 +1,10 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.3.0-dev.11",
+  "version": "0.3.0-dev.12",
   "release": {
     "name": "SINGULARITY II",
-    "phase": "KERR D.3.1"
+    "phase": "KERR E"
   },
   "description": "AETHER — An immersive journey through existence.",
   "type": "module",

@@ -2,6 +2,8 @@
 
 > 25 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `e3374a7`. **v0.3.0-dev.11.** Tout est mesuré en rendu logiciel (SwiftShader) : aucune durée ne vient d'une carte graphique. Aucune relecture humaine à ce jour.
 >
+> **Validée par le fondateur le 25 décembre 2026, après contre-expertise de ChatGPT.** Une formulation corrigée en phase E, § 4 : le facteur 2,4 est celui du passage de 256 à 1 024 échantillons, les deux comparés à 4 096.
+>
 > Les tableaux chiffrés sont écrits par `node research/kerr/d31/report.mjs` à partir des résultats bruts. Aucun nombre n'y est recopié à la main.
 
 ## 1. En bref
@@ -179,7 +181,7 @@ Trois explications possibles, donc trois mesures, sur les mêmes pixels et aux m
 <!-- data:grid-words -->
 - **Erreur d'intégration**, pas de 0,1 contre 0,025, même grille : 0,181 % au pire (−0,998, au contact, 2 r_s).
 - **Erreur d'échantillonnage spatial** d'une grille de 1 024, même pas : 0,757 % au pire (−0,998, au contact, 2 r_s). **D.3 annonçait 0,026 %, en mesurant le pas.**
-- **De 256 à 4 096 échantillons**, l'écart passe en moyenne de 0,216 à 0,090 % quand la grille est quatre fois plus dense : un facteur 2,4. C'est lent, sans doute parce que le bord de l'ombre empile des anneaux de plus en plus fins.
+- **De 256 à 1 024 échantillons**, l'un et l'autre comparés à la référence de 4 096, l'écart passe en moyenne de 0,216 à 0,090 %, pour une grille quatre fois plus dense : un facteur 2,4. C'est lent, sans doute parce que le bord de l'ombre empile des anneaux de plus en plus fins.
 - **Incertitude résiduelle de la référence de 4 096** : 0,183 % au pire (−0,998, au contact, 2 r_s).
 - **Erreur du moteur temps réel** : de 0,08 à 2,78 %. Elle vaut au moins 13 fois l'incertitude de la référence : elle ne se confond donc pas avec elle.
 <!-- /data:grid-words -->
@@ -381,6 +383,8 @@ Fiche publique : correction scientifique SC-011.
 **Rien ne la bloque techniquement.** Avant un déploiement, et non avant la phase E : les essais sur de vrais appareils, reportés par le fondateur.
 
 ## 14. Arbitrages à rendre
+
+> **Rendus.** D.3.1 validée ; écart de 2,78 % au contact accepté provisoirement (E-29) ; lissage uniforme, sans exception à +0,998 de face ; phase E ouverte.
 
 1. **Valider D.3.1.** *Fondateur.*
 2. **L'erreur de 2,8 % au contact** : l'accepter, ou améliorer le lissage à cet endroit ? Recommandation : l'accepter pour l'instant. Un seul rayon par pixel y ferait 10,7 %, la vue est la plus extrême que l'application permette, et y toucher changerait des références validées. *Fondateur, après l'avis de ChatGPT.*

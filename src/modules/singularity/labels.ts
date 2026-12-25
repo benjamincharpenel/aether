@@ -136,6 +136,12 @@ export function placeLabel(id: LabelId, params: SingularityState, outlined: bool
       return radius > 54
         ? { anchor: [shape.cx, shape.cy - radius * 0.36 * above], ...(outlined && { outline: path(shape.edge) }) }
         : { anchor: [shape.cx, shape.cy], leader: [-reach, reach * 1.2] };
+    case 'shadowAtRest': {
+      // For the same mass, seen from the same coordinate distance: what the comparison shows. Nothing to add at rest.
+      if (a === 0 || !lensing) return null;
+      const size = Math.min(4000, focal * Math.tan(Math.min(shadowAngularRadius(distance), WIDEST)));
+      return { anchor: [cx - size * Math.cos(0.7), cy + size * Math.sin(0.7)], leader: [-reach * 1.3, reach * 1.3], outline: path(circle(cx, cy, size)), dashed: true };
+    }
     case 'ring':
       if (!lensing || radius < 14) return null;
       return { anchor: onEdge(0.75 * above), leader: [reach * 1.5, -reach * 1.5 * above] };

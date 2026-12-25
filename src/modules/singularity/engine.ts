@@ -11,7 +11,7 @@ import { spin, type Spin } from '@/core/physics/units';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import type { KerrLook } from './rendering/brightness';
-import { useSingularity } from './store';
+import { comparing, useComparison, useSingularity } from './store';
 
 export type EngineName = 'kerr' | 'schwarzschild';
 
@@ -36,12 +36,13 @@ useEngine.subscribe((s) => {
 });
 
 const NONE = spin(0);
-/** The rotation that is drawn, and the only one to compute from: none with the engine that has none. */
-export const activeSpin = (): Spin => (engineNow() === 'kerr' ? spin(useSingularity.getState().spin) : NONE);
+/** The rotation that is drawn, and the only one to compute from: none with the engine that has none, nor while comparing. */
+export const activeSpin = (): Spin => (engineNow() === 'kerr' && !comparing() ? spin(useSingularity.getState().spin) : NONE);
 export function useActiveSpin(): Spin {
   const engine = useEngineName();
   const asked = useSingularity((s) => s.spin);
-  return engine === 'kerr' ? spin(asked) : NONE;
+  const compared = useComparison((s) => s.how !== null);
+  return engine === 'kerr' && !compared ? spin(asked) : NONE;
 }
 
 /** Rotation of the picture at this instant, on its way to the one asked for: for what is drawn over it. Outside React. */

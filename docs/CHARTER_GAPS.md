@@ -36,6 +36,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-26 | 13 | Compositions Suno : droits non vérifiés | Haute | Avant toute diffusion | Bloqué |
 | E-27 | 05 | Pixels sans réponse comptés d'après leur couleur : compte faux dès que l'exposition change | Moyenne | 0.3.0, phase D.3, généralisé en D.3.1 | Corrigé et vérifié |
 | E-28 | 05, 16 | Rapport D.3 : quatre affirmations plus fortes que leurs données | Moyenne | 0.3.0, phase D.3.1 | Corrigé et vérifié |
+| E-29 | 05, 11 | Moteur de Kerr : bord de l'ombre moins fin au plus près, à −0,998 et 2 r_s | Basse | Optimisation graphique à venir | Reporté |
 
 ## Détail
 
@@ -227,6 +228,13 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Conséquence** : aucune sur l'image. Le moteur est inchangé. Mais un rapport doit résister à la relecture de ses propres chiffres.
 - **Corrigé** : mesures refaites séparément, conclusions réécrites, passages rectifiés dans KERR_D3. Les phrases du nouveau rapport qui portent un nombre sont produites à partir des données : `research/kerr/d31/report.mjs`.
 
+### E-29. Bord de l'ombre moins fin au plus près
+
+- **Constat**, D.3.1. Au contact, à 2 r_s dans le plan du disque et à la rotation −0,998, le moteur s'écarte de sa référence de **2,78 %** au bord de l'ombre, en écart quadratique moyen sur l'échelle d'éclat. À +0,998 : 2,38 %. Dans les dix-huit autres vues mesurées : 1,15 % au plus.
+- **Ce que vaut la référence là** : son incertitude est *estimée* à 0,2 %, et pourrait approcher 0,4 %. Ce n'est pas une borne démontrée. À confirmer par des grilles indépendantes.
+- **Décision du fondateur, 25 décembre 2026** : accepté provisoirement. À reprendre avec une future optimisation graphique, qui changerait des références validées. Le lissage reste une règle uniforme, y compris à +0,998 de face où un seul rayon ferait mieux : l'image reste continue quand la rotation change.
+- **Gravité** : basse. C'est la vue la plus extrême que l'application permette, et un seul rayon par pixel y ferait 10,7 %.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -235,7 +243,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 à E-24, E-27 et E-28 corrigés |
+| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 à E-24, E-27 et E-28 corrigés ; E-29 reporté |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |

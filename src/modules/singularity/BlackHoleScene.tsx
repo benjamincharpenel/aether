@@ -5,7 +5,9 @@ import { bakeNoise } from '@/core/gpu/textures';
 import { postSettings } from '@/core/postSettings';
 import { spin } from '@/core/physics/units';
 import { AUTO_PRESET, presetFor } from '@/core/quality';
+import { rig } from '@/core/camera/OrbitRig';
 import { useDisposable } from '@/hooks/useDisposable';
+import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import { blackbodyLut } from '@/scenes/blackbodyLut';
 import { FullscreenMesh } from '@/scenes/FullscreenMesh';
 import { SkyBackdrop } from '@/scenes/SkyBackdrop';
@@ -15,12 +17,14 @@ import { useStage } from '@/stores/stage';
 import { BlackHoleMaterial } from './BlackHoleMaterial';
 import { drawn, useEngine, useEngineName, type EngineName } from './engine';
 import type { KerrMaterial } from './KerrMaterial';
-import { useSingularity } from './store';
+import { comparing, useSingularity } from './store';
 
 const STILL = spin(0);
 const BLOOM_GAIN = 0.55;
 /** One engine takes over from the other this slowly: at rest they show almost, but not quite, the same picture. */
 const TAKEOVER_SECONDS = 0.9;
+/** A comparison goes there and back this many times faster than the slider: a third of a second, nearly. */
+const COMPARING = 6;
 
 export function BlackHoleScene() {
   const gl = useThree((s) => s.gl);
@@ -62,10 +66,14 @@ export function BlackHoleScene() {
   const share = useRef(0);
   const [settled, setSettled] = useState<EngineName>('schwarzschild');
   const mixing = settled !== engine;
+  // From the start of a comparison until the chosen hole is back: the gas waits, so that both are seen at one instant.
+  const compared = useRef(false);
 
   useFrame(({ camera }, delta) => {
     if (!hole) return;
-    const params = useSingularity.getState();
+    const other = comparing();
+    if (other) compared.current = true;
+    const params = { ...useSingularity.getState(), ...(other && { spin: 0 }) };
     const dt = Math.min(delta, 0.1);
     hole.update(
       params,
@@ -73,16 +81,23 @@ export function BlackHoleScene() {
       useStage.getState().resolution[1],
       presetFor(useSettings.getState().quality),
       dt,
-      params.paused ? 0 : dt * params.timeRate,
+      params.paused || compared.current ? 0 : dt * params.timeRate,
     );
     const { quality } = useSettings.getState();
     if (kerr && (engine === 'kerr' || mixing)) {
       const { light } = useSettings.getState();
       const { doubt } = useEngine.getState();
-      kerr.update({ ...params, brightness: light, doubt }, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt);
-      if (light === 'camera') kerr.adapt(gl, dt);
+      const haste = compared.current ? (prefersReducedMotion() ? Infinity : COMPARING) : 1;
+      const before = kerr.spin;
+      kerr.update({ ...params, brightness: light, doubt, haste }, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt);
+      // A cut from one hole to the other comes with its own exposure, or it would open in full view.
+      if (light === 'camera') kerr.adapt(gl, dt * Math.min(haste, COMPARING), haste === Infinity && before !== kerr.spin);
       drawn.spin = kerr.spin;
     } else drawn.spin = STILL;
+    if (compared.current && !other && (engine !== 'kerr' || kerr?.arrived)) {
+      compared.current = false;
+      rig.still = false;
+    }
     if (mixing) {
       const target = engine === 'kerr' ? 1 : 0;
       const step = dt / TAKEOVER_SECONDS;

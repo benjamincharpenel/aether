@@ -201,6 +201,8 @@ describe('formulas', () => {
     for (const v of [values, EXAMPLE_VALUES]) {
       const left = evaluate(formula(id).left.replace('\\sin ', ''), v);
       const right = evaluate(formula(id).right, v);
+      // Nothing is dragged without rotation: both sides are nothing. With it, see integrity.test.ts.
+      if (left === 0) { expect(right).toBe(0); continue; }
       expect(right / (formula(id).left.startsWith('\\sin') ? Math.sin(left) : left)).toBeCloseTo(1, 9);
     }
   });
