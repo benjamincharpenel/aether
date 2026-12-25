@@ -139,10 +139,10 @@ export const fr = {
   },
   camera: {
     group: 'Commandes de caméra',
-    observe: 'Rotation automatique',
-    stopObserve: 'Arrêter la rotation',
+    observe: 'Orbite caméra automatique',
+    stopObserve: 'Arrêter l’orbite caméra',
     reset: 'Revenir à la vue de départ',
-    short: { observe: 'Rotation', reset: 'Recentrer' },
+    short: { observe: 'Orbite caméra', observeBrief: 'Caméra', reset: 'Recentrer' },
     closer: 'Se rapprocher',
     farther: 'S’éloigner',
     distance: 'Distance au centre',

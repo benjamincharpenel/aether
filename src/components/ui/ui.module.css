@@ -127,3 +127,9 @@
 .rs sub { font-style: normal; font-size: 0.72em; line-height: 0; }
 .star { font-family: var(--figures); font-size: 0.8em; line-height: 0; vertical-align: -0.18em; }
 .power { font-size: 0.72em; line-height: 0; }
+
+.captioned > [data-brief] { display: none; }
+@media (max-width: 380px) {
+  .captioned > [data-long='true'] { display: none; }
+  .captioned > [data-brief] { display: block; }
+}

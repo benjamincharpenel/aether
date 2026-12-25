@@ -6,7 +6,8 @@
  *
  * Drawn by the classes of the application (research/accretion/compare.html, build it first), light before halo and tones.
  * Same machine, same browser: same bytes. Elsewhere, compare the mean light with a tolerance.
- * Status: proposed in phase D.3, waiting for the founder.
+ * Status: accepted by the founder on 25 December 2026, next to the 19 historical ones. They change only with a new
+ * agreement, and after a comparison of before and after.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

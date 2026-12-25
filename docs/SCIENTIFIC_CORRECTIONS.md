@@ -113,3 +113,14 @@ Distinct du journal des versions. Seules y figurent les corrections réellement 
 - **Impact** : Image, mesures, repères, formules et textes. Les cartes graphiques qui refusent ce calcul gardent l’ancienne image et ses valeurs.
 - **Références** : R. P. Kerr 1963 ; B. Carter 1968 ; J. M. Bardeen 1972 ; V. Perlick 2022
 - **Tests** : `tests/unit/kerr-rays.test.ts`, `tests/unit/kerr-measures.test.ts`, `tests/unit/kerr-shader.test.ts`
+
+## SC-011 : Ce que la rotation permet, et ce qu’elle ne fait pas
+
+2026-12-25, version 0.3.0.
+
+- **Avant** : « Le gaz ne peut pas tourner si près », sous la dernière orbite stable. La « sphère de photons » nommée ainsi même autour d’un trou noir qui tourne. L’ombre couvrant « exactement la moitié du ciel » à 1,5 r_s, sans dire que c’est vrai sans rotation seulement.
+- **Après** : Le modèle n’a pas d’orbite circulaire stable aussi près. Avec rotation, on parle de région photonique. Ce qui ne vaut que sans rotation, ou seulement vu de loin, le dit. Les deux tailles de l’horizon sont expliquées, et distinguées de l’ombre.
+- **Pourquoi** : Des orbites instables existent sous la dernière orbite stable. Et le curseur compare des trous noirs différents : il n’en fait accélérer aucun.
+- **Impact** : Texte seulement. L’image et les calculs ne changent pas.
+- **Références** : J. M. Bardeen 1972 ; V. Perlick 2022
+- **Tests** : `tests/unit/kerr-measures.test.ts`, `tests/unit/integrity.test.ts`

@@ -448,6 +448,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     simplifications: [
       t('Runge-Kutta d’ordre 4, dont le pas est presque un angle constant.', 'Fourth-order Runge–Kutta, with a step that is almost a constant angle.'),
+      t('Courbure coupée : la lumière est suivie autour d’un trou noir cent mille fois moins massif, vu d’autant plus loin. Elle va droit à 0,06 pixel près, au pire, sur un écran de 1 080 pixels de haut.', 'Bending off: light is followed around a hole a hundred thousand times less massive, seen from proportionally farther. It goes straight to within 0.06 pixel, at worst, on a screen 1,080 pixels high.'),
       t('Un rayon qui n’est pas suivi jusqu’au bout est déclaré non résolu, jamais capturé.', 'A ray that is not followed to its end is reported as unresolved, never as captured.'),
     ],
     uncertainties: [t('Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.', 'Internal derivation: AETHER does not follow these equations as they stand, but an equivalent form, without trouble at the poles. It is checked by formal computation and by two other methods. No physicist has reviewed it, and it is not presented as new.')],
@@ -463,7 +464,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     testLimits: [
       t('Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.', 'The references were written by the same assistant, with other equations. A shared misunderstanding remains possible.'),
       t('Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.', 'On the graphics card, the picture is compared with another method, ray by ray, but never yet on a real card: the tests run on a simulated one.'),
-      t('Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne. Au-delà, le pixel est peint en magenta.', 'Right against the edge of the shadow, several rays per pixel are averaged. When the direct verdict does not settle a small share of them, 5 % at most, that share is left out of the average. Beyond, the pixel is painted magenta.'),
+      t('Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne, et le diagnostic la signale dès 3 %. Au-delà, le pixel est peint en magenta.', 'Right against the edge of the shadow, several rays per pixel are averaged. When the direct verdict does not settle a small share of them, 5 % at most, that share is left out of the average, and the diagnostics point it out from 3 % on. Beyond, the pixel is painted magenta.'),
     ],
     since: '0.3.0', changed: '0.3.0',
   },

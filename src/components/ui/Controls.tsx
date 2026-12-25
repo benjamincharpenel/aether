@@ -15,6 +15,8 @@ interface IconButtonProps {
   disabled?: boolean;
   /** One word always visible under the icon. */
   caption?: string | undefined;
+  /** One word of the caption, for the narrowest phones. */
+  brief?: string | undefined;
   /** Key that does the same, shown in the tooltip. */
   shortcut?: string | undefined;
   /** Where the tooltip opens. */
@@ -28,7 +30,7 @@ const spoken = (label: string, caption?: string): string =>
   !caption || label.toLowerCase().includes(caption.toLowerCase()) ? label : `${caption}, ${label}`;
 
 /** An icon never stands alone: it has a tooltip, and a caption where there is room for one. */
-export function IconButton({ label, onClick, children, pressed, expanded, controls, disabled, caption, shortcut, tip = 'below', guide }: IconButtonProps) {
+export function IconButton({ label, onClick, children, pressed, expanded, controls, disabled, caption, brief, shortcut, tip = 'below', guide }: IconButtonProps) {
   return (
     <button
       type="button"
@@ -42,7 +44,8 @@ export function IconButton({ label, onClick, children, pressed, expanded, contro
       onClick={onClick}
     >
       {children}
-      {caption && <span aria-hidden>{caption}</span>}
+      {caption && <span aria-hidden data-long={brief !== undefined}>{caption}</span>}
+      {brief && <span aria-hidden data-brief>{brief}</span>}
       <span className={css.tip} data-side={tip} aria-hidden>
         {label}
         {shortcut && <kbd>{shortcut}</kbd>}

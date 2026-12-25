@@ -53,45 +53,52 @@ export function createStage(canvas) {
    * @param profile 'new', 'old', 'none' (no disk), 'radius', or 'kerr', the engine of phase D, at `spin`
    * @param step seconds since the last picture: long, everything is settled; short, the settings are still moving
    * @param flow advance of the gas, in r_s / c
-   * @param halo 0 to draw without it
    * @param edge inner edge of the disk of the Kerr engine, in r_s; its last stable orbit when absent
    * @param params any other setting of the scene
+   * @param crop [x, y, w, h]: draws that piece alone of the picture of width x height, pixel for pixel the same
+   * @param at time of the gas, in r_s / c; without it, time goes on from picture to picture by `flow`
    */
-  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0, kerr = {}, shift = null, look, edge = null, params = {} }) {
+  function pose({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, spin = 0, kerr = {}, shift = null, look, edge = null, params = {}, at = null, crop = null }) {
     const { hole, materials, pipeline, preset } = prepare(quality);
-    gl.setSize(width, height, false);
+    const [left, top, w, h] = crop ?? [0, 0, width, height];
+    gl.setSize(w, h, false);
     const p = (polar * Math.PI) / 180;
     const [a, flat] = [0.55, Math.sin(p) * distance];
     camera.aspect = width / height;
     camera.position.set(Math.sin(a) * flat, Math.cos(p) * distance, Math.cos(a) * flat);
     camera.lookAt(0, 0, 0);
-    if (shift) camera.setViewOffset(width, height, shift[0], shift[1], width, height);
+    if (shift || crop) camera.setViewOffset(width, height, left + (shift?.[0] ?? 0), top + (shift?.[1] ?? 0), w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    pipeline.setSize(width, height);
+    pipeline.setSize(w, h);
     // A very long step, and no advance of the disk: every parameter is on its target, time stays at its start.
     hole.update({ ...DEFAULT_PARAMS, edgeFollows: false, innerRadius: inner, doppler, redshift, phenomenon: null, ...params }, camera, height, preset, step, flow);
+    if (at !== null) hole.material.uniforms.uTime.value = at;
     if (profile === 'kerr') made.kerr.update({ guides: false, ...params, spin, edgeFollows: edge === null, innerRadius: edge ?? 3, brightness: 'fixed', doubt: false, ...look }, camera, quality, step);
     if (profile === 'kerr' && look?.brightness === 'camera') made.kerr.adapt(gl, step, step > 10);
     if (profile === 'kerr') for (const [name, value] of Object.entries(kerr)) made.kerr.material.uniforms[name].value = value;
     if (profile.startsWith('none')) hole.material.uniforms.uDisk.value = 0;
     mesh.material = profile === 'kerr' ? made.kerr.material : profile === 'noneOld' ? materials.old : (materials[profile] ?? materials.new);
+    return pipeline;
+  }
+
+  /** One picture on the screen. Settings: see `pose`; `halo`: 0 to draw without it. */
+  function draw(options) {
+    const { halo = 1 } = options;
+    const pipeline = pose(options);
     pipeline.frame = 0; // same grain
     pipeline.render(gl, scene, camera, { exposure: DEFAULT_PARAMS.exposure, bloom: halo * DEFAULT_PARAMS.bloom * BLOOM_GAIN, fade: 1 });
   }
 
-  /**
-   * What the Kerr engine knows of each pixel of the picture it would draw: numbers, written by the shader before any gain
-   * and read in full precision. Never deduced from a colour (E-27).
-   * @returns per pixel: flags, share of the light left out for want of an answer, distance to the edge and its doubt, in pixels
-   */
-  function report(options) {
-    draw({ ...options, profile: 'kerr' });
+  let target = null;
+  /** Another output of the Kerr shader, in full precision: four floats per pixel. Nothing is sent to the screen. */
+  function numbers(options, output) {
+    pose({ ...options, profile: 'kerr' });
     const { material } = made.kerr;
     const [w, h] = made.pipeline.resolution;
-    const target = new WebGLRenderTarget(w, h, { type: FloatType, depthBuffer: false });
-    material.uniforms.uShow.value = 2;
+    if (target?.width !== w || target.height !== h) { target?.dispose(); target = new WebGLRenderTarget(w, h, { type: FloatType, depthBuffer: false }); }
+    material.uniforms.uShow.value = output;
     material.blending = NoBlending;
     mesh.material = material;
     gl.setRenderTarget(target);
@@ -101,9 +108,21 @@ export function createStage(canvas) {
     gl.setRenderTarget(null);
     material.uniforms.uShow.value = 0;
     material.blending = CustomBlending;
-    target.dispose();
     return out;
   }
+  /**
+   * What the Kerr engine knows of each pixel of the picture it would draw: numbers, written by the shader before any gain
+   * and read in full precision. Never deduced from a colour (E-27).
+   * @returns per pixel: flags, share of the light left out for want of an answer, distance to the edge and its doubt, in pixels
+   */
+  const report = (options) => numbers(options, 2);
+  /** The light before any gain, and the flags of the very rays it is made of, from one single drawing: r, g, b, flags. */
+  const measured = (options) => numbers(options, 3);
+  /** What the last picture was made with, to compare two of them: never assumed, read back from the uniforms. */
+  const situation = () => {
+    const [u, k] = [made.hole.material.uniforms, made.kerr.material.uniforms];
+    return { time: u.uTime.value, spin: k.uSpin.value, place: k.uPlace.value.toArray(), edge: k.uKerrDisk.value.x, step: k.uStep.value, budget: k.uBudget.value, samples: k.uSamples.value, gain: k.uGain.value, compression: k.uCompression.value };
+  };
 
   const HALF = Float32Array.from({ length: 65536 }, (_, i) => DataUtils.fromHalfFloat(i));
   /** Light before the halo and the tones, as the shader gives it: three floats per pixel. */
@@ -127,18 +146,20 @@ export function createStage(canvas) {
   const info = () => { const g = gl.getContext(); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); };
   /** Waits for the card, so that a time means something. */
   const finish = () => { const g = gl.getContext(); gl.setRenderTarget(null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
-  return { draw, light, report, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms, kerr: () => made.kerr };
+  return { draw, light, report, measured, situation, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms, kerr: () => made.kerr };
 }
 
 /** Flags of `report`. */
-export const FLAG = { unknown: 1, contradicted: 2, undecided: 4, smoothed: 8 };
-/** Adds up a report: how many pixels say what, and how much light was left out of those that are smoothed. */
+export const FLAG = { unknown: 1, contradicted: 2, undecided: 4, smoothed: 8, partial: 16, watched: 32 };
+/** Adds up a report. Every pixel is whole, partial or unknown; a partial one that lost 3 % or more is watched, and so is an unknown one. */
 export function tally(told) {
-  const out = { pixels: told.length / 4, unknown: 0, contradicted: 0, undecided: 0, smoothed: 0, partly: 0, mostLost: 0 };
+  const out = { pixels: told.length / 4, whole: 0, partial: 0, unknown: 0, watched: 0, contradicted: 0, undecided: 0, smoothed: 0, mostLost: 0 };
   for (let i = 0; i < told.length; i += 4) {
     for (const [name, bit] of Object.entries(FLAG)) if (told[i] & bit) out[name]++;
-    if (told[i + 1] > 0 && !(told[i] & FLAG.unknown)) { out.partly++; out.mostLost = Math.max(out.mostLost, told[i + 1]); }
+    if (told[i + 1] === 0) out.whole++;
+    out.mostLost = Math.max(out.mostLost, told[i + 1]);
   }
+  if (out.whole + out.partial + out.unknown !== out.pixels) throw new Error('a pixel is neither whole, partial nor unknown');
   return out;
 }
 

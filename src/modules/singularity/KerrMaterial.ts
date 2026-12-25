@@ -20,7 +20,8 @@ const EDGE_RATE = 5;
 /** How fast the camera of the `camera` treatment opens or closes, per second, and how often it looks at the light. */
 const OPENING = 1.6;
 const LOOKS_EVERY = 0.2;
-/** Smallest mass that bends light, over that of the hole. Light then turns by less than a hundredth of a pixel. */
+/** Smallest mass that bends light, over that of the hole. Light then turns by 4 STRAIGHT / b, b in GM/c^2: 0.06
+ * pixel of a 1080-pixel screen at worst, against an extreme horizon (research/kerr/d31/straight.mjs). */
 const STRAIGHT = 1e-5;
 
 /** What the engine is asked to draw, besides the settings it shares with the other one. */

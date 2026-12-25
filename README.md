@@ -46,7 +46,7 @@ npm run test:e2e
 | `C` | Contempler |
 | `G` | Explorer : lieux et points de vue |
 | `E` | Expérimenter |
-| `O` | Rotation automatique |
+| `O` | Orbite caméra automatique |
 | `Espace` | Suspendre le temps |
 | `I` | Comprendre |
 | `A` | Atlas |

@@ -12,7 +12,7 @@ const where: Record<PhenomenonId, string> = {
   isco: 'Le bord intérieur du disque, souligné en bleu.',
   gravitationalRedshift: 'Sur le bord intérieur du disque, là où la lumière part du plus profond.',
   timeDilation: 'Rien ne le montre dans l’image. Approchez-vous, et regardez l’horloge locale.',
-  rotatingBlackHole: 'Faites tourner le trou noir dans Expérimenter. L’ombre se décale et s’aplatit d’un côté. En trait plein, la dernière orbite stable ; en petits points, la limite statique.',
+  rotatingBlackHole: 'Choisissez un trou noir qui tourne, dans Expérimenter. L’ombre se décale et s’aplatit d’un côté. En trait plein, la dernière orbite stable ; en petits points, la limite statique.',
 };
 
 /** Where the sentence above would be wrong once the hole rotates: places that are no longer round. */
@@ -21,6 +21,9 @@ const whereRotating: Partial<Record<PhenomenonId, string>> = {
   shadow: 'La grande tache noire, dont le disque cache une partie. La courbe suit son bord calculé : ce n’est plus un cercle.',
   photonSphere: 'Invisible elle aussi. La rotation l’étale en une région, dont la lumière dessine le bord de l’ombre.',
 };
+
+/** Name of a phenomenon that is no longer the same thing once the hole rotates. */
+const titleRotating: Partial<Record<PhenomenonId, string>> = { photonSphere: 'Région photonique' };
 
 /** What one wonders before knowing the word. Shown to beginners under each title. */
 const questions: Record<PhenomenonId, string> = {
@@ -55,7 +58,7 @@ const modelNotes: Record<'exact' | 'approximated' | 'artistic' | 'missing', { ti
       { id: 'approximated.farField', evidence: 'approximation', sources: [], basis: ['model:farField', 'model:lightPaths'], text: 'Si la carte graphique refuse le calcul de la rotation, le premier moteur d’AETHER prend le relais. Il ne connaît que les trous noirs sans rotation, et courbe la lumière lointaine par la formule du champ faible. Les valeurs affichées sont alors aussi sans rotation.' },
       { id: 'approximated.layer', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'La lumière traverse le disque en un point, dans son plan : son épaisseur est ignorée. Son opacité est réglable, sans calcul de transfert radiatif.' },
       { id: 'approximated.steady', evidence: 'approximation', sources: [], basis: ['model:kerrLight'], text: 'Changer la rotation compare des trous noirs stationnaires. Un vrai trou noir ne change pas de rotation à vue d’œil, et le modèle ne dit rien de ce passage.' },
-      { id: 'approximated.split', evidence: 'approximation', sources: ['bardeen1972'], basis: ['model:shifts'], text: 'Séparer effet Doppler et décalage gravitationnel est une convention. On compare ici le gaz à un observateur sans moment cinétique, que la rotation entraîne. Un autre choix partagerait les deux effets autrement, sans changer leur produit.' },
+      { id: 'approximated.split', evidence: 'approximation', sources: ['bardeen1972'], basis: ['model:shifts'], text: 'Séparer effet Doppler et décalage gravitationnel est une convention. On compare ici le gaz à un observateur sans moment cinétique, que la rotation de l’espace emporte : la vitesse du gaz et cet entraînement vont à l’effet Doppler, le reste à la gravitation. Un autre choix partagerait les deux effets autrement, sans changer leur produit.' },
       { id: 'approximated.delay', evidence: 'approximation', sources: [], basis: ['model:diskLayer'], text: 'Le retard de la lumière est ignoré : tout le disque est montré au même instant.' },
       { id: 'approximated.edge', evidence: 'approximation', sources: ['pageThorne1974'], basis: ['model:thinDisk'], text: 'Un bord interne plus loin que la dernière orbite stable : le modèle y garde un couple nul, c’est-à-dire qu’aucun frottement ne transmet de rotation à travers le bord. Il ne dit pas ce qui arrête le disque.' },
       { id: 'approximated.stars', evidence: 'approximation', sources: [], basis: ['model:stars'], text: 'Les étoiles sont traitées comme de petites taches, que la lentille étire. Une vraie étoile resterait ponctuelle et changerait d’éclat. Leur contraste est comprimé pour l’écran.' },
@@ -108,7 +111,10 @@ export const fr = {
   article: 'Lire l’article complet dans l’Atlas',
   where,
   whereRotating,
+  titleRotating,
   questions,
+  /** Said above the explanations while an effect is off: the picture no longer follows them. */
+  effectOff: 'Un effet relativiste est coupé dans Expérimenter. L’image ne suit plus ces explications, qui décrivent le modèle complet.',
   live: {
     shadowNow: 'Diamètre apparent de l’ombre, d’ici',
     horizon: 'Diamètre de l’horizon',
@@ -127,11 +133,11 @@ export const fr = {
     shift: 'Fréquence reçue au loin, depuis le bord du disque',
     shadowNowSides: ['Largeur apparente de l’ombre, d’ici', 'Hauteur apparente de l’ombre, d’ici'] as [string, string],
     shadowFarSides: ['Largeur de l’ombre, vue de très loin', 'Hauteur de l’ombre, vue de très loin'] as [string, string],
-    horizonGirth: 'Diamètre de l’horizon, d’après son tour à l’équateur',
-    horizonRadius: 'Rayon de l’horizon, en coordonnée r',
-    lightWith: 'Orbite de la lumière, dans le sens de la rotation du disque',
+    horizonGirth: 'Horizon, diamètre d’après son tour à l’équateur',
+    horizonRadius: 'Horizon, valeur de la coordonnée r',
+    lightWith: 'Orbite de la lumière, dans le sens du disque',
     lightAgainst: 'Orbite de la lumière, en sens contraire',
-    rotation: 'Rotation',
+    rotation: 'Rotation du trou noir',
     none: 'Aucune : 0',
     staticLimit: 'Limite statique, dans le plan du disque',
     iscoRadius: 'Rayon de la dernière orbite stable',
@@ -144,7 +150,7 @@ export const fr = {
     isco: 'Dernière orbite stable, {v} r_s',
     lightWith: 'Lumière tournant avec le disque, {v} r_s',
     lightAgainst: 'Lumière tournant à contresens, {v} r_s',
-    captionRotating: 'Coordonnée r de chaque lieu, à l’échelle, dans le plan du disque. En pointillé, ce que l’on ne voit pas. L’ombre n’y figure pas : ce n’est plus un cercle.',
+    captionRotating: 'Coordonnée r de chaque lieu, dans le plan du disque. Elle les range du plus proche au plus lointain, sans être une distance mesurée. En pointillé, ce que l’on ne voit pas. L’ombre n’y figure pas : c’est une image, et ce n’est plus un cercle.',
     caption: 'Rayons à l’échelle. En pointillé, ce que l’on ne voit pas. L’ombre n’est pas un lieu : c’est la taille de la tache noire pour l’œil.',
   },
   bands: { xray: 'Rayons X', ultraviolet: 'Ultraviolet', visible: 'Visible', infrared: 'Infrarouge' },
@@ -153,6 +159,13 @@ export const fr = {
     physicalNote: 'Ils entrent dans les équations du modèle.',
     effects: 'Effets relativistes',
     effectsNote: 'Désactivez-les un à un pour voir ce que chacun change. Ce sont alors des expériences de pensée : aucun trou noir ne se comporte ainsi. Activez les trois effets pour retrouver le modèle complet.',
+    /** One for each effect, while it is off. */
+    effectsOff: {
+      lensing: 'Courbure coupée : la tache noire n’est plus une ombre. C’est l’horizon, dessiné comme une boule que rien ne déforme. L’arche et l’anneau disparaissent avec la courbure.',
+      doppler: 'Doppler coupé : ni la vitesse du gaz ni l’espace qui l’emporte ne changent plus sa lumière. Les deux côtés du disque se valent.',
+      redshift: 'Décalage gravitationnel coupé : la lumière ne perd plus d’énergie en remontant. Le bord intérieur paraît plus vif qu’il ne le serait.',
+    },
+    effectsMeasures: 'Les mesures et les valeurs calculées restent celles du modèle complet.',
     overlays: 'Repères',
     visual: 'Réglages visuels',
     visualNote: 'Aucune valeur physique : ils changent l’image, pas le modèle.',
@@ -160,7 +173,7 @@ export const fr = {
     rotation: {
       names: { against: 'À contresens du disque', againstFast: 'Rapide, à contresens du disque', rest: 'Sans rotation', slow: 'Dans le sens du disque', fast: 'Rapide, dans le sens du disque', extreme: 'Presque maximale' },
       notes: {
-        discovery: 'Chaque position du curseur montre un trou noir différent, qui tourne depuis toujours à cette vitesse. Ce n’est pas un trou noir qui accélère.',
+        discovery: 'Chaque position du curseur montre un autre trou noir, de même masse, qui tourne depuis toujours ainsi. Le curseur ne fait pas accélérer le même.',
         enthusiast: 'De −0,998 à +0,998 fois la rotation maximale. Chaque valeur est un trou noir stationnaire : on compare des configurations, on ne simule pas leur évolution.',
         expert: 'Spin a = Jc/(GM²), positif dans le sens du disque. Métriques de Kerr stationnaires, comparées l’une après l’autre. Le disque reste dans le plan équatorial. Borne à 0,998 : la lumière avalée limite la rotation dans le modèle de Thorne.',
       },
@@ -175,11 +188,12 @@ export const fr = {
     },
     follow: {
       label: 'Suivre la dernière orbite stable',
-      hint: 'Le bord du disque se règle seul quand la rotation change',
-      held: 'Vous aviez demandé {asked}. À cette rotation, le gaz ne peut pas tourner si près : le disque commence à {applied}. Votre choix reviendra dès qu’il sera possible.',
+      hint: 'Le bord du disque s’accorde à la rotation choisie',
+      held: 'Vous aviez demandé {asked}. Avec cette rotation, le modèle n’a pas d’orbite circulaire stable aussi près : le disque commence à {applied}. Votre choix reviendra dès qu’il sera possible.',
     },
-    horizonGirth: 'Diamètre de l’horizon, d’après son tour à l’équateur',
-    horizonRadius: 'Rayon de l’horizon, en coordonnée r',
+    horizonGirth: 'Horizon, diamètre d’après son tour à l’équateur',
+    horizonRadius: 'Horizon, valeur de la coordonnée r',
+    horizonNote: 'Deux tailles pour un même horizon. Son tour à l’équateur ne dépend que de la masse. La coordonnée r, elle, diminue quand la rotation est plus rapide : c’est un repère de calcul, pas une distance. Ni l’une ni l’autre n’est la taille de la tache noire, qui est une image.',
     notDefined: 'Dépend de la chute, avec rotation',
     computed: 'Valeurs calculées',
     horizonDiameter: 'Diamètre de l’horizon',
@@ -195,7 +209,7 @@ export const fr = {
     sgrNote: 'Le vrai Sagittarius A* accrète bien moins que cela, et n’a pas de disque mince.',
     controls: {
       mass: c('Masse', 'Masses solaires'),
-      spin: c('Rotation', 'Négative : à contresens du disque'),
+      spin: c('Rotation du trou noir', 'Négative : à contresens du disque'),
       eddington: c('Luminosité', 'Fraction de la limite d’Eddington'),
       innerRadius: c('Rayon interne du disque', 'Au plus près : la dernière orbite stable'),
       outerRadius: c('Rayon externe du disque'),
@@ -236,7 +250,7 @@ export const fr = {
     inclination: 'Inclinaison',
     shadow: 'Ombre',
     clock: 'Horloge locale',
-    rotation: 'Rotation',
+    rotation: 'Rotation du trou noir',
     shadowWidth: 'Ombre, largeur',
     shadowHeight: 'Ombre, hauteur',
   },
@@ -258,7 +272,7 @@ export const fr = {
   },
   engineMissing: 'La rotation du trou noir n’est pas disponible sur cet appareil. L’image et les valeurs sont celles d’un trou noir sans rotation.',
   /** Diagnostic access only. */
-  diagnostic: 'Confiance dans l’image. En bleu : bord de l’ombre, lissé. En ambre : pixel où le verdict direct ne tranche pas partout, plus vif quand la zone est large. En rouge : verdict contredit par le trajet suivi. En magenta : lumière dont le trajet n’est pas résolu.',
+  diagnostic: 'Confiance dans l’image. En bleu : bord de l’ombre, lissé. En ambre : pixel où le verdict direct ne tranche pas partout, plus vif quand la zone est large. En violet : une petite part de la lumière n’a pas de réponse, plus vif à partir de 3 %. En rouge : verdict contredit par le trajet suivi. En magenta : lumière dont le trajet n’est pas résolu.',
   dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Nommer ce que l’on voit', short: { pause: 'Pause', resume: 'Reprendre', labels: 'Repères' } },
 };
 

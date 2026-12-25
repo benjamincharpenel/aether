@@ -70,7 +70,7 @@ export function place(r: LengthM, theta: number, phi = 0): Place {
  * their digits, and their difference has none left: the height must then be given, not deduced.
  */
 export function placeAbove(above: LengthM, a: Spin, theta: number, phi = 0): Place {
-  if (!(above >= LOWEST_HEIGHT)) throw new ImpossibleObserver(`needs a height of at least ${LOWEST_HEIGHT} M above the horizon: ${above}`);
+  if (!numbers(above) || above < LOWEST_HEIGHT) throw new ImpossibleObserver(`needs a height of at least ${LOWEST_HEIGHT} M above the horizon: ${above}`);
   return { ...place((horizon(a) + above) as LengthM, theta, phi), height: { spin: a, above, blur: 0 } };
 }
 
@@ -101,17 +101,35 @@ export interface Observer extends Place {
 const SAME = 4 * Number.EPSILON;
 
 /**
+ * Every one of these is a number, and finite. The types promise it, and a cast, a JSON file or a plain script can break
+ * the promise: comparisons and sums would then quietly read null as 0 and "0" as 0. Number.isFinite converts nothing.
+ */
+const numbers = (...values: readonly unknown[]): boolean => values.every(Number.isFinite);
+
+/** A radius and a direction, as every place has: theta goes from one pole to the other, so that its sine is never negative. */
+function coherentDirection(at: Place): void {
+  const { r, cosTheta, sinTheta, phi } = at;
+  if (!numbers(r, cosTheta, sinTheta, phi)) throw new IncoherentPlace('the radius, the sine, the cosine and the azimuth of a place are finite numbers');
+  if (!(Math.abs(cosTheta ** 2 + sinTheta ** 2 - 1) <= SAME)) throw new IncoherentPlace('these are not the sine and the cosine of one direction');
+  if (sinTheta < 0) throw new IncoherentPlace('the sine of theta is negative: between the poles it never is, and the other side of the axis is an azimuth away');
+}
+
+/**
  * Lets through what describes one place around one hole. A copy with one field changed is a valid object of the
  * right type: only its numbers can tell. It costs a few sums per observer or photon, and nothing per step of a ray.
  * The height itself is never compared with r - r+, which has no digits left next to the horizon: the sum r+ + above
  * is, and any height too small to change it agrees with it.
  */
-function coherent(at: Place, { spin, above, blur }: Height, a: Spin): void {
+function coherent(at: Place, height: Height | undefined, a: Spin): void {
+  coherentDirection(at);
+  // Not null is not enough: a field may be missing altogether.
+  if (!height || !numbers(height.spin, height.above, height.blur)) throw new IncoherentPlace('a height is three finite numbers: its spin, its value and its uncertainty');
+  const { spin, above, blur } = height;
   if (spin !== a) throw new MismatchedSpin(`this place was measured from a hole of spin ${spin}, not ${a}: give its radius again, with place()`);
-  // Written so that anything that is not a number fails. A place may round to the horizon itself, never to less: the
-  // rounding of a sum of positive numbers does not go below the first of them.
-  if (!(above > 0) || !(blur >= 0 && blur < Infinity) || !(at.r >= horizon(a) && at.r < Infinity) || !(Math.abs(horizon(a) + above - at.r) <= SAME * at.r)) throw new IncoherentPlace(`r = ${at.r} M is not ${above} M above a horizon at ${horizon(a)} M: make the place again, with place() or placeAbove()`);
-  if (!(Math.abs(at.cosTheta ** 2 + at.sinTheta ** 2 - 1) <= SAME) || !Number.isFinite(at.phi)) throw new IncoherentPlace('these are not the sine, the cosine and the azimuth of one direction');
+  // A place may round to the horizon itself, never to less: the rounding of a sum of positive numbers does not go below
+  // the first of them.
+  const edge = horizon(a);
+  if (above < LOWEST_HEIGHT || blur < 0 || at.r < edge || Math.abs(edge + above - at.r) > SAME * at.r) throw new IncoherentPlace(`r = ${at.r} M is not ${above} M above a horizon at ${edge} M, known to ${blur}: make the place again, with place() or placeAbove()`);
 }
 
 /**
@@ -124,29 +142,41 @@ function heightOf(at: Place, a: Spin): Height {
     coherent(at, at.height, a);
     return at.height;
   }
+  coherentDirection(at);
+  if (!numbers(a)) throw new IncoherentPlace(`not a spin: ${a}`);
   const above = heightAbove(at.r, a);
   if (!(above > 0)) throw new ImpossibleObserver(`no observer at r = ${at.r} M: the horizon is at ${horizon(a)} M`);
   return { spin: a, above, blur: heightBlur(above, a) };
 }
 
+/** Velocity of an observer of each kind at a place, with respect to the one without angular momentum (BPT 3.2 and Carter's frame). */
+function velocity(frame: Frame, { r, sinTheta }: Place, a: Spin, { sigma, delta, bigA, omega }: MetricFunctions): number {
+  switch (frame) {
+    case 'zamo': return 0;
+    case 'static': return (-1 * omega * sinTheta * bigA) / (sigma * Math.sqrt(delta));
+    case 'principal': return (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a);
+    default: throw new IncoherentPlace(`no such observer: ${String(frame)}`);
+  }
+}
+
 /** The hole as this observer finds it: the only way from an observer to the metric, for the shader too. */
 export function metricAt(o: Observer): MetricFunctions {
   coherent(o, o.height, o.spin);
-  if (!(Math.abs(o.beta) < 1)) throw new IncoherentPlace(`an observer does not move at ${o.beta} times the speed of light`);
+  if (!numbers(o.beta) || Math.abs(o.beta) >= 1) throw new IncoherentPlace(`an observer does not move at ${o.beta} times the speed of light`);
   const found = metricFunctions(o.r, o.cosTheta, o.spin, o.height.above);
   if (!Number.isFinite(found.bigA)) throw new ImpossibleObserver(`r = ${o.r} M is too far for these numbers: its fourth power overflows`);
+  // The same formula from the same numbers: anything else was put there by hand.
+  if (Math.abs(velocity(o.frame, o, o.spin, found) - o.beta) > SAME) throw new IncoherentPlace(`${o.beta} times the speed of light is not the velocity of the ${o.frame} observer here`);
   return found;
 }
 
 export const canStandStill = (at: Place, a: Spin): boolean => at.r >= STATIC_MARGIN * staticLimit(a, at.cosTheta);
 
 export function observe(frame: Frame, at: Place, a: Spin): Observer {
-  if (frame === 'principal') return principalObserver(at, a);
   const height = heightOf(at, a);
-  if (frame === 'zamo') return { ...at, height, frame, spin: a, beta: 0 };
-  if (!canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
-  const { sigma, delta, bigA, omega } = metricFunctions(at.r, at.cosTheta, a, height.above);
-  return { ...at, height, frame, spin: a, beta: (-1 * omega * at.sinTheta * bigA) / (sigma * Math.sqrt(delta)) };
+  if (frame === 'static' && !canStandStill(at, a)) throw new ImpossibleObserver(`nothing stands still at r = ${at.r} M: the static limit is at ${staticLimit(a, at.cosTheta)} M`);
+  const { r, cosTheta, sinTheta, phi } = at;
+  return { r, cosTheta, sinTheta, phi, height, frame, spin: a, beta: velocity(frame, at, a, metricFunctions(r, cosTheta, a, height.above)) };
 }
 
 /**
@@ -171,12 +201,7 @@ export function tetrad(o: Observer): Matrix4 {
  * The principal observer (Carter's frame) at the same place: angular velocity a / (r^2 + a^2). The two
  * principal rays, which neither turn back nor spiral, are straight ahead and straight behind it.
  */
-export function principalObserver(at: Place, a: Spin): Observer {
-  const height = heightOf(at, a);
-  const { r, cosTheta, sinTheta, phi } = at;
-  const { delta } = metricFunctions(r, cosTheta, a, height.above);
-  return { r, cosTheta, sinTheta, phi, height, frame: 'principal', spin: a, beta: (a * sinTheta * Math.sqrt(delta)) / (r * r + a * a) };
-}
+export const principalObserver = (at: Place, a: Spin): Observer => observe('principal', at, a);
 
 /** Line of sight in the frame of the observer. Need not be a unit vector. */
 export interface Look {
@@ -210,7 +235,7 @@ export interface Photon {
 
 /** Momentum of a photon received with a local energy of one, along regular components. */
 function received(o: Observer, look: Look): { pr: number; pTheta: number; along: number; atInfinity: number; loss: number; sigma: number; delta: number } {
-  const size = Math.hypot(look.right, look.up, look.forward);
+  const size = numbers(look.right, look.up, look.forward) ? Math.hypot(look.right, look.up, look.forward) : NaN;
   if (!Number.isFinite(size) || size === 0) throw new RangeError('the line of sight has no direction');
   const { sigma, delta, bigA, omega } = metricAt(o);
   // Momentum in the frame of the observer, for a local energy of one: opposite to the line of sight.

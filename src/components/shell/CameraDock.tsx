@@ -63,6 +63,7 @@ export function CameraDock() {
       <IconButton
         label={observing ? copy.stopObserve : copy.observe}
         caption={copy.short.observe}
+        brief={copy.short.observeBrief}
         shortcut="O"
         tip="above"
         pressed={observing}

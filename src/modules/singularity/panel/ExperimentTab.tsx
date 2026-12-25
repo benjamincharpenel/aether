@@ -96,6 +96,10 @@ export function ExperimentTab() {
         <h3 className={css.groupTitle}>{copy.effects}</h3>
         <p className={css.note}>{copy.effectsNote}</p>
         {EFFECTS.map(toggle)}
+        <div role="status">
+          {EFFECTS.filter((e) => !params[e]).map((e) => <p key={e} className={`${css.note} ${css.caution}`}>{copy.effectsOff[e]}</p>)}
+          {EFFECTS.some((e) => !params[e]) && <p className={css.note}>{copy.effectsMeasures}</p>}
+        </div>
       </section>
 
       <section className={css.group}>
@@ -166,6 +170,7 @@ export function ExperimentTab() {
             <MeasureRow label={copy.tide} entry="tidalForces" measure={{ aspect: 'acceleration', si: d.tide * G_STANDARD }} />
           )}
         </dl>
+        {a !== 0 && <p className={css.note}>{copy.horizonNote}</p>}
         <EvidenceMark kind="hypothesis" />
         <dl>
           <MeasureRow label={copy.hawking} entry="hawkingRadiation" measure={{ aspect: 'temperature', si: d.hawking }} compared />

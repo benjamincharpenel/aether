@@ -131,7 +131,9 @@ export function placeLabel(id: LabelId, params: SingularityState, outlined: bool
     case 'photonRegion':
       return a === 0 || !lensing ? null : { anchor: onEdge(0.6), leader: [reach * 1.7, -reach * 1.5], outline: path(shape.edge), dashed: true };
     case 'shadow':
-      return radius > 54 && lensing
+      // Without bending, the dark patch is the horizon itself, not a shadow.
+      if (!lensing) return null;
+      return radius > 54
         ? { anchor: [shape.cx, shape.cy - radius * 0.36 * above], ...(outlined && { outline: path(shape.edge) }) }
         : { anchor: [shape.cx, shape.cy], leader: [-reach, reach * 1.2] };
     case 'ring':

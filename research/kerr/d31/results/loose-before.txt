@@ -1,0 +1,124 @@
+refusé  height.above null · RangeError r = 2.1 M is not null M above a horizon at 2 M: make the place again, with place
+ACCEPTÉ height.blur null
+refusé  r null (lieu par hauteur) · RangeError r = null M is not 0.1 M above a horizon at 2 M: make the place again, with place
+refusé  r null (lieu par rayon) · RangeError no observer at r = null M: the horizon is at 2 M
+refusé  cosTheta null (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ cosTheta null (lieu par rayon)
+refusé  sinTheta null (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ sinTheta null (lieu par rayon)
+refusé  phi null (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi null (lieu par rayon)
+ACCEPTÉ beta null
+ACCEPTÉ look.right null
+ACCEPTÉ look.forward null
+ACCEPTÉ photon.lambda null, verdict
+ACCEPTÉ photon.loss null, verdict
+ACCEPTÉ height null
+refusé  height.above texte · RangeError r = 2.1 M is not 0.1 M above a horizon at 2 M: make the place again, with place(
+ACCEPTÉ height.blur texte
+ACCEPTÉ r texte (lieu par hauteur)
+ACCEPTÉ r texte (lieu par rayon)
+ACCEPTÉ cosTheta texte (lieu par hauteur)
+ACCEPTÉ cosTheta texte (lieu par rayon)
+ACCEPTÉ sinTheta texte (lieu par hauteur)
+ACCEPTÉ sinTheta texte (lieu par rayon)
+refusé  phi texte (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi texte (lieu par rayon)
+refusé  beta texte · RangeError this photon has no positive energy far away: it cannot come from the sky or the 
+ACCEPTÉ look.right texte
+ACCEPTÉ look.forward texte
+refusé  photon.lambda texte, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss texte, verdict · RangeError this photon is not made of finite numbers
+refusé  height texte · RangeError this place was measured from a hole of spin undefined, not 0: give its radius ag
+refusé  height.above tableau · RangeError r = 2.1 M is not 0.1 M above a horizon at 2 M: make the place again, with place(
+ACCEPTÉ height.blur tableau
+ACCEPTÉ r tableau (lieu par hauteur)
+ACCEPTÉ r tableau (lieu par rayon)
+ACCEPTÉ cosTheta tableau (lieu par hauteur)
+ACCEPTÉ cosTheta tableau (lieu par rayon)
+ACCEPTÉ sinTheta tableau (lieu par hauteur)
+ACCEPTÉ sinTheta tableau (lieu par rayon)
+refusé  phi tableau (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi tableau (lieu par rayon)
+refusé  beta tableau · RangeError this photon has no positive energy far away: it cannot come from the sky or the 
+ACCEPTÉ look.right tableau
+ACCEPTÉ look.forward tableau
+refusé  photon.lambda tableau, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss tableau, verdict · RangeError this photon is not made of finite numbers
+refusé  height tableau · RangeError this place was measured from a hole of spin undefined, not 0: give its radius ag
+ACCEPTÉ height.above objet Number
+ACCEPTÉ height.blur objet Number
+ACCEPTÉ r objet Number (lieu par hauteur)
+ACCEPTÉ r objet Number (lieu par rayon)
+ACCEPTÉ cosTheta objet Number (lieu par hauteur)
+ACCEPTÉ cosTheta objet Number (lieu par rayon)
+ACCEPTÉ sinTheta objet Number (lieu par hauteur)
+ACCEPTÉ sinTheta objet Number (lieu par rayon)
+refusé  phi objet Number (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi objet Number (lieu par rayon)
+ACCEPTÉ beta objet Number
+ACCEPTÉ look.right objet Number
+ACCEPTÉ look.forward objet Number
+ACCEPTÉ photon.lambda objet Number, verdict
+ACCEPTÉ photon.loss objet Number, verdict
+refusé  height objet Number · RangeError this place was measured from a hole of spin undefined, not 0: give its radius ag
+refusé  height.above true · RangeError r = 2.1 M is not true M above a horizon at 2 M: make the place again, with place
+ACCEPTÉ height.blur true
+refusé  r true (lieu par hauteur) · RangeError r = true M is not 0.1 M above a horizon at 2 M: make the place again, with place
+refusé  r true (lieu par rayon) · RangeError no observer at r = true M: the horizon is at 2 M
+refusé  cosTheta true (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ cosTheta true (lieu par rayon)
+refusé  sinTheta true (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ sinTheta true (lieu par rayon)
+refusé  phi true (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi true (lieu par rayon)
+refusé  beta true · RangeError an observer does not move at true times the speed of light
+ACCEPTÉ look.right true
+ACCEPTÉ look.forward true
+ACCEPTÉ photon.lambda true, verdict
+ACCEPTÉ photon.loss true, verdict
+refusé  height true · RangeError this place was measured from a hole of spin undefined, not 0: give its radius ag
+refusé  height.above [] · RangeError r = 2.1 M is not  M above a horizon at 2 M: make the place again, with place() o
+ACCEPTÉ height.blur []
+refusé  r [] (lieu par hauteur) · RangeError r =  M is not 0.1 M above a horizon at 2 M: make the place again, with place() o
+refusé  r [] (lieu par rayon) · RangeError no observer at r =  M: the horizon is at 2 M
+refusé  cosTheta [] (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ cosTheta [] (lieu par rayon)
+refusé  sinTheta [] (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ sinTheta [] (lieu par rayon)
+refusé  phi [] (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi [] (lieu par rayon)
+ACCEPTÉ beta []
+ACCEPTÉ look.right []
+ACCEPTÉ look.forward []
+refusé  photon.lambda [], verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss [], verdict · RangeError this photon is not made of finite numbers
+refusé  height [] · RangeError this place was measured from a hole of spin undefined, not 0: give its radius ag
+refusé  height.above undefined · RangeError r = 2.1 M is not undefined M above a horizon at 2 M: make the place again, with 
+refusé  height.blur undefined · RangeError r = 2.1 M is not 0.1 M above a horizon at 2 M: make the place again, with place(
+refusé  r undefined (lieu par hauteur) · RangeError r = undefined M is not 0.1 M above a horizon at 2 M: make the place again, with 
+refusé  r undefined (lieu par rayon) · RangeError no observer at r = undefined M: the horizon is at 2 M
+refusé  cosTheta undefined (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ cosTheta undefined (lieu par rayon)
+refusé  sinTheta undefined (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ sinTheta undefined (lieu par rayon)
+refusé  phi undefined (lieu par hauteur) · RangeError these are not the sine, the cosine and the azimuth of one direction
+ACCEPTÉ phi undefined (lieu par rayon)
+refusé  beta undefined · RangeError an observer does not move at undefined times the speed of light
+refusé  look.right undefined · RangeError the line of sight has no direction
+refusé  look.forward undefined · RangeError the line of sight has no direction
+refusé  photon.lambda undefined, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss undefined, verdict · RangeError this photon is not made of finite numbers
+refusé  height undefined · TypeError Cannot destructure property 'spin' of 'undefined' as it is undefined.
+ACCEPTÉ sinTheta négatif (hauteur)
+ACCEPTÉ sinTheta négatif (rayon)
+ACCEPTÉ cosTheta 2 (rayon)
+ACCEPTÉ beta d’un autre référentiel
+ACCEPTÉ référentiel inconnu
+ACCEPTÉ référentiel renommé
+ACCEPTÉ spin en texte
+ACCEPTÉ hauteur sous la limite vérifiée
+refusé  incertitude négative · RangeError r = 2.1 M is not 0.1 M above a horizon at 2 M: make the place again, with place(
+ACCEPTÉ spin de la hauteur -0 / 0
+ACCEPTÉ TÉMOIN hauteur infime
+ACCEPTÉ TÉMOIN pôles

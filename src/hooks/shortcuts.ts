@@ -33,7 +33,7 @@ const CAMERA: readonly AppShortcut[] = [
   { group: 'camera', key: '=', repeat: true, silent: true, label: { fr: '', en: '' }, run: () => rig.zoom(1 / ZOOM) },
   { group: 'camera', key: '-', repeat: true, silent: true, label: { fr: '', en: '' }, run: () => rig.zoom(ZOOM) },
   { group: 'camera', key: 'r', label: { fr: 'Revenir à la vue de départ', en: 'Back to the starting view' }, run: resetCamera },
-  { group: 'camera', key: 'o', label: { fr: 'Rotation automatique', en: 'Automatic rotation' }, run: () => rig.setObserving(rig.mode !== 'observe') },
+  { group: 'camera', key: 'o', label: { fr: 'Orbite caméra automatique', en: 'Camera orbit, automatic' }, run: () => rig.setObserving(rig.mode !== 'observe') },
 ];
 
 const NAVIGATE: readonly AppShortcut[] = [

@@ -1,5 +1,5 @@
-// Rotating black hole with a thin accretion disk, one light path per pixel. In preparation: reached from the
-// diagnostic access only. The black hole on screen is drawn by blackhole.frag.glsl.
+// Black hole, at rest or rotating, with a thin accretion disk: one light path per pixel. The engine of the application.
+// blackhole.frag.glsl draws while this one is made ready, and when a card refuses it.
 //
 // EXACT IN THE MODEL  light paths (Kerr null geodesics, RK4 in Mino time), direction and energy of the light for an
 //                     observer at rest, frequency shift and flux of a thin relativistic disk without torque.
@@ -16,10 +16,13 @@ precision highp samplerCube;
 #define BAND 16.0        // pixels on each side of the edge of the shadow that receive more than one ray
 // What is written out. TRUST paints what the calculation knows over a grey picture, for the eye. REPORT writes the same
 // states as numbers, for whoever counts: no colour, no gain, nothing that a treatment of the picture could change.
+// MEASURE writes the light itself, before any gain, and in the fourth number the states of the very rays it is made of.
 #define PICTURE 0
 #define TRUST 1
 #define REPORT 2
+#define MEASURE 3
 #define LOST 0.05        // beyond this share of its weight without an answer, a pixel has none
+#define WATCHED 0.03     // from this share on, a pixel that has one is pointed out by the diagnostics
 #define REACH 1.0        // pixels over which the light of a point near the edge is spread
 
 uniform samplerCube uSky;
@@ -49,7 +52,7 @@ uniform float uOpacity;       // below 1 only while this engine takes over from 
 uniform float uGain;          // exposure of the camera; 1 unless it adapts (rendering/brightness.ts)
 uniform float uCompression;   // of the flux of the disk; 1 for the computed one
 uniform int uSamples;         // across the edge of the shadow; 0 for one ray per pixel everywhere
-uniform int uShow;            // PICTURE, TRUST or REPORT
+uniform int uShow;            // PICTURE, TRUST, REPORT or MEASURE
 
 in vec2 vUv;
 out vec4 outColor;
@@ -221,15 +224,20 @@ void main() {
   // Weight, in this pixel, of the rays that found no answer.
   float lost = known ? 0.0 : 1.0;
   if (smoothed) color = acrossEdge(edge, px, dx, dy, lost);
-  bool unknown = lost > LOST;
+  // A pixel is whole, partial or unknown. Partial is not whole: it is counted apart, and watched from 3 % on.
+  bool unknown = lost > LOST, partial = lost > 0.0 && !unknown, watched = lost >= WATCHED;
   bool decided = edge.fate == ESCAPED || edge.fate == CAPTURED, followed = ray.fate == ESCAPED || ray.fate == CAPTURED;
   bool wrongSide = edge.at != NO_EDGE && abs(edge.at) > edge.doubt && (edge.at > 0.0) != (ray.fate == CAPTURED);
   bool contradicted = followed && ((decided && edge.fate != ray.fate) || wrongSide);
   bool undecided = abs(edge.at) < 0.71 + edge.doubt;
   color += marks;
+  int flags = int(unknown) + 2 * int(contradicted) + 4 * int(undecided) + 8 * int(smoothed) + 16 * int(partial) + 32 * int(watched);
   if (uShow == REPORT) {
-    int flags = int(unknown) + 2 * int(contradicted) + 4 * int(undecided) + 8 * int(smoothed);
     outColor = vec4(float(flags), lost, clamp(edge.at, -1e4, 1e4), edge.doubt);
+    return;
+  }
+  if (uShow == MEASURE) {
+    outColor = vec4(color, float(flags));
     return;
   }
   color *= uGain;
@@ -239,6 +247,7 @@ void main() {
     if (smoothed) color += vec3(0.0, 0.03, 0.10);
     // The strip where the verdict declines to answer, seven decades of its width in pixels, up to a whole one.
     if (undecided) color = vec3(1.0, 0.45, 0.0) * mix(0.25, 2.0, clamp(log(max(edge.doubt, 1e-7)) / log(1e7) + 1.0, 0.0, 1.0));
+    if (partial) color = vec3(0.5, 0.0, 1.0) * (watched ? 3.0 : 1.0);
     if (contradicted) color = vec3(4.0, 0.0, 0.0);
   }
   // Never passed off as the shadow.

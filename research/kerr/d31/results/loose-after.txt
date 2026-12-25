@@ -1,0 +1,124 @@
+refusé  height.above null · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur null · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r null (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r null (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta null (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta null (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta null (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta null (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi null (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi null (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta null · RangeError an observer does not move at null times the speed of light
+refusé  look.right null · RangeError the line of sight has no direction
+refusé  look.forward null · RangeError the line of sight has no direction
+refusé  photon.lambda null, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss null, verdict · RangeError this photon is not made of finite numbers
+ACCEPTÉ height null
+refusé  height.above texte · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur texte · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r texte (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r texte (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta texte (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta texte (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta texte (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta texte (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi texte (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi texte (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta texte · RangeError an observer does not move at -0.006307872315645203 times the speed of light
+refusé  look.right texte · RangeError the line of sight has no direction
+refusé  look.forward texte · RangeError the line of sight has no direction
+refusé  photon.lambda texte, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss texte, verdict · RangeError this photon is not made of finite numbers
+refusé  height texte · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.above tableau · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur tableau · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r tableau (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r tableau (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta tableau (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta tableau (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta tableau (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta tableau (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi tableau (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi tableau (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta tableau · RangeError an observer does not move at -0.006307872315645203 times the speed of light
+refusé  look.right tableau · RangeError the line of sight has no direction
+refusé  look.forward tableau · RangeError the line of sight has no direction
+refusé  photon.lambda tableau, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss tableau, verdict · RangeError this photon is not made of finite numbers
+refusé  height tableau · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.above objet Number · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur objet Number · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r objet Number (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r objet Number (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta objet Number (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta objet Number (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta objet Number (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta objet Number (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi objet Number (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi objet Number (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta objet Number · RangeError an observer does not move at -0.006307872315645203 times the speed of light
+refusé  look.right objet Number · RangeError the line of sight has no direction
+refusé  look.forward objet Number · RangeError the line of sight has no direction
+refusé  photon.lambda objet Number, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss objet Number, verdict · RangeError this photon is not made of finite numbers
+refusé  height objet Number · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.above true · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur true · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r true (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r true (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta true (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta true (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta true (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta true (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi true (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi true (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta true · RangeError an observer does not move at true times the speed of light
+refusé  look.right true · RangeError the line of sight has no direction
+refusé  look.forward true · RangeError the line of sight has no direction
+refusé  photon.lambda true, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss true, verdict · RangeError this photon is not made of finite numbers
+refusé  height true · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.above [] · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur [] · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r [] (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r [] (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta [] (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta [] (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta [] (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta [] (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi [] (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi [] (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta [] · RangeError an observer does not move at  times the speed of light
+refusé  look.right [] · RangeError the line of sight has no direction
+refusé  look.forward [] · RangeError the line of sight has no direction
+refusé  photon.lambda [], verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss [], verdict · RangeError this photon is not made of finite numbers
+refusé  height [] · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.above undefined · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  height.blur undefined · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  r undefined (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  r undefined (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta undefined (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  cosTheta undefined (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta undefined (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  sinTheta undefined (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi undefined (lieu par hauteur) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  phi undefined (lieu par rayon) · RangeError the radius, the sine, the cosine and the azimuth of a place are finite numbers
+refusé  beta undefined · RangeError an observer does not move at undefined times the speed of light
+refusé  look.right undefined · RangeError the line of sight has no direction
+refusé  look.forward undefined · RangeError the line of sight has no direction
+refusé  photon.lambda undefined, verdict · RangeError this photon is not made of finite numbers
+refusé  photon.loss undefined, verdict · RangeError this photon is not made of finite numbers
+refusé  height undefined · RangeError a height is three finite numbers: its spin, its value and its uncertainty
+refusé  sinTheta négatif (hauteur) · RangeError the sine of theta is negative: between the poles it never is, and the other side
+refusé  sinTheta négatif (rayon) · RangeError the sine of theta is negative: between the poles it never is, and the other side
+refusé  cosTheta 2 (rayon) · RangeError these are not the sine and the cosine of one direction
+refusé  beta d’un autre référentiel · RangeError 0.5 times the speed of light is not the velocity of the zamo observer here
+refusé  référentiel inconnu · RangeError no such observer: foo
+refusé  référentiel renommé · RangeError 0 times the speed of light is not the velocity of the static observer here
+refusé  spin en texte · RangeError not a spin: 0.9
+refusé  hauteur sous la limite vérifiée · RangeError r = 2 M is not 1e-100 M above a horizon at 2 M, known to 0: make the place again
+refusé  incertitude négative · RangeError r = 2.1 M is not 0.1 M above a horizon at 2 M, known to -1: make the place again
+ACCEPTÉ spin de la hauteur -0 / 0
+ACCEPTÉ TÉMOIN hauteur infime
+ACCEPTÉ TÉMOIN pôles

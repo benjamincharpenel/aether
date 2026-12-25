@@ -328,6 +328,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Au bord même de l’ombre, la moindre erreur grandit à chaque tour. Aucun calcul par pas n’y échappe.
 - **Simplifications**
   - Runge-Kutta d’ordre 4, dont le pas est presque un angle constant.
+  - Courbure coupée : la lumière est suivie autour d’un trou noir cent mille fois moins massif, vu d’autant plus loin. Elle va droit à 0,06 pixel près, au pire, sur un écran de 1 080 pixels de haut.
   - Un rayon qui n’est pas suivi jusqu’au bout est déclaré non résolu, jamais capturé.
 - **Incertitudes**
   - Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.
@@ -342,7 +343,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Ce que les tests ne disent pas**
   - Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.
   - Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.
-  - Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne. Au-delà, le pixel est peint en magenta.
+  - Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne, et le diagnostic la signale dès 3 %. Au-delà, le pixel est peint en magenta.
 
 ## Traitement de la lumière (`lightTreatment`)
 

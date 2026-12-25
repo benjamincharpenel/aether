@@ -32,7 +32,7 @@ async function withoutRotation(page, status, words) {
   await page.keyboard.press('e');
   const panel = page.locator('aside');
   await panel.getByText(words).waitFor();
-  assert((await panel.getByRole('slider', { name: 'Rotation', exact: true }).count()) === 0, 'a control that moves nothing');
+  assert((await panel.getByRole('slider', { name: 'Rotation du trou noir', exact: true }).count()) === 0, 'a control that moves nothing');
   const share = await panel.locator('dl > div', { hasText: 'Énergie de masse changée en lumière' }).locator('dd').first().textContent();
   assert(share.startsWith('5,7'), `the values are not those of the hole on screen: ${share}`);
   assert((await page.getByText('Ombre, largeur').count()) === 0, 'the shadow is measured as if it rotated');
@@ -1161,9 +1161,26 @@ export const scenarios = {
           for (const brightness of ['fixed', 'camera', 'aether']) out[name].push(tally(stage.report({ ...base, kerr: { uBudget: budget }, look: { brightness, doubt: false } })));
           for (const more of [{ halo: 0 }, { params: { exposure: 2.5, bloom: 0 } }, { look: { brightness: 'fixed', doubt: true } }]) out[name].push(tally(stage.report({ ...base, kerr: { uBudget: budget }, ...more })));
         }
+        // The output that measures: its flags are those of the report, its light that of the picture, at any gain.
+        const { FLAG } = window.compare;
+        out.measured = [{}, { uGain: 5.5 }].map((kerr) => {
+          const o = { ...base, kerr: { uBudget: 25, ...kerr } };
+          const [m, r] = [stage.measured(o), stage.report(o)];
+          stage.draw({ ...base, kerr: { uBudget: 25 } });
+          const l = stage.light();
+          let [flags, light] = [0, 0];
+          for (let i = 0; i < l.length / 3; i++) { if (m[4 * i + 3] !== r[4 * i]) flags++; if (!(r[4 * i] & FLAG.unknown)) for (let c = 0; c < 3; c++) light = Math.max(light, Math.abs(m[4 * i + c] - l[3 * i + c]) / (1 + l[3 * i + c])); }
+          return { flags, light };
+        });
+        // Whole, partial, unknown: every pixel is one of the three, and 3 % is where the watch begins.
+        out.kinds = [30, 60, 90, 120].map((uBudget) => { const t = tally(stage.report({ ...base, polar: 90, distance: 2, spin: -0.998, quality: 'low', kerr: { uBudget } })); return t; });
         return out;
       });
-      for (const [name, all] of Object.entries(told)) assert(new Set(all.map((t) => JSON.stringify(t))).size === 1, `${name}: the verdicts change with the look: ${JSON.stringify(all)}`);
+      const { measured, kinds, ...looks } = told;
+      for (const m of measured) assert(m.flags === 0 && m.light < 2e-3, `the measuring output is not the picture: ${JSON.stringify(m)}`);
+      assert(kinds.every((t) => t.whole + t.partial + t.unknown === t.pixels && t.watched >= t.unknown), `a pixel of no kind: ${JSON.stringify(kinds)}`);
+      assert(kinds.some((t) => t.partial > 0) && kinds.at(-1).unknown < kinds[0].unknown, `nothing partial to tell apart: ${JSON.stringify(kinds)}`);
+      for (const [name, all] of Object.entries(looks)) assert(new Set(all.map((t) => JSON.stringify(t))).size === 1, `${name}: the verdicts change with the look: ${JSON.stringify(all)}`);
       assert(told.cut[0].unknown > 10_000, `nothing to count: ${JSON.stringify(told.cut[0])}`);
       assert(told.whole[0].unknown === 0 && told.whole[0].contradicted === 0, `the engine as it is: ${JSON.stringify(told.whole[0])}`);
     } finally {
@@ -1194,7 +1211,7 @@ export const scenarios = {
 
       await page.keyboard.press('e');
       const panel = page.locator('aside');
-      const slider = panel.getByRole('slider', { name: 'Rotation', exact: true });
+      const slider = panel.getByRole('slider', { name: 'Rotation du trou noir', exact: true });
       const value = () => slider.getAttribute('aria-valuetext');
       await slider.waitFor();
       assert((await value()).startsWith('0'), `it does not start at rest: ${await value()}`);
@@ -1227,8 +1244,8 @@ export const scenarios = {
 
   'kerr: what is measured and named is the rotation that is drawn, in three levels and two languages': async () => {
     const say = {
-      fr: { tab: 'Observer', open: /Trou noir en rotation/, width: 'Ombre, largeur', round: 'Ombre', limit: 'Limite statique, dans le plan du disque', share: 'Énergie de masse changée en lumière', name: /Limite statique/, region: 'Région photonique', word: 'Presque maximale', slider: 'Rotation', note: { discovery: 'Ce n’est pas un trou noir qui accélère', enthusiast: 'on ne simule pas leur évolution', expert: 'Spin a = Jc/(GM²)' }, atRest: 'Cette formule vaut pour un trou noir sans rotation' },
-      en: { tab: 'Observe', open: /Rotating black hole/, width: 'Shadow, width', round: 'Shadow', limit: 'Static limit, in the plane of the disk', share: 'Rest-mass energy turned into light', name: /Static limit/, region: 'Photon region', word: 'Nearly maximal', slider: 'Rotation', note: { discovery: 'It is not one black hole speeding up', enthusiast: 'their evolution is not simulated', expert: 'Spin a = Jc/(GM²)' }, atRest: 'This formula holds for a black hole without rotation' },
+      fr: { tab: 'Observer', open: /Trou noir en rotation/, width: 'Ombre, largeur', round: 'Ombre', limit: 'Limite statique, dans le plan du disque', share: 'Énergie de masse changée en lumière', name: /Limite statique/, region: 'Région photonique', word: 'Presque maximale', slider: 'Rotation', note: { discovery: 'Le curseur ne fait pas accélérer le même', enthusiast: 'on ne simule pas leur évolution', expert: 'Spin a = Jc/(GM²)' }, atRest: 'Cette formule vaut pour un trou noir sans rotation' },
+      en: { tab: 'Observe', open: /Rotating black hole/, width: 'Shadow, width', round: 'Shadow', limit: 'Static limit, in the plane of the disk', share: 'Rest-mass energy turned into light', name: /Static limit/, region: 'Photon region', word: 'Nearly maximal', slider: 'Rotation', note: { discovery: 'The slider does not speed one up', enthusiast: 'their evolution is not simulated', expert: 'Spin a = Jc/(GM²)' }, atRest: 'This formula holds for a black hole without rotation' },
     };
     const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
     for (const [language, t] of Object.entries(say)) {
@@ -1273,6 +1290,56 @@ export const scenarios = {
           await rows.getByText(t.round, { exact: true }).waitFor({ state: 'attached' });
         } else await set({ spin: 0 });
         await panel.getByText(t.atRest).first().waitFor({ state: 'detached' });
+      });
+    }
+  },
+
+  'kerr: two commands that turn two things never share a name, by mouse, keyboard and on a phone': async () => {
+    const say = {
+      fr: { camera: 'Orbite caméra', auto: 'Orbite caméra automatique', stop: 'Arrêter l’orbite caméra', hole: 'Rotation du trou noir', help: 'Aide', region: 'Région photonique', sphere: 'Sphère de photons', off: 'Courbure coupée', kept: 'restent celles du modèle complet', warn: 'Un effet relativiste est coupé', two: 'Deux tailles pour un même horizon' },
+      en: { camera: 'Camera orbit', auto: 'Camera orbit, automatic', stop: 'Stop the camera orbit', hole: 'Black hole spin', help: 'Help', region: 'Photon region', sphere: 'Photon sphere', off: 'Bending off', kept: 'stay those of the complete model', warn: 'A relativistic effect is off', two: 'Two sizes for one horizon' },
+    };
+    const sizes = [['fr', 1280, 800], ['en', 1280, 800], ['fr', 834, 1112], ['fr', 390, 780], ['en', 320, 640]];
+    for (const [language, width, height] of sizes) {
+      const t = say[language];
+      await withApp({ width, height, language, motion: 'reduced' }, async (page) => {
+        await explore(page);
+        await kerrDraws(page);
+        const dock = page.locator('[data-guide="dock"]');
+        const orbit = dock.getByRole('button', { name: t.auto, exact: true });
+        await orbit.waitFor();
+        // The words under the icon are in the name that is read aloud, and are not those of the hole.
+        assert((await orbit.innerText()).toLowerCase().includes(t.camera.toLowerCase().split(' ').at(language === 'fr' ? -1 : 0)), `the caption is ${await orbit.innerText()}`);
+        const plain = await page.evaluate(() => [...document.querySelectorAll('button, [aria-label]')].map((e) => (e.getAttribute('aria-label') ?? e.textContent).trim()).filter((x) => /^(Rotation|Rotate)$/.test(x)));
+        assert(plain.length === 0, `a command is still called only ${plain}`);
+        const fits = await dock.evaluate((d) => [d, ...d.querySelectorAll('button, button > span[aria-hidden]:not([class])')].map((e) => e.getBoundingClientRect()).every((r) => r.left >= 0 && r.right <= innerWidth));
+        assert(fits, `the dock overflows at ${width}`);
+        await page.screenshot({ path: `${OUTPUT}commands-${language}-${width}.png` });
+        // By the keyboard: O turns the camera and leaves the hole alone.
+        await page.keyboard.press('o');
+        await dock.getByRole('button', { name: t.stop }).waitFor();
+        assert((await page.evaluate(() => window.aether.useSingularity.getState().spin)) === 0, 'O turned the hole');
+        await page.keyboard.press('o');
+        await orbit.waitFor();
+        await page.keyboard.press('e');
+        const panel = page.locator('aside');
+        const slider = panel.getByRole('slider', { name: t.hole, exact: true });
+        await slider.press('End');
+        assert((await page.evaluate(() => window.aether.useSingularity.getState().spin)) === 0.998 && (await page.evaluate(() => window.aether.rig.mode)) !== 'observe', 'the slider of the hole turned the camera');
+        await until(page, () => window.aether.engine().spin === 0.998, 'the picture never reaches 0.998');
+        await panel.getByText(t.two).waitFor();
+        await page.evaluate(() => window.aether.useSingularity.getState().set({ lensing: false }));
+        await panel.getByText(t.off).waitFor();
+        await panel.getByText(t.kept).waitFor();
+        await page.keyboard.press('i');
+        await panel.getByText(t.warn).waitFor();
+        await panel.locator('h3', { hasText: t.region }).waitFor();
+        assert((await panel.locator('h3', { hasText: t.sphere }).count()) === 0, 'a sphere around a hole that rotates');
+        await page.evaluate(() => window.aether.useSingularity.getState().set({ lensing: true, spin: 0 }));
+        await panel.getByText(t.warn).waitFor({ state: 'detached' });
+        await panel.locator('h3', { hasText: t.sphere }).waitFor();
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert(wide <= 0, `the page overflows by ${wide} px at ${width}`);
       });
     }
   },
@@ -1448,7 +1515,7 @@ export const scenarios = {
       await next.tap();
       await next.tap();
       await until(page, () => window.aether.engine().spin === 0.9, 'a finger does not turn the hole');
-      const slider = panel.getByRole('slider', { name: 'Rotation', exact: true });
+      const slider = panel.getByRole('slider', { name: 'Rotation du trou noir', exact: true });
       const box = await slider.boundingBox();
       await page.touchscreen.tap(box.x + box.width / 2 + 1, box.y + box.height / 2);
       const spin = await page.evaluate(() => window.aether.useSingularity.getState().spin);

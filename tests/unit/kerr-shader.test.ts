@@ -1,5 +1,5 @@
 /** Phase D: what the processor prepares for the Kerr shader, and how that shader is put together. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { lastStableOrbit } from '@/core/physics/kerrOrbits';
 import { lengthM, spin } from '@/core/physics/units';
@@ -138,12 +138,31 @@ describe('the Kerr shader, put together', () => {
     // Nothing that changes the look has been applied yet; and nothing after it can change a verdict.
     expect(main.slice(0, report)).not.toContain('uGain');
     expect(main.slice(report + 200)).not.toMatch(/\b(?:unknown|contradicted|undecided|smoothed|lost) [-+*]?= /);
-    // The colours of the diagnostic are never read back: no measure of the repository compares a pixel with one.
-    for (const f of ['research/kerr/d2/pictures.mjs', 'research/kerr/d2/edge.mjs', 'research/kerr/d2/motion.mjs', 'research/kerr/d/pictures.mjs', 'research/kerr/d3/lost.mjs', 'research/kerr/d3/flicker.mjs']) {
-      const code = readFileSync(f, 'utf8');
-      expect(code, f).not.toMatch(/=== 4\b/);
-      expect(code, f).toContain('report');
+  });
+
+  it('tells a whole pixel from a partial one and from one without an answer, and watches from 3 % on', () => {
+    const main = kerrShader.slice(kerrShader.indexOf('void main()'));
+    expect(kerrShader).toMatch(/^#define LOST 0\.05 /m);
+    expect(kerrShader).toMatch(/^#define WATCHED 0\.03 /m);
+    expect(main).toContain('bool unknown = lost > LOST, partial = lost > 0.0 && !unknown, watched = lost >= WATCHED;');
+    // The measuring output carries the light and the flags of the very same rays, before any gain; and no marks of colour.
+    const measure = main.indexOf('if (uShow == MEASURE) {');
+    expect(measure).toBeGreaterThan(main.indexOf('if (uShow == REPORT) {'));
+    expect(measure).toBeLessThan(main.indexOf('color *= uGain;'));
+    expect(main.slice(measure, main.indexOf('}', measure))).toContain('outColor = vec4(color, float(flags));');
+  });
+
+  it('has no measure left that reads a state from a colour: E-27, whole repository', () => {
+    const scripts = readdirSync('research', { recursive: true, encoding: 'utf8' }).filter((f) => /\.m?js$/.test(f));
+    expect(scripts.length).toBeGreaterThan(40);
+    for (const f of scripts) {
+      const code = readFileSync(`research/${f}`, 'utf8');
+      // The one that shows the defect of phase D.2, and compares it with the report.
+      if (f.endsWith('d3/counter.mjs')) { expect(code).toContain('stage.report'); continue; }
+      // A component compared with one of those the diagnostic paints: 4, 0.45, or the ratio between them.
+      expect(code, f).not.toMatch(/(?:===?|<|>) ?4\.?0?\b[^;\n]*(?:=== ?0|magenta)|0\.45\b[^;\n]*< ?0\.01|\b(?:magenta|amber)\b ?=/);
     }
+    for (const f of ['d3/lost.mjs', 'd31/converge.mjs', 'd31/flicker.mjs', 'd2/pictures.mjs', 'd2/edge.mjs', 'd2/motion.mjs', 'd/pictures.mjs']) expect(readFileSync(`research/kerr/${f}`, 'utf8'), f).toMatch(/stage\.(?:report|measured)\(/);
   });
 
   it('has a step and a budget for each quality, finer as it rises', () => {

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { lastStableOrbit, orbitalEnergy } from '@/core/physics/kerrOrbits';
 import { lengthM, spin } from '@/core/physics/units';
 import { gasSpeed, lapseInPlane, circlingLight, circleSeen, shadowBounds, shadowOutline, staticClock, surfaceGravity } from '@/modules/singularity/physics/kerr/measures';
-import { horizon, metricFunctions, staticLimit } from '@/modules/singularity/physics/kerr/metric';
+import { covariantMetric, horizon, metricFunctions, staticLimit } from '@/modules/singularity/physics/kerr/metric';
 import { observe, photonFrom, place } from '@/modules/singularity/physics/kerr/observer';
 import { trace } from '@/modules/singularity/physics/kerr/rays';
 import { shadowEdge, verdict } from '@/modules/singularity/physics/kerr/shadow';
@@ -82,6 +82,47 @@ describe('measures around a rotating hole', () => {
     expect(width).toBeLessThan(height);
     const other = shadowBounds(shadowOutline(at(1e5, Math.PI / 2, -0.998), 400));
     expect(other.left).toBeCloseTo(-right, 9);
+  });
+
+  it('share the frequency shift between gravitation and Doppler as the Atlas says, and never change their product', () => {
+    let below = 0;
+    for (const a of SPINS) for (const r of [lastStableOrbit(a) * 1.0001, 6.5, 12, 40]) for (const lambda of [-3, -0.5, 0, 1.5, 4]) {
+      if (r < lastStableOrbit(a)) continue;
+      const [ring, plane] = [lengthM(r), 0];
+      const { sigma, delta, bigA, omega } = metricFunctions(ring, plane, a);
+      const lapse = Math.sqrt((sigma * delta) / bigA);
+      const [Omega, beta] = [1 / (r * Math.sqrt(r) + a), gasSpeed(ring, a)];
+      // Clock of the gas from the metric alone: u.u = -1 on a circle.
+      const g = covariantMetric(ring, plane, a);
+      const clock = 1 / Math.sqrt(-(g[0][0] + 2 * g[0][3] * Omega + g[3][3] * Omega ** 2));
+      const seen = place(lengthM(46), 1.2);
+      const here = staticClock(seen.r, seen.cosTheta, a);
+      const total = 1 / (clock * (1 - Omega * lambda)) / here;
+      const [gravitational, doppler] = [lapseInPlane(ring, a) / here, Math.sqrt(1 - beta ** 2) / (1 - Omega * lambda)];
+      expect(gravitational * doppler / total).toBeCloseTo(1, 10);
+      // Dragging is in the second: (1 - omega lambda) (1 - beta cos psi), cos psi being the direction of the light for that observer.
+      const cosPsi = (lambda * lapse) / (Math.sqrt(g[3][3]) * (1 - omega * lambda));
+      expect((1 - omega * lambda) * (1 - beta * cosPsi) / (1 - Omega * lambda)).toBeCloseTo(1, 10);
+      if (a === 0) expect(gravitational).toBeCloseTo(Math.sqrt(1 - 2 / r) / here, 12);
+      // Where the disk reaches below the static limit, an observer at rest could not have been chosen.
+      if (r < staticLimit(a, 0)) { below++; expect(() => observe('static', place(ring, Math.PI / 2), a)).toThrow(); expect(gravitational).toBeGreaterThan(0); }
+    }
+    expect(below).toBeGreaterThan(0);
+  });
+
+  it('explain the two sizes of the horizon: one girth for every rotation, a smaller coordinate, a flatter surface', () => {
+    for (const a of SPINS) {
+      const edge = horizon(a);
+      const girth = Math.sqrt(edge ** 2 + a * a + (2 * a * a) / edge); // sqrt(g_phiphi) in the plane
+      expect(girth).toBeCloseTo(2, 12);
+      if (a !== 0) { expect(edge).toBeLessThan(2); expect(girth).toBeGreaterThan(edge); }
+      let poles = 0;
+      for (let i = 0; i < 2000; i++) poles += Math.sqrt(edge ** 2 + (a * Math.cos(((i + 0.5) * Math.PI) / 2000)) ** 2) / 1000;
+      // Half of the girth through the poles over pi: 2 at rest, less with rotation.
+      if (a === 0) expect(poles).toBeCloseTo(2 * 2, 9);
+      else expect(poles).toBeLessThan(4);
+    }
+    expect(horizon(spin(0.998)) / 2).toBeCloseTo(0.53, 2);
   });
 
   it('find where a circle of the disk is seen, next to the horizon as far from it', () => {

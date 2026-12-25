@@ -110,4 +110,12 @@ export const CORRECTIONS: readonly Correction[] = [
     impact: t('Image, mesures, repères, formules et textes. Les cartes graphiques qui refusent ce calcul gardent l’ancienne image et ses valeurs.', 'Picture, measures, guides, formulas and texts. Graphics cards that refuse this computation keep the former picture and its values.'),
     tests: ['tests/unit/kerr-rays.test.ts', 'tests/unit/kerr-measures.test.ts', 'tests/unit/kerr-shader.test.ts'],
   },
+  {
+    id: 'SC-011', date: '2026-12-25', version: '0.3.0',
+    title: t('Ce que la rotation permet, et ce qu’elle ne fait pas', 'What rotation allows, and what it does not do'),
+    before: t('« Le gaz ne peut pas tourner si près », sous la dernière orbite stable. La « sphère de photons » nommée ainsi même autour d’un trou noir qui tourne. L’ombre couvrant « exactement la moitié du ciel » à 1,5 r_s, sans dire que c’est vrai sans rotation seulement.', '“Gas cannot circle that close”, below the last stable orbit. The “photon sphere” so named even around a black hole that rotates. The shadow covering “exactly half the sky” at 1.5 r_s, without saying that this only holds without rotation.'),
+    after: t('Le modèle n’a pas d’orbite circulaire stable aussi près. Avec rotation, on parle de région photonique. Ce qui ne vaut que sans rotation, ou seulement vu de loin, le dit. Les deux tailles de l’horizon sont expliquées, et distinguées de l’ombre.', 'The model has no stable circular orbit that close. With rotation, one speaks of a photon region. What only holds without rotation, or only from afar, says so. The two sizes of the horizon are explained, and told apart from the shadow.'),
+    why: t('Des orbites instables existent sous la dernière orbite stable. Et le curseur compare des trous noirs différents : il n’en fait accélérer aucun.', 'Unstable orbits exist below the last stable one. And the slider compares different black holes: it speeds none of them up.'),
+    sources: ['bardeen1972', 'perlick2022'], impact: TEXT_ONLY, tests: ['tests/unit/kerr-measures.test.ts', 'tests/unit/integrity.test.ts'],
+  },
 ];

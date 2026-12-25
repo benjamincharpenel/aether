@@ -126,7 +126,8 @@ export function ObserveTab() {
   const open = useSingularity((s) => s.phenomenon);
   const set = useSingularity((s) => s.set);
   const rotating = useActiveSpin() !== 0;
-  return PHENOMENA.map((id) => {
+  const complete = useSingularity((s) => s.lensing && s.doppler && s.redshift);
+  const topics = PHENOMENA.map((id) => {
     const entry = ATLAS[id];
     const expanded = open === id;
     return (
@@ -141,7 +142,7 @@ export function ObserveTab() {
             {/* The space separates the two in the name read aloud. */}
             {level === 'discovery' && <span className={css.question}>{copy.questions[id]} </span>}
             <span className={css.term} data-alone={level !== 'discovery'}>
-              {entry.title[lang]}
+              {(rotating ? copy.titleRotating[id] : undefined) ?? entry.title[lang]}
             </span>
             <ChevronDown aria-hidden />
           </button>
@@ -170,6 +171,7 @@ export function ObserveTab() {
                 <Passages items={entry.levels[level]} />
                 <Radii id={id} />
                 <LiveValues id={id} />
+                {id === 'eventHorizon' && rotating && <p className={css.note}>{copy.experiment.horizonNote}</p>}
                 <Formulas key={level} {...entry.formulas} />
                 <div className={css.actions}>
                   <Button onClick={() => openAtlas(id)}>
@@ -184,4 +186,10 @@ export function ObserveTab() {
       </section>
     );
   });
+  return (
+    <>
+      <div role="status">{!complete && <p className={`${css.note} ${css.caution}`}>{copy.effectOff}</p>}</div>
+      {topics}
+    </>
+  );
 }

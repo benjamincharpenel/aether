@@ -141,10 +141,10 @@ export const en: Copy = {
   },
   camera: {
     group: 'Camera controls',
-    observe: 'Automatic rotation',
-    stopObserve: 'Stop the rotation',
+    observe: 'Camera orbit, automatic',
+    stopObserve: 'Stop the camera orbit',
     reset: 'Back to the starting view',
-    short: { observe: 'Rotate', reset: 'Recentre' },
+    short: { observe: 'Camera orbit', observeBrief: 'Camera', reset: 'Recentre' },
     closer: 'Move closer',
     farther: 'Move away',
     distance: 'Distance to the centre',
