@@ -36,7 +36,9 @@ struct Photon {
   float w, dw;              // 1 / r and its derivative, backwards, in Mino time
   vec3 n, dn;               // direction from the centre, dragging left out
 };
-struct Hit { float r; float phi; float tilt; float path; int order; };
+// along: direction of the light within the plane, outwards and towards increasing phi. turn: angle travelled so
+// far. fall: change of 1 / r per radian.
+struct Hit { float r; float phi; float tilt; float path; vec2 along; float turn; float fall; int order; };
 struct Ray { int fate; vec3 sky; int crossings; int steps; };
 
 bool crossing(Hit hit, Photon photon);
@@ -66,27 +68,31 @@ Photon receive(vec3 look) {
 // from the bound of shadow.ts: research/kerr/d/rounding.mjs.
 #define ROUNDING 64.0 * 5.9604645e-8
 
-struct Verdict { int fate; float margin; }; // fate: ESCAPED, CAPTURED, or OUT_OF_BUDGET for undecided
+// fate: ESCAPED, CAPTURED, or OUT_OF_BUDGET for undecided. gap: inward speed beyond what falling asks, on either side of
+// the barrier. Positive when the ray falls, zero on the edge of the shadow, smooth everywhere. doubt: how well it is known.
+struct Verdict { int fate; float margin; float gap; float doubt; };
+#define NO_EDGE 1e9 // no barrier: no edge of the shadow anywhere near
 
 Verdict verdict(Photon p) {
   float a = uSpin, k = (p.lambda - a) * (p.lambda - a) + p.eta;
   float A = a * a - p.lambda * p.lambda - p.eta, B = 3.0 * k, q = a * a * p.eta;
   float disc = B * B + 8.0 * q * A;
   int inwards = p.dw > 0.0 ? CAPTURED : ESCAPED;
-  if (A >= 0.0 || !(disc > 0.0)) return Verdict(inwards, 1e9);
+  if (A >= 0.0 || !(disc > 0.0)) return Verdict(inwards, 1e9, NO_EDGE, 0.0);
   float slope = sqrt(disc), at = -2.0 * A / (B + slope);
-  if (!(at > 0.0 && at * uHorizons.x < 1.0)) return Verdict(inwards, 1e9);
+  if (!(at > 0.0 && at * uHorizons.x < 1.0)) return Verdict(inwards, 1e9, NO_EDGE, 0.0);
   float d = p.w - at;
   float root = sqrt(max(0.0, at * slope + d * (2.0 * k - q * (4.0 * at + d))));
   float h = abs(d) * root, speed = abs(p.dw);
   float margin = abs(speed - h) * (speed + h);
   float unit = ROUNDING * p.loss, doubt = unit * (speed + h + (p.w + at) * root);
   int side = d < 0.0 ? ESCAPED : CAPTURED;
-  if (speed < h - doubt) return Verdict(side, margin);
-  if (speed > h + doubt) return Verdict(inwards, margin);
+  float gap = p.dw + (d < 0.0 ? -h : h);
+  if (speed < h - doubt) return Verdict(side, margin, gap, doubt);
+  if (speed > h + doubt) return Verdict(inwards, margin, gap, doubt);
   bool towards = p.dw != 0.0 && d != 0.0 && (p.dw > 0.0) == (d < 0.0);
-  if (!towards && abs(d) > unit * (p.w + at)) return Verdict(side, margin);
-  return Verdict(OUT_OF_BUDGET, margin);
+  if (!towards && abs(d) > unit * (p.w + at)) return Verdict(side, margin, gap, doubt);
+  return Verdict(OUT_OF_BUDGET, margin, gap, doubt);
 }
 
 // --- Inside a step ---
@@ -205,7 +211,8 @@ Ray follow(Photon photon) {
         float w = cubic(p.w, q.w, h * p.dw, h * q.dw, f), dw = cubicSlope(p.w, q.w, h * p.dw, h * q.dw, f) / h;
         vec2 at = vec2(cubic(p.n.x, q.n.x, h * p.dn.x, h * q.dn.x, f), cubic(p.n.y, q.n.y, h * p.dn.y, h * q.dn.y, f));
         vec3 v = mix(p.dn, q.dn, f) - vec3(at, 0.0) * dw / w;
-        Hit hit = Hit(1.0 / w, azimuth(at) + chi + dragging(p, q, h, photon.lambda, f), abs(v.z) / length(v), path + f * distance(p.n / p.w, q.n / max(q.w, 1e-6)), ray.crossings);
+        Hit hit = Hit(1.0 / w, azimuth(at) + chi + dragging(p, q, h, photon.lambda, f), abs(v.z) / length(v), path + f * distance(p.n / p.w, q.n / max(q.w, 1e-6)),
+                      vec2(dot(at, v.xy), at.x * v.y - at.y * v.x) / max(length(at) * length(v.xy), 1e-12), (float(i - 1) + f) * uStep, dw * h / uStep, ray.crossings);
         ray.crossings++;
         if (!crossing(hit, photon)) { ray.fate = HIDDEN; break; }
       }

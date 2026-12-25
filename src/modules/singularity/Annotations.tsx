@@ -232,9 +232,12 @@ function Label({ id, text, outlined }: { id: LabelId; text: string; outlined: bo
  */
 /** Said for as long as the engine in preparation draws: nothing else on the page speaks of what it shows. */
 function DiagnosticNote({ spin }: { spin: number }) {
-  const { diagnostic } = useSingularityCopy();
+  const { diagnostic, diagnosticLook, diagnosticState } = useSingularityCopy();
   const lang = useSettings((s) => s.language);
-  return <p role="status" className={css.diagnostic}>{diagnostic.replace('{v}', formatNumber(spin, lang, 3))}</p>;
+  const { engine, brightness, doubt } = useDiagnostic();
+  if (engine === 'off') return null;
+  const said = engine === 'drawing' ? `${diagnostic.replace('{v}', formatNumber(spin, lang, 3))} ${diagnosticLook[doubt ? 'doubt' : brightness]}` : diagnosticState[engine];
+  return <p role="status" className={css.diagnostic}>{said}</p>;
 }
 
 export function Annotations() {

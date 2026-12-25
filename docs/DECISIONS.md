@@ -273,3 +273,12 @@ L'un joue, l'autre se prépare 45 secondes avant. Un changement à la main ne cr
 
 ### 90. Un lieu se contrôle là où l'on s'en sert
 Une copie d'objet avec un champ changé garde le bon type. Plutôt que d'interdire la copie, le seul passage vers la métrique vérifie que les nombres décrivent un même lieu. Quelques additions par photon, rien par pas.
+
+### 91. Le bord de l'ombre se cherche, il ne se devine pas
+Multiplier les rayons partout, ou là où l'image contraste, manque un anneau plus fin que l'espace entre deux rayons. Le verdict sait où est le bord : les rayons vont là, et de plus en plus près. Huit suffisent.
+
+### 92. Le traitement de l'éclat vient après le calcul
+Une exposition et un exposant, neutres par défaut, qu'un test empêche d'approcher des trajets. Celui de l'interprétation AETHER vaut 1 au repos : l'image validée ne dépend pas d'un choix futur.
+
+### 93. Un shader se compile avant de se montrer
+Hors de l'image, puis on demande au programme lui-même s'il est valable. Attendre le premier dessin aurait déjà perdu une image, et laissé un écran noir en cas de refus.

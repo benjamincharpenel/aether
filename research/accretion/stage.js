@@ -55,7 +55,7 @@ export function createStage(canvas) {
    * @param flow advance of the gas, in r_s / c
    * @param halo 0 to draw without it
    */
-  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0 }) {
+  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0, kerr = {}, shift = null, look }) {
     const { hole, materials, pipeline, preset } = prepare(quality);
     gl.setSize(width, height, false);
     const p = (polar * Math.PI) / 180;
@@ -63,12 +63,16 @@ export function createStage(canvas) {
     camera.aspect = width / height;
     camera.position.set(Math.sin(a) * flat, Math.cos(p) * distance, Math.cos(a) * flat);
     camera.lookAt(0, 0, 0);
+    if (shift) camera.setViewOffset(width, height, shift[0], shift[1], width, height);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     pipeline.setSize(width, height);
     // A very long step, and no advance of the disk: every parameter is on its target, time stays at its start.
     hole.update({ ...DEFAULT_PARAMS, innerRadius: inner, doppler, redshift, phenomenon: null }, camera, height, preset, step, flow);
-    if (profile === 'kerr') made.kerr.update(spin, camera, quality, step);
+    if (profile === 'kerr') made.kerr.update(spin, camera, quality, step, look);
+    if (profile === 'kerr' && look?.brightness === 'camera') made.kerr.adapt(gl, step, step > 10);
+    if (profile === 'kerr') for (const [name, value] of Object.entries(kerr)) made.kerr.material.uniforms[name].value = value;
     if (profile.startsWith('none')) hole.material.uniforms.uDisk.value = 0;
     mesh.material = profile === 'kerr' ? made.kerr.material : profile === 'noneOld' ? materials.old : (materials[profile] ?? materials.new);
     pipeline.frame = 0; // same grain
@@ -97,7 +101,7 @@ export function createStage(canvas) {
   const info = () => { const g = gl.getContext(); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); };
   /** Waits for the card, so that a time means something. */
   const finish = () => { const g = gl.getContext(); gl.setRenderTarget(null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
-  return { draw, light, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms };
+  return { draw, light, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms, kerr: () => made.kerr };
 }
 
 /**

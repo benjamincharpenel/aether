@@ -214,7 +214,7 @@ describe('models', () => {
     // The disk on screen uses the circular orbits, from these places only, and always without rotation.
     expect(users(/from '[^']*kerrOrbits'/)).toEqual(['core/physics/accretion/disk.ts', 'core/physics/accretion/pageThorne.ts', 'knowledge/formulas.ts', 'modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/diskTable.ts']);
     expect(users(/from '[^']*physics\/accretion\//)).toEqual(['knowledge/formulas.ts', 'modules/singularity/derived.ts', 'modules/singularity/rendering/diskTable.ts']);
-    expect(users(/from '[^']*rendering\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts', 'modules/singularity/KerrMaterial.ts']);
+    expect(users(/from '[^']*(rendering|\.)\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts', 'modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/brightness.ts']);
     for (const f of sources) for (const [, value] of text(f).matchAll(/\bspin\(([^)]*)\)/g)) if (!/physics\/units\.ts$|KerrMaterial\.ts$|singularity\/diagnostic\.ts$/.test(f)) expect(value, f).toBe('0');
   });
 

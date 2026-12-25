@@ -337,6 +337,8 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.
 - **Absent**
   - Retard de la lumière. Lumière que le disque se renvoie.
+- **Choix artistiques**
+  - Trois façons de montrer l’éclat sont à l’essai : exposition fixe, exposition d’appareil photo, contraste adouci. La première est la référence. Aucune ne touche aux trajets, aux décalages ni au flux calculés.
 - **Tests**
   - `tests/unit/kerr-rays.test.ts` : finds the sky, and the place, the azimuth and the order of every crossing
   - `tests/unit/kerr-rays.test.ts` : is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58

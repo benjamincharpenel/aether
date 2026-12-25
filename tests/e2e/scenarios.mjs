@@ -1173,6 +1173,81 @@ export const scenarios = {
       await page.getByText('Moteur en préparation, rotation 0,9').waitFor();
     }),
 
+  'kerr engine: a card that refuses it keeps the hole of the application, and is told so': () =>
+    withApp({
+      width: 640, height: 400, motion: 'reduced', tolerate: [/refused by this graphics card/],
+      // A real refusal: the compiler is given a shader it cannot read, that one and no other.
+      init: () => {
+        const real = WebGL2RenderingContext.prototype.shaderSource;
+        window.broken = 0;
+        WebGL2RenderingContext.prototype.shaderSource = function (shader, source) {
+          const kerr = source.includes('uKerrDiskTable');
+          if (kerr) window.broken++;
+          real.call(this, shader, kerr ? `${source}\nthis is not GLSL` : source);
+        };
+      },
+    }, async (page) => {
+      await explore(page);
+      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); window.aether.rig.jump({ azimuth: 0.55, polar: 1.2, distance: 14 }); });
+      const before = (await photograph(page, 'refused-before')).picture;
+      await page.evaluate(() => window.aether.kerr(0.9));
+      await page.getByText('Cette carte graphique refuse le moteur en préparation.').waitFor();
+      assert((await page.evaluate(() => window.broken)) > 0, 'nothing was broken');
+      const after = (await photograph(page, 'refused-after')).picture;
+      const step = await page.evaluate(async (shots) => {
+        const [a, b] = await Promise.all(shots.map(async (data) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+          const g = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+          g.drawImage(bitmap, 0, 0);
+          return g.getImageData(0, 0, bitmap.width, bitmap.height).data;
+        }));
+        return a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+      }, [before, after].map((p) => p.toString('base64')));
+      assert(step < 3, `the picture changes by ${step}`); // the grain moves
+      // Nothing is stuck: it can be left, and the application goes on.
+      await page.evaluate(() => window.aether.kerr(null));
+      await page.getByText('Cette carte graphique refuse').waitFor({ state: 'detached' });
+      await page.keyboard.press('i');
+      await page.locator('aside').waitFor();
+    }),
+
+  'kerr engine: three ways of showing the brightness, and what the picture is worth, each with its words': () =>
+    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); window.aether.rig.jump({ azimuth: 0.55, polar: 0.45, distance: 24 }); });
+      const mean = async (name) => {
+        const { picture } = await photograph(page, `brightness-${name}`);
+        return page.evaluate(async (data) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+          const g = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+          g.drawImage(bitmap, 0, 0);
+          const px = g.getImageData(0, 0, bitmap.width, bitmap.height).data;
+          let sum = 0;
+          for (let i = 0; i < px.length; i += 4) sum += px[i + 1];
+          return (4 * sum) / px.length;
+        }, picture.toString('base64'));
+      };
+      const seen = {};
+      for (const [brightness, words] of [['fixed', 'Exposition fixe'], ['camera', 'comme un appareil photo'], ['aether', 'C’est un choix artistique']]) {
+        await page.evaluate((b) => window.aether.kerr(0.9, { brightness: b }), brightness);
+        await page.getByText(words).waitFor();
+        // The rotation settles, then the camera opens.
+        await page.waitForTimeout(brightness === 'fixed' ? 12_000 : 8000);
+        seen[brightness] = await mean(brightness);
+      }
+      assert(seen.camera > 1.5 * seen.fixed && seen.aether > 1.5 * seen.fixed, `a dark disk stays dark: ${JSON.stringify(seen)}`);
+      await page.evaluate(() => window.aether.kerr(0.9));
+      await page.getByText('Exposition fixe').waitFor();
+      await page.waitForTimeout(3000);
+      const again = await mean('again');
+      assert(Math.abs(again / seen.fixed - 1) < 0.05, `the reference has moved: ${seen.fixed} then ${again}`);
+      await page.evaluate(() => window.aether.kerr(0.9, { doubt: true }));
+      await page.getByText('Confiance dans l’image').waitFor();
+      await mean('doubt');
+      const refused = await page.evaluate(() => { try { window.aether.kerr(0.9, { brightness: 'pretty' }); return ''; } catch (e) { return e.name; } });
+      assert(refused === 'RangeError', 'an unknown treatment is accepted');
+    }),
+
   'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>
     withApp({ width: 1100, height: 720, init: countGpu }, async (page) => {
       await explore(page);

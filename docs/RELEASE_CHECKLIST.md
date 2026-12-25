@@ -52,7 +52,7 @@ Pour chaque essai : noter la version avec « Copier ces informations », la mach
 | --- | --- | --- | --- |
 | M1 | **Fluidité** : `npm run measure`, quatre qualités, trois vues, verre dépoli | RTX 4070 Ti Super, 3440 × 1440 | **60 images par seconde** : médiane sous 16,7 ms. `renderer` nomme bien la carte |
 | M2 | **Banc de Kerr** : `research/kerr/gpu/bench.html`, deux fois | RTX | Moins de 16 ms à 3440 × 1440, de près |
-| M2 bis | **Moteur Kerr de l'application**, s'il est retenu : précision et compilation. Mêmes contrôles que `research/kerr/d`, sur la vraie carte | RTX | Aucun rayon mal classé à plus de 10⁻³ du bord ; aucun magenta |
+| M2 bis | **Moteur Kerr de l'application**, s'il est retenu : précision et compilation. Mêmes contrôles que `research/kerr/d`, sur la vraie carte | RTX | Aucun rayon mal classé à plus de 10⁻³ du bord ; aucun magenta ni rouge avec `aether.kerr(0.9, { doubt: true })` ; anneau stable en mouvement |
 | M3 | **Stabilité** : `npm run measure -- --quality high --soak 30` | RTX | Aucune perte de contexte, mémoire stable |
 | M4 | **Pilotes** : Chrome, Edge, Firefox ; Direct3D et OpenGL si possible | RTX | Le shader compile, aucune erreur en console |
 | M5 | **Disque, avant et après** : `AETHER-comparaison-disque.html`, plein écran, « Mesurer les durées » | RTX | Mêmes images que celles validées le 24 décembre 2026 |

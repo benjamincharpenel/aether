@@ -1,12 +1,12 @@
 # Découpage de SINGULARITY II
 
-> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est validée comme étape de diagnostic le 24 décembre 2026 : [KERR_D1.md](KERR_D1.md). **RESONANCE 0** s'intercale avant D.2 : [AUDIO.md](../AUDIO.md). **D.2 n'est pas commencée.** Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
+> Phases A et B terminées. La phase C est coupée en deux : C.1, le modèle, est validée : [ACCRETION.md](ACCRETION.md). **C.2, l'image, est terminée et à valider** : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md). **C.2.1**, la finalisation technique, est terminée : [C21.md](C21.md). **D.1**, le calcul de Kerr dans le shader, est validée comme étape de diagnostic le 24 décembre 2026 : [KERR_D1.md](KERR_D1.md). **RESONANCE 0** s'intercale avant D.2 : [AUDIO.md](../AUDIO.md). **D.2** est terminée et à valider : [KERR_D2.md](KERR_D2.md). Depuis le 24 décembre 2026, aucune mesure sur les machines du fondateur ne la conditionne : elles se font juste avant le déploiement ([RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md)).
 
 ```mermaid
 flowchart LR
   A[A. FOUNDATIONS<br/>validée] --> B[B. KERR<br/>validée]
   B --> C[C. ACCRETION<br/>validée]
-  B --> D[D. VISUALIZATION<br/>D.1 validée]
+  B --> D[D. VISUALIZATION<br/>D.2 à valider]
   C --> D --> E[E. DISCOVERY<br/>interface, Atlas]
 ```
 
@@ -45,7 +45,7 @@ flowchart LR
 | Étape | Contenu | État |
 | --- | --- | --- |
 | **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Validée comme diagnostic, avec E-24 corrigé |
-| **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Proposée |
+| **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Terminée, à valider : [KERR_D2.md](KERR_D2.md) |
 | **D.3** | Passage du moteur principal, si les images le justifient ; repères, étiquettes et mesures qui suivent la rotation | Proposée |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
@@ -56,7 +56,7 @@ flowchart LR
 | 2. Exposition photographique adaptative | Comme un appareil photo : elle suit la lumière reçue, avec une loi écrite et des bornes | L'éclat d'une vue à l'autre ne se compare plus |
 | 3. Interprétation artistique AETHER | Une compression des contrastes choisie, propre à AETHER | Choix artistique, réglable, séparé du modèle |
 
-À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Rien n'est commencé.**
+À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Fait en D.2 ; le choix reste au fondateur.**
 
 **E-22 est résolu** (C.2.1) : la hauteur au-dessus de l'horizon est une donnée, Δ est un produit, et un bord que l'arrondi cache est rendu comme un encadrement. Le shader de D devra suivre la même règle en simple précision.
 

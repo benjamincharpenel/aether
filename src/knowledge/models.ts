@@ -446,7 +446,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     uncertainties: [t('Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.', 'Internal derivation: AETHER does not follow these equations as they stand, but an equivalent form, without trouble at the poles. It is checked by formal computation and by two other methods. No physicist has reviewed it, and it is not presented as new.')],
     absent: [t('Retard de la lumière. Lumière que le disque se renvoie.', 'Delay of light. Light that the disk sends back to itself.')],
-    artistic: [],
+    artistic: [t('Trois façons de montrer l’éclat sont à l’essai : exposition fixe, exposition d’appareil photo, contraste adouci. La première est la référence. Aucune ne touche aux trajets, aux décalages ni au flux calculés.', 'Three ways of showing the brightness are being tried: fixed exposure, exposure of a camera, softened contrast. The first is the reference. None touches the paths, the shifts or the flux that are computed.')],
     tests: [
       { file: 'tests/unit/kerr-rays.test.ts', title: 'finds the sky, and the place, the azimuth and the order of every crossing' },
       { file: 'tests/unit/kerr-rays.test.ts', title: 'is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58' },

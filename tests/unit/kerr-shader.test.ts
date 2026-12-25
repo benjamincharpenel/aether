@@ -6,6 +6,8 @@ import { QUALITY_PRESETS, type QualityLevel } from '@/core/quality';
 import { horizon } from '@/modules/singularity/physics/kerr/metric';
 import { lookInScene, observe, photonFrom, place, placeInScene, type Look } from '@/modules/singularity/physics/kerr/observer';
 import { trace } from '@/modules/singularity/physics/kerr/rays';
+import { COMPARED_AT, compressionFor, STOPS, stopsFor, USUAL_LIGHT } from '@/modules/singularity/rendering/brightness';
+import { diskTable, readTable } from '@/modules/singularity/rendering/diskTable';
 import { KERR_STEPS, kerrShader } from '@/modules/singularity/rendering/kerrShader';
 import { kerrView, lookMatrix, type KerrView } from '@/modules/singularity/rendering/kerrView';
 import still from '@/shaders/blackhole.frag.glsl?raw';
@@ -105,7 +107,15 @@ describe('the Kerr shader, put together', () => {
   it('knows no setting of its own: nothing is tuned to look like rotation', () => {
     const artistic = (s: string): string[] => [...s.matchAll(/^uniform \S+ (u\w+);/gm)].map((m) => m[1] ?? '');
     const own = artistic(kerrShader).filter((u) => !artistic(still).includes(u));
-    expect(own.toSorted()).toEqual(['uAlong', 'uBudget', 'uDragScale', 'uEnds', 'uFar', 'uHorizons', 'uInnerEdge', 'uKerrDisk', 'uLookAxes', 'uPlace', 'uScales', 'uShowUnknown', 'uSpin', 'uStep']);
+    const computed = ['uAlong', 'uDragScale', 'uEnds', 'uFar', 'uHorizons', 'uInnerEdge', 'uKerrDisk', 'uLookAxes', 'uPlace', 'uScales', 'uSpin'];
+    const [accuracy, diagnosis] = [['uBudget', 'uSamples', 'uStep'], ['uDoubt', 'uShowUnknown']];
+    // The two treatments of phase D.2, each of them nothing at all by default, and nowhere near the light paths.
+    const treatments = ['uCompression', 'uGain'];
+    expect(own.toSorted()).toEqual([...computed, ...accuracy, ...diagnosis, ...treatments].toSorted());
+    expect(rays).not.toMatch(/uGain|uCompression/);
+    expect(kerrShader.match(/uGain/g)?.length).toBe(2);
+    expect(kerrShader).toContain('if (uCompression != 1.0) flux = pow(flux, uCompression);');
+    expect(kerrShader).toContain('outColor = vec4(uGain * color, 1.0);');
   });
 
   it('never calls a ray captured because it ran out of steps', () => {
@@ -126,6 +136,35 @@ describe('the Kerr shader, put together', () => {
   });
 });
 
+describe('three ways of showing the brightness', () => {
+  const compression = (a: number): number => compressionFor(diskTable(spin(a)));
+
+  it('leaves the hole at rest, and every rotation against the disk, as they are computed', () => {
+    for (const a of [0, -0.3, -0.9, -0.998]) expect(compression(a)).toBe(1);
+  });
+
+  it('softens the contrast more as the rotation grows, by half of what would erase it', () => {
+    const steps = [0, 0.2, 0.5, 0.7, 0.9, 0.98, 0.998].map(compression);
+    for (const [i, k] of steps.entries()) if (i > 0) expect(k).toBeLessThan(steps[i - 1] ?? 0);
+    expect(steps.at(-1)).toBeCloseTo(0.41, 2);
+    // At 10 r_s, in logarithm: exactly half-way between the computed brightness and that of the hole at rest.
+    const at = (a: number): number => Math.log(readTable(diskTable(spin(a)), COMPARED_AT));
+    for (const a of [0.5, 0.9, 0.998]) expect((compression(a) * at(a)) ** 2).toBeCloseTo(at(0) * at(a), 9);
+    // The brightest ring stays the brightest, and as bright.
+    expect(1 ** compression(0.998)).toBe(1);
+    // A disk that starts beyond the ring of comparison has nothing to compare.
+    expect(compressionFor(diskTable(spin(0.9), lengthM(22)))).toBe(1);
+  });
+
+  it('opens the camera by a written law, within bounds', () => {
+    expect(stopsFor(USUAL_LIGHT)).toBe(0);
+    expect(stopsFor(USUAL_LIGHT / 4)).toBeCloseTo(1.4, 12);
+    expect(stopsFor(USUAL_LIGHT * 4)).toBeCloseTo(-1.4, 12);
+    expect([stopsFor(0), stopsFor(1e-9), stopsFor(1e6)]).toEqual([STOPS[1], STOPS[1], STOPS[0]]);
+    expect([stopsFor(NaN), stopsFor(Infinity)]).toEqual([0, 0]);
+  });
+});
+
 describe('the diagnostic access', () => {
   it('is closed by default, and takes only a spin of the model', () => {
     expect(useDiagnostic.getState().spin).toBeNull();
@@ -133,7 +172,11 @@ describe('the diagnostic access', () => {
     expect(useDiagnostic.getState().spin).toBe(-0.998);
     expect(() => showKerr(1)).toThrow(RangeError);
     expect(() => showKerr(NaN)).toThrow(RangeError);
+    showKerr(0.9, { brightness: 'aether', doubt: true });
+    expect(useDiagnostic.getState()).toMatchObject({ spin: 0.9, brightness: 'aether', doubt: true });
+    expect(() => showKerr(0.9, { brightness: 'pretty' as 'fixed' })).toThrow(RangeError);
+    // Whatever is not asked for again goes back to the reference: fixed exposure, no veil.
     showKerr(null);
-    expect(useDiagnostic.getState().spin).toBeNull();
+    expect(useDiagnostic.getState()).toMatchObject({ spin: null, brightness: 'fixed', doubt: false, engine: 'off' });
   });
 });

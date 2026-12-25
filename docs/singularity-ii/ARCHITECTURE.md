@@ -111,6 +111,17 @@ src/modules/singularity/
 research/kerr/d/      validation, spin nul, images, figures
 ```
 
+**Phase D.2** :
+
+```
+src/modules/singularity/rendering/
+  brightness.ts      lois des trois traitements de l'éclat, neutres par défaut
+  LightMeter.ts      compile hors de l'image, dit si la carte refuse ; mesure la lumière
+research/kerr/d2/    lissage, mouvement, planches
+```
+
+Le bord de l'ombre vient du même verdict que D.1 : `gap` s'y annule. `kerr-rays.glsl` reste le fragment vérifié et dessiné.
+
 **Garde-fou** : un test lit tous les fichiers de `src` et échoue si un autre fichier que ceux de D.1 importe `physics/kerr`, le moteur de trajectoires. **Depuis C.2**, les orbites, le disque et sa table sont utilisés, chacun par des fichiers nommés dans ce test, et toujours à spin nul. La phase D devra le retirer, consciemment.
 
 ## Interfaces proposées

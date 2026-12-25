@@ -27,6 +27,8 @@ La variante Kerr-Schild consulte le disque à chaque pas, comme le shader actuel
 
 **Ce que le prototype ne fait pas** : les sept rayons de plus près de l'anneau de photons, l'épaisseur du disque vue exactement par la tranche, le ciel étoilé. Son avantage est donc surestimé.
 
+> **Depuis D.2**, le moteur de Kerr affine l'anneau. Rendu logiciel, 860 × 360, qualité Haute, rotation 0,9 : 356 ms de face et 614 de près, contre 482 et 1 160 pour le moteur actuel. [KERR_D2.md](KERR_D2.md).
+
 ## La page de mesure
 
 `research/kerr/gpu/bench.html` : un fichier, sans installation ni réseau. Il mesure neuf variantes, deux vues, en 1920 × 1080 et 3440 × 1440, et rend un résultat à copier.

@@ -2,6 +2,21 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.9] SINGULARITY II, phase D.2 : l'anneau lissé, et trois façons de montrer l'éclat
+
+**L'image d'AETHER n'a pas changé d'un bit.** Tout se passe dans le moteur en préparation, derrière `#debug`.
+
+### Ajouté
+
+- Bord de l'ombre lissé : les rayons se resserrent vers lui. Contours du disque moyennés en vue rasante.
+- Vue de confiance : sûr, lissé, indécis, contredit, sans réponse.
+- Trois traitements de l'éclat : exposition fixe, appareil photo, interprétation AETHER.
+- Repli : si la carte refuse le shader, l'image d'AETHER reste et la page le dit.
+
+### Corrigé
+
+- Anneau qui scintillait en mouvement : 0,49 en D.1, 0,08 maintenant.
+
 ## [0.3.0-dev.8] SINGULARITY II, RESONANCE 0 : première playlist
 
 **L'image d'AETHER n'a pas changé d'un bit.**

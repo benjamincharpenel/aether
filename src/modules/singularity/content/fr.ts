@@ -199,6 +199,13 @@ export const fr = {
     clock: 'Ici, {v} min s’écoulent quand il passe 1 h au loin',
   },
   diagnostic: 'Moteur en préparation, rotation {v}. Les valeurs et les textes affichés restent ceux d’un trou noir immobile. En magenta : lumière dont le trajet n’est pas résolu.',
+  diagnosticLook: {
+    fixed: 'Exposition fixe : l’éclat se compare d’une rotation à l’autre.',
+    camera: 'Exposition adaptée à la lumière reçue, comme un appareil photo : l’éclat ne se compare plus d’une vue à l’autre.',
+    aether: 'Contraste du disque adouci. C’est un choix artistique, pas un calcul.',
+    doubt: 'Confiance dans l’image. En bleu : bord de l’ombre, lissé. En ambre : pixel où le verdict direct ne tranche pas partout, plus vif quand la zone est large. En rouge : verdict contredit par le trajet suivi.',
+  },
+  diagnosticState: { preparing: 'Le moteur en préparation se compile. L’image reste celle d’AETHER.', refused: 'Cette carte graphique refuse le moteur en préparation. L’image reste celle d’AETHER.' },
   dock: { pause: 'Suspendre le temps', resume: 'Relancer le temps', labels: 'Nommer ce que l’on voit', short: { pause: 'Pause', resume: 'Reprendre', labels: 'Repères' } },
 };
 

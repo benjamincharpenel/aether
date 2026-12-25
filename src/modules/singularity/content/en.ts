@@ -177,5 +177,12 @@ export const en: SingularityCopy = {
     clock: 'Here, {v} min go by while 1 h passes far away',
   },
   diagnostic: 'Engine in preparation, rotation {v}. The values and texts on display are still those of a black hole at rest. In magenta: light whose path is not resolved.',
+  diagnosticLook: {
+    fixed: 'Fixed exposure: brightness can be compared from one rotation to another.',
+    camera: 'Exposure adapted to the light received, like a camera: brightness can no longer be compared from one view to another.',
+    aether: 'Contrast of the disk softened. An artistic choice, not a computation.',
+    doubt: 'Trust in the picture. In blue: edge of the shadow, smoothed. In amber: pixel where the direct verdict does not settle everything, brighter when the zone is wide. In red: verdict contradicted by the path followed.',
+  },
+  diagnosticState: { preparing: 'The engine in preparation is compiling. The picture is still that of AETHER.', refused: 'This graphics card refuses the engine in preparation. The picture is still that of AETHER.' },
   dock: { pause: 'Pause time', resume: 'Resume time', labels: 'Name what you see', short: { pause: 'Pause', resume: 'Resume', labels: 'Labels' } },
 };

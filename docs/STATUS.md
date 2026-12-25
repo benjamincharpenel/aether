@@ -10,6 +10,8 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **RESONANCE 0, v0.3.0-dev.8, validée par le fondateur le 24 décembre 2026** ([AUDIO.md](AUDIO.md)) : AETHER et GENESIS en playlist, panneau du son, E-24 corrigé, Codespaces ([CODESPACES.md](CODESPACES.md)). **Les deux morceaux sont dans le dépôt, public (E-25), par décision du fondateur, et exclus des versions diffusables (E-26).**
 
+**Étape D.2, v0.3.0-dev.9, terminée et en attente de validation** ([KERR_D2.md](singularity-ii/KERR_D2.md)) : anneau lissé et stable, vue de confiance, repli si la carte refuse le shader, trois traitements de l'éclat à départager. Toujours derrière `#debug`.
+
 ## Fonctionne
 
 - Introduction, approche, interface complète en français et en anglais.
@@ -29,9 +31,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 460 sur 460, dont 104 pour Kerr, 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
+| Tests unitaires | 463 sur 463, dont 107 pour Kerr, 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
 | Build de production | Réussi. 605 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 65 sur 65, dont 7 avec les vrais morceaux |
+| Scénarios de bout en bout, Chromium | 67 sur 67, dont 7 avec les vrais morceaux |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation, ni pendant les transitions |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
@@ -88,4 +90,4 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 ## Prochaine étape conseillée
 
-**D.2, dont RESONANCE 0 validée ouvre la voie, et qui n'est pas commencée** : lissage de l'anneau et des contours, repli, et trois traitements de l'éclat à comparer. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de D.2 par ChatGPT, choix d'un traitement de l'éclat par le fondateur, puis validation. **D.3 n'est pas commencée** : passage éventuel du moteur principal, repères et mesures qui suivent la rotation. Aucune mesure matérielle ne la conditionne. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

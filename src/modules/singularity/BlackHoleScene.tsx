@@ -37,6 +37,19 @@ export function BlackHoleScene() {
     if (rotating) void import('./KerrMaterial').then((m) => setKerr(() => m.KerrMaterial));
   }, [rotating]);
   const kerr = useDisposable(useMemo(() => (rotating && Kerr && hole ? () => new Kerr(hole) : null), [rotating, Kerr, hole]));
+  const drawing = useDiagnostic((s) => s.engine === 'drawing');
+  useEffect(() => {
+    if (!kerr) return;
+    let left = false;
+    useDiagnostic.setState({ engine: 'preparing' });
+    void kerr.prepare(gl).then((accepted) => {
+      if (!left) useDiagnostic.setState({ engine: accepted ? 'drawing' : 'refused' });
+    });
+    return () => {
+      left = true;
+      useDiagnostic.setState({ engine: 'off' });
+    };
+  }, [kerr, gl]);
 
   useFrame(({ camera }, delta) => {
     if (!hole) return;
@@ -51,11 +64,14 @@ export function BlackHoleScene() {
       params.paused ? 0 : dt * params.timeRate,
     );
     const { quality } = useSettings.getState();
-    const { spin } = useDiagnostic.getState();
-    if (spin !== null) kerr?.update(spin, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt);
+    const { spin, engine, brightness, doubt } = useDiagnostic.getState();
+    if (spin !== null && engine === 'drawing') {
+      kerr?.update(spin, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt, { brightness, doubt });
+      if (brightness === 'camera' && !doubt) kerr?.adapt(gl, dt);
+    }
     postSettings.exposure = params.exposure;
     postSettings.bloom = params.bloom * BLOOM_GAIN;
   });
 
-  return hole ? <FullscreenMesh material={kerr?.material ?? hole.material} /> : <SkyBackdrop />;
+  return hole ? <FullscreenMesh material={drawing && kerr ? kerr.material : hole.material} /> : <SkyBackdrop />;
 }
