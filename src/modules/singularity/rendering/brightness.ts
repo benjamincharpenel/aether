@@ -1,20 +1,13 @@
 /**
  * Three ways of showing a disk whose brightness changes ten thousandfold with the rotation. All three start from the
- * same computed light; none of them reaches the light paths, the shifts or the flux themselves. To be compared by the
- * founder: docs/singularity-ii/KERR_D2.md.
+ * same computed light; none of them reaches the light paths, the shifts or the flux themselves. `camera` acts on the
+ * whole picture, sky included; `aether` on the contrast between the rings of the disk; `fixed` on nothing. Compared,
+ * then chosen by the founder: docs/singularity-ii/KERR_D2.md.
  */
+import type { Brightness } from '@/core/brightness';
 import type { LengthM } from '@/core/physics/units';
 import { diskTable, readTable, type DiskTable } from './diskTable';
 
-/**
- * - `fixed`: the exposure of the hole at rest, whatever the rotation. The scientific reference.
- * - `camera`: opens and closes like a camera, from the light received. Sky included.
- * - `aether`: compresses the contrast between the rings of the disk. An interpretation.
- */
-export const BRIGHTNESS = ['fixed', 'camera', 'aether'] as const;
-export type Brightness = (typeof BRIGHTNESS)[number];
-
-/** What the diagnostic access asks for, besides the spin. */
 export interface KerrLook {
   brightness: Brightness;
   /** Paints how far the picture can be trusted, instead of the hole. */

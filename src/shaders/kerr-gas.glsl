@@ -16,6 +16,17 @@ float frequencyRatio(float r, Photon photon) {
   return photon.energy / (clock * (1.0 - rate * photon.lambda));
 }
 
+// The same ratio in two factors, to be switched off one at a time. The split is a convention, and the usual one without
+// rotation: gravitation is what light from an observer without angular momentum would undergo, apart from its direction;
+// the rest is the motion of the gas, dragging included. Another choice of observer would share them otherwise.
+vec2 frequencyParts(float r, Photon photon) {
+  float q = inversesqrt(r), q2 = q * q, q3 = q * q2, a2 = uSpin * uSpin;
+  float lapse = sqrt((1.0 - 2.0 * q2 + a2 * q2 * q2) / (1.0 + q2 * q2 * a2 * (1.0 + 2.0 * q2)));
+  float clock = (1.0 + uSpin * q3) / sqrt(orbitRoom(q));
+  float rate = q3 / (1.0 + uSpin * q3);
+  return vec2(photon.energy * lapse, 1.0 / (clock * lapse * (1.0 - rate * photon.lambda)));
+}
+
 // Flux over its greatest value, for r beyond the inner edge: readTable().
 float kerrDiskFlux(float r) {
   float edge = uKerrDisk.x, xi = sqrt(edge / r);

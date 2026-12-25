@@ -33,13 +33,15 @@ export const kerrShader = frame
 
 /**
  * Step, close to an angle, and most steps a ray may take. No ray of the 55 296 of research/kerr/d/checks.mjs, seen
- * from 2 to 60 r_s, needs more: the budget is there for light that circles, and such light is then said to be unknown.
+ * from 2 to 60 r_s, needs more than half of it: the budget is there for light that circles, and such light is then said
+ * to be unknown. Nobody else pays for it. Twice that of phase D.2, which left two pixels without an answer at Low quality
+ * and 0.998 (research/kerr/d3/lost.mjs).
  * Samples: rays across the edge of the shadow, for the pixels it crosses. Beyond eight little is left to gain
  * (research/kerr/d2/edge.mjs).
  */
 export const KERR_STEPS: Record<QualityLevel, { step: number; budget: number; samples: number }> = {
-  low: { step: 0.2, budget: 150, samples: 4 },
-  medium: { step: 0.15, budget: 200, samples: 6 },
-  high: { step: 0.1, budget: 300, samples: 8 },
-  ultra: { step: 0.07, budget: 400, samples: 12 },
+  low: { step: 0.2, budget: 300, samples: 4 },
+  medium: { step: 0.15, budget: 400, samples: 6 },
+  high: { step: 0.1, budget: 600, samples: 8 },
+  ultra: { step: 0.07, budget: 800, samples: 12 },
 };

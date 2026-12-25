@@ -60,6 +60,15 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 - Fermer ramène exactement où l'on était. Retour ramène à la carte ouverte, avec le focus.
 - Retour est un bouton à part, avec son mot, jamais une icône dans le champ de recherche. Échap efface d'abord la recherche, puis ferme.
 
+## Rotation du trou noir
+
+- **« Rotation »**, jamais « spin » hors du niveau Expert. Un nom avant un nombre : « Rapide, dans le sens du disque », puis +0,9.
+- Six rotations remarquables à une flèche de distance, sans six boutons. Le retour à zéro est toujours au même endroit.
+- **Ce n'est pas un trou noir qui accélère** : la phrase est sous le curseur, aux trois niveaux.
+- Une valeur devenue impossible ne disparaît pas en silence : on dit ce qui était demandé, ce qui est appliqué, et que le choix reviendra.
+- Un réglage que la machine ne peut pas suivre est retiré et expliqué, jamais laissé sans effet.
+- Le traitement de la lumière est un réglage d'image : même place dans Paramètres et dans Réglages visuels, un seul choix.
+
 ## Son et vitesse
 
 - **Jamais de son sans geste.** L'entrée active le son, l'écran le dit avant, et « Entrer en silence » est juste à côté. Pas de fenêtre. La touche `S` coupe et remet ; le bouton ouvre un petit panneau, dont l'interrupteur est la première commande.

@@ -38,15 +38,15 @@ flowchart LR
 | **Dépend de** | B, C, et leur validation technique |
 | **Risques** | Compilation sous Direct3D ; cartes intégrées ; éclat du disque à spin élevé |
 | **Acceptation** | Zéro rayon mal classé ; centile 99 sous un demi-pixel ; 19 vues de référence identiques au bit près pour le shader actuel ; coût comparé à l'actuel en rendu logiciel, annoncé comme tel. **Avant publication seulement** : 60 images par seconde sur la RTX en 3440 × 1440, mesurées |
-| **Visible** | Derrière `#debug` seulement |
+| **Visible** | Derrière `#debug` jusqu'à D.2 ; dans l'application depuis D.3 |
 
 **Découpage**
 
 | Étape | Contenu | État |
 | --- | --- | --- |
 | **D.1** | Trajets, événements, verdict, décalage de fréquence et flux dans le shader ; validation face au processeur ; accès de diagnostic | Validée comme diagnostic, avec E-24 corrigé |
-| **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Terminée, à valider : [KERR_D2.md](KERR_D2.md) |
-| **D.3** | Passage du moteur principal, si les images le justifient ; repères, étiquettes et mesures qui suivent la rotation | Proposée |
+| **D.2** | **D'abord le scintillement de l'anneau** : anneau et contours lissés, stables en mouvement ; doute du verdict visible dans le mode diagnostic ; compilation refusée et repli ; trois traitements de l'éclat, à comparer sur images | Validée, traitement AETHER par défaut : [KERR_D2.md](KERR_D2.md) |
+| **D.3** | Moteur de Kerr au cœur de l'application ; curseur Rotation ; bord du disque ; repères, mesures et textes qui suivent la rotation ; E-24 consolidé, E-27 | Terminée, à valider : [KERR_D3.md](KERR_D3.md) |
 
 **Trois traitements visuels à comparer**, demandés par le fondateur. Mêmes calculs physiques pour les trois, mêmes vues, mêmes spins (0 ; 0,5 ; 0,9 ; 0,998 ; −0,9) :
 
@@ -56,7 +56,7 @@ flowchart LR
 | 2. Exposition photographique adaptative | Comme un appareil photo : elle suit la lumière reçue, avec une loi écrite et des bornes | L'éclat d'une vue à l'autre ne se compare plus |
 | 3. Interprétation artistique AETHER | Une compression des contrastes choisie, propre à AETHER | Choix artistique, réglable, séparé du modèle |
 
-À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Fait en D.2 ; le choix reste au fondateur.**
+À fournir pour chacun : les images, la courbe appliquée, ce qu'elle fait à un point de référence, et la phrase de l'onglet Modèle. L'intervention artistique vit après le calcul, jamais dedans. **Fait en D.2 ; choix du fondateur : AETHER par défaut, les deux autres offerts.**
 
 **E-22 est résolu** (C.2.1) : la hauteur au-dessus de l'horizon est une donnée, Δ est un produit, et un bord que l'arrondi cache est rendu comme un encadrement. Le shader de D devra suivre la même règle en simple précision.
 
@@ -71,7 +71,9 @@ flowchart LR
 | **Risques** | Transformer AETHER en calculateur |
 | **Acceptation** | 49 scénarios et les nouveaux ; accessibilité ; validation artistique du fondateur |
 
-## Spécifications de l'expérience (phase E, rien n'est développé)
+## Spécifications de l'expérience (phase E)
+
+> D.3 a déjà livré le curseur, ses six rotations remarquables, le retour à zéro, les repères et les articles de base. **Restent à faire ici** : la comparaison avant et après, le schéma de l'entraînement, et les questions du niveau Découverte qui n'ont pas encore leur article.
 
 **Lumière de retour, à dire au visiteur à rotation élevée.** Référence : Li, Zimmerman, Narayan et McClintock 2005, arXiv astro-ph/0411583, partie 3.1 lue. 1,7 % de l'énergie émise revient sur le disque à spin nul, 27 % à 0,9999. AETHER retrouve 1,68 % et 24,6 %, sans réémission. Ne jamais mélanger énergie et nombre de photons, ni première interception et disque transparent : [ACCRETION_VISUAL.md](ACCRETION_VISUAL.md), § 8.
 

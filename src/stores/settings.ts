@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { BRIGHTNESS, type Brightness } from '@/core/brightness';
 import { QUALITY_PRESETS, type QualitySetting } from '@/core/quality';
 import { LANGUAGES, type Language } from '@/i18n/types';
 import { LEVELS, type Level } from '@/knowledge/types';
@@ -13,6 +14,8 @@ interface SettingsState {
   /** Depth of every explanation. */
   level: Level;
   quality: QualitySetting;
+  /** How the light of the scene is shown. Changes no measured value. */
+  light: Brightness;
   motion: MotionSetting;
   /** Volumes from 0 to 1: everything, then each family of sound. */
   volume: number;
@@ -46,6 +49,7 @@ const VALID = {
   language: oneOf(...LANGUAGES),
   level: oneOf(...LEVELS),
   quality: oneOf('auto', ...Object.keys(QUALITY_PRESETS)),
+  light: oneOf(...BRIGHTNESS),
   motion: oneOf('system', 'full', 'reduced'),
   volume: between(0, 1),
   music: between(0, 1),
@@ -66,6 +70,7 @@ export const useSettings = create<SettingsState>()(
       language: browserLanguage(),
       level: 'discovery',
       quality: 'auto',
+      light: 'aether',
       motion: 'system',
       volume: 0.6,
       music: 0.8,
@@ -89,7 +94,7 @@ export const useSettings = create<SettingsState>()(
           (VALID[key](stored[key]) ? stored[key] : current[key]) as SettingsState[K];
         return {
           ...current,
-          language: pick('language'), level: pick('level'), quality: pick('quality'), motion: pick('motion'), volume: pick('volume'),
+          language: pick('language'), level: pick('level'), quality: pick('quality'), light: pick('light'), motion: pick('motion'), volume: pick('volume'),
           music: pick('music'), ambience: pick('ambience'), signs: pick('signs'), quiet: pick('quiet'), pace: pick('pace'),
           material: pick('material'), rest: pick('rest'), travel: pick('travel'), values: pick('values'),
         };

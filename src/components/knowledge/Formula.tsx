@@ -43,6 +43,8 @@ export function Formula({ id }: { id: FormulaId }) {
   const root = useRef<HTMLDivElement>(null);
   const f = formula(id);
   const outcome = result(id, values);
+  // A law of the hole at rest says nothing of one that rotates: no number then, and the reason why.
+  const silent = f.atRest && values.spin !== 0;
 
   // Lights up the symbol in the formula. KaTeX owns this markup, hence the direct access.
   useEffect(() => {
@@ -70,13 +72,13 @@ export function Formula({ id }: { id: FormulaId }) {
       </div>
       <ul className={css.symbols} aria-label={copy.legend}>
         {symbolsOf(id).map((s) => {
-          const value = symbolValue(s, values, lang);
+          const value = silent ? null : symbolValue(s, values, lang);
           return (
             <li key={s} data-row={s} data-active={active === s} onPointerEnter={() => setActive(s)} onPointerLeave={() => setActive(null)}>
               <span className={css.symbol} aria-hidden>
                 <Tex tex={symbol(s).tex} plain={s} />
               </span>
-              <Explain entry={symbol(s).entry} measure={explained(s, values)}>
+              <Explain entry={symbol(s).entry} measure={silent ? undefined : explained(s, values)}>
                 <Rich text={symbol(s).name[lang]} />
               </Explain>
               {value && (
@@ -88,7 +90,8 @@ export function Formula({ id }: { id: FormulaId }) {
           );
         })}
       </ul>
-      {f.computable && (
+      {silent && <p className={css.small}>{copy.atRest}</p>}
+      {f.computable && !silent && (
         <div className={css.computation}>
           <h5>{live ? copy.now : copy.example}</h5>
           <div className={css.equation}>

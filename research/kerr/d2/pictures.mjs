@@ -20,24 +20,24 @@ const VIEWS = { face: { polar: 82, distance: 23 }, pres: { polar: 82, distance: 
 const save = (name, url) => writeFileSync(`${out}/${name}.png`, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
 /** Draws, and says what the picture holds: mean and percentiles of the light, white pixels, gain and compression. */
 const shoot = (options) => page.evaluate((o) => {
-  const { stage, canvas } = window.compare;
+  const { stage, canvas, tally } = window.compare;
   stage.draw({ inner: 3, profile: 'kerr', quality: 'high', width: 1720, height: 720, ...o });
   const url = canvas.toDataURL('image/png');
   const l = stage.light(), s = stage.screen();
   const y = new Float32Array(l.length / 3);
-  let [sum, white, magenta, red, amber] = [0, 0, 0, 0, 0];
+  let [sum, white] = [0, 0];
   for (let i = 0; i < y.length; i++) {
     const [r, g, b] = [l[3 * i], l[3 * i + 1], l[3 * i + 2]];
     y[i] = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     sum += y[i];
     if (Math.min(s[4 * i], s[4 * i + 1], s[4 * i + 2]) >= 235) white++;
-    if (r === 4 && g === 0 && b === 4) magenta++;
-    if (r === 4 && g === 0 && b === 0) red++;
-    if (g > 0 && b === 0 && Math.abs(g / r - 0.45) < 0.01) amber++;
   }
   y.sort();
   const u = stage.kerr().material.uniforms;
-  return { url, mean: sum / y.length, median: y[y.length >> 1], p99: y[Math.floor(0.99 * y.length)], white, magenta, red, amber, pixels: y.length, gain: u.uGain.value, compression: u.uCompression.value };
+  const [gain, compression] = [u.uGain.value, u.uCompression.value];
+  // Counted in the report of the engine, never in the colours: E-27.
+  const { unknown, contradicted, undecided } = tally(stage.report({ inner: 3, quality: 'high', width: 1720, height: 720, ...o }));
+  return { url, mean: sum / y.length, median: y[y.length >> 1], p99: y[Math.floor(0.99 * y.length)], white, unknown, contradicted, undecided, pixels: y.length, gain, compression };
 }, options);
 let result = {};
 if (what === 'brightness') {

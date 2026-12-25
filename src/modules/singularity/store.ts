@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { MAX_SPIN } from '@/core/physics/units';
 import type { PhenomenonId } from './content/types';
 
 /** Parameters with a physical meaning in the model. */
@@ -7,6 +8,10 @@ export interface PhysicalParams {
   mass: number;
   /** Luminosity over the Eddington luminosity. */
   eddington: number;
+  /** Rotation, positive in the direction of the disk. One steady hole after another, never one that spins up. */
+  spin: number;
+  /** The inner edge of the disk follows the last stable orbit; otherwise it is `innerRadius`. See diskEdge.ts. */
+  edgeFollows: boolean;
   /** Disk radii, in r_s. */
   innerRadius: number;
   outerRadius: number;
@@ -43,6 +48,8 @@ export type Params = PhysicalParams & EffectParams & OverlayParams & VisualParam
 export const DEFAULT_PARAMS: Params = {
   mass: 4.3e6,
   eddington: 0.1,
+  spin: 0,
+  edgeFollows: true,
   innerRadius: 3,
   outerRadius: 15,
   lensing: true,
@@ -64,6 +71,8 @@ export const DEFAULT_PARAMS: Params = {
 export const RANGES = {
   mass: [3, 1e10],
   eddington: [0.001, 1],
+  spin: [-MAX_SPIN, MAX_SPIN],
+  /** The lower bound follows the rotation: see the Experiment tab. */
   innerRadius: [3, 9],
   outerRadius: [10, 28],
   temperature: [2500, 14000],
@@ -75,7 +84,7 @@ export const RANGES = {
   stars: [0, 3],
 } as const satisfies Partial<Record<keyof Params, readonly [number, number]>>;
 
-interface SingularityState extends Params {
+export interface SingularityState extends Params {
   paused: boolean;
   /** Phenomenon whose explanation is open; its labels are shown on the scene. */
   phenomenon: PhenomenonId | null;

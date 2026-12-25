@@ -17,6 +17,7 @@ export const PHENOMENA = [
   'isco',
   'gravitationalRedshift',
   'timeDilation',
+  'rotatingBlackHole',
 ] as const satisfies readonly ConceptId[];
 export type PhenomenonId = (typeof PHENOMENA)[number];
 

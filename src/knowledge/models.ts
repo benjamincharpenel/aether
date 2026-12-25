@@ -30,8 +30,6 @@ export interface ModelRecord {
   /** Module it belongs to; `common` when several can use it. */
   module: 'singularity' | 'common';
   nature: Nature;
-  /** Written and tested, but nothing on screen uses it yet. Said wherever the record is shown. */
-  prepared?: true;
   title: Localized<string>;
   /** The phenomenon it stands for. */
   represents: Localized<string>;
@@ -62,14 +60,14 @@ const eq = (text: string, tex: string, en: { text: string; tex: string } = { tex
 });
 const EYE = t('L’accord à l’œil avec des images publiées n’est pas une vérification.', 'Looking like published images is not a verification.');
 
-export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience', 'kerrOrbits', 'kerrObservers', 'kerrLight'] as const;
+export const MODEL_IDS = ['lightPaths', 'farField', 'thinDisk', 'diskLayer', 'shifts', 'colours', 'clocks', 'guides', 'stars', 'milkyWay', 'figures', 'ambience', 'kerrOrbits', 'kerrObservers', 'kerrLight', 'lightTreatment'] as const;
 export type ModelId = (typeof MODEL_IDS)[number];
 
 export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
   lightPaths: {
     module: 'singularity', nature: 'theory',
-    title: t('Trajets de la lumière', 'Paths of light'),
-    represents: t('La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation.', 'The bending of light, the shadow and the photon ring around a non-rotating black hole.'),
+    title: t('Trajets de la lumière, moteur sans rotation', 'Paths of light, engine without rotation'),
+    represents: t('La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation. C’est le premier moteur d’AETHER. Il dessine pendant que l’autre se prépare, prend le relais si la carte graphique refuse la rotation, et sert de référence de comparaison.', 'The bending of light, the shadow and the photon ring around a non-rotating black hole. This is the first engine of AETHER. It draws while the other one is being prepared, takes over if the graphics card refuses rotation, and serves as a reference for comparison.'),
     equations: [
       eq('x″ = −(3/2) r_s h² x/|x|⁵, h = |x × x′|', String.raw`\mathbf{x}''=-\frac{3}{2}\,r_s\,h^2\,\frac{\mathbf{x}}{|\mathbf{x}|^5},\quad h=|\mathbf{x}\times\mathbf{x}'|`),
       eq('|x′|² = 1 + h²/r³ (r_s = 1)', String.raw`|\mathbf{x}'|^2=1+\frac{h^2}{r^3}\quad(r_s=1)`),
@@ -101,7 +99,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       { file: 'tests/e2e/scenarios.mjs', title: 'physics: the rendered shadow has the size predicted by general relativity' },
     ],
     testLimits: [t('Les tests portent sur le double TypeScript de l’intégrateur ; sur l’image, seule la taille de l’ombre est mesurée, à 12 et 23 r_s, à 3 % près.', 'Tests run on the TypeScript twin of the integrator; on the image, only the size of the shadow is measured, at 12 and 23 r_s, within 3 %.'), EYE],
-    since: '0.1.0', changed: '0.1.0',
+    since: '0.1.0', changed: '0.3.0',
   },
   farField: {
     module: 'singularity', nature: 'approximation',
@@ -115,7 +113,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     sources: ['perlick2022', 'luminet1979'],
     assumptions: [t('Champ faible : b très grand devant r_s.', 'Weak field: b much larger than r_s.')],
     validity: [
-      t('Utilisé pour l’image hors d’une sphère d’au moins 20 r_s, où ne reste qu’une petite part de la déviation.', 'Used for the image outside a sphere of at least 20 r_s, where only a small part of the bending is left.'),
+      t('Moteur sans rotation seulement : utilisé pour l’image hors d’une sphère d’au moins 20 r_s, où ne reste qu’une petite part de la déviation.', 'Engine without rotation only: used for the image outside a sphere of at least 20 r_s, where only a small part of the bending is left.'),
       t('Pour un rayon entier, la formule donne 15 % de moins que le calcul exact à b = 10 r_s (0,200 rad au lieu de 0,236), 1,5 % à 100 r_s.', 'For a whole ray, the formula gives 15 % less than the exact computation at b = 10 r_s (0.200 rad instead of 0.236), 1.5 % at 100 r_s.'),
     ],
     simplifications: [t('Premier ordre seulement.', 'First order only.')],
@@ -152,11 +150,11 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     validity: [
       t('De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.', 'From about 1 to 30 % of the Eddington limit. The upper bound rests on an opened source; the lower one is common usage, without a source checked here.'),
       t('Les réglages d’AETHER vont plus loin que ce domaine, de 0,1 % à 100 % de la limite d’Eddington, pour laisser essayer. L’application le signale. Leurs bornes sont un choix, pas une limite de la physique.', 'The settings of AETHER go beyond this range, from 0.1 % to 100 % of the Eddington limit, to let you try. The application says so. Their bounds are a choice, not a limit of physics.'),
-      t('Bord interne à 3 r_s, la dernière orbite stable : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.', 'Inner edge at 3 r_s, the last stable orbit: the case of the papers. Farther out, it is an approximation: the gas there still circles without falling, and the model does not say what stops the disk.'),
+      t('Bord interne sur la dernière orbite stable, à 3 r_s sans rotation : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.', 'Inner edge on the last stable orbit, at 3 r_s without rotation: the case of the papers. Farther out, it is an approximation: the gas there still circles without falling, and the model does not say what stops the disk.'),
     ],
     simplifications: [
-      t('La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation.', 'The luminosity counts all the light given off. A small part falls into the black hole: less than 1 % without rotation.'),
-      t('La lumière que le disque se renvoie n’est pas ajoutée : 1,7 % de l’énergie émise, sans rotation et avec un bord à 3 r_s.', 'The light that the disk sends back onto itself is not added: 1.7 % of the energy given off, without rotation and with an edge at 3 r_s.'),
+      t('La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation, 5 % à 0,998 d’après Thorne (1974).', 'The luminosity counts all the light given off. A small part falls into the black hole: less than 1 % without rotation, 5 % at 0.998 according to Thorne (1974).'),
+      t('La lumière que le disque se renvoie n’est pas ajoutée : 1,7 % de l’énergie émise sans rotation, 27 % à 0,9999 d’après Li et al. (2005). Près de la rotation maximale, l’éclat du bord interne est donc à prendre avec réserve.', 'The light that the disk sends back onto itself is not added: 1.7 % of the energy given off without rotation, 27 % at 0.9999 according to Li et al. (2005). Near the maximal rotation, the brightness of the inner edge is therefore to be taken with caution.'),
     ],
     uncertainties: [
       t('La température affichée est celle du modèle, pas une mesure. Elle situe un domaine (rayons X, ultraviolet, visible).', 'The temperature displayed is that of the model, not a measurement. It tells a range (X-rays, ultraviolet, visible).'),
@@ -167,7 +165,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       t('Écoulements chauds à faible débit, comme celui de Sagittarius A*.', 'Hot flows at low accretion rates, such as that of Sagittarius A*.'),
     ],
     artistic: [t('La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.', 'The temperature used for the hue on screen is a visual setting, distinct from this one. The image only takes from the model how the light is spread.'),
-      t('Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.', 'The brightest point is always brought back to the same level, whatever the mass, the luminosity and the inner edge. Brightness on screen therefore does not tell which of two disks is more powerful: the computed values do.')],
+      t('Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la rotation, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.', 'The brightest point is always brought back to the same level, whatever the mass, the rotation, the luminosity and the inner edge. Brightness on screen therefore does not tell which of two disks is more powerful: the computed values do.')],
     tests: [
       { file: 'tests/unit/accretion.test.ts', title: 'is that of the conservation laws, integrated in 34 digits from the metric alone' },
       { file: 'tests/unit/accretion.test.ts', title: 'agrees with the numbers printed by Luminet (1979) and Thorne (1974)' },
@@ -190,9 +188,10 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     formulas: ['orbitalSpeed', 'period', 'isco'],
     sources: ['bardeen1972', 'carroll1997', 'shakura1973'],
     assumptions: [t('Orbites circulaires, dans un seul plan, jusqu’au bord interne.', 'Circular orbits, in a single plane, down to the inner edge.')],
-    validity: [t('Bord interne à 3 r_s ou plus : plus près, les orbites circulaires sont instables.', 'Inner edge at 3 r_s or more: closer in, circular orbits are unstable.')],
+    validity: [t('Bord interne sur la dernière orbite stable ou plus loin : plus près, les orbites circulaires sont instables. Les deux dernières équations valent sans rotation ; les orbites avec rotation ont leur propre fiche.', 'Inner edge on the last stable orbit or farther out: closer in, circular orbits are unstable. The last two equations hold without rotation; orbits with rotation have their own record.')],
     simplifications: [
-      t('Couche gaussienne d’épaisseur proportionnelle au rayon, d’opacité réglable, sans transfert radiatif.', 'Gaussian layer of thickness proportional to the radius, of adjustable opacity, without radiative transfer.'),
+      t('Avec le moteur principal, la lumière traverse le disque en un point de son plan : son épaisseur est ignorée. Le moteur sans rotation garde une couche gaussienne d’épaisseur proportionnelle au rayon.', 'With the main engine, light crosses the disk at one point of its plane: its thickness is ignored. The engine without rotation keeps a Gaussian layer of thickness proportional to the radius.'),
+      t('Opacité réglable, sans transfert radiatif.', 'Adjustable opacity, without radiative transfer.'),
       t('Le retard de la lumière est ignoré : tout le disque est montré au même instant.', 'The delay of light is ignored: the whole disk is shown at one instant.'),
       t('La texture est renouvelée par fondu, pour ne pas s’enrouler sans fin.', 'The texture is renewed by cross-fading, so that it does not wind up forever.'),
     ],
@@ -220,7 +219,11 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     formulas: ['doppler', 'redshift'],
     sources: ['luminet1979', 'bardeen1972', 'carroll1997', 'james2015'],
     assumptions: [t('Gaz en orbite circulaire, observateur immobile, corps noir d’intensité isotrope dans le repère local du gaz.', 'Gas on circular orbits, observer at rest, blackbody of isotropic intensity in the local frame of the gas.')],
-    validity: [t('Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique.', 'Exact within the model. As soon as a switch is off, the image matches no physical situation.')],
+    validity: [
+      t('La première équation est celle d’un trou noir sans rotation. Avec rotation, le facteur total vient des orbites et de l’observateur en rotation, et redonne celle-ci à rotation nulle.', 'The first equation is that of a black hole without rotation. With rotation, the total factor comes from the orbits and the observer of the rotating case, and gives this one back at zero rotation.'),
+      t('Partager ce facteur entre gravitation et effet Doppler est une convention. Celle d’AETHER : la gravitation est le ralentissement d’un observateur sans moment cinétique, à l’endroit du gaz ; tout le reste, entraînement de l’espace compris, est l’effet Doppler. Seul le produit des deux se mesure.', 'Sharing this factor between gravitation and the Doppler effect is a convention. That of AETHER: gravitation is the slowing down of an observer without angular momentum, where the gas is; all the rest, dragging of space included, is the Doppler effect. Only the product of the two can be measured.'),
+      t('Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique : c’est une expérience pédagogique.', 'Exact within the model. As soon as a switch is off, the image matches no physical situation: this is a teaching experiment.'),
+    ],
     simplifications: [], uncertainties: [],
     absent: [t('Mouvement propre de la caméra.', 'Motion of the camera itself.')],
     artistic: [t('Les couleurs partent d’une teinte choisie : elles montrent le sens du décalage, pas une couleur mesurée.', 'Colours start from a chosen hue: they show the direction of the shift, not a measured colour.')],
@@ -260,16 +263,17 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     represents: t('Le temps qui s’écoule moins vite près du trou noir.', 'Time running slower near the black hole.'),
     equations: [
       eq('Δτ/Δt = √(1 − r_s/r)', String.raw`\frac{\Delta\tau}{\Delta t}=\sqrt{1-\frac{r_s}{r}}`),
+      eq('Δτ/Δt = √(1 − 2r/Σ), Σ = r² + a² cos² θ (GM/c² = 1)', String.raw`\frac{\Delta\tau}{\Delta t}=\sqrt{1-\frac{2r}{\Sigma}},\quad\Sigma=r^2+a^2\cos^2\theta\quad(GM/c^2=1)`),
     ],
     formulas: ['timeDilation'],
-    sources: ['schwarzschild1916', 'carroll1997'],
+    sources: ['schwarzschild1916', 'carroll1997', 'bardeen1972'],
     assumptions: [t('Horloge immobile, comme tenue par un moteur.', 'Clock at rest, as if held by an engine.')],
-    validity: [t('Hors de l’horizon.', 'Outside the horizon.')],
+    validity: [t('Hors de l’horizon sans rotation, hors de l’ergosphère avec : plus près, aucune horloge ne peut rester immobile.', 'Outside the horizon without rotation, outside the ergosphere with it: closer in, no clock can stay at rest.')],
     simplifications: [t('Le mouvement de la caméra est ignoré.', 'The motion of the camera is ignored.')],
     uncertainties: [], absent: [t('Horloge en chute libre ou en orbite.', 'Clock in free fall or in orbit.')], artistic: [],
     tests: [{ file: 'tests/unit/knowledge.test.ts', title: 'agrees with the physics that draws the scene' }],
     testLimits: [],
-    since: '0.1.0', changed: '0.2.0',
+    since: '0.1.0', changed: '0.3.0',
   },
   guides: {
     module: 'singularity', nature: 'approximation',
@@ -279,15 +283,18 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       eq('1 − cos α = (1 − cos ψ)(1 − r_s/R)', String.raw`1-\cos\alpha=(1-\cos\psi)\left(1-\frac{r_s}{R}\right)`),
     ],
     formulas: [],
-    sources: ['beloborodov2002'],
-    assumptions: [t('Gaz devant ou à côté du trou noir, pas juste derrière.', 'Gas in front of or beside the black hole, not right behind it.')],
-    validity: [t('R supérieur à 2 r_s.', 'R above 2 r_s.')],
-    simplifications: [t('L’horizon et la sphère de photons sont dessinés à la taille qu’ils auraient sans déviation. Ces cercles situent, ils ne montrent pas ce que l’on verrait.', 'The horizon and the photon sphere are drawn at the size they would have without bending. These circles locate, they do not show what one would see.')],
+    sources: ['beloborodov2002', 'perlick2022'],
+    assumptions: [t('Sans rotation, formule approchée : gaz devant ou à côté du trou noir, pas juste derrière.', 'Without rotation, approximate formula: gas in front of or beside the black hole, not right behind it.')],
+    validity: [
+      t('Sans rotation : R supérieur à 2 r_s.', 'Without rotation: R above 2 r_s.'),
+      t('Avec rotation, la formule n’est plus utilisée : la place d’un nom est cherchée en suivant la lumière, et le contour de l’ombre vient des orbites de la lumière.', 'With rotation, the formula is no longer used: the place of a name is found by following light, and the outline of the shadow comes from the orbits of light.'),
+    ],
+    simplifications: [t('L’horizon et la sphère de photons sont dessinés à la taille qu’ils auraient sans déviation. Ces cercles situent, ils ne montrent pas ce que l’on verrait. Avec rotation, ce ne sont plus des sphères : aucun cercle n’est dessiné.', 'The horizon and the photon sphere are drawn at the size they would have without bending. These circles locate, they do not show what one would see. With rotation, they are no longer spheres: no circle is drawn.')],
     uncertainties: [t('Position des noms : moins de 2 % d’écart dans les cas testés.', 'Position of the names: within 2 % in the cases tested.')],
     absent: [], artistic: [],
-    tests: [{ file: 'tests/unit/annotations.test.ts', title: 'accounts for an observer at %d r_s' }],
+    tests: [{ file: 'tests/unit/annotations.test.ts', title: 'accounts for an observer at %d r_s' }, { file: 'tests/unit/kerr-measures.test.ts', title: 'draw the edge of the shadow where light stops coming, for any spin and any seat' }],
     testLimits: [t('Ces formules ne servent jamais à l’image elle-même.', 'These formulas are never used for the image itself.')],
-    since: '0.1.0', changed: '0.2.0',
+    since: '0.1.0', changed: '0.3.0',
   },
   stars: {
     module: 'common', nature: 'observation',
@@ -359,7 +366,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.1.0', changed: '0.3.0',
   },
   kerrOrbits: {
-    module: 'singularity', nature: 'theory', prepared: true,
+    module: 'singularity', nature: 'theory',
     title: t('Orbites autour d’un trou noir en rotation', 'Orbits around a rotating black hole'),
     represents: t('Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin.', 'How close matter can come without falling, and the energy it gives up on the way.'),
     equations: [
@@ -367,7 +374,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       eq('Ω = 1/(r√r + a)', String.raw`\Omega=\frac{1}{r\sqrt{r}+a}`),
       eq('η = 1 − E', String.raw`\eta=1-E`),
     ],
-    formulas: [],
+    formulas: ['iscoKerr', 'periodKerr', 'horizonKerr'],
     sources: ['bardeen1972', 'thorne1974', 'kerr1963', 'novikovThorne1973'],
     assumptions: [
       t('Trou noir en rotation, sans charge, dans le vide.', 'Rotating black hole, without charge, in vacuum.'),
@@ -380,7 +387,6 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     simplifications: [],
     uncertainties: [t('Le rendement 1 − E est une énergie de liaison. La lumière avalée en retire peu sans rotation, 5 % à rotation maximale.', 'The efficiency 1 − E is a binding energy. The light swallowed takes little of it without rotation, 5 % at maximum rotation.')],
     absent: [
-      t('Température et éclat du disque : calculés aujourd’hui sans rotation.', 'Temperature and brightness of the disk: computed today without rotation.'),
       t('Matière sous la dernière orbite stable.', 'Matter below the last stable orbit.'),
     ],
     artistic: [],
@@ -389,18 +395,18 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
       { file: 'tests/unit/kerr.test.ts', title: 'follows geodesics: u.u = -1, constant E and L from the metric, and the right period' },
       { file: 'tests/unit/kerr.test.ts', title: 'releases what Thorne (1974) prints: 0.0572, 0.318 and 0.423' },
     ],
-    testLimits: [t('Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.', 'No test is about the image: this model is not used there yet.')],
+    testLimits: [],
     since: '0.3.0', changed: '0.3.0',
   },
   kerrObservers: {
-    module: 'singularity', nature: 'theory', prepared: true,
+    module: 'singularity', nature: 'theory',
     title: t('Regarder un trou noir en rotation', 'Looking at a rotating black hole'),
     represents: t('Ce que voit un observateur immobile, et pourquoi il ne peut plus l’être trop près.', 'What an observer at rest sees, and why there is no rest too close.'),
     equations: [
       eq('r_0 = 1 + √(1 − a² cos² θ)', String.raw`r_0=1+\sqrt{1-a^2\cos^2\theta}`),
       eq('β = −ωA sin θ/(Σ√Δ)', String.raw`\beta=-\frac{\omega A\sin\theta}{\Sigma\sqrt{\Delta}}`),
     ],
-    formulas: [],
+    formulas: ['staticLimit'],
     sources: ['bardeen1972', 'james2015'],
     assumptions: [
       t('Observateur principal : immobile par rapport aux étoiles lointaines, comme la caméra d’AETHER.', 'Main observer: at rest with respect to the distant stars, as the camera of AETHER.'),
@@ -422,7 +428,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     since: '0.3.0', changed: '0.3.0',
   },
   kerrLight: {
-    module: 'singularity', nature: 'theory', prepared: true,
+    module: 'singularity', nature: 'theory',
     title: t('Lumière autour d’un trou noir en rotation', 'Light around a rotating black hole'),
     represents: t('Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte.', 'The paths of light when space is dragged along, and the displaced, flattened shadow that follows.'),
     equations: [
@@ -446,7 +452,7 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     uncertainties: [t('Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.', 'Internal derivation: AETHER does not follow these equations as they stand, but an equivalent form, without trouble at the poles. It is checked by formal computation and by two other methods. No physicist has reviewed it, and it is not presented as new.')],
     absent: [t('Retard de la lumière. Lumière que le disque se renvoie.', 'Delay of light. Light that the disk sends back to itself.')],
-    artistic: [t('Trois façons de montrer l’éclat sont à l’essai : exposition fixe, exposition d’appareil photo, contraste adouci. La première est la référence. Aucune ne touche aux trajets, aux décalages ni au flux calculés.', 'Three ways of showing the brightness are being tried: fixed exposure, exposure of a camera, softened contrast. The first is the reference. None touches the paths, the shifts or the flux that are computed.')],
+    artistic: [],
     tests: [
       { file: 'tests/unit/kerr-rays.test.ts', title: 'finds the sky, and the place, the azimuth and the order of every crossing' },
       { file: 'tests/unit/kerr-rays.test.ts', title: 'is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58' },
@@ -456,10 +462,42 @@ export const MODELS: Readonly<Record<ModelId, ModelRecord>> = {
     ],
     testLimits: [
       t('Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.', 'The references were written by the same assistant, with other equations. A shared misunderstanding remains possible.'),
-      t('Un moteur de rendu en préparation suit ces trajets, hors de portée des visiteurs. Il est comparé à une autre méthode, rayon par rayon, sans vraie carte graphique. L’image d’AETHER ne s’en sert pas encore.', 'A rendering engine in preparation follows these paths, out of reach of visitors. It is compared with another method, ray by ray, without a real graphics card. The picture of AETHER does not use it yet.'),
+      t('Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.', 'On the graphics card, the picture is compared with another method, ray by ray, but never yet on a real card: the tests run on a simulated one.'),
+      t('Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne. Au-delà, le pixel est peint en magenta.', 'Right against the edge of the shadow, several rays per pixel are averaged. When the direct verdict does not settle a small share of them, 5 % at most, that share is left out of the average. Beyond, the pixel is painted magenta.'),
     ],
     since: '0.3.0', changed: '0.3.0',
   },
+  lightTreatment: {
+    module: 'singularity', nature: 'artistic',
+    title: t('Traitement de la lumière', 'Treatment of light'),
+    represents: t('Trois façons de montrer le même disque, dont l’éclat change énormément avec la rotation.', 'Three ways of showing the same disk, whose brightness changes enormously with rotation.'),
+    equations: [
+      eq('I → I^k', String.raw`I\to I^{k}`),
+      eq('k = √(ln F₀/ln F_a) ≤ 1', String.raw`k=\sqrt{\frac{\ln F_0}{\ln F_a}}\le 1`),
+      eq('E = 0.7 log₂(0.13/m)', String.raw`E=0.7\,\log_2\frac{0.13}{m}`),
+      eq('−2 ≤ E ≤ 4', String.raw`-2\le E\le 4`),
+    ],
+    formulas: [], sources: [],
+    assumptions: [
+      t('AETHER : k est l’exposant appliqué à l’éclat I du disque. Photographique : E est l’ouverture, en diaphragmes, et m la lumière moyenne de l’image.', 'AETHER: k is the exponent put on the brightness I of the disk. Photographic: E is the aperture, in stops, and m the mean light of the picture.'),
+      t('F₀ et F_a sont les parts d’éclat à 10 r_s, comparées au maximum, sans rotation et avec celle qui est dessinée.', 'F₀ and F_a are the shares of brightness at 10 r_s, compared with the maximum, without rotation and with the one that is drawn.'),
+    ],
+    validity: [
+      t('Les trajets, les décalages, le flux calculé et les valeurs affichées sont les mêmes dans les trois traitements.', 'The paths, the shifts, the computed flux and the values on display are the same in all three treatments.'),
+      t('Le mode Scientifique garde la même exposition : deux rotations s’y comparent. Les deux autres ne le permettent pas.', 'The Scientific one keeps the same exposure: two rotations can be compared in it. The other two do not allow it.'),
+      t('Aucun ne montre ce qu’un œil verrait.', 'None shows what an eye would see.'),
+    ],
+    simplifications: [
+      t('Même en mode Scientifique, le maximum du disque est ramené au même niveau pour chaque rotation : on compare des formes et des contrastes, pas des puissances.', 'Even in the Scientific one, the maximum of the disk is brought back to the same level for each rotation: shapes and contrasts are compared, not powers.'),
+      t('Le spectre est réduit à trois couleurs, à partir d’une teinte choisie. Le halo et la courbe de contraste de l’écran restent.', 'The spectrum is reduced to three colours, from a chosen hue. The glow and the contrast curve for the screen remain.'),
+    ],
+    uncertainties: [], absent: [t('Sensibilité de l’œil, éblouissement, couleurs réelles d’un disque de rayons X.', 'Sensitivity of the eye, glare, true colours of an X-ray disk.')],
+    artistic: [t('Les deux lois sont des choix d’AETHER, retenus après comparaison. Elles n’imitent ni une pellicule ni un capteur précis.', 'Both laws are choices of AETHER, made after comparison. They imitate no particular film or sensor.')],
+    tests: [{ file: 'tests/unit/kerr-shader.test.ts', title: 'softens the contrast more as the rotation grows, by half of what would erase it' }, { file: 'tests/unit/kerr-shader.test.ts', title: 'opens the camera by a written law, within bounds' }],
+    testLimits: [],
+    since: '0.3.0', changed: '0.3.0',
+  },
+
 };
 
 export const isModelId = (id: string): id is ModelId => Object.hasOwn(MODELS, id);

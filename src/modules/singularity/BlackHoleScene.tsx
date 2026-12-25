@@ -1,8 +1,9 @@
 import { useFrame, useThree } from '@react-three/fiber';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PerspectiveCamera } from 'three';
 import { bakeNoise } from '@/core/gpu/textures';
 import { postSettings } from '@/core/postSettings';
+import { spin } from '@/core/physics/units';
 import { AUTO_PRESET, presetFor } from '@/core/quality';
 import { useDisposable } from '@/hooks/useDisposable';
 import { blackbodyLut } from '@/scenes/blackbodyLut';
@@ -12,11 +13,14 @@ import { SKY_ROTATION } from '@/scenes/skyOrientation';
 import { useSettings } from '@/stores/settings';
 import { useStage } from '@/stores/stage';
 import { BlackHoleMaterial } from './BlackHoleMaterial';
-import { useDiagnostic } from './diagnostic';
+import { drawn, useEngine, useEngineName, type EngineName } from './engine';
 import type { KerrMaterial } from './KerrMaterial';
 import { useSingularity } from './store';
 
+const STILL = spin(0);
 const BLOOM_GAIN = 0.55;
+/** One engine takes over from the other this slowly: at rest they show almost, but not quite, the same picture. */
+const TAKEOVER_SECONDS = 0.9;
 
 export function BlackHoleScene() {
   const gl = useThree((s) => s.gl);
@@ -30,26 +34,34 @@ export function BlackHoleScene() {
     }, [sky, noise]),
   );
 
-  // The engine in preparation: downloaded and compiled only when the diagnostic access asks for it.
-  const rotating = useDiagnostic((s) => s.spin !== null);
+  // The engine that knows rotation: downloaded and compiled out of sight while the other one draws.
   const [Kerr, setKerr] = useState<typeof KerrMaterial | null>(null);
   useEffect(() => {
-    if (rotating) void import('./KerrMaterial').then((m) => setKerr(() => m.KerrMaterial));
-  }, [rotating]);
-  const kerr = useDisposable(useMemo(() => (rotating && Kerr && hole ? () => new Kerr(hole) : null), [rotating, Kerr, hole]));
-  const drawing = useDiagnostic((s) => s.engine === 'drawing');
+    import('./KerrMaterial').then(
+      (m) => setKerr(() => m.KerrMaterial),
+      (error: unknown) => {
+        console.warn('[aether] the engine with rotation did not arrive', error);
+        useEngine.setState({ status: 'failed' });
+      },
+    );
+  }, []);
+  const kerr = useDisposable(useMemo(() => (Kerr && hole ? () => new Kerr(hole) : null), [Kerr, hole]));
   useEffect(() => {
     if (!kerr) return;
     let left = false;
-    useDiagnostic.setState({ engine: 'preparing' });
     void kerr.prepare(gl).then((accepted) => {
-      if (!left) useDiagnostic.setState({ engine: accepted ? 'drawing' : 'refused' });
+      if (!left) useEngine.setState({ status: accepted ? 'ready' : 'refused' });
     });
     return () => {
       left = true;
-      useDiagnostic.setState({ engine: 'off' });
+      useEngine.setState({ status: 'preparing' });
     };
   }, [kerr, gl]);
+  const engine = useEngineName();
+  // How much of the picture comes from it. Both draw while it goes from one to the other, and one otherwise.
+  const share = useRef(0);
+  const [settled, setSettled] = useState<EngineName>('schwarzschild');
+  const mixing = settled !== engine;
 
   useFrame(({ camera }, delta) => {
     if (!hole) return;
@@ -64,14 +76,30 @@ export function BlackHoleScene() {
       params.paused ? 0 : dt * params.timeRate,
     );
     const { quality } = useSettings.getState();
-    const { spin, engine, brightness, doubt } = useDiagnostic.getState();
-    if (spin !== null && engine === 'drawing') {
-      kerr?.update(spin, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt, { brightness, doubt });
-      if (brightness === 'camera' && !doubt) kerr?.adapt(gl, dt);
+    if (kerr && (engine === 'kerr' || mixing)) {
+      const { light } = useSettings.getState();
+      const { doubt } = useEngine.getState();
+      kerr.update({ ...params, brightness: light, doubt }, camera as PerspectiveCamera, quality === 'auto' ? AUTO_PRESET : quality, dt);
+      if (light === 'camera') kerr.adapt(gl, dt);
+      drawn.spin = kerr.spin;
+    } else drawn.spin = STILL;
+    if (mixing) {
+      const target = engine === 'kerr' ? 1 : 0;
+      const step = dt / TAKEOVER_SECONDS;
+      share.current = target > share.current ? Math.min(target, share.current + step) : Math.max(target, share.current - step);
+      kerr?.layOver(share.current);
+      if (share.current === target) setSettled(engine);
     }
     postSettings.exposure = params.exposure;
     postSettings.bloom = params.bloom * BLOOM_GAIN;
   });
 
-  return hole ? <FullscreenMesh material={drawing && kerr ? kerr.material : hole.material} /> : <SkyBackdrop />;
+  if (!hole) return <SkyBackdrop />;
+  const both = mixing && kerr !== null;
+  return (
+    <>
+      {(engine === 'schwarzschild' || !kerr || both) && <FullscreenMesh material={hole.material} />}
+      {kerr && (engine === 'kerr' || both) && <FullscreenMesh material={kerr.material} order={1} />}
+    </>
+  );
 }

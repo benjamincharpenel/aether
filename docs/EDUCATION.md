@@ -54,6 +54,8 @@ Une formule est un gabarit où `<X>` désigne un symbole. Le même gabarit donne
 
 Les valeurs viennent du module actif (`ModuleBundle.live`). Sans module, un exemple est utilisé et annoncé comme tel.
 
+Une loi qui ne vaut que sans rotation est marquée `atRest`. Si le trou noir de la scène tourne, elle reste lisible, le dit, et n'affiche aucune valeur.
+
 ## Utiliser le système dans un nouveau module
 
 1. **Afficher une valeur** : `<MeasureRow label="…" entry="lightYear" measure={{ aspect: 'distance', si: metres }} compared />`. Unité, infobulle, conversions et comparaisons suivent.

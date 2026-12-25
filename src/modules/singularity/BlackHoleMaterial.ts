@@ -11,10 +11,11 @@ import {
   type Texture,
 } from 'three';
 import { createFullscreenMaterial } from '@/core/gpu/FullscreenPass';
-import { lengthRs, rsToM, spin } from '@/core/physics/units';
+import { lengthRs, mToRs, rsToM, spin } from '@/core/physics/units';
 import type { QualityPreset } from '@/core/quality';
 import fragmentShader from '@/shaders/blackhole.frag.glsl?raw';
 import type { PhenomenonId } from './content/types';
+import { appliedEdge } from './diskEdge';
 import { diskTableKeeper, TABLE_SIZE } from './rendering/diskTable';
 import type { Params } from './store';
 
@@ -111,7 +112,7 @@ export class BlackHoleMaterial {
     ease(u.uDoppler, p.doppler ? 1 : 0, 3);
     ease(u.uRedshift, p.redshift ? 1 : 0, 3);
     ease(u.uDisk, 1, 1.2);
-    ease(u.uRin, p.innerRadius);
+    ease(u.uRin, mToRs(appliedEdge(p, STILL)));
     this.writeProfile();
     ease(u.uRout, p.outerRadius);
     // Wide enough to hold the disk; beyond, bending is first-order.
@@ -123,8 +124,8 @@ export class BlackHoleMaterial {
     ease(u.uGrid, p.grid ? 1 : 0, 6);
     const k = 1 - Math.exp(-6 * dt);
     const guides = u.uGuides.value;
-    guides.x += ((p.guides || p.phenomenon === 'isco' ? 1 : 0) - guides.x) * k;
-    guides.y += ((p.guides ? 1 : 0) - guides.y) * k;
+    guides.x += ((p.guides || p.phenomenon === 'isco' || p.phenomenon === 'rotatingBlackHole' ? 1 : 0) - guides.x) * k;
+    guides.y += ((p.guides || p.phenomenon === 'rotatingBlackHole' ? 1 : 0) - guides.y) * k;
   }
 
   dispose(): void {

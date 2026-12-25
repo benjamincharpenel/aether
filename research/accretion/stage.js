@@ -2,7 +2,7 @@
  * Draws one picture with the classes of the application itself: sky, black hole, halo, tones. Nothing is imitated.
  * Two materials share the same uniforms; only the profile of the disk differs. Time, noise and grain are frozen.
  */
-import { DataUtils, LinearSRGBColorSpace, NoToneMapping, PerspectiveCamera, Scene, Mesh, WebGLRenderer } from 'three';
+import { CustomBlending, DataUtils, FloatType, LinearSRGBColorSpace, Mesh, NoBlending, NoToneMapping, PerspectiveCamera, Scene, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { bakeSky } from '@/core/gpu/bakeSky';
 import { createFullscreenGeometry, createFullscreenMaterial } from '@/core/gpu/FullscreenPass';
 import { PostPipeline } from '@/core/gpu/PostPipeline';
@@ -54,8 +54,10 @@ export function createStage(canvas) {
    * @param step seconds since the last picture: long, everything is settled; short, the settings are still moving
    * @param flow advance of the gas, in r_s / c
    * @param halo 0 to draw without it
+   * @param edge inner edge of the disk of the Kerr engine, in r_s; its last stable orbit when absent
+   * @param params any other setting of the scene
    */
-  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0, kerr = {}, shift = null, look }) {
+  function draw({ polar, distance, inner, doppler = true, redshift = true, profile = 'new', quality = 'ultra', width, height, step = 1000, flow = 0, halo = 1, spin = 0, kerr = {}, shift = null, look, edge = null, params = {} }) {
     const { hole, materials, pipeline, preset } = prepare(quality);
     gl.setSize(width, height, false);
     const p = (polar * Math.PI) / 180;
@@ -69,14 +71,38 @@ export function createStage(canvas) {
     camera.updateMatrixWorld();
     pipeline.setSize(width, height);
     // A very long step, and no advance of the disk: every parameter is on its target, time stays at its start.
-    hole.update({ ...DEFAULT_PARAMS, innerRadius: inner, doppler, redshift, phenomenon: null }, camera, height, preset, step, flow);
-    if (profile === 'kerr') made.kerr.update(spin, camera, quality, step, look);
+    hole.update({ ...DEFAULT_PARAMS, edgeFollows: false, innerRadius: inner, doppler, redshift, phenomenon: null, ...params }, camera, height, preset, step, flow);
+    if (profile === 'kerr') made.kerr.update({ guides: false, ...params, spin, edgeFollows: edge === null, innerRadius: edge ?? 3, brightness: 'fixed', doubt: false, ...look }, camera, quality, step);
     if (profile === 'kerr' && look?.brightness === 'camera') made.kerr.adapt(gl, step, step > 10);
     if (profile === 'kerr') for (const [name, value] of Object.entries(kerr)) made.kerr.material.uniforms[name].value = value;
     if (profile.startsWith('none')) hole.material.uniforms.uDisk.value = 0;
     mesh.material = profile === 'kerr' ? made.kerr.material : profile === 'noneOld' ? materials.old : (materials[profile] ?? materials.new);
     pipeline.frame = 0; // same grain
     pipeline.render(gl, scene, camera, { exposure: DEFAULT_PARAMS.exposure, bloom: halo * DEFAULT_PARAMS.bloom * BLOOM_GAIN, fade: 1 });
+  }
+
+  /**
+   * What the Kerr engine knows of each pixel of the picture it would draw: numbers, written by the shader before any gain
+   * and read in full precision. Never deduced from a colour (E-27).
+   * @returns per pixel: flags, share of the light left out for want of an answer, distance to the edge and its doubt, in pixels
+   */
+  function report(options) {
+    draw({ ...options, profile: 'kerr' });
+    const { material } = made.kerr;
+    const [w, h] = made.pipeline.resolution;
+    const target = new WebGLRenderTarget(w, h, { type: FloatType, depthBuffer: false });
+    material.uniforms.uShow.value = 2;
+    material.blending = NoBlending;
+    mesh.material = material;
+    gl.setRenderTarget(target);
+    gl.render(scene, camera);
+    const out = new Float32Array(w * h * 4);
+    gl.readRenderTargetPixels(target, 0, 0, w, h, out);
+    gl.setRenderTarget(null);
+    material.uniforms.uShow.value = 0;
+    material.blending = CustomBlending;
+    target.dispose();
+    return out;
   }
 
   const HALF = Float32Array.from({ length: 65536 }, (_, i) => DataUtils.fromHalfFloat(i));
@@ -101,7 +127,19 @@ export function createStage(canvas) {
   const info = () => { const g = gl.getContext(); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); };
   /** Waits for the card, so that a time means something. */
   const finish = () => { const g = gl.getContext(); gl.setRenderTarget(null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
-  return { draw, light, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms, kerr: () => made.kerr };
+  return { draw, light, report, screen, info, finish, memory: () => ({ ...gl.info.memory }), LUMA, space: LinearSRGBColorSpace, uniforms: () => made.hole.material.uniforms, kerr: () => made.kerr };
+}
+
+/** Flags of `report`. */
+export const FLAG = { unknown: 1, contradicted: 2, undecided: 4, smoothed: 8 };
+/** Adds up a report: how many pixels say what, and how much light was left out of those that are smoothed. */
+export function tally(told) {
+  const out = { pixels: told.length / 4, unknown: 0, contradicted: 0, undecided: 0, smoothed: 0, partly: 0, mostLost: 0 };
+  for (let i = 0; i < told.length; i += 4) {
+    for (const [name, bit] of Object.entries(FLAG)) if (told[i] & bit) out[name]++;
+    if (told[i + 1] > 0 && !(told[i] & FLAG.unknown)) { out.partly++; out.mostLost = Math.max(out.mostLost, told[i + 1]); }
+  }
+  return out;
 }
 
 /**

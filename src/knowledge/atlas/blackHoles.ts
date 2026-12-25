@@ -37,17 +37,18 @@ export const BLACK_HOLES = {
         calculated(['carroll1997'], 'Rien ne marque son passage : pour un trou noir géant, un voyageur le franchirait sans rien sentir de particulier.', 'Nothing marks its crossing: for a giant black hole, a traveller would pass it without feeling anything special.', ['formula:tide']),
       ],
       enthusiast: [
-        calculated(['carroll1997'], 'L’horizon des événements est la surface de rayon r_s = 2GM/c². Ce rayon est [[inverseProportion|proportionnel à la masse]] : 2,95 km par [[solarMass|masse solaire]].', 'The event horizon is the surface of radius r_s = 2GM/c². This radius is [[inverseProportion|proportional to mass]]: 2.95 km per [[solarMass|solar mass]].', ['formula:schwarzschildRadius']),
+        calculated(['carroll1997'], 'Sans rotation, l’horizon des événements est la surface de rayon r_s = 2GM/c². Ce rayon est [[inverseProportion|proportionnel à la masse]] : 2,95 km par [[solarMass|masse solaire]].', 'Without rotation, the event horizon is the surface of radius r_s = 2GM/c². This radius is [[inverseProportion|proportional to mass]]: 2.95 km per [[solarMass|solar mass]].', ['formula:schwarzschildRadius']),
         calculated(['carroll1997'], 'À l’approche de l’horizon, une horloge immobile paraît ralentir sans limite pour un observateur lointain, et sa lumière rougit jusqu’à disparaître.', 'Near the horizon, a clock at rest appears to slow down without limit for a distant observer, and its light reddens until it vanishes.'),
         calculated([], 'Les [[tidalForces|forces de marée]] à l’horizon sont d’autant plus faibles que le trou noir est massif : elles varient comme 1/M².', '[[tidalForces|Tidal forces]] at the horizon are weaker for more massive black holes: they vary as 1/M².', ['formula:tide']),
       ],
       expert: [
         calculated(['carroll1997'], 'En r = r_s, le coefficient de dt² s’annule et celui de dr² diverge. C’est une singularité de coordonnées, que d’autres coordonnées font disparaître : la courbure y reste finie. L’horizon est une surface de genre lumière.', 'At r = r_s, the coefficient of dt² vanishes and that of dr² diverges. This is a coordinate singularity, removed by other coordinates: curvature stays finite there. The horizon is a null surface.'),
-        approximation([], 'Dans la scène, le calcul d’un rayon s’arrête dès qu’il passe sous 1,5 r_s en allant vers l’intérieur : il ne peut plus ressortir. L’horizon lui-même n’est donc jamais atteint par le calcul.', 'In the scene, a ray stops being computed once it goes below 1.5 r_s inwards: it can no longer get out. The computation therefore never reaches the horizon itself.', ['model:lightPaths']),
+        calculated(['bardeen1972'], 'Avec rotation, l’horizon est en r₊ = (GM/c²)(1 + √(1 − a²)) : la coordonnée diminue de moitié à rotation extrême. Son tour à l’équateur, lui, reste celui d’un cercle de rayon r_s : la surface s’aplatit.', 'With rotation, the horizon lies at r₊ = (GM/c²)(1 + √(1 − a²)): the coordinate halves at extreme rotation. Its girth at the equator, however, stays that of a circle of radius r_s: the surface flattens.', ['formula:horizonKerr', { fr: 'g_φφ(r₊, θ = π/2) = (r₊² + a²)²/r₊² = 4, car r₊² + a² = 2r₊ (GM/c² = 1).', en: 'g_φφ(r₊, θ = π/2) = (r₊² + a²)²/r₊² = 4, as r₊² + a² = 2r₊ (GM/c² = 1).' }]),
+        approximation([], 'Dans la scène, un rayon n’est suivi que s’il peut revenir ou rencontrer le disque. L’horizon lui-même n’est jamais atteint par le calcul.', 'In the scene, a ray is only followed if it can come back or meet the disk. The computation never reaches the horizon itself.', ['model:kerrLight']),
       ],
     },
     main: ['schwarzschildRadius'],
-    detailed: ['metric', 'tide'],
+    detailed: ['horizonKerr', 'metric', 'tide'],
     related: ['shadow', 'photonSphere', 'schwarzschildRadius', 'timeDilation', 'tidalForces', 'singularity'],
   },
   shadow: {
@@ -57,18 +58,20 @@ export const BLACK_HOLES = {
     short: ['La tache noire au centre de l’image. Aucune lumière ne nous arrive de ces directions. Elle est plus grande que l’horizon.', 'The dark patch in the centre of the image. No light reaches us from those directions. It is larger than the horizon.'],
     levels: {
       discovery: [
-        calculated(['synge1966', 'luminet1979', 'perlick2022'], 'L’ombre n’est pas un objet : c’est une absence de lumière. Le trou noir avale aussi les rayons qui passent un peu à côté de lui, si bien que la tache est 2,6 fois plus large que l’[[eventHorizon|horizon]], vue de loin.', 'The shadow is not an object: it is missing light. The black hole also swallows rays that pass slightly beside it, so the patch is 2.6 times wider than the [[eventHorizon|horizon]], seen from afar.'),
+        calculated(['synge1966', 'luminet1979', 'perlick2022'], 'L’ombre n’est pas un objet : c’est une absence de lumière. Le trou noir avale aussi les rayons qui passent un peu à côté de lui, si bien que la tache est 2,6 fois plus large que l’[[eventHorizon|horizon]], vue de loin et sans rotation.', 'The shadow is not an object: it is missing light. The black hole also swallows rays that pass slightly beside it, so the patch is 2.6 times wider than the [[eventHorizon|horizon]], seen from afar and without rotation.'),
         observed(['eht2019', 'eht2022'], 'En 2019, des télescopes répartis sur toute la Terre ont montré pour la première fois celle d’un trou noir, dans la galaxie M87.', 'In 2019, telescopes spread across the whole Earth showed the shadow of a black hole for the first time, in the galaxy M87.'),
       ],
       enthusiast: [
-        calculated(['synge1966', 'luminet1979', 'perlick2022'], 'Tout rayon lumineux visant à moins de 2,6 r_s du centre est capturé. Vue de loin, l’ombre est donc 2,6 fois plus large que l’horizon.', 'Any light ray aimed closer than 2.6 r_s to the centre is captured. From far away, the shadow is therefore 2.6 times wider than the horizon.'),
+        calculated(['synge1966', 'luminet1979', 'perlick2022'], 'Sans rotation, tout rayon lumineux visant à moins de 2,6 r_s du centre est capturé. Vue de loin, l’ombre est donc 2,6 fois plus large que l’horizon.', 'Without rotation, any light ray aimed closer than 2.6 r_s to the centre is captured. From far away, the shadow is therefore 2.6 times wider than the horizon.'),
         calculated(['synge1966', 'perlick2022'], 'Sa taille apparente grandit quand on s’approche. Pour un observateur immobile à 1,5 r_s, elle couvre exactement la moitié du ciel.', 'Its apparent size grows as you approach. For an observer at rest at 1.5 r_s, it covers exactly half the sky.'),
+        calculated(['bardeen1972', 'james2015'], 'Quand le trou noir tourne, elle n’est plus ronde et n’a donc plus un diamètre, mais une largeur et une hauteur. La lumière qui tourne avec lui peut passer plus près : ce bord s’aplatit. Vue le long de l’axe, elle reste ronde.', 'When the black hole spins, it is no longer round, so it has no single diameter, but a width and a height. Light turning with the hole can pass closer: that edge flattens. Seen along the axis, it stays round.', ['model:kerrLight']),
         observed(['eht2019', 'eht2022'], 'L’Event Horizon Telescope a mesuré un anneau de 42 ± 3 [[microarcsecond|microsecondes d’arc]] autour de M87*, et de 51,8 ± 2,3 autour de Sagittarius A*. L’anneau entoure l’ombre ; il n’en est pas exactement le bord.', 'The Event Horizon Telescope measured a ring of 42 ± 3 [[microarcsecond|microarcseconds]] around M87*, and 51.8 ± 2.3 around Sagittarius A*. The ring surrounds the shadow; it is not exactly its edge.'),
       ],
       expert: [
-        calculated(['synge1966', 'perlick2022'], 'Le bord est la courbe critique, de paramètre d’impact b_c = (3√3/2) r_s. Pour un observateur statique en r : sin α = (b_c/r) √(1 − r_s/r), avec α > π/2 si r < 1,5 r_s.', 'The edge is the critical curve, with impact parameter b_c = (3√3/2) r_s. For a static observer at r: sin α = (b_c/r) √(1 − r_s/r), with α > π/2 if r < 1.5 r_s.'),
+        calculated(['synge1966', 'perlick2022'], 'Sans rotation, le bord est la courbe critique, de paramètre d’impact b_c = (3√3/2) r_s. Pour un observateur statique en r : sin α = (b_c/r) √(1 − r_s/r), avec α > π/2 si r < 1,5 r_s.', 'Without rotation, the edge is the critical curve, with impact parameter b_c = (3√3/2) r_s. For a static observer at r: sin α = (b_c/r) √(1 − r_s/r), with α > π/2 if r < 1.5 r_s.'),
+        calculated(['perlick2022', 'grallaLupsasca2020'], 'Avec rotation, le bord est formé par les orbites sphériques de la lumière, une par rayon de la région photonique. AETHER le trace ainsi, sans suivre de rayon, puis le compare à l’image dans ses tests.', 'With rotation, the edge is formed by the spherical orbits of light, one per radius of the photon region. AETHER draws it that way, without following any ray, then compares it with the picture in its tests.', ['model:kerrLight', 'model:guides']),
         calculated(['gralla2019'], 'La zone sombre d’une image réelle dépend aussi de l’endroit où le gaz émet. Elle ne coïncide pas toujours avec la courbe critique : si l’émission descend jusqu’à l’horizon, la région noire est nettement plus petite.', 'The dark area of a real image also depends on where the gas emits. It does not always match the critical curve: if emission reaches down to the horizon, the dark region is clearly smaller.'),
-        approximation([], 'Contrôle : dans les tests, l’ombre affichée à 12 et 23 r_s a la taille prévue à moins de 3 % près.', 'Check: in the tests, the shadow displayed at 12 and 23 r_s has the predicted size to within 3%.', ['model:lightPaths']),
+        approximation([], 'Contrôle : dans les tests, sans rotation, l’ombre affichée à 12 et 23 r_s a la taille prévue à moins de 3 % près.', 'Check: in the tests, without rotation, the shadow displayed at 12 and 23 r_s has the predicted size to within 3%.', ['model:lightPaths']),
       ],
     },
     main: ['shadowFar'],
@@ -79,19 +82,20 @@ export const BLACK_HOLES = {
     category: 'blackHoles',
     title: ['Sphère de photons', 'Photon sphere'],
     aliases: ['sphère photonique, orbite des photons', 'photon orbit, light sphere'],
-    short: ['La distance à laquelle la lumière peut tourner en rond autour du trou noir : 1,5 fois le rayon de l’horizon.', 'The distance at which light can go round the black hole in a circle: 1.5 times the radius of the horizon.'],
+    short: ['La distance à laquelle la lumière peut tourner en rond autour du trou noir : 1,5 fois le rayon de l’horizon, s’il ne tourne pas.', 'The distance at which light can go round the black hole in a circle: 1.5 times the radius of the horizon, if it does not spin.'],
     levels: {
       discovery: [
         calculated(['bardeen1972', 'carroll1997'], 'Près du trou noir, la gravité courbe tellement la lumière qu’elle peut faire le tour. La sphère de photons est l’endroit exact où ce tour est un cercle.', 'Near the black hole, gravity bends light so much that it can go all the way round. The photon sphere is the exact place where that path is a circle.'),
         calculated(['bardeen1972', 'carroll1997'], 'C’est un lieu dans l’espace, pas une chose visible. À ne pas confondre avec l’[[photonRing|anneau de photons]], qui est une image, ni avec l’[[eventHorizon|horizon]], situé plus près.', 'It is a place in space, not something you can see. Do not confuse it with the [[photonRing|photon ring]], which is an image, nor with the [[eventHorizon|horizon]], which lies closer in.'),
       ],
       enthusiast: [
-        calculated(['bardeen1972', 'carroll1997'], 'À 1,5 r_s, la lumière peut suivre une orbite circulaire. Cette orbite est instable : le moindre écart la fait tomber ou s’échapper.', 'At 1.5 r_s, light can follow a circular orbit. That orbit is unstable: the slightest offset makes it fall in or escape.'),
+        calculated(['bardeen1972', 'carroll1997'], 'Sans rotation, à 1,5 r_s, la lumière peut suivre une orbite circulaire. Cette orbite est instable : le moindre écart la fait tomber ou s’échapper.', 'Without rotation, at 1.5 r_s, light can follow a circular orbit. That orbit is unstable: the slightest offset makes it fall in or escape.'),
+        calculated(['bardeen1972', 'perlick2022'], 'Quand le trou noir tourne, il n’y a plus une sphère mais une région photonique, épaisse, entre l’orbite de la lumière qui tourne avec lui et celle qui tourne à contresens. À 0,998, dans le plan du disque : 0,54 et 2 r_s.', 'When the black hole spins, there is no longer a sphere but a photon region, with a thickness, between the orbit of light turning with it and that of light turning the other way. At 0.998, in the plane of the disk: 0.54 and 2 r_s.', ['model:kerrLight']),
         calculated(['synge1966', 'perlick2022'], 'Les rayons qui frôlent cette sphère dessinent, vus de loin, le bord de l’[[shadow|ombre]]. C’est pourquoi l’ombre paraît avoir un rayon de 2,6 r_s et non de 1,5 : la lumière est encore déviée en repartant.', 'Rays that graze this sphere draw, seen from afar, the edge of the [[shadow|shadow]]. This is why the shadow appears to have a radius of 2.6 r_s and not 1.5: light is bent again on its way out.'),
       ],
       expert: [
         calculated(['bardeen1972', 'carroll1997'], 'C’est le maximum du potentiel effectif des photons, (1 − r_s/r) h²/r², atteint en r = 3r_s/2 quel que soit h. Autour d’un trou noir en rotation, ce rayon unique devient une famille d’orbites.', 'It is the maximum of the effective potential of photons, (1 − r_s/r) h²/r², reached at r = 3r_s/2 for any h. Around a rotating black hole, this single radius becomes a family of orbits.'),
-        approximation([], 'Le cercle affiché par les repères a le rayon de la sphère sans déviation de la lumière. Il sert à situer, pas à montrer ce que l’on verrait.', 'The circle drawn by the guides has the radius of the sphere without any bending of light. It is there to locate, not to show what one would see.', ['model:guides']),
+        approximation([], 'Sans rotation, le cercle affiché par les repères a le rayon de la sphère sans déviation de la lumière. Il sert à situer, pas à montrer ce que l’on verrait. Avec rotation, aucun cercle n’est affiché : seul le bord de l’ombre, que cette région dessine, est tracé.', 'Without rotation, the circle drawn by the guides has the radius of the sphere without any bending of light. It is there to locate, not to show what one would see. With rotation, no circle is drawn: only the edge of the shadow, which this region shapes, is outlined.', ['model:guides']),
       ],
     },
     main: ['photonSphere'],
@@ -114,7 +118,7 @@ export const BLACK_HOLES = {
       ],
       expert: [
         calculated(['gralla2019'], 'Certains auteurs distinguent l’anneau de lentille (rayons coupant deux fois le plan du disque, 5,02 M < b < 6,17 M vu de face) et l’anneau de photons proprement dit (trois fois ou plus, 5,19 M < b < 5,23 M), en unités G = c = 1.', 'Some authors separate the lensing ring (rays crossing the disk plane twice, 5.02 M < b < 6.17 M seen face-on) from the photon ring proper (three times or more, 5.19 M < b < 5.23 M), in units G = c = 1.'),
-        approximation([], 'Plus fin qu’un pixel, il est suréchantillonné ici par sept rayons supplémentaires. Les images d’ordre élevé, encore plus fines, ne sont pas résolues.', 'Thinner than a pixel, it is supersampled here with seven extra rays. Higher-order images, thinner still, are not resolved.', ['model:lightPaths']),
+        approximation([], 'Plus fin qu’un pixel, il est lissé ici par plusieurs rayons par pixel, davantage quand la qualité monte. Les images d’ordre élevé, encore plus fines, ne sont pas résolues.', 'Thinner than a pixel, it is smoothed here with several rays per pixel, more as quality rises. Higher-order images, thinner still, are not resolved.', ['model:kerrLight']),
       ],
     },
     main: ['photonSphere', 'shadowFar'],
@@ -129,21 +133,21 @@ export const BLACK_HOLES = {
     levels: {
       discovery: [
         calculated(['bardeen1972', 'carroll1997'], 'Autour d’une planète, un satellite peut tourner au ras de l’air. Autour d’un trou noir, non : trop près, l’orbite n’est plus stable. Au moindre écart, la matière plonge.', 'Around a planet, a satellite can turn just above the air. Around a black hole, it cannot: too close in, the orbit is no longer stable. At the slightest deviation, matter plunges.'),
-        calculated(['bardeen1972', 'carroll1997'], 'C’est là que s’arrête le bord intérieur du disque, à trois fois le rayon de l’horizon.', 'This is where the inner edge of the disk stops, at three times the radius of the horizon.'),
+        calculated(['bardeen1972', 'carroll1997'], 'C’est là que s’arrête le bord intérieur du disque : à trois fois le rayon de l’horizon si le trou noir ne tourne pas, bien plus près s’il tourne vite dans le même sens que le gaz.', 'This is where the inner edge of the disk stops: at three times the radius of the horizon if the black hole does not spin, much closer if it spins fast the same way as the gas.'),
       ],
       enthusiast: [
-        calculated(['bardeen1972', 'carroll1997'], 'Pour un trou noir sans rotation, la dernière orbite circulaire stable se trouve à 3 r_s. Le bord interne du disque y est placé par défaut.', 'For a non-rotating black hole, the innermost stable circular orbit lies at 3 r_s. The inner edge of the disk sits there by default.'),
-        calculated(['bardeen1972'], 'En descendant jusque-là, la matière libère 5,7 % de son énergie de masse. Avec une rotation maximale, ce serait 42 %.', 'On its way down to that point, matter releases 5.7% of its rest-mass energy. With maximal rotation, it would be 42%.'),
+        calculated(['bardeen1972', 'carroll1997'], 'Pour un trou noir sans rotation, la dernière orbite circulaire stable se trouve à 3 r_s. Le bord interne du disque suit cette orbite par défaut, quelle que soit la rotation.', 'For a non-rotating black hole, the innermost stable circular orbit lies at 3 r_s. The inner edge of the disk follows this orbit by default, whatever the rotation.'),
+        calculated(['bardeen1972'], 'En descendant jusque-là, la matière libère 5,7 % de son énergie de masse. À la rotation extrême, dans le même sens, ce serait 42 % ; en sens contraire, 3,8 %.', 'On its way down to that point, matter releases 5.7% of its rest-mass energy. At the extreme rotation, the same way round, it would be 42%; the other way, 3.8%.'),
         hypothesis(['narayan1994', 'abramowicz2013'], 'À faible débit, le disque mince s’interromprait plus loin et laisserait place à un gaz chaud et ténu. Le réglage du rayon interne permet d’en voir l’effet.', 'At low inflow, the thin disk is thought to stop farther out and give way to hot, tenuous gas. The inner radius control shows the effect.'),
       ],
       expert: [
-        calculated(['bardeen1972', 'carroll1997'], 'C’est le point d’inflexion du potentiel effectif d’une particule massive, V² = (1 − r_s/r)(1 + L²/r²c²), où minimum et maximum se confondent : r = 6GM/c² et L = √3 r_s c par unité de masse.', 'It is the inflection point of the effective potential of a massive particle, V² = (1 − r_s/r)(1 + L²/r²c²), where minimum and maximum merge: r = 6GM/c² and L = √3 r_s c per unit mass.'),
+        calculated(['bardeen1972', 'carroll1997'], 'Sans rotation, c’est le point d’inflexion du potentiel effectif d’une particule massive, V² = (1 − r_s/r)(1 + L²/r²c²), où minimum et maximum se confondent : r = 6GM/c² et L = √3 r_s c par unité de masse.', 'Without rotation, it is the inflection point of the effective potential of a massive particle, V² = (1 − r_s/r)(1 + L²/r²c²), where minimum and maximum merge: r = 6GM/c² and L = √3 r_s c per unit mass.'),
         calculated(['bardeen1972', 'carroll1997'], 'Entre 1,5 et 3 r_s, des orbites circulaires existent mais sont instables. L’énergie de liaison à 3 r_s donne le rendement η = 1 − √(8/9).', 'Between 1.5 and 3 r_s, circular orbits exist but are unstable. The binding energy at 3 r_s gives the efficiency η = 1 − √(8/9).'),
       ],
     },
     main: ['isco', 'period'],
-    detailed: ['efficiency', 'orbitalSpeed'],
-    related: ['accretionDisk', 'angularMomentum', 'photonSphere', 'rotatingBlackHole', 'schwarzschildRadius'],
+    detailed: ['iscoKerr', 'periodKerr', 'efficiency', 'orbitalSpeed'],
+    related: ['accretionDisk', 'angularMomentum', 'photonSphere', 'rotatingBlackHole', 'frameDragging', 'schwarzschildRadius'],
   },
   singularity: {
     category: 'blackHoles',
@@ -191,21 +195,69 @@ export const BLACK_HOLES = {
     category: 'blackHoles',
     title: ['Trou noir en rotation', 'Rotating black hole'],
     aliases: ['Kerr, métrique de Kerr, spin', 'Kerr, Kerr metric, spin'],
-    short: ['Un trou noir qui tourne sur lui-même et entraîne l’espace autour de lui. Celui de cette scène ne tourne pas.', 'A black hole that spins and drags space around with it. The one in this scene does not spin.'],
+    symbol: 'a',
+    short: ['Un trou noir qui tourne sur lui-même et entraîne l’espace autour de lui. Le curseur Rotation d’Expérimenter le montre.', 'A black hole that spins and drags space around with it. The Rotation slider under Experiment shows it.'],
     levels: {
       discovery: [
         hypothesis(['millerjones2021'], 'On s’attend à ce que presque tous les trous noirs réels tournent, comme les étoiles dont ils sont issus.', 'Almost all real black holes are expected to spin, like the stars they come from.', [{ fr: 'Conservation du moment cinétique lors de l’effondrement. Fréquence réelle inconnue.', en: 'Conservation of angular momentum during collapse. Actual frequency unknown.' }]),
-        approximation(['james2015'], 'La version actuelle d’AETHER ne montre pas cet effet : l’ombre serait légèrement aplatie d’un côté, et le disque pourrait s’approcher davantage.', 'The current version of AETHER does not show this effect: the shadow would be slightly flattened on one side, and the disk could come closer.'),
+        calculated(['bardeen1972', 'james2015'], 'Quand il tourne, son [[shadow|ombre]] se décale et s’aplatit d’un côté. Si le disque tourne dans le même sens, il peut s’approcher bien plus près sans tomber.', 'When it spins, its [[shadow|shadow]] shifts and flattens on one side. If the disk turns the same way, it can come much closer without falling.', ['model:kerrLight']),
       ],
       enthusiast: [
         calculated(['bardeen1972'], 'Dans le sens de la rotation, la dernière orbite stable se rapproche de l’horizon. La matière libère alors jusqu’à 42 % de son énergie de masse, contre 5,7 % sans rotation.', 'In the direction of spin, the last stable orbit moves closer to the horizon. Matter then releases up to 42% of its rest-mass energy, against 5.7% without rotation.'),
+        calculated(['bardeen1972'], 'En sens contraire, on parle d’un disque rétrograde : la dernière orbite stable s’éloigne, jusqu’à 4,5 r_s, et le disque cède moins d’énergie.', 'The other way round, the disk is called retrograde: the last stable orbit moves out, up to 4.5 r_s, and the disk gives up less energy.'),
+        calculated(['thorne1974'], 'Le curseur s’arrête à 0,998 fois la valeur extrême. D’après Thorne (1974), la lumière du disque avalée par le trou noir l’empêche de tourner plus vite.', 'The slider stops at 0.998 times the extreme value. According to Thorne (1974), the light of the disk swallowed by the black hole keeps it from spinning faster.'),
       ],
       expert: [
-        calculated(['bardeen1972', 'james2015'], 'La métrique de Kerr dépend de M et du paramètre a = J/Mc, borné par GM/c². Les géodésiques n’y sont plus planes et demandent la constante de Carter. L’intégrateur actuel, qui suppose h constant dans un plan, ne s’y applique pas.', 'The Kerr metric depends on M and on the parameter a = J/Mc, bounded by GM/c². Its geodesics are no longer planar and require the Carter constant. The current integrator, which assumes a constant h in a plane, does not apply.'),
+        calculated(['kerr1963', 'carter1968', 'bardeen1972'], 'La métrique de Kerr dépend de M et du paramètre a = J/Mc, borné par GM/c² ; AETHER affiche a rapporté à cette borne. Les géodésiques n’y sont plus planes : elles gardent l’énergie, le moment axial et la constante de Carter.', 'The Kerr metric depends on M and on the parameter a = J/Mc, bounded by GM/c²; AETHER displays a over that bound. Its geodesics are no longer planar: they keep the energy, the axial momentum and the Carter constant.'),
+        approximation([], 'Chaque valeur est un espace-temps stationnaire, comparé aux autres. Passer de l’une à l’autre à l’écran n’est pas une évolution : aucun gain de moment cinétique n’est calculé. L’axe du disque et celui du trou noir sont confondus.', 'Each value is a stationary spacetime, compared with the others. Going from one to another on screen is not an evolution: no gain of angular momentum is computed. The axes of the disk and of the hole are one.', ['model:kerrLight', 'model:kerrOrbits']),
       ],
     },
-    detailed: ['efficiency'],
-    related: ['blackHole', 'isco', 'angularMomentum', 'modelAndApproximation'],
+    main: ['horizonKerr'],
+    detailed: ['iscoKerr', 'staticLimit'],
+    related: ['blackHole', 'frameDragging', 'ergosphere', 'isco', 'shadow', 'angularMomentum', 'modelAndApproximation'],
+  },
+  ergosphere: {
+    category: 'blackHoles',
+    title: ['Ergosphère', 'Ergosphere'],
+    aliases: ['limite statique, ergorégion', 'static limit, ergoregion'],
+    short: ['La zone, juste au-dessus de l’horizon d’un trou noir qui tourne, où rien ne peut rester immobile.', 'The zone, just above the horizon of a spinning black hole, where nothing can stay still.'],
+    levels: {
+      discovery: [
+        calculated(['bardeen1972'], 'Autour d’un trou noir en rotation, l’espace est entraîné comme l’eau d’un tourbillon. Dans l’ergosphère, le courant est trop fort : même avec un moteur parfait, il faut tourner avec lui.', 'Around a spinning black hole, space is dragged along like water in a whirlpool. In the ergosphere, the current is too strong: even with a perfect engine, you have to turn with it.'),
+        calculated(['bardeen1972'], 'On peut encore en sortir : ce n’est pas l’[[eventHorizon|horizon]]. Sans rotation, elle n’existe pas.', 'You can still get out of it: it is not the [[eventHorizon|horizon]]. Without rotation, it does not exist.'),
+      ],
+      enthusiast: [
+        calculated(['bardeen1972'], 'Son bord extérieur est la limite statique. Dans le plan du disque, il est toujours à 1 r_s, quelle que soit la rotation, alors que l’horizon se resserre. Aux pôles, les deux se touchent.', 'Its outer edge is the static limit. In the plane of the disk, it is always at 1 r_s, whatever the rotation, while the horizon shrinks. At the poles, the two touch.'),
+        approximation([], 'Les repères la montrent par un cercle en petits points, tel que la lumière déviée le fait voir dans le plan du disque. La caméra ne peut pas y entrer.', 'The guides show it as a circle of small dots, as bent light makes it look in the plane of the disk. The camera cannot enter it.', ['model:guides', 'model:kerrObservers']),
+      ],
+      expert: [
+        calculated(['bardeen1972'], 'La limite statique est la surface g_tt = 0, soit r_E = (GM/c²)(1 + √(1 − a² cos² θ)). En deçà, ∂_t est de genre espace : aucun observateur statique n’existe, seuls restent ceux que la rotation entraîne.', 'The static limit is the surface g_tt = 0, that is r_E = (GM/c²)(1 + √(1 − a² cos² θ)). Below it, ∂_t is spacelike: no static observer exists, only those carried along by rotation.'),
+      ],
+    },
+    detailed: ['staticLimit', 'horizonKerr'],
+    related: ['rotatingBlackHole', 'frameDragging', 'eventHorizon', 'timeDilation'],
+  },
+  frameDragging: {
+    category: 'relativity',
+    title: ['Entraînement de l’espace', 'Frame dragging'],
+    aliases: ['entraînement des référentiels, effet Lense-Thirring', 'dragging of inertial frames, Lense–Thirring effect'],
+    symbol: 'ω',
+    short: ['Une masse qui tourne emporte avec elle l’espace qui l’entoure. Près d’un trou noir, la lumière et le gaz suivent.', 'A mass that spins carries along the space around it. Near a black hole, light and gas follow.'],
+    levels: {
+      discovery: [
+        calculated(['bardeen1972'], 'Lâchez un objet tout droit vers un trou noir qui tourne : il ne tombe pas droit. Il se met à tourner avec lui, sans que rien ne le pousse.', 'Drop an object straight towards a spinning black hole: it does not fall straight. It starts turning with it, though nothing pushes it.'),
+        calculated(['bardeen1972', 'james2015'], 'La lumière aussi est emportée. Celle qui passe du côté qui s’éloigne de nous doit remonter le courant : c’est ce qui décale l’[[shadow|ombre]].', 'Light is carried along too. The light passing on the side that moves away from us has to go against the current: this is what shifts the [[shadow|shadow]].', ['model:kerrLight']),
+      ],
+      enthusiast: [
+        calculated(['bardeen1972'], 'Une orbite dans le sens de la rotation est dite directe, l’autre rétrograde. La première peut être stable bien plus près du trou noir. Pour la lumière aussi, les deux sens n’ont pas la même orbite circulaire.', 'An orbit in the direction of spin is called direct, the other one retrograde. The first can be stable much closer to the black hole. For light too, the two ways round do not have the same circular orbit.'),
+        calculated(['bardeen1972'], 'L’effet s’éteint vite : il décroît comme le cube de la distance. Au loin, seul reste l’effet de la masse.', 'The effect fades quickly: it falls off as the cube of the distance. Far away, only the effect of mass remains.'),
+      ],
+      expert: [
+        calculated(['bardeen1972'], 'Un observateur sans moment cinétique tourne à ω = −g_tφ/g_φφ = 2Mar/A. C’est dans son repère que l’on mesure ici la vitesse du gaz et que l’on définit le décalage gravitationnel.', 'An observer without angular momentum turns at ω = −g_tφ/g_φφ = 2Mar/A. It is in their frame that the speed of the gas is measured here, and that the gravitational shift is defined.', ['model:shifts']),
+        calculated([], 'Pour la lumière, le terme croisé rend différents les trajets λ et −λ, à même constante de Carter : l’ombre n’est plus symétrique, sauf vue le long de l’axe.', 'For light, the cross term makes the paths λ and −λ different, for one Carter constant: the shadow is no longer symmetrical, except seen along the axis.', ['model:kerrLight']),
+      ],
+    },
+    related: ['rotatingBlackHole', 'ergosphere', 'angularMomentum', 'shadow', 'relativisticDoppler'],
   },
   accretionDisk: {
     category: 'astrophysics',
@@ -226,7 +278,7 @@ export const BLACK_HOLES = {
       expert: [
         calculated(['pageThorne1974', 'luminet1979'], 'Profil relativiste, stationnaire, à couple nul au bord interne : le gaz y perd de l’énergie, mais les frottements l’emportent plus loin avant qu’elle ne rayonne. L’éclat est donc nul au bord et maximal à 4,8 r_s pour un bord à 3 r_s.', 'Relativistic, steady profile with zero torque at the inner edge: gas loses energy there, but friction carries it farther out before it is radiated. Brightness is thus zero at the edge and greatest at 4.8 r_s for an edge at 3 r_s.', ['model:thinDisk']),
         approximation([], 'Le disque est rendu comme une couche gaussienne avec H/r = 0,014, d’opacité réglable. Il n’y a ni transfert radiatif, ni champ magnétique, ni matière sous la dernière orbite stable.', 'The disk is rendered as a Gaussian layer with H/r = 0.014 and adjustable opacity. There is no radiative transfer, no magnetic field and no matter below the last stable orbit.', ['model:diskLayer']),
-        approximation(['pageThorne1974', 'bardeen1972'], 'Le débit se déduit de la luminosité et de l’énergie cédée jusqu’au bord : 5,7 % de la masse à 3 r_s, 3,8 % à 6 r_s. Au-delà de 3 r_s, garder un couple nul au bord est une approximation. La luminosité compte toute la lumière émise, y compris celle qui tombe dans le trou noir ou retombe sur le disque.', 'The inflow follows from the luminosity and from the energy given up on the way to the edge: 5.7% of the mass at 3 r_s, 3.8% at 6 r_s. Beyond 3 r_s, keeping a zero torque at the edge is an approximation. The luminosity counts all the light given off, including what falls into the black hole or back onto the disk.', ['model:thinDisk']),
+        approximation(['pageThorne1974', 'bardeen1972'], 'Le débit se déduit de la luminosité et de l’énergie cédée jusqu’au bord : sans rotation, 5,7 % de la masse à 3 r_s et 3,8 % à 6 r_s. Au-delà de la dernière orbite stable, garder un couple nul au bord est une approximation. La luminosité compte toute la lumière émise, y compris celle qui tombe dans le trou noir ou retombe sur le disque.', 'The inflow follows from the luminosity and from the energy given up on the way to the edge: without rotation, 5.7% of the mass at 3 r_s and 3.8% at 6 r_s. Beyond the last stable orbit, keeping a zero torque at the edge is an approximation. The luminosity counts all the light given off, including what falls into the black hole or back onto the disk.', ['model:thinDisk']),
       ],
     },
     main: ['orbitalSpeed', 'wien'],

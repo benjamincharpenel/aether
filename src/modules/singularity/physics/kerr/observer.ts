@@ -108,8 +108,9 @@ const SAME = 4 * Number.EPSILON;
  */
 function coherent(at: Place, { spin, above, blur }: Height, a: Spin): void {
   if (spin !== a) throw new MismatchedSpin(`this place was measured from a hole of spin ${spin}, not ${a}: give its radius again, with place()`);
-  // Written so that anything that is not a number fails.
-  if (!(above > 0) || !(blur >= 0) || !Number.isFinite(at.r) || !(Math.abs(horizon(a) + above - at.r) <= SAME * at.r)) throw new IncoherentPlace(`r = ${at.r} M is not ${above} M above a horizon at ${horizon(a)} M: make the place again, with place() or placeAbove()`);
+  // Written so that anything that is not a number fails. A place may round to the horizon itself, never to less: the
+  // rounding of a sum of positive numbers does not go below the first of them.
+  if (!(above > 0) || !(blur >= 0 && blur < Infinity) || !(at.r >= horizon(a) && at.r < Infinity) || !(Math.abs(horizon(a) + above - at.r) <= SAME * at.r)) throw new IncoherentPlace(`r = ${at.r} M is not ${above} M above a horizon at ${horizon(a)} M: make the place again, with place() or placeAbove()`);
   if (!(Math.abs(at.cosTheta ** 2 + at.sinTheta ** 2 - 1) <= SAME) || !Number.isFinite(at.phi)) throw new IncoherentPlace('these are not the sine, the cosine and the azimuth of one direction');
 }
 

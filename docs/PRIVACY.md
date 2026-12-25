@@ -8,7 +8,7 @@ Dans le stockage local du navigateur (`localStorage`), et nulle part ailleurs :
 
 | Entrée | Contenu | But | Durée |
 | --- | --- | --- | --- |
-| `aether.settings` | Langue, niveau d'explication, qualité, animations, volumes, choix du silence, vitesse de contemplation, surfaces en verre, effacement, voyage automatique, affichage des mesures | Retrouver ses réglages | Jusqu'à effacement par le visiteur ou par son navigateur |
+| `aether.settings` | Langue, niveau d'explication, qualité, traitement de la lumière, animations, volumes, choix du silence, vitesse de contemplation, surfaces en verre, effacement, voyage automatique, affichage des mesures | Retrouver ses réglages | Jusqu'à effacement par le visiteur ou par son navigateur |
 | `aether.guide` | Prise en main faite ou passée, conseils déjà vus, conseils actifs | Ne pas répéter | Idem |
 
 Aucune donnée d'identité, aucun historique, aucune position. Les paramètres du trou noir et les articles lus ne sont pas gardés.

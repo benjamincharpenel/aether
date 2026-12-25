@@ -93,12 +93,12 @@ export const COSMOS = {
         artistic(['james2015'], 'Dans le film Interstellar, cet effet a été volontairement retiré, car il déroute. Il est conservé ici.', 'In the film Interstellar, this effect was deliberately removed because it is confusing. It is kept here.'),
       ],
       enthusiast: [
-        calculated(['bardeen1972', 'luminet1979'], 'À 3 r_s, le gaz tourne à la moitié de la vitesse de la lumière pour un observateur immobile sur place. Sa lumière est concentrée vers l’avant et décalée vers le bleu.', 'At 3 r_s, the gas orbits at half the speed of light for a local observer at rest. Its light is concentrated forwards and shifted to the blue.'),
+        calculated(['bardeen1972', 'luminet1979'], 'Sans rotation, à 3 r_s, le gaz tourne à la moitié de la vitesse de la lumière pour un observateur immobile sur place. Sa lumière est concentrée vers l’avant et décalée vers le bleu.', 'Without rotation, at 3 r_s, the gas orbits at half the speed of light for a local observer at rest. Its light is concentrated forwards and shifted to the blue.'),
         calculated(['luminet1979'], 'L’intensité totale reçue varie comme la puissance quatrième du rapport des fréquences : un faible décalage suffit à créer un fort contraste.', 'The total intensity received varies as the fourth power of the frequency ratio: a small shift is enough to create a strong contrast.'),
         artistic(['james2015'], 'L’équipe du film Interstellar a volontairement écarté cette asymétrie, jugée déroutante pour le public. Elle est conservée ici.', 'The team behind the film Interstellar deliberately left this asymmetry out, as it would confuse audiences. It is kept here.'),
       ],
       expert: [
-        calculated(['bardeen1972'], 'Dans le code, le facteur est D = √(1 − β²)/(1 − ωL), où ω = √(1/2r³) et L est le moment du photon selon l’axe, en unités de r_s et c. Il inclut l’effet Doppler transverse.', 'In the code, the factor is D = √(1 − β²)/(1 − ωL), where ω = √(1/2r³) and L is the angular momentum of the photon along the axis, in units of r_s and c. It includes the transverse Doppler effect.'),
+        calculated(['bardeen1972'], 'Sans rotation, le facteur est D = √(1 − β²)/(1 − ωL), où ω = √(1/2r³) et L est le moment du photon selon l’axe, en unités de r_s et c. Il inclut l’effet Doppler transverse. Avec rotation, ω et β sont ceux de la métrique de Kerr, et le partage avec la gravitation devient une convention.', 'Without rotation, the factor is D = √(1 − β²)/(1 − ωL), where ω = √(1/2r³) and L is the angular momentum of the photon along the axis, in units of r_s and c. It includes the transverse Doppler effect. With rotation, ω and β are those of the Kerr metric, and the split from gravitation becomes a convention.', ['model:shifts']),
         calculated(['luminet1979'], 'I_ν/ν³ étant invariant, l’intensité intégrée sur le spectre varie comme g⁴, et un corps noir reste un corps noir de température gT.', 'As I_ν/ν³ is invariant, intensity integrated over the spectrum varies as g⁴, and a blackbody remains a blackbody at temperature gT.'),
       ],
     },
@@ -255,7 +255,7 @@ export const COSMOS = {
         observed(['millerjones2021'], 'Une mesure de 2021 a relevé sa masse à 21,2 ± 2,2 masses solaires, ce qui a obligé à revoir la perte de matière des étoiles massives.', 'A 2021 measurement raised its mass to 21.2 ± 2.2 solar masses, which forced a revision of how much matter massive stars lose.'),
       ],
       expert: [
-        approximation(['millerjones2021'], 'Avec le disque mince de cette scène, sa température maximale tombe dans les rayons X. Le véritable objet tourne probablement vite, ce que le modèle sans rotation ne reproduit pas.', 'With the thin disk of this scene, its peak temperature falls in the X-rays. The real object probably spins fast, which the non-rotating model does not reproduce.', ['model:thinDisk']),
+        approximation(['millerjones2021'], 'Avec le disque mince de cette scène, sa température maximale tombe dans les rayons X. Le véritable objet tourne probablement vite : le curseur Rotation permet d’en approcher, sans reconstituer cet objet.', 'With the thin disk of this scene, its peak temperature falls in the X-rays. The real object probably spins fast: the Rotation slider comes near it, without reconstructing that object.', ['model:thinDisk']),
       ],
     },
     related: ['blackHole', 'accretionDisk', 'tidalForces', 'electromagneticSpectrum'],

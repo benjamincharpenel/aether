@@ -30,6 +30,8 @@ interface StageState {
   soundFault: boolean;
   /** The composition chosen, or null when this build has none, or none that can be read. */
   track: string | null;
+  /** The engine that draws only knows one exposure: the choice of the visitor is kept, and waits. */
+  lightLimited: boolean;
   orbit: Orbit;
   set: (patch: Partial<Omit<StageState, 'set'>>) => void;
 }
@@ -50,6 +52,7 @@ export const useStage = create<StageState>()((set) => ({
   tourView: 0,
   paceHeld: false,
   soundFault: false,
+  lightLimited: false,
   track: PLAYLIST[0]?.id ?? null,
   orbit: { azimuth: 0, polar: Math.PI / 2, distance: 30 },
   set: (patch) => set(patch),

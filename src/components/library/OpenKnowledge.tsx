@@ -46,12 +46,11 @@ function useFollowingFocus(body: RefObject<HTMLElement | null>, place: string): 
 }
 
 /** What a model is. A word and a shape: never the colour alone. */
-export function NatureMark({ nature, prepared = false }: { nature: Nature; prepared?: boolean | undefined }) {
+export function NatureMark({ nature }: { nature: Nature }) {
   const copy = useCopy().library;
   return (
     <span className={css.nature} data-nature={nature}>
       {copy.natures[nature].name}
-      {prepared && `, ${copy.model.prepared.toLowerCase()}`}
     </span>
   );
 }
@@ -80,7 +79,7 @@ function Items({ items }: { items: readonly Item[] }) {
               <Rich text={i.sub[lang]} />
             </span>
             {i.view.kind === 'source' && <StatusMark status={SOURCES[i.view.id].check.status} />}
-            {i.view.kind === 'model' && <NatureMark nature={MODELS[i.view.id].nature} prepared={MODELS[i.view.id].prepared} />}
+            {i.view.kind === 'model' && <NatureMark nature={MODELS[i.view.id].nature} />}
           </button>
         </li>
       ))}

@@ -14,13 +14,28 @@ Ce document décrit ce que SINGULARITY calcule, ce qu'il approche et ce qu'il in
 
 Une définition ou une convention ne porte pas d'étiquette.
 
-**Une fiche de modèle porte autre chose : sa nature.** Modèle théorique, approximation, données observées ou choix artistique. Un modèle théorique repose sur des hypothèses, listées à part, sans être une simple hypothèse. Quatre fiches sont des modèles théoriques : trajets de la lumière, disque mince, décalages, horloge locale. La formule newtonienne du disque, dont on connaît l'écart, est une approximation. Le rayonnement de Hawking reste une hypothèse : il est calculé, jamais observé. Le registre des unités et les règles de comparaison sont dans [UNITS.md](UNITS.md).
+**Une fiche de modèle porte autre chose : sa nature.** Modèle théorique, approximation, données observées ou choix artistique. Un modèle théorique repose sur des hypothèses, listées à part, sans être une simple hypothèse. Quatre fiches sont des modèles théoriques : trajets de la lumière, disque mince, décalages, horloge locale. Trois autres portent la rotation : orbites, observateurs, lumière. Le rayonnement de Hawking reste une hypothèse : il est calculé, jamais observé. Le registre des unités et les règles de comparaison sont dans [UNITS.md](UNITS.md).
 
 ## Unités
 
 Longueurs en rayons de Schwarzschild, r_s = 2GM/c². Temps en r_s/c. L'image ne dépend donc pas de la masse. Les valeurs en kilomètres, secondes et kelvins sont calculées à part, à partir de GM☉ nominal (UAI 2015, résolution B3) et des constantes CODATA 2022.
 
-## Lumière
+## Rotation
+
+Depuis la 0.3.0-dev.10, le trou noir peut tourner. Le spin a = Jc/(GM²) va de −0,998 à +0,998, positif dans le sens du disque. **À toutes les rotations, zéro compris, l'image vient du moteur de Kerr.** Détail : [singularity-ii/KERR.md](singularity-ii/KERR.md), [KERR_D1.md](singularity-ii/KERR_D1.md), [KERR_D3.md](singularity-ii/KERR_D3.md).
+
+- **Trajets** : géodésiques nulles de Kerr, avec une forme des équations sans difficulté aux pôles. Bord de l'ombre donné par un verdict direct, qui sait dire « indéterminé ».
+- **Observateur** : immobile par rapport aux étoiles lointaines.
+- **Disque** : dans le plan équatorial, toujours dans le même sens. Son bord suit la dernière orbite stable, ou s'arrête plus loin ; jamais plus près. Profil, rendement et température sont recalculés pour chaque rotation.
+- **Des trous noirs stationnaires, comparés l'un à l'autre.** Bouger le curseur ne simule pas une évolution.
+- **Doppler et gravitation** : leur partage est une convention (observateur sans moment cinétique). Leur produit ne l'est pas.
+- **Absent** : la lumière que le disque se renvoie. Négligeable sans rotation, elle atteint 27 % de l'énergie émise à 0,9999 d'après Li et al. (2005).
+
+Trois traitements de la lumière, tous après le calcul : AETHER, par défaut, artistique ; Photographique ; Scientifique, à exposition fixe. **Le mode Scientifique reste une image** : maximum du disque ramené au même niveau à chaque rotation, teinte choisie, trois couleurs au lieu d'un spectre, halo et courbe de contraste.
+
+**Moteur de secours.** Les parties qui suivent décrivent le premier moteur, sans rotation. Il dessine pendant que l'autre se prépare, et pour de bon si la carte le refuse. Il sert aussi de référence de comparaison.
+
+## Lumière, moteur sans rotation
 
 En coordonnées pseudo-cartésiennes et avec un paramètre affine ramené à l'énergie unité, une géodésique nulle de Schwarzschild suit
 
@@ -44,7 +59,7 @@ Contrôle sur l'image rendue, à 12 et 23 r_s : écart inférieur à 3 % (test d
 - **Décalages** : facteur gravitationnel √(1−1/r) / √(1−1/r_obs), facteur Doppler √(1−β²) / (1 − ω L), L étant le moment du photon selon l'axe du disque. L'intensité totale est multipliée par la puissance quatrième du produit. La couleur est celle d'un corps noir à la température décalée.
 - **Température et éclat** : disque mince relativiste de Page et Thorne 1974, à couple nul au bord interne : aucun frottement n'y transmet de rotation, mais la gravité y agit toujours. Intensité isotrope dans le repère local du gaz. Éclat nul au bord, maximal à 4,8 r_s pour un bord à 3 r_s. **Le maximum est toujours ramené au même niveau à l'écran** : l'image montre une répartition, pas une puissance. L'image lit une table de 256 valeurs (`rendering/diskTable.ts`), que le shader reprend dans `diskFlux()`. **Modifier l'un impose de modifier l'autre.** Démonstration et contrôles : [singularity-ii/ACCRETION.md](singularity-ii/ACCRETION.md).
 - **Température maximale, selon le modèle** : le débit se déduit de la luminosité et du rendement 1 − E(r_in), qui suit le bord interne : 5,72 % à 3 r_s, 3,77 % à 6 r_s. Indicative hors de 1 à 30 % de la limite d'Eddington. La luminosité compte toute la lumière émise, y compris celle que le trou noir avale. Au-delà de 3 r_s, l'absence de couple au bord est une approximation. Jusqu'à la 0.2.4, un profil newtonien et un rendement fixe donnaient 23 % de trop à 3 r_s et 17 % de moins à 9 r_s (E-17).
-- **Approché** : couche gaussienne (H/r = 0,014), opacité réglable, aucun transfert radiatif, aucun retard de la lumière.
+- **Approché** : disque traversé en un point de son plan, sans épaisseur (couche gaussienne, H/r = 0,014, dans le moteur sans rotation), opacité réglable, aucun transfert radiatif, aucun retard de la lumière.
 - **Artistique** : filaments, contraste, luminosité absolue, température affichée. Le bruit est entraîné à la vraie vitesse angulaire, mais il est renouvelé périodiquement par fondu, pour ne pas s'enrouler sans fin.
 
 Les interrupteurs Courbure, Doppler et Décalage gravitationnel isolent chaque effet. Une fois l'un d'eux coupé, l'image ne correspond plus à aucune situation physique, ce que le panneau indique.
@@ -61,7 +76,7 @@ Les coefficients des deux ajustements ont été relus dans leurs articles : équ
 
 ## Annotations
 
-Les repères du disque sont placés sur l'image déviée grâce à l'approximation de Beloborodov (2002), corrigée pour un observateur à distance finie. Écart inférieur à 2 % dans les cas testés. Elle ne sert jamais à l'image.
+Les repères du disque sont placés sur l'image déviée grâce à l'approximation de Beloborodov (2002), corrigée pour un observateur à distance finie. Écart inférieur à 2 % dans les cas testés. Elle ne sert jamais à l'image. **Avec rotation**, elle ne vaut plus : la place d'un nom est cherchée en suivant la lumière, et le contour de l'ombre vient des orbites sphériques de la lumière.
 
 ## Horizon, sphère de photons, ombre, anneau
 
@@ -74,13 +89,24 @@ Les repères du disque sont placés sur l'image déviée grâce à l'approximati
 
 Les cercles en pointillé sont des repères : ils situent, ils ne montrent pas ce que l'on verrait.
 
+Ce tableau vaut sans rotation. Avec rotation :
+
+| | Ce que l'application affiche |
+| --- | --- |
+| Horizon | Rayon en coordonnée r, et diamètre d'après son tour à l'équateur, toujours 2 r_s. Aucun cercle |
+| Limite statique | 1 r_s dans le plan du disque. Repère en petits points, vu à travers la lentille |
+| Région photonique | Les deux orbites circulaires de la lumière, dans le plan. Aucun cercle « à plat » |
+| Ombre | Largeur et hauteur, contour calculé. Pas de diamètre |
+| Étirement de marée | « Dépend de la chute » : aucun nombre |
+| Horloge immobile | −g_tt à la distance et à l'inclinaison de la caméra |
+
 ## Formules affichées
 
 Elles sont calculées à partir des paramètres de la scène, en SI et en double précision. Des tests évaluent chaque écriture et la comparent aux fonctions physiques du module. La déviation à 10 r_s et le temps de trajet de la lumière sont des approximations, étiquetées comme telles. L'effet Doppler est donné pour du gaz venant droit vers l'observateur : c'est la valeur extrême, pas celle de chaque point.
 
 ## Absent
 
-- Rotation (Kerr) : ombre décentrée et disque plus proche. Beaucoup de trous noirs réels tournent.
+- Lumière que le disque se renvoie ; évolution de la rotation ; disque incliné sur l'axe du trou noir.
 - Matière sous la dernière orbite stable, champs magnétiques, jets, couronne.
 - Mouvement de la caméra : elle est immobile à chaque instant, sans aberration ni décalage propre.
 - Rayonnement de Hawking : seule sa température théorique est affichée. Il n'a jamais été observé.

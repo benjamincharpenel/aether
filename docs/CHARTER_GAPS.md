@@ -31,9 +31,10 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
 | E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, phase C.2.1 | Corrigé et vérifié |
 | E-23 | 05 | Moteur de Kerr : une position mesurée pour un trou noir, acceptée pour un autre | Moyenne | 0.3.0, phase D.1 | Corrigé et vérifié |
-| E-24 | 05 | Moteur de Kerr : rayon, hauteur et direction qui ne décrivent pas le même lieu, valeurs non finies | Moyenne | 0.3.0, RESONANCE 0 | Corrigé et vérifié |
+| E-24 | 05 | Moteur de Kerr : rayon, hauteur et direction qui ne décrivent pas le même lieu, valeurs non finies | Moyenne | 0.3.0, RESONANCE 0, consolidé en D.3 | Corrigé et vérifié |
 | E-25 | 19 | Le dépôt GitHub est public | Haute | Décision du fondateur | Bloqué |
 | E-26 | 13 | Compositions Suno : droits non vérifiés | Haute | Avant toute diffusion | Bloqué |
+| E-27 | 05 | Pixels sans réponse comptés d'après leur couleur : compte faux dès que l'exposition change | Moyenne | 0.3.0, phase D.3 | Corrigé et vérifié |
 
 ## Détail
 
@@ -192,7 +193,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Corrigé.** Le rayon et la hauteur nomment deux fois le même lieu : ils doivent s'accorder à l'arrondi d'une somme près. Ce contrôle, avec celui du spin, de la direction et de la vitesse, est au seul passage entre un observateur et la métrique, shader compris. Il coûte quelques additions par photon, **rien par pas de rayon**. Les champs sont en lecture seule. `verdict` refuse ce qui n'est pas fini.
 - **Préservé** : les hauteurs infimes, même quand le rayon se confond avec l'horizon, car on compare la somme et non la différence ; et les incertitudes.
 - **Preuve** : `kerr-coherence.test.ts`, 5 tests, 6 216 lieux valides acceptés ; `research/kerr/d/incoherent.mjs`, avant et après.
-- **Reste possible** : tout contre l'horizon, remplacer une hauteur infime par une autre infime. Le rayon ne peut plus les distinguer.
+- **Consolidé en D.3, 25 décembre 2026.** Deux cas de plus signalés par ChatGPT, reproduits, puis refusés : un rayon juste sous l'horizon, 1,9999999999999998 pour un horizon à 2, avec une hauteur infime ; et une hauteur dont l'incertitude est infinie. La tolérance d'arrondi était symétrique : elle laissait passer le mauvais côté de l'horizon. Le rayon doit maintenant être au moins celui de l'horizon, et l'incertitude finie et positive.
+- **Reste possible, exactement ceci** : quand la hauteur est plus petite que l'arrondi du rayon, soit environ 2 × 10⁻¹⁶ fois celui-ci, deux hauteurs infimes donnent le même rayon. Remplacer l'une par l'autre à la main n'est pas décelable. La hauteur fait alors foi, avec son incertitude ; le rayon égal à l'horizon après arrondi est accepté, et c'est voulu.
 
 ### E-25. Le dépôt GitHub est public
 
@@ -207,6 +209,14 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Protection** : les morceaux restent hors de tout build ordinaire. Un morceau interdit est reconnu à son contenu et arrête le build.
 - **Reste** : la vérification par le fondateur et ChatGPT. L'approbation artistique n'en tient pas lieu.
 
+### E-27. Un compte tiré d'une couleur
+
+- **Constat**, revue de D.2 par ChatGPT, reproduit. Le shader peignait un pixel sans réponse en magenta, soit (4 ; 0 ; 4), *puis* multipliait l'image par l'exposition. Le compteur cherchait exactement (4 ; 0 ; 4). Avec un calcul volontairement écourté : 175 577 pixels sans réponse sur 198 144, comptés 175 577 à l'exposition 1, et **zéro à 0,25, 0,5, 2, 5,5 et 16**.
+- **Portée** : les images du traitement photographique, soit 31 des 103 millions de pixels annoncés en D.2. « Aucun pixel magenta sur 103 millions » n'était pas établi. Les deux autres indicateurs, ambre et rouge, se lisaient aussi dans les couleurs ; ils n'ont été comptés qu'à l'exposition 1.
+- **Corrigé par l'architecture.** Le shader écrit ses verdicts en nombres, avant toute exposition, dans une image à part que rien n'affiche. Les mesures ne lisent plus aucune couleur. Le magenta reste, pour l'œil seulement, et ne dépend plus de l'exposition.
+- **Preuve** : `research/kerr/d3/counter.mjs`, avant et après, sept expositions ; `kerr-shader.test.ts` refuse qu'une exposition précède les verdicts, ou qu'un script de mesure relise une couleur. Toutes les mesures de D.2 sont refaites : [KERR_D3.md](singularity-ii/KERR_D3.md).
+- **Gravité** : moyenne. L'image était juste ; c'est l'affirmation à son sujet qui ne reposait sur rien.
+
 ## Les vingt articles
 
 « Aucun écart relevé » veut dire : rien trouvé dans le code, les tests ou les documents. Ce n'est pas une certification.
@@ -215,7 +225,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17 et E-22 à E-24 corrigés |
+| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 à E-24 et E-27 corrigés |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |

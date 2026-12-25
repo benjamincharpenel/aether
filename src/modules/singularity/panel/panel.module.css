@@ -43,3 +43,11 @@
   .body { padding: 0 14px 20px; }
   .intro { font-size: 1.0625rem; }
 }
+
+/* --- Rotation --- */
+.rotation { margin: 6px 0 14px; }
+.rotationName { font-weight: var(--w-label); }
+.spin { font-family: var(--figures); }
+.notable { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 2px; margin: -6px -8px 2px; }
+.notable p { text-align: center; font-size: var(--size-small); color: var(--text); }
+.apart { margin-block: 18px 10px; }

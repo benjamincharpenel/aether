@@ -42,6 +42,17 @@
 - **Scène vers Boyer-Lindquist** : X = z, Y = x, Z = y. C'est une permutation circulaire, donc l'orientation est conservée, et φ est exactement l'azimut de la caméra.
 - **Inverser le spin retourne les trajets de la lumière comme dans un miroir, pas l'image.** Le disque, lui, continue de tourner dans le même sens : sa dernière orbite stable se déplace, et le côté lumineux reste le même. Un spin −a ne donne donc jamais l'image miroir d'un spin +a. Les tests vérifient les deux points.
 
+## Partage entre Doppler et gravitation
+
+Le facteur total g = ν_reçue/ν_émise est unique. Son partage ne l'est pas. AETHER prend, à l'endroit du gaz, l'observateur sans moment cinétique, dont l'horloge bat à α = √(ΣΔ/A) :
+
+- **gravitation** : α, rapporté à l'observateur final ;
+- **Doppler** : tout le reste, donc la vitesse du gaz mesurée par cet observateur *et* l'entraînement, 1 − ωλ.
+
+À spin nul, c'est le partage habituel, √(1 − r_s/r) et √(1 − β²)/(1 − ΩL). Couper un effet remplace son facteur par 1 : c'est une expérience pédagogique, dite comme telle. Le produit des deux est toujours g, à l'arrondi près.
+
+**Couper la courbure** suit la lumière autour d'un trou noir 10⁵ fois moins massif, vu d'autant plus loin : la lumière y va droit à moins d'un centième de pixel, et la transition passe par de vrais trous noirs. Le disque, ses vitesses et son flux restent ceux du trou noir choisi.
+
 ## Observateur
 
 | Point | Convention |

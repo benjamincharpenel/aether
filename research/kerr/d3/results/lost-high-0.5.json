@@ -1,0 +1,349 @@
+{
+ "counts": {
+  "face fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 987,
+   "smoothed": 15992,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "face camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 987,
+   "smoothed": 15992,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1.6173219863441475,
+   "compression": 1
+  },
+  "face aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 987,
+   "smoothed": 15992,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "pres fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2808,
+   "smoothed": 53186,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "pres camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2808,
+   "smoothed": 53186,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 0.4260178526377872,
+   "compression": 1
+  },
+  "pres aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2808,
+   "smoothed": 53186,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "haut fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 730,
+   "smoothed": 16770,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "haut camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 730,
+   "smoothed": 16770,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 2.1484811594312423,
+   "compression": 1
+  },
+  "haut aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 730,
+   "smoothed": 16770,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "tranche fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 662,
+   "smoothed": 13222,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "tranche camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 662,
+   "smoothed": 13222,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 2.5144668698824995,
+   "compression": 1
+  },
+  "tranche aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 662,
+   "smoothed": 13222,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "dessous fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 1095,
+   "smoothed": 18473,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "dessous camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 1095,
+   "smoothed": 18473,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1.2058330825985586,
+   "compression": 1
+  },
+  "dessous aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 1095,
+   "smoothed": 18473,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "contact fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 0,
+   "smoothed": 0,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "contact camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 0,
+   "smoothed": 0,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 16,
+   "compression": 1
+  },
+  "contact aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 0,
+   "smoothed": 0,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  },
+  "pole fixed": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2494,
+   "smoothed": 55594,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "pole camera": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2494,
+   "smoothed": 55594,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1.1371513596726683,
+   "compression": 1
+  },
+  "pole aether": {
+   "pixels": 1238400,
+   "unknown": 0,
+   "contradicted": 0,
+   "undecided": 2494,
+   "smoothed": 55594,
+   "partly": 0,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.7399719810219794
+  }
+ },
+ "left": {
+  "face": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 987,
+    "smoothed": 15992,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "pres": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 2808,
+    "smoothed": 53186,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "haut": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 730,
+    "smoothed": 16770,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "tranche": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 662,
+    "smoothed": 13222,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "dessous": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 1095,
+    "smoothed": 18473,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "contact": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 0,
+    "smoothed": 0,
+    "partly": 0,
+    "mostLost": 0
+   }
+  },
+  "pole": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "unknown": 0,
+    "contradicted": 0,
+    "undecided": 2494,
+    "smoothed": 55594,
+    "partly": 0,
+    "mostLost": 0
+   }
+  }
+ }
+}

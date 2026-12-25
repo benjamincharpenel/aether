@@ -21,12 +21,11 @@ await page.waitForFunction(() => window.compare);
 const VIEWS = { face: { polar: 82, distance: 23 }, pres: { polar: 82, distance: 8 }, haut: { polar: 24, distance: 30 }, tranche: { polar: 87.5, distance: 34 }, dessous: { polar: 106, distance: 21 } };
 const save = (name, url) => writeFileSync(`${out}/${name}.png`, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
 const shoot = (options) => page.evaluate((o) => {
-  const { stage, canvas } = window.compare;
+  const { stage, canvas, tally } = window.compare;
   stage.draw(o);
-  const l = stage.light();
-  let unknown = 0;
-  for (let i = 0; i < l.length; i += 3) if (l[i] === 4 && l[i + 1] === 0 && l[i + 2] === 4) unknown++;
-  return { url: canvas.toDataURL('image/png'), unknown, pixels: l.length / 3 };
+  const url = canvas.toDataURL('image/png');
+  const { unknown, pixels } = tally(stage.report(o));
+  return { url, unknown, pixels };
 }, options);
 let result;
 if (what === 'views') {

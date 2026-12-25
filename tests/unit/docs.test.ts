@@ -74,7 +74,6 @@ const models = (): string =>
       const m = MODELS[id];
       return [
         `## ${m.title.fr} (\`${id}\`)`, '',
-        ...(m.prepared ? ['> **En préparation** : écrit et testé, utilisé par rien dans l’application.', ''] : []),
         `**Nature : ${NATURE[m.nature]}.** ${m.represents.fr} Module : \`${m.module}\`. Introduit en ${m.since}, revu en ${m.changed}.`, '',
         ...(m.equations.length ? [`- **Équations** : ${m.equations.map((e) => `\`${e.text.fr}\``).join(' ; ')}`] : []),
         ...(m.sources.length ? [`- **Sources** : ${m.sources.map((s) => `${short(s)} (${STATUS[SOURCES[s].check.status].toLowerCase()})`).join(' ; ')}`] : []),

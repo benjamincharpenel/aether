@@ -17,7 +17,7 @@ export const RELATIVITY = {
         calculated(['carroll1997'], 'Loin des masses, elle redonne la gravité de Newton. L’écart devient important quand r se rapproche de r_s.', 'Far from masses, it gives back Newton’s gravity. The difference becomes large as r approaches r_s.'),
       ],
       expert: [
-        calculated(['carroll1997'], 'Les équations G_μν = (8πG/c⁴) T_μν relient la courbure au contenu en énergie. La scène utilise une solution du vide, T_μν = 0 : le disque ne courbe pas l’espace-temps.', 'The equations G_μν = (8πG/c⁴) T_μν link curvature to energy content. The scene uses a vacuum solution, T_μν = 0: the disk does not curve spacetime.', ['model:lightPaths']),
+        calculated(['carroll1997'], 'Les équations G_μν = (8πG/c⁴) T_μν relient la courbure au contenu en énergie. La scène utilise une solution du vide, T_μν = 0 : le disque ne courbe pas l’espace-temps.', 'The equations G_μν = (8πG/c⁴) T_μν link curvature to energy content. The scene uses a vacuum solution, T_μν = 0: the disk does not curve spacetime.', ['model:kerrLight']),
       ],
     },
     detailed: ['metric'],
@@ -51,14 +51,14 @@ export const RELATIVITY = {
     short: ['La description exacte, trouvée en 1916, de l’espace et du temps autour d’une masse sphérique qui ne tourne pas.', 'The exact description, found in 1916, of space and time around a spherical mass that does not spin.'],
     levels: {
       discovery: [
-        calculated(['schwarzschild1916'], 'C’est le modèle utilisé ici. Il décrit un trou noir parfaitement rond et sans rotation. Un seul nombre le règle : sa masse.', 'This is the model used here. It describes a perfectly round black hole that does not spin. A single number sets it: its mass.'),
+        calculated(['schwarzschild1916'], 'C’est le modèle de la scène quand la rotation est à zéro. Il décrit un trou noir parfaitement rond et sans rotation. Un seul nombre le règle : sa masse.', 'This is the model of the scene when rotation is at zero. It describes a perfectly round black hole that does not spin. A single number sets it: its mass.'),
       ],
       enthusiast: [
         calculated(['schwarzschild1916'], 'Elle est valable à l’extérieur de toute masse sphérique, trou noir ou étoile. Le facteur 1 − r_s/r y règle à la fois le rythme des horloges et l’étirement des distances.', 'It holds outside any spherical mass, black hole or star. The factor 1 − r_s/r sets both the rate of clocks and the stretching of distances.'),
       ],
       expert: [
         definition('r est la coordonnée aréolaire : une sphère de coordonnée r a pour aire 4πr². La distance propre radiale entre r₁ et r₂ est plus grande que r₂ − r₁.', 'r is the areal coordinate: a sphere at coordinate r has area 4πr². The proper radial distance between r₁ and r₂ is larger than r₂ − r₁.'),
-        approximation([], 'La scène dessine l’espace en coordonnées pseudo-cartésiennes construites sur r. Les rayons sont exacts, mais ces coordonnées ne sont pas des distances mesurées à la règle.', 'The scene draws space in pseudo-Cartesian coordinates built on r. The rays are exact, but these coordinates are not distances measured with a ruler.', ['model:lightPaths']),
+        approximation([], 'La scène dessine l’espace en coordonnées pseudo-cartésiennes construites sur r. Les rayons sont exacts, mais ces coordonnées ne sont pas des distances mesurées à la règle.', 'The scene draws space in pseudo-Cartesian coordinates built on r. The rays are exact, but these coordinates are not distances measured with a ruler.', ['model:kerrLight']),
       ],
     },
     detailed: ['metric'],
@@ -77,8 +77,8 @@ export const RELATIVITY = {
         calculated(['schwarzschild1916'], 'Pour chaque pixel, le programme part de votre œil et remonte le chemin de la lumière jusqu’au disque, au ciel, ou au trou noir.', 'For every pixel, the program starts from your eye and follows the path of light backwards to the disk, the sky or the black hole.'),
       ],
       expert: [
-        calculated(['schwarzschild1916'], 'Avec un paramètre affine et en coordonnées pseudo-cartésiennes, la forme d’une géodésique nulle obéit à x″ = −(3/2) r_s h² x/|x|⁵, avec h = |x × x′| constant. C’est exact pour la forme du rayon.', 'With an affine parameter and in pseudo-Cartesian coordinates, the shape of a null geodesic obeys x″ = −(3/2) r_s h² x/|x|⁵, with h = |x × x′| constant. This is exact for the shape of the ray.'),
-        approximation([], 'L’[[numericalIntegration|intégration]] est un schéma de Runge-Kutta d’ordre 4, avec un pas proportionnel à r. Écart mesuré avec la solution exacte : au plus 0,26° en qualité basse.', 'The [[numericalIntegration|integration]] is a fourth-order Runge–Kutta scheme with a step proportional to r. Measured deviation from the exact solution: at most 0.26° at low quality.', ['model:lightPaths']),
+        calculated(['schwarzschild1916'], 'Sans rotation, avec un paramètre affine et en coordonnées pseudo-cartésiennes, la forme d’une géodésique nulle obéit à x″ = −(3/2) r_s h² x/|x|⁵, avec h = |x × x′| constant. C’est exact pour la forme du rayon.', 'Without rotation, with an affine parameter and in pseudo-Cartesian coordinates, the shape of a null geodesic obeys x″ = −(3/2) r_s h² x/|x|⁵, with h = |x × x′| constant. This is exact for the shape of the ray.'),
+        approximation([], 'L’[[numericalIntegration|intégration]] est un schéma de Runge-Kutta d’ordre 4, dont le pas est presque un angle constant. Avec rotation, la scène suit une forme équivalente des équations de Kerr, sans difficulté aux pôles.', 'The [[numericalIntegration|integration]] is a fourth-order Runge–Kutta scheme whose step is almost a constant angle. With rotation, the scene follows an equivalent form of the Kerr equations, without trouble at the poles.', ['model:kerrLight']),
       ],
     },
     detailed: ['geodesic'],
@@ -97,12 +97,12 @@ export const RELATIVITY = {
       enthusiast: [
         approximation(['luminet1979', 'perlick2022'], 'Un rayon passant très loin du trou noir, à la distance b, est dévié d’un angle proche de 2 r_s / b. À 10 r_s, cette formule donne déjà 15 % de moins que le calcul exact. Plus près, l’angle augmente sans limite.', 'A ray passing very far from the black hole, at a distance b, is bent by an angle close to 2 r_s / b. At 10 r_s, this formula already gives 15 % less than the exact computation. Closer in, the angle grows without limit.', ['model:farField']),
         observed(['dyson1920', 'kennefick2007'], 'La déviation de la lumière par une masse a été mesurée pour la première fois sur des étoiles proches du Soleil, pendant l’éclipse du 29 mai 1919.', 'The bending of light by a mass was first measured on stars seen near the Sun, during the eclipse of 29 May 1919.'),
-        approximation([], 'Ici, chaque pixel suit un rayon intégré pas à pas dans l’espace-temps d’un trou noir sans rotation. Désactivez la lentille dans Expérimenter pour comparer.', 'Here, each pixel follows a ray integrated step by step in the spacetime of a non-rotating black hole. Turn lensing off under Experiment to compare.', ['model:lightPaths']),
+        approximation([], 'Ici, chaque pixel suit un rayon intégré pas à pas dans l’espace-temps du trou noir, qu’il tourne ou non. Désactivez la lentille dans Expérimenter pour comparer.', 'Here, each pixel follows a ray integrated step by step in the spacetime of the black hole, whether it spins or not. Turn lensing off under Experiment to compare.', ['model:kerrLight']),
       ],
       expert: [
         calculated(['luminet1979'], 'La déviation exacte est une intégrale elliptique, qui diverge comme un logarithme quand b tend vers b_c. Au premier ordre, 2r_s/b ; le terme suivant est (15π/16)(r_s/b)².', 'The exact bending is an elliptic integral, which diverges logarithmically as b tends to b_c. To first order it is 2r_s/b; the next term is (15π/16)(r_s/b)².'),
-        approximation([], 'Hors d’une sphère d’au moins 20 r_s, la scène utilise le premier ordre. Le raccord reste sous un pixel en 1080p.', 'Outside a sphere of at least 20 r_s, the scene uses the first order. The junction stays below one pixel at 1080p.', ['model:farField']),
-        approximation(['beloborodov2002'], 'Les repères du disque sont posés sur l’image déviée grâce à une formule analytique approchée, juste à 2 % près dans les cas testés.', 'Labels on the disk are placed on the bent image with an approximate analytic formula, good to 2% in the cases tested.', ['model:guides']),
+        approximation([], 'La scène suit la lumière jusqu’au bout, sans cette formule. Seul le moteur de secours, sans rotation, l’utilise hors d’une sphère d’au moins 20 r_s.', 'The scene follows light to the end, without this formula. Only the fallback engine, without rotation, uses it outside a sphere of at least 20 r_s.', ['model:kerrLight', 'model:farField']),
+        approximation(['beloborodov2002'], 'Sans rotation, les repères du disque sont posés sur l’image déviée grâce à une formule analytique approchée, juste à 2 % près dans les cas testés. Avec rotation, leur place est trouvée en suivant la lumière.', 'Without rotation, labels on the disk are placed on the bent image with an approximate analytic formula, good to 2% in the cases tested. With rotation, their place is found by following light.', ['model:guides']),
       ],
     },
     main: ['deflection'],
@@ -125,6 +125,7 @@ export const RELATIVITY = {
       ],
       expert: [
         calculated(['schwarzschild1916'], 'Pour un observateur statique, dτ = √(−g_tt) dt/c avec −g_tt/c² = 1 − r_s/r. La même racine donne le [[gravitationalRedshift|décalage]] des fréquences entre deux observateurs statiques.', 'For a static observer, dτ = √(−g_tt) dt/c with −g_tt/c² = 1 − r_s/r. The same root gives the [[gravitationalRedshift|shift]] of frequencies between two static observers.'),
+        calculated(['bardeen1972'], 'Autour d’un trou noir en rotation, −g_tt/c² = 1 − 2r/Σ avec Σ = r² + a² cos² θ, en unités GM/c² : dans le plan du disque, l’horloge immobile est la même qu’à rotation nulle. Sous la limite statique, aucune horloge immobile n’existe.', 'Around a rotating black hole, −g_tt/c² = 1 − 2r/Σ with Σ = r² + a² cos² θ, in units GM/c²: in the plane of the disk, the clock at rest is the same as at zero rotation. Below the static limit, no clock at rest exists.', ['model:clocks']),
         approximation([], 'L’horloge locale affichée suppose la caméra immobile. Son propre mouvement est ignoré.', 'The local clock on display assumes a camera at rest. Its own motion is ignored.', ['model:clocks']),
       ],
     },
@@ -144,11 +145,11 @@ export const RELATIVITY = {
         observed(['gravity2018'], 'Cet effet, mêlé à celui de la vitesse, a été détecté en 2018 dans la lumière d’une étoile passée tout près du trou noir central de notre galaxie.', 'This effect, mixed with that of speed, was detected in 2018 in the light of a star that passed very close to the central black hole of our galaxy.'),
       ],
       enthusiast: [
-        calculated(['schwarzschild1916'], 'La fréquence reçue au loin est celle émise multipliée par √(1 − r_s/r). Depuis le bord interne du disque, à 3 r_s, elle est réduite de 18 %.', 'The frequency received far away is the emitted one multiplied by √(1 − r_s/r). From the inner edge of the disk, at 3 r_s, it is reduced by 18%.'),
+        calculated(['schwarzschild1916'], 'Sans rotation, la fréquence reçue au loin est celle émise multipliée par √(1 − r_s/r). Depuis le bord interne du disque, à 3 r_s, elle est réduite de 18 %.', 'Without rotation, the frequency received far away is the emitted one multiplied by √(1 − r_s/r). From the inner edge of the disk, at 3 r_s, it is reduced by 18%.'),
         observed(['gravity2018'], 'Ce rougissement a été détecté dans la lumière de l’étoile S2 lors de son passage près de Sagittarius A*, en 2018. La mesure porte sur sa somme avec l’effet Doppler transverse, dû à la vitesse de l’étoile.', 'This reddening was detected in the light of the star S2 as it passed near Sagittarius A* in 2018. What is measured is its sum with the transverse Doppler effect, due to the speed of the star.'),
       ],
       expert: [
-        calculated(['bardeen1972', 'luminet1979'], 'Pour le gaz en orbite, le facteur total est g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D étant le facteur [[relativisticDoppler|Doppler]]. L’intensité bolométrique varie comme g⁴.', 'For orbiting gas, the total factor is g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D being the [[relativisticDoppler|Doppler]] factor. Bolometric intensity varies as g⁴.'),
+        calculated(['bardeen1972', 'luminet1979'], 'Sans rotation, pour le gaz en orbite, le facteur total est g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D étant le facteur [[relativisticDoppler|Doppler]]. L’intensité bolométrique varie comme g⁴.', 'Without rotation, for orbiting gas, the total factor is g = √(1 − r_s/r)/√(1 − r_s/r_obs) × D, D being the [[relativisticDoppler|Doppler]] factor. Bolometric intensity varies as g⁴.'),
         approximation([], 'À l’écran, la couleur suit un corps noir à température décalée. La teinte de départ étant artistique, la couleur affichée n’est pas une mesure.', 'On screen, colour follows a blackbody at the shifted temperature. As the starting hue is artistic, the displayed colour is not a measurement.', ['model:shifts']),
       ],
     },

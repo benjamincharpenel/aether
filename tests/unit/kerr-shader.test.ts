@@ -1,4 +1,5 @@
 /** Phase D: what the processor prepares for the Kerr shader, and how that shader is put together. */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { lastStableOrbit } from '@/core/physics/kerrOrbits';
 import { lengthM, spin } from '@/core/physics/units';
@@ -12,7 +13,9 @@ import { KERR_STEPS, kerrShader } from '@/modules/singularity/rendering/kerrShad
 import { kerrView, lookMatrix, type KerrView } from '@/modules/singularity/rendering/kerrView';
 import still from '@/shaders/blackhole.frag.glsl?raw';
 import rays from '@/shaders/kerr-rays.glsl?raw';
-import { showKerr, useDiagnostic } from '@/modules/singularity/diagnostic';
+import { activeSpin, chooseEngine, showKerr, useEngine } from '@/modules/singularity/engine';
+import { useSingularity } from '@/modules/singularity/store';
+import { useSettings } from '@/stores/settings';
 
 const SPINS = [-0.998, -0.9, -0.5, 0, 0.5, 0.9, 0.998].map(spin);
 const unit = ({ right, up, forward }: Look): Look => { const s = Math.hypot(right, up, forward); return { right: right / s, up: up / s, forward: forward / s }; };
@@ -107,21 +110,40 @@ describe('the Kerr shader, put together', () => {
   it('knows no setting of its own: nothing is tuned to look like rotation', () => {
     const artistic = (s: string): string[] => [...s.matchAll(/^uniform \S+ (u\w+);/gm)].map((m) => m[1] ?? '');
     const own = artistic(kerrShader).filter((u) => !artistic(still).includes(u));
-    const computed = ['uAlong', 'uDragScale', 'uEnds', 'uFar', 'uHorizons', 'uInnerEdge', 'uKerrDisk', 'uLookAxes', 'uPlace', 'uScales', 'uSpin'];
-    const [accuracy, diagnosis] = [['uBudget', 'uSamples', 'uStep'], ['uDoubt', 'uShowUnknown']];
+    const computed = ['uAlong', 'uClock', 'uDragScale', 'uEnds', 'uFar', 'uHorizons', 'uInnerEdge', 'uKerrDisk', 'uLookAxes', 'uOrbits', 'uPlace', 'uScale', 'uScales', 'uSpin'];
+    const [accuracy, diagnosis] = [['uBudget', 'uSamples', 'uStep'], ['uShow', 'uOpacity']];
     // The two treatments of phase D.2, each of them nothing at all by default, and nowhere near the light paths.
     const treatments = ['uCompression', 'uGain'];
     expect(own.toSorted()).toEqual([...computed, ...accuracy, ...diagnosis, ...treatments].toSorted());
     expect(rays).not.toMatch(/uGain|uCompression/);
-    expect(kerrShader.match(/uGain/g)?.length).toBe(2);
     expect(kerrShader).toContain('if (uCompression != 1.0) flux = pow(flux, uCompression);');
-    expect(kerrShader).toContain('outColor = vec4(uGain * color, 1.0);');
+    // Applied once, to the light of the picture, before any of the colours that say something about the computation.
+    expect(kerrShader.match(/uGain/g)?.length).toBe(2);
+    expect(kerrShader).toContain('color *= uGain;');
   });
 
   it('never calls a ray captured because it ran out of steps', () => {
     expect(rays).toContain('Ray ray = Ray(OUT_OF_BUDGET, vec3(0.0), 0, 0);');
     expect(kerrShader).toMatch(/bool known = ray\.fate == ESCAPED \|\| ray\.fate == CAPTURED \|\| ray\.fate == HIDDEN;/);
-    expect(kerrShader).toContain('if (!known && uShowUnknown > 0.5) color = vec3(4.0, 0.0, 4.0);');
+    expect(kerrShader).toContain('float lost = known ? 0.0 : 1.0;');
+    // Painted last, over whatever the diagnostic says, and scaled by nothing.
+    expect(kerrShader).toMatch(/\n {2}if \(unknown\) color = vec3\(4\.0, 0\.0, 4\.0\);\n {2}outColor = vec4\(color, uOpacity\);\n\}/);
+  });
+
+  it('writes its verdicts as numbers before any gain, exposure or colour: E-27', () => {
+    const main = kerrShader.slice(kerrShader.indexOf('void main()'));
+    const report = main.indexOf('if (uShow == REPORT) {');
+    expect(report).toBeGreaterThan(0);
+    expect(main.slice(report, main.indexOf('return;', report))).not.toMatch(/uGain|uCompression|color|light|uShow ==(?! REPORT)/);
+    // Nothing that changes the look has been applied yet; and nothing after it can change a verdict.
+    expect(main.slice(0, report)).not.toContain('uGain');
+    expect(main.slice(report + 200)).not.toMatch(/\b(?:unknown|contradicted|undecided|smoothed|lost) [-+*]?= /);
+    // The colours of the diagnostic are never read back: no measure of the repository compares a pixel with one.
+    for (const f of ['research/kerr/d2/pictures.mjs', 'research/kerr/d2/edge.mjs', 'research/kerr/d2/motion.mjs', 'research/kerr/d/pictures.mjs', 'research/kerr/d3/lost.mjs', 'research/kerr/d3/flicker.mjs']) {
+      const code = readFileSync(f, 'utf8');
+      expect(code, f).not.toMatch(/=== 4\b/);
+      expect(code, f).toContain('report');
+    }
   });
 
   it('has a step and a budget for each quality, finer as it rises', () => {
@@ -165,18 +187,36 @@ describe('three ways of showing the brightness', () => {
   });
 });
 
-describe('the diagnostic access', () => {
-  it('is closed by default, and takes only a spin of the model', () => {
-    expect(useDiagnostic.getState().spin).toBeNull();
+describe('which engine draws, and what may be said of the rotation', () => {
+  const ready = (): void => useEngine.setState({ status: 'ready', forced: null, doubt: false });
+
+  it('has no rotation to measure while the engine without rotation draws, and keeps the one asked for', () => {
+    for (const status of ['preparing', 'refused', 'failed'] as const) {
+      useEngine.setState({ status, forced: null });
+      useSingularity.getState().set({ spin: 0.9 });
+      expect([activeSpin(), chooseEngine().drawing]).toEqual([0, 'schwarzschild']);
+      // Asked for by name, an engine that is not there still does not draw.
+      expect(chooseEngine('kerr').drawing).toBe('schwarzschild');
+      expect(useSingularity.getState().spin).toBe(0.9);
+    }
+    ready();
+    expect([activeSpin(), chooseEngine().drawing]).toEqual([0.9, 'kerr']);
+    expect(chooseEngine('schwarzschild').drawing).toBe('schwarzschild');
+    expect(activeSpin()).toBe(0);
+    expect(chooseEngine(null).drawing).toBe('kerr');
+  });
+
+  it('takes from the console only a spin of the model and a treatment that exists', () => {
+    ready();
     showKerr(-0.998);
-    expect(useDiagnostic.getState().spin).toBe(-0.998);
+    expect(activeSpin()).toBe(-0.998);
     expect(() => showKerr(1)).toThrow(RangeError);
     expect(() => showKerr(NaN)).toThrow(RangeError);
-    showKerr(0.9, { brightness: 'aether', doubt: true });
-    expect(useDiagnostic.getState()).toMatchObject({ spin: 0.9, brightness: 'aether', doubt: true });
     expect(() => showKerr(0.9, { brightness: 'pretty' as 'fixed' })).toThrow(RangeError);
-    // Whatever is not asked for again goes back to the reference: fixed exposure, no veil.
+    expect(activeSpin()).toBe(-0.998);
+    showKerr(0.9, { brightness: 'fixed', doubt: true });
+    expect([activeSpin(), useSettings.getState().light, useEngine.getState().doubt]).toEqual([0.9, 'fixed', true]);
     showKerr(null);
-    expect(useDiagnostic.getState()).toMatchObject({ spin: null, brightness: 'fixed', doubt: false, engine: 'off' });
+    expect([activeSpin(), useEngine.getState().doubt]).toEqual([0, false]);
   });
 });

@@ -195,7 +195,7 @@ describe('formulas', () => {
   const ids = Object.keys(FORMULAS) as FormulaId[];
   const mass = 4.3e6;
   const rs = schwarzschildRadius(mass);
-  const values: LiveValues = { M: (mass * GM_SUN) / G, r: 23 * rs, rin: 4 * rs, lambda: 0.1 };
+  const values: LiveValues = { M: (mass * GM_SUN) / G, r: 23 * rs, rin: 4 * rs, lambda: 0.1, spin: 0 };
 
   it.each(ids.filter((id) => formula(id).computable))('%s: the written formula gives the displayed result', (id) => {
     for (const v of [values, EXAMPLE_VALUES]) {
@@ -290,7 +290,7 @@ describe('level of explanation', () => {
 });
 
 describe('the disk in the formulas', () => {
-  const scene = (rs: number) => ({ M: (4.3e6 * GM_SUN) / G, r: 1e12, rin: (rs * 2 * 4.3e6 * GM_SUN) / C ** 2, lambda: 0.1 });
+  const scene = (rs: number) => ({ M: (4.3e6 * GM_SUN) / G, r: 1e12, rin: (rs * 2 * 4.3e6 * GM_SUN) / C ** 2, lambda: 0.1, spin: 0 });
   const value = (id: SymbolId, rs: number): number => symbol(id).measure?.(scene(rs)).si ?? NaN;
 
   it('gives the temperatures of the relativistic model, for every inner edge of the control', () => {

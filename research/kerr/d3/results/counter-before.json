@@ -1,0 +1,58 @@
+{
+ "court, gain 0.25": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "court, gain 0.5": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "court, gain 1": {
+  "colour": 175577,
+  "pixels": 198144
+ },
+ "court, gain 1.0001": {
+  "colour": 175577,
+  "pixels": 198144
+ },
+ "court, gain 2": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "court, gain 5.5": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "court, gain 16": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 0.25": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 0.5": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 1": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 1.0001": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 2": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 5.5": {
+  "colour": 0,
+  "pixels": 198144
+ },
+ "normal, gain 16": {
+  "colour": 0,
+  "pixels": 198144
+ }
+}

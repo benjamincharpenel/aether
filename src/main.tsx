@@ -20,10 +20,11 @@ if (import.meta.env.DEV || window.location.hash === '#debug') {
     import('@/modules/singularity/store'),
     import('@/scenes/skyOrientation'),
     import('@/modules/singularity/vistas'),
-    import('@/modules/singularity/diagnostic'),
-  ]).then(([{ rig }, { view }, { useSingularity }, { SKY_ROTATION }, { VISTAS }, { showKerr }]) =>
+    import('@/modules/singularity/engine'),
+    import('@/stores/settings'),
+  ]).then(([{ rig }, { view }, { useSingularity }, { SKY_ROTATION }, { VISTAS }, { showKerr, chooseEngine }, { useSettings }]) =>
     Object.assign(window, {
-      aether: { rig, view, useSingularity, skyRotation: SKY_ROTATION.elements, vistas: VISTAS.map((v) => v.orbit), kerr: showKerr },
+      aether: { rig, view, useSingularity, useSettings, skyRotation: SKY_ROTATION.elements, vistas: VISTAS.map((v) => v.orbit), kerr: showKerr, engine: chooseEngine },
     }),
   );
 }

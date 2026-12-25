@@ -122,7 +122,30 @@ research/kerr/d2/    lissage, mouvement, planches
 
 Le bord de l'ombre vient du même verdict que D.1 : `gap` s'y annule. `kerr-rays.glsl` reste le fragment vérifié et dessiné.
 
-**Garde-fou** : un test lit tous les fichiers de `src` et échoue si un autre fichier que ceux de D.1 importe `physics/kerr`, le moteur de trajectoires. **Depuis C.2**, les orbites, le disque et sa table sont utilisés, chacun par des fichiers nommés dans ce test, et toujours à spin nul. La phase D devra le retirer, consciemment.
+**Phase D.3**, le moteur de Kerr devient celui de l'application :
+
+```
+src/core/brightness.ts      les trois traitements, partagés par la préférence et le moteur
+src/modules/singularity/
+  engine.ts                 quel moteur dessine, et la rotation que l'on a le droit de mesurer
+  diskEdge.ts               bord demandé, bord appliqué
+  labels.ts                 place des repères, image par image
+  useSeen.ts                ombre et horloge, d'où l'on est
+  physics/kerr/measures.ts  ce qui se dit d'un trou noir en rotation, et le contour de l'ombre
+  panel/Rotation.tsx        le curseur
+research/kerr/d3/           compteur, rayons indéterminés, convergence, scintillement
+```
+
+```mermaid
+flowchart LR
+  C[Curseur Rotation] --> S[store : spin demandé]
+  S --> E{engine.ts}
+  E -->|Kerr prêt| K[KerrMaterial : image]
+  E -->|en préparation, refusé, absent| B[BlackHoleMaterial : image sans rotation]
+  E -->|activeSpin| M[mesures, repères, formules]
+```
+
+**Garde-fou.** Celui des phases B à D.2, qui tenait Kerr hors de l'application, est retiré, comme prévu. Un autre le remplace : hors du curseur et du moteur, aucun fichier ne lit la rotation *demandée* ; tout part de celle qui est *dessinée*.
 
 ## Interfaces proposées
 

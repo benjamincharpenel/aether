@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createServer } from 'vite';
@@ -16,6 +17,26 @@ async function checkSource(page, panel, title, url) {
   await page.keyboard.press('Escape');
   await link.waitFor({ state: 'detached' });
   await panel.waitFor();
+}
+
+/** Waits for the engine that knows rotation to have taken over from the first one. */
+const kerrDraws = (page) => until(page, () => window.aether.engine().drawing === 'kerr', 'the engine with rotation never draws', 90_000);
+
+/** Without that engine: a hole on screen, no control that would move nothing, and no word nor value of a rotation. */
+async function withoutRotation(page, status, words) {
+  await until(page, (s) => window.aether.engine().status === s, `the engine is not said to be ${status}`, 40_000, status);
+  // Even asked for from elsewhere, a rotation that is not drawn is not measured.
+  await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true, spin: 0.9 }); window.aether.rig.jump({ azimuth: 0.55, polar: 1.2, distance: 14 }); });
+  await photograph(page, `without-${status}`);
+  assert((await page.evaluate(() => window.aether.engine())).drawing === 'schwarzschild', 'another engine draws');
+  await page.keyboard.press('e');
+  const panel = page.locator('aside');
+  await panel.getByText(words).waitFor();
+  assert((await panel.getByRole('slider', { name: 'Rotation', exact: true }).count()) === 0, 'a control that moves nothing');
+  const share = await panel.locator('dl > div', { hasText: 'Énergie de masse changée en lumière' }).locator('dd').first().textContent();
+  assert(share.startsWith('5,7'), `the values are not those of the hole on screen: ${share}`);
+  assert((await page.getByText('Ombre, largeur').count()) === 0, 'the shadow is measured as if it rotated');
+  await panel.getByText('n’utilise que l’exposition fixe').waitFor();
 }
 
 export const scenarios = {
@@ -434,7 +455,7 @@ export const scenarios = {
       const labels = page.locator('[class*=label] button');
       const topics = panel.locator('h3 button');
       const names = await topics.allTextContents();
-      assert(names.length === 10, `ten phenomena expected, ${names.length} found`);
+      assert(names.length === 11, `eleven phenomena expected, ${names.length} found`);
       for (const [i, name] of names.entries()) {
         await topics.nth(i).click();
         await panel.getByRole('button', { name: 'Se placer au meilleur point de vue' }).last().click();
@@ -444,8 +465,8 @@ export const scenarios = {
         const covered = await labels.evaluateAll((all) => all.filter((e) => getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().right > document.querySelector('aside').getBoundingClientRect().left).length);
         assert(covered === 0, `the label of "${name}" is under the panel`);
       }
-      await labels.first().click();
-      await page.locator('body > [role=dialog]').getByText('Dilatation temporelle').waitFor();
+      await labels.locator('visible=true').first().click();
+      await page.locator('body > [role=dialog]').getByText('Dernière orbite stable').first().waitFor();
       await page.keyboard.press('Escape');
       await page.keyboard.press('h');
       await page.locator('[class*=topBar]').waitFor({ state: 'detached' });
@@ -1123,59 +1144,174 @@ export const scenarios = {
     }
   },
 
-  'kerr engine: reached from the diagnostic access only, turns the way it should, and leaves nothing behind': () =>
-    withApp({ width: 800, height: 500, motion: 'reduced', init: countGpu }, async (page) => {
+  'kerr engine: what it says of its pixels does not depend on exposure, treatment or halo': async () => {
+    // E-27. The page of research/accretion draws with the classes of the application, and gives access to the shader.
+    execFileSync(process.execPath, ['research/accretion/build.mjs'], { stdio: 'pipe' });
+    const { open } = await import('../../research/kerr/d3/open.mjs');
+    const { page, close } = await open();
+    try {
+      const told = await page.evaluate(() => {
+        const { stage, tally } = window.compare;
+        const base = { polar: 82, distance: 23, inner: 3, spin: 0.9, quality: 'high', width: 320, height: 134, profile: 'kerr' };
+        const out = {};
+        // Cut short on purpose, so that there is something to count; then as it is.
+        for (const [name, budget] of [['cut', 25], ['whole', 300]]) {
+          out[name] = [];
+          for (const kerr of [{ uGain: 0.0625 }, { uGain: 0.5 }, {}, { uGain: 1.0001 }, { uGain: 3.7 }, { uGain: 16 }, { uCompression: 0.4 }]) out[name].push(tally(stage.report({ ...base, kerr: { uBudget: budget, ...kerr } })));
+          for (const brightness of ['fixed', 'camera', 'aether']) out[name].push(tally(stage.report({ ...base, kerr: { uBudget: budget }, look: { brightness, doubt: false } })));
+          for (const more of [{ halo: 0 }, { params: { exposure: 2.5, bloom: 0 } }, { look: { brightness: 'fixed', doubt: true } }]) out[name].push(tally(stage.report({ ...base, kerr: { uBudget: budget }, ...more })));
+        }
+        return out;
+      });
+      for (const [name, all] of Object.entries(told)) assert(new Set(all.map((t) => JSON.stringify(t))).size === 1, `${name}: the verdicts change with the look: ${JSON.stringify(all)}`);
+      assert(told.cut[0].unknown > 10_000, `nothing to count: ${JSON.stringify(told.cut[0])}`);
+      assert(told.whole[0].unknown === 0 && told.whole[0].contradicted === 0, `the engine as it is: ${JSON.stringify(told.whole[0])}`);
+    } finally {
+      await close();
+    }
+  },
+
+  'kerr: rotation is set by hand, moves the shadow the way it should, and leaves nothing behind': () =>
+    withApp({ width: 900, height: 640, motion: 'reduced', init: countGpu }, async (page) => {
       await explore(page);
-      const scripts = () => page.evaluate(() => performance.getEntriesByType('resource').some((r) => /KerrMaterial/.test(r.name)));
-      assert(!(await scripts()), 'the engine in preparation is downloaded by a visitor');
+      await kerrDraws(page);
       await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true, stars: 2 }); window.aether.rig.jump({ azimuth: 0.55, polar: 0.9, distance: 14 }); });
-      await page.keyboard.press('h');
-      await page.waitForTimeout(5000);
       /** Mean column of what is dark around the centre: the shadow, and the gap between it and the disk. */
-      const middle = async () => {
-        const png = (await page.screenshot({ timeout: 60_000 })).toString('base64');
-        return page.evaluate(async (data) => {
-          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
-          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-          context.drawImage(bitmap, 0, 0);
-          const { data: px, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
-          let [sum, n] = [0, 0];
-          for (let y = height / 2 - 70; y < height / 2 + 70; y++) for (let x = width / 2 - 100; x < width / 2 + 100; x++) {
-            const i = 4 * (y * width + x);
-            if (Math.max(px[i], px[i + 1], px[i + 2]) < 14) { sum += x - width / 2; n++; }
-          }
-          return { x: sum / n, n };
-        }, png);
+      const middle = async (name) => {
+        const { view, picture } = await photograph(page, `rotation-${name}`);
+        const at = await luminance(page, picture);
+        let [sum, n] = [0, 0];
+        for (let y = -70; y < 70; y++) for (let x = -100; x < 100; x++) if (at(view.cx + x, view.cy + y) < 14) { sum += x; n++; }
+        return { x: sum / n, n };
       };
-      const today = await middle();
-      const at = {};
-      const live = () => page.evaluate(() => ({ ...window.gpu.live }));
-      for (const spin of [0, 0.998, -0.998]) {
-        await page.evaluate((a) => window.aether.kerr(a), spin);
-        await page.waitForTimeout(spin ? 14_000 : 5000);
-        at[spin] = await middle();
-      }
-      assert(await scripts(), 'the engine never came');
-      assert(Math.abs(at[0].x - today.x) < 2 && Math.abs(at[0].n / today.n - 1) < 0.1, `without rotation the two engines differ: ${JSON.stringify([today, at[0]])}`);
+      const rest = await middle('0');
+      await page.evaluate(() => window.aether.engine('schwarzschild'));
+      await page.waitForTimeout(3000);
+      const first = await middle('0-first-engine');
+      assert(Math.abs(rest.x - first.x) < 2 && Math.abs(rest.n / first.n - 1) < 0.1, `without rotation the two engines differ: ${JSON.stringify([rest, first])}`);
+      await page.evaluate(() => window.aether.engine(null));
+      await kerrDraws(page);
+
+      await page.keyboard.press('e');
+      const panel = page.locator('aside');
+      const slider = panel.getByRole('slider', { name: 'Rotation', exact: true });
+      const value = () => slider.getAttribute('aria-valuetext');
+      await slider.waitFor();
+      assert((await value()).startsWith('0'), `it does not start at rest: ${await value()}`);
+      // By the keyboard, then by the notable rotations, then back.
+      const orbit = () => page.evaluate(() => JSON.stringify(window.aether.rig.current));
+      const seat = await orbit();
+      await slider.press('End');
+      await until(page, () => window.aether.engine().spin === 0.998, 'the picture never reaches 0.998');
+      assert((await value()).startsWith('+0,998') && (await value()).includes('Presque maximale'), `the value is said as ${await value()}`);
+      const at = { plus: await middle('0.998') };
+      await panel.getByRole('button', { name: 'Revenir à zéro' }).click();
+      for (const spoken of ['−0,9', '−0,998']) { await panel.getByRole('button', { name: 'Rotation remarquable précédente' }).click(); assert((await value()).startsWith(spoken), `${await value()} instead of ${spoken}`); }
+      assert(await panel.getByRole('button', { name: 'Rotation remarquable précédente' }).isDisabled(), 'one can go beyond the model');
+      await until(page, () => window.aether.engine().spin === -0.998, 'the picture never reaches -0.998');
+      at.minus = await middle('-0.998');
       // The shadow moves towards the side that turns away, by about the spin; the other way round for the other sign.
-      assert(at[0.998].x > at[0].x + 4, `the shadow does not move: ${JSON.stringify(at)}`);
-      assert(at[-0.998].x < at[0].x - 4, `the shadow does not move back: ${JSON.stringify(at)}`);
-      await page.evaluate(() => window.aether.kerr(null));
-      await page.waitForTimeout(2500);
-      const back = await middle();
-      assert(Math.abs(back.x - today.x) < 0.5 && Math.abs(back.n / today.n - 1) < 0.02, 'the hole on screen has not come back');
-      const first = await live();
-      for (let i = 0; i < 3; i++) for (const spin of [0.5, null]) { await page.evaluate((a) => window.aether.kerr(a), spin); await page.waitForTimeout(1500); }
-      const last = await live();
-      assert(JSON.stringify(first) === JSON.stringify(last), `left behind: ${JSON.stringify([first, last])}`);
-      await page.keyboard.press('h');
-      await page.evaluate(() => window.aether.kerr(0.9));
-      await page.getByText('Moteur en préparation, rotation 0,9').waitFor();
+      assert(at.plus.x > rest.x + 4 && at.minus.x < rest.x - 4, `the shadow does not follow: ${JSON.stringify([rest, at])}`);
+      assert((await orbit()) === seat, 'the camera has moved');
+      await panel.getByRole('button', { name: 'Revenir à zéro' }).click();
+      await until(page, () => window.aether.engine().spin === 0, 'the picture never comes back to zero');
+      const back = await middle('back');
+      assert(Math.abs(back.x - rest.x) < 0.5 && Math.abs(back.n / rest.n - 1) < 0.02, `not the same hole: ${JSON.stringify([rest, back])}`);
+
+      const live = () => page.evaluate(() => ({ ...window.gpu.live }));
+      const before = await live();
+      for (const spin of [0.5, -0.9, 0]) { await page.evaluate((a) => window.aether.useSingularity.getState().set({ spin: a }), spin); await page.waitForTimeout(1200); }
+      const after = await live();
+      assert(JSON.stringify(before) === JSON.stringify(after), `left behind: ${JSON.stringify([before, after])}`);
     }),
 
-  'kerr engine: a card that refuses it keeps the hole of the application, and is told so': () =>
+  'kerr: what is measured and named is the rotation that is drawn, in three levels and two languages': async () => {
+    const say = {
+      fr: { tab: 'Observer', open: /Trou noir en rotation/, width: 'Ombre, largeur', round: 'Ombre', limit: 'Limite statique, dans le plan du disque', share: 'Énergie de masse changée en lumière', name: /Limite statique/, region: 'Région photonique', word: 'Presque maximale', slider: 'Rotation', note: { discovery: 'Ce n’est pas un trou noir qui accélère', enthusiast: 'on ne simule pas leur évolution', expert: 'Spin a = Jc/(GM²)' }, atRest: 'Cette formule vaut pour un trou noir sans rotation' },
+      en: { tab: 'Observe', open: /Rotating black hole/, width: 'Shadow, width', round: 'Shadow', limit: 'Static limit, in the plane of the disk', share: 'Rest-mass energy turned into light', name: /Static limit/, region: 'Photon region', word: 'Nearly maximal', slider: 'Rotation', note: { discovery: 'It is not one black hole speeding up', enthusiast: 'their evolution is not simulated', expert: 'Spin a = Jc/(GM²)' }, atRest: 'This formula holds for a black hole without rotation' },
+    };
+    const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    for (const [language, t] of Object.entries(say)) {
+      await withApp({ width: language === 'fr' ? 1100 : 390, height: 780, language, motion: 'reduced' }, async (page) => {
+        await explore(page);
+        await kerrDraws(page);
+        const set = (more) => page.evaluate((o) => window.aether.useSingularity.getState().set(o), more);
+        await set({ paused: true, spin: 0.998 });
+        await page.evaluate(() => window.aether.useSettings.getState().set({ values: true }));
+        await page.keyboard.press('e');
+        const panel = page.locator('aside');
+        await panel.getByText(t.word).first().waitFor();
+        for (const [level, words] of Object.entries(t.note)) {
+          await page.evaluate((l) => window.aether.useSettings.getState().set({ level: l }), level);
+          await panel.getByText(words).waitFor();
+        }
+        const share = panel.locator('dl > div', { hasText: t.share }).locator('dd').first();
+        // 0.321 of the mass at 0.998, light swallowed aside (Thorne 1974 prints 0.318 at 0.9978).
+        assert(/^32/.test(await share.textContent()), `efficiency at 0.998: ${await share.textContent()}`);
+        await steady(page, 'body');
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert(wide <= 0, `the panel overflows by ${wide} px`);
+        await page.evaluate(axe);
+        const faults = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((v) => v.id));
+        assert(faults.length === 0, `accessibility: ${faults.join(', ')}`);
+        await page.screenshot({ path: `${OUTPUT}rotation-${language}.png` });
+
+        await panel.getByRole('radio', { name: t.tab, exact: true }).click();
+        await set({ phenomenon: 'rotatingBlackHole' });
+        await panel.locator('dl > div', { hasText: t.limit }).first().waitFor();
+        await page.locator('[class*=label]', { hasText: t.name }).first().waitFor({ state: 'attached' });
+        // No circle for a surface that is no sphere any more, and the reason in words.
+        await set({ phenomenon: 'photonSphere' });
+        await page.locator('[class*=label]', { hasText: t.region }).first().waitFor({ state: 'attached' });
+        await panel.getByText(t.atRest).first().waitFor();
+        // The values of the corner: two sizes for a shadow that is not round, one again at rest.
+        const rows = page.locator('dl > div');
+        if (language === 'fr') {
+          await rows.getByText(t.width, { exact: true }).waitFor({ state: 'attached' });
+          await set({ spin: 0 });
+          await rows.getByText(t.width, { exact: true }).waitFor({ state: 'detached' });
+          await rows.getByText(t.round, { exact: true }).waitFor({ state: 'attached' });
+        } else await set({ spin: 0 });
+        await panel.getByText(t.atRest).first().waitFor({ state: 'detached' });
+      });
+    }
+  },
+
+  'kerr: an edge that rotation makes impossible is held at the last orbit, says so, and comes back': () =>
+    withApp({ width: 1100, height: 760, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await kerrDraws(page);
+      await page.keyboard.press('e');
+      const panel = page.locator('aside');
+      const edge = panel.getByRole('slider', { name: 'Rayon interne du disque' });
+      const follow = panel.getByRole('switch', { name: /Suivre la dernière orbite stable/ });
+      const set = (spin) => page.evaluate((a) => window.aether.useSingularity.getState().set({ spin: a }), spin);
+      const at = async () => Number.parseFloat((await edge.getAttribute('aria-valuetext')).replace(',', '.'));
+      assert((await follow.getAttribute('aria-checked')) === 'true' && Math.abs((await at()) - 3) < 0.01, 'it does not start on the last stable orbit');
+      await set(0.9);
+      await until(page, () => window.aether.engine().spin === 0.9, 'the rotation never settles');
+      assert(Math.abs((await at()) - 1.16) < 0.01, `the edge does not follow: ${await at()}`);
+      // Chosen by hand: no longer follows, and stays where it was put for as long as gas can turn there.
+      await follow.click();
+      await page.evaluate(() => window.aether.useSingularity.getState().set({ innerRadius: 2 }));
+      await set(0);
+      const held = panel.getByText(/Vous aviez demandé 2/);
+      await held.waitFor();
+      assert(Math.abs((await at()) - 3) < 0.01, `an impossible disk: ${await at()}`);
+      await set(-0.998);
+      await page.waitForTimeout(500);
+      assert(Math.abs((await at()) - 4.5) < 0.01, `against the disk: ${await at()}`);
+      await set(0.9);
+      await held.waitFor({ state: 'detached' });
+      assert(Math.abs((await at()) - 2) < 0.01, `the choice does not come back: ${await at()}`);
+      await panel.getByText('il ne dit pas ce qui arrête le disque').waitFor();
+      await follow.click();
+      assert(Math.abs((await at()) - 1.16) < 0.01, 'it does not follow again');
+    }),
+
+  'kerr: a card that refuses it keeps a working hole without rotation, and every word agrees': () =>
     withApp({
-      width: 640, height: 400, motion: 'reduced', tolerate: [/refused by this graphics card/],
+      width: 900, height: 700, motion: 'reduced', tolerate: [/refused by this graphics card/],
       // A real refusal: the compiler is given a shader it cannot read, that one and no other.
       init: () => {
         const real = WebGL2RenderingContext.prototype.shaderSource;
@@ -1188,64 +1324,136 @@ export const scenarios = {
       },
     }, async (page) => {
       await explore(page);
-      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); window.aether.rig.jump({ azimuth: 0.55, polar: 1.2, distance: 14 }); });
-      const before = (await photograph(page, 'refused-before')).picture;
-      await page.evaluate(() => window.aether.kerr(0.9));
-      await page.getByText('Cette carte graphique refuse le moteur en préparation.').waitFor();
+      await page.getByText('La rotation du trou noir n’est pas disponible sur cet appareil.').waitFor();
       assert((await page.evaluate(() => window.broken)) > 0, 'nothing was broken');
-      const after = (await photograph(page, 'refused-after')).picture;
-      const step = await page.evaluate(async (shots) => {
-        const [a, b] = await Promise.all(shots.map(async (data) => {
+      await withoutRotation(page, 'refused', 'Votre carte graphique refuse le calcul de la rotation.');
+      // Asking for another quality changes nothing to it, and breaks nothing.
+      await page.evaluate(() => window.aether.useSettings.getState().set({ quality: 'medium' }));
+      await page.waitForTimeout(1500);
+      assert((await page.evaluate(() => window.aether.engine().drawing)) === 'schwarzschild', 'an engine that does not compile draws');
+      await photograph(page, 'refused-medium');
+    }),
+
+  'kerr: an engine that never arrives leaves a working hole without rotation, and says it can be tried again': () =>
+    withApp({ width: 900, height: 700, motion: 'reduced', ready: false, tolerate: [/did not arrive/, /Failed to load resource|ERR_FAILED/] }, async (page) => {
+      await page.route(/KerrMaterial/, (route) => route.abort());
+      await page.reload();
+      await page.locator('main [aria-describedby]').waitFor();
+      await explore(page);
+      await withoutRotation(page, 'failed', 'Rechargez la page pour réessayer.');
+    }),
+
+  'kerr: it stays the engine that draws through every quality, and the rotation stays with it': () =>
+    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await kerrDraws(page);
+      await page.evaluate(() => window.aether.useSingularity.getState().set({ spin: 0.9 }));
+      for (const quality of ['medium', 'high', 'low']) {
+        await page.evaluate((q) => window.aether.useSettings.getState().set({ quality: q }), quality);
+        await kerrDraws(page);
+        await until(page, () => window.aether.engine().spin === 0.9, `the rotation is lost in ${quality}`, 90_000);
+        await photograph(page, `rotation-${quality}`);
+      }
+    }),
+
+  'kerr: each relativistic effect can be turned off with rotation, and the picture comes back': () =>
+    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await kerrDraws(page);
+      const set = (more) => page.evaluate((o) => window.aether.useSingularity.getState().set(o), more);
+      await set({ spin: 0.9, paused: true, bloom: 0 });
+      await page.evaluate(() => window.aether.rig.jump({ azimuth: 0.55, polar: 1.3, distance: 14 }));
+      await until(page, () => window.aether.engine().spin === 0.9, 'the rotation never settles');
+      await page.waitForTimeout(3000);
+      const difference = (a, b) => page.evaluate(async (shots) => {
+        const [x, y] = await Promise.all(shots.map(async (data) => {
           const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
           const g = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
           g.drawImage(bitmap, 0, 0);
           return g.getImageData(0, 0, bitmap.width, bitmap.height).data;
         }));
-        return a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
-      }, [before, after].map((p) => p.toString('base64')));
-      assert(step < 3, `the picture changes by ${step}`); // the grain moves
-      // Nothing is stuck: it can be left, and the application goes on.
-      await page.evaluate(() => window.aether.kerr(null));
-      await page.getByText('Cette carte graphique refuse').waitFor({ state: 'detached' });
-      await page.keyboard.press('i');
-      await page.locator('aside').waitFor();
+        return x.reduce((sum, v, i) => sum + Math.abs(v - y[i]), 0) / x.length;
+      }, [a, b].map((p) => p.toString('base64')));
+      const complete = (await photograph(page, 'effects-all')).picture;
+      for (const effect of ['doppler', 'redshift', 'lensing']) {
+        await set({ [effect]: false });
+        await page.waitForTimeout(6000);
+        const without = (await photograph(page, `effects-no-${effect}`)).picture;
+        assert((await difference(complete, without)) > 2, `${effect} changes nothing`);
+        await set({ [effect]: true });
+        await page.waitForTimeout(6000);
+        const again = await difference(complete, (await photograph(page, 'effects-again')).picture);
+        assert(again < 1.5, `the picture does not come back after ${effect}: ${again}`);
+      }
     }),
 
-  'kerr engine: three ways of showing the brightness, and what the picture is worth, each with its words': () =>
-    withApp({ width: 640, height: 400, motion: 'reduced' }, async (page) => {
+  'kerr: three treatments of light, chosen in the settings, kept, and none of them touches a measure': () =>
+    withApp({ width: 1000, height: 700, motion: 'reduced' }, async (page) => {
       await explore(page);
-      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); window.aether.rig.jump({ azimuth: 0.55, polar: 0.45, distance: 24 }); });
+      await kerrDraws(page);
+      await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true, spin: 0.9 }); window.aether.rig.jump({ azimuth: 0.55, polar: 0.45, distance: 24 }); });
+      await page.evaluate(() => window.aether.useSettings.getState().set({ values: true }));
+      await until(page, () => window.aether.engine().spin === 0.9, 'the rotation never settles');
       const mean = async (name) => {
-        const { picture } = await photograph(page, `brightness-${name}`);
-        return page.evaluate(async (data) => {
-          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
-          const g = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-          g.drawImage(bitmap, 0, 0);
-          const px = g.getImageData(0, 0, bitmap.width, bitmap.height).data;
-          let sum = 0;
-          for (let i = 0; i < px.length; i += 4) sum += px[i + 1];
-          return (4 * sum) / px.length;
-        }, picture.toString('base64'));
+        const at = await luminance(page, (await photograph(page, `light-${name}`)).picture);
+        let [sum, n] = [0, 0];
+        for (let x = 0; x < 1000; x += 4) for (let y = 0; y < 700; y += 4) { sum += at(x, y); n++; }
+        return sum / n;
       };
-      const seen = {};
-      for (const [brightness, words] of [['fixed', 'Exposition fixe'], ['camera', 'comme un appareil photo'], ['aether', 'C’est un choix artistique']]) {
-        await page.evaluate((b) => window.aether.kerr(0.9, { brightness: b }), brightness);
-        await page.getByText(words).waitFor();
-        // The rotation settles, then the camera opens.
-        await page.waitForTimeout(brightness === 'fixed' ? 12_000 : 8000);
-        seen[brightness] = await mean(brightness);
+      const values = () => page.locator('dl').first().textContent();
+      const seen = { aether: await mean('aether') };
+      const measured = await values();
+      for (const [id, name, words] of [['camera', 'Photographique', 'comme un appareil photo'], ['fixed', 'Scientifique', 'Ce n’est pas ce qu’un œil verrait']]) {
+        await page.getByRole('button', { name: 'Paramètres' }).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByRole('radio', { name, exact: true }).click();
+        await dialog.getByText(words).waitFor();
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'detached' });
+        await page.waitForTimeout(8000);
+        seen[id] = await mean(id);
+        assert((await values()) === measured, `the values change with the light: ${await values()}`);
       }
-      assert(seen.camera > 1.5 * seen.fixed && seen.aether > 1.5 * seen.fixed, `a dark disk stays dark: ${JSON.stringify(seen)}`);
-      await page.evaluate(() => window.aether.kerr(0.9));
-      await page.getByText('Exposition fixe').waitFor();
-      await page.waitForTimeout(3000);
-      const again = await mean('again');
-      assert(Math.abs(again / seen.fixed - 1) < 0.05, `the reference has moved: ${seen.fixed} then ${again}`);
+      assert(seen.camera > 1.4 * seen.fixed && seen.aether > 1.4 * seen.fixed, `a dark disk stays dark: ${JSON.stringify(seen)}`);
+      assert(JSON.parse(await page.evaluate(() => localStorage.getItem('aether.settings'))).state.light === 'fixed', 'the choice is not kept');
+      await page.reload();
+      await page.locator('main [aria-describedby]').waitFor();
+      await explore(page);
+      assert((await page.evaluate(() => window.aether.useSettings.getState().light)) === 'fixed', 'the choice is lost with the page');
+      // The same control, in the visual settings of the Experiment tab.
+      await page.keyboard.press('e');
+      const chosen = page.locator('aside').getByRole('radio', { name: 'Scientifique', exact: true });
+      assert((await chosen.getAttribute('aria-checked')) === 'true', 'the two controls disagree');
+      await page.locator('aside').getByRole('radio', { name: 'AETHER', exact: true }).click();
+      assert((await page.evaluate(() => window.aether.useSettings.getState().light)) === 'aether', 'the second control does nothing');
+      // The console, for the diagnostic only: trust in the picture, and no treatment that does not exist.
+      await kerrDraws(page);
       await page.evaluate(() => window.aether.kerr(0.9, { doubt: true }));
       await page.getByText('Confiance dans l’image').waitFor();
-      await mean('doubt');
       const refused = await page.evaluate(() => { try { window.aether.kerr(0.9, { brightness: 'pretty' }); return ''; } catch (e) { return e.name; } });
       assert(refused === 'RangeError', 'an unknown treatment is accepted');
+    }),
+
+  'kerr: rotation on a small touch screen, and on arrival nothing asks for it': () =>
+    withApp({ width: 390, height: 780, hasTouch: true, isMobile: true, motion: 'reduced' }, async (page) => {
+      await explore(page);
+      await kerrDraws(page);
+      assert((await page.evaluate(() => window.aether.useSingularity.getState().spin)) === 0, 'the hole does not start at rest');
+      await page.keyboard.press('e');
+      const panel = page.locator('aside');
+      const next = panel.getByRole('button', { name: 'Rotation remarquable suivante' });
+      await next.scrollIntoViewIfNeeded();
+      const small = await panel.getByRole('group', { name: 'Rotations remarquables' }).locator('button').evaluateAll((all) => all.map((e) => e.getBoundingClientRect()).filter((r) => Math.min(r.width, r.height) < 40).length);
+      assert(small === 0, `${small} buttons too small for a finger`);
+      await next.tap();
+      await next.tap();
+      await until(page, () => window.aether.engine().spin === 0.9, 'a finger does not turn the hole');
+      const slider = panel.getByRole('slider', { name: 'Rotation', exact: true });
+      const box = await slider.boundingBox();
+      await page.touchscreen.tap(box.x + box.width / 2 + 1, box.y + box.height / 2);
+      const spin = await page.evaluate(() => window.aether.useSingularity.getState().spin);
+      assert(Math.abs(spin) < 0.05, `the slider does not follow the finger: ${spin}`);
+      await page.screenshot({ path: `${OUTPUT}rotation-small.png` });
     }),
 
   'integrity: Open Knowledge opens, filters, finds, and leads back to the Atlas': () =>
@@ -1341,7 +1549,7 @@ export const scenarios = {
       await room.getByRole('button', { name: /Modèles et approximations/ }).click();
       const cards = room.locator('[data-view^="model "]');
       const ids = await cards.evaluateAll((list) => list.map((e) => e.dataset.view));
-      assert(ids.length === 15, `${ids.length} models`);
+      assert(ids.length === 16, `${ids.length} models`);
       assert(engine.length === 0, 'the formula engine loads before any formula is shown');
       let equations = 0;
       for (const width of [390, 320]) {
@@ -1361,15 +1569,15 @@ export const scenarios = {
           assert((await page.evaluate(() => document.activeElement?.dataset.view)) === id, `going back from ${id} loses the place`);
         }
       }
-      assert(equations === 58, `${equations} equations seen`);
+      assert(equations === 68, `${equations} equations seen`);
       assert(engine.length > 0, 'the engine was never asked for');
     }),
 
-  'kerr: the rotating black hole is documented as in preparation, in both languages, and is accessible': async () => {
+  'kerr: the rotating black hole is documented, in both languages, and is accessible': async () => {
     const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
     const say = {
-      fr: { settings: 'Paramètres', from: 'D’où viennent ces connaissances', models: /Modèles et approximations/, light: /Lumière autour d’un trou noir en rotation/, note: 'Le trou noir affiché ne tourne pas', list: 'Modèle théorique, en préparation', back: 'Retour', sound: /Musique et ambiances/, enter: 'on peut entrer en silence', old: 'par défaut' },
-      en: { settings: 'Settings', from: 'Where this knowledge comes from', models: /Models and approximations/, light: /Light around a rotating black hole/, note: 'The black hole on screen does not rotate', list: 'Theoretical model, in preparation', back: 'Back', sound: /Music and ambience/, enter: 'one can enter in silence', old: 'by default' },
+      fr: { settings: 'Paramètres', from: 'D’où viennent ces connaissances', models: /Modèles et approximations/, light: /Lumière autour d’un trou noir en rotation/, back: 'Retour', sound: /Musique et ambiances/, enter: 'on peut entrer en silence', old: 'par défaut' },
+      en: { settings: 'Settings', from: 'Where this knowledge comes from', models: /Models and approximations/, light: /Light around a rotating black hole/, back: 'Back', sound: /Music and ambience/, enter: 'one can enter in silence', old: 'by default' },
     };
     for (const [language, t] of Object.entries(say)) {
       await withApp({ width: language === 'fr' ? 390 : 1100, height: 780, language }, async (page) => {
@@ -1378,9 +1586,7 @@ export const scenarios = {
         await page.getByRole('dialog').getByRole('button', { name: t.from }).click();
         const room = page.getByRole('dialog', { name: 'Open Knowledge' });
         await room.getByRole('button', { name: t.models }).click();
-        assert((await room.getByText(t.list, { exact: true }).count()) === 3, 'the list does not say that three models are in preparation');
         await room.getByRole('button', { name: t.light }).click();
-        await room.locator('[data-prepared]', { hasText: t.note }).waitFor();
         await room.locator('.katex math').first().waitFor();
         await steady(page, 'body');
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -1445,7 +1651,7 @@ export const scenarios = {
         assert(before[1].includes(t.five), `efficiency at 3 r_s: ${before[1]}`);
         await page.evaluate(() => { window.aether.useSingularity.getState().set({ paused: true }); });
         const near = await photograph(page, `inner-edge-3-${language}`);
-        await page.evaluate(() => { window.aether.useSingularity.getState().set({ innerRadius: 6 }); });
+        await page.evaluate(() => { window.aether.useSingularity.getState().set({ edgeFollows: false, innerRadius: 6 }); });
         await panel.getByText(t.note).waitFor();
         const after = [await row(t.heat).textContent(), await row(t.share).textContent()];
         assert(after[1].includes(t.three), `efficiency at 6 r_s: ${after[1]}`);

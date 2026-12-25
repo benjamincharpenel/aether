@@ -2,20 +2,24 @@ import { RotateCcw } from 'lucide-react';
 import { SizeFigure } from '@/components/knowledge/Figures';
 import { Comparisons, MeasureRow, Quantity } from '@/components/knowledge/Quantity';
 import { Explain } from '@/components/knowledge/Explain';
+import { LightPicker } from '@/components/shell/LightPicker';
 import { EvidenceMark } from '@/components/ui/EvidenceMark';
 import { Button } from '@/components/ui/Button';
 import { Slider, Toggle } from '@/components/ui/Controls';
 import { G, G_STANDARD, GM_SUN } from '@/core/physics/constants';
+import { useCopy } from '@/i18n';
+import { Rich } from '@/components/ui/Rich';
 import type { EntryId } from '@/knowledge/atlas/types';
 import { formatMeasure, type Measure } from '@/knowledge/measure';
 import { useLevel, useSettings } from '@/stores/settings';
 import { useSingularityCopy } from '../content';
 import { derive, MASS_PRESETS } from '../derived';
-import { R_ISCO } from '../physics/schwarzschild';
+import { useActiveSpin } from '../engine';
 import { DEFAULT_PARAMS, RANGES, useSingularity, type EffectParams, type OverlayParams } from '../store';
 import css from './panel.module.css';
+import { Rotation } from './Rotation';
 
-type SliderKey = keyof typeof RANGES;
+type SliderKey = Exclude<keyof typeof RANGES, 'spin' | 'innerRadius'>;
 const EFFECTS: readonly (keyof EffectParams)[] = ['lensing', 'doppler', 'redshift'];
 const OVERLAYS: readonly (keyof OverlayParams)[] = ['labels', 'guides', 'grid'];
 const VISUAL: readonly SliderKey[] = ['temperature', 'contrast', 'opacity', 'exposure', 'bloom', 'stars'];
@@ -24,7 +28,6 @@ const VISUAL: readonly SliderKey[] = ['temperature', 'contrast', 'opacity', 'exp
 const EXPLAINED: Partial<Record<SliderKey, EntryId>> = {
   mass: 'solarMass',
   eddington: 'eddingtonLimit',
-  innerRadius: 'isco',
   outerRadius: 'accretionDisk',
   temperature: 'blackbody',
 };
@@ -32,19 +35,20 @@ const EXPLAINED: Partial<Record<SliderKey, EntryId>> = {
 export function ExperimentTab() {
   const lang = useSettings((s) => s.language);
   const words = useLevel() === 'discovery';
+  const { light } = useCopy().settings;
   const { experiment: copy, bands } = useSingularityCopy();
   const params = useSingularity();
   const { set, paused } = params;
-  const d = derive(params);
+  const a = useActiveSpin();
+  const d = derive(params, a);
 
-  const radius = (v: number): Measure => ({ aspect: 'radius', si: v * d.rs, unit: 'schwarzschildRadius', unitSize: d.rs, decimals: 1 });
+  const radius = (v: number): Measure => ({ aspect: 'radius', si: v * d.rs, unit: 'schwarzschildRadius', unitSize: d.rs, decimals: 2 });
   const share = (v: number): Measure => ({ aspect: 'share', si: Number(v.toPrecision(2)) });
   const mass = (v: number): Measure => ({ aspect: 'mass', si: (v * GM_SUN) / G });
   const measures: Record<SliderKey, (v: number) => Measure> = {
     mass,
     eddington: share,
-    innerRadius: radius,
-    outerRadius: radius,
+    outerRadius: (v) => ({ ...radius(v), decimals: 1 }),
     temperature: (v) => ({ aspect: 'temperature', si: Math.round(v / 100) * 100 }),
     timeRate: (v) => ({ aspect: 'multiple', si: Number((v * d.timeUnit).toPrecision(2)) }),
     contrast: share,
@@ -97,6 +101,7 @@ export function ExperimentTab() {
       <section className={css.group}>
         <h3 className={css.groupTitle}>{copy.physical}</h3>
         <p className={css.note}>{copy.physicalNote}</p>
+        <Rotation />
         {slider('mass', true)}
         <div className={css.presets} role="group" aria-label={copy.presets}>
           {MASS_PRESETS.map((p) => (
@@ -116,8 +121,24 @@ export function ExperimentTab() {
         {slider('eddington', true)}
         {!d.thinDiskValid && <p className={`${css.note} ${css.caution}`}>{copy.thinDiskWarning}</p>}
         {isSgr && <p className={css.note}>{copy.sgrNote}</p>}
-        {slider('innerRadius')}
-        {params.innerRadius > R_ISCO && <p className={css.note}>{copy.edgeNote}</p>}
+        <Slider
+          label={copy.controls.innerRadius.label}
+          labelNode={<Explain entry="isco">{copy.controls.innerRadius.label}</Explain>}
+          valueNode={<Quantity measure={radius(d.edge)} />}
+          hint={copy.controls.innerRadius.hint}
+          value={d.edge}
+          range={[d.limit, RANGES.innerRadius[1]]}
+          display={formatMeasure(radius(d.edge), lang, words)}
+          // Pushed against its lower end, the edge is meant to stay there, wherever rotation puts it.
+          onChange={(v) => set(v <= d.limit * 1.001 ? { edgeFollows: true } : { edgeFollows: false, innerRadius: v })}
+        />
+        <Toggle label={copy.follow.label} hint={copy.follow.hint} checked={params.edgeFollows} onChange={(on) => set(on ? { edgeFollows: true } : { edgeFollows: false, innerRadius: d.edge })} />
+        {d.held && (
+          <p role="status" className={`${css.note} ${css.caution}`}>
+            <Rich text={copy.follow.held.replace('{asked}', formatMeasure(radius(params.innerRadius), lang, words)).replace('{applied}', formatMeasure(radius(d.edge), lang, words))} />
+          </p>
+        )}
+        {d.edge > d.limit * 1.001 && <p className={css.note}>{copy.edgeNote}</p>}
         {slider('outerRadius')}
       </section>
 
@@ -131,14 +152,19 @@ export function ExperimentTab() {
         <p className={css.note}>{copy.computedNote}</p>
         <EvidenceMark kind="calculated" />
         <dl>
-          <MeasureRow label={copy.horizonDiameter} entry="eventHorizon" measure={diameter} compared />
+          <MeasureRow label={a === 0 ? copy.horizonDiameter : copy.horizonGirth} entry="eventHorizon" measure={diameter} compared />
           <MeasureRow label={copy.rs} entry="schwarzschildRadius" measure={{ aspect: 'radius', si: d.rs }} />
           <MeasureRow label={copy.period} entry="isco" measure={{ aspect: 'period', si: d.innerPeriod }} compared />
           <MeasureRow label={copy.temperature} entry="accretionDisk" measure={{ aspect: 'temperature', si: d.temperature }} compared />
           <MeasureRow label={copy.band} entry="electromagneticSpectrum">{bands[d.band]}</MeasureRow>
           <MeasureRow label={copy.luminosity} entry="eddingtonLimit" measure={{ aspect: 'power', si: d.luminosity }} compared />
           <MeasureRow label={copy.efficiency} entry="isco" measure={{ aspect: 'share', si: d.efficiency }} />
-          <MeasureRow label={copy.tide} entry="tidalForces" measure={{ aspect: 'acceleration', si: d.tide * G_STANDARD }} />
+          {a !== 0 && <MeasureRow label={copy.horizonRadius} entry="eventHorizon" measure={radius(d.horizon)} />}
+          {d.tide === null ? (
+            <MeasureRow label={copy.tide} entry="tidalForces">{copy.notDefined}</MeasureRow>
+          ) : (
+            <MeasureRow label={copy.tide} entry="tidalForces" measure={{ aspect: 'acceleration', si: d.tide * G_STANDARD }} />
+          )}
         </dl>
         <EvidenceMark kind="hypothesis" />
         <dl>
@@ -154,6 +180,8 @@ export function ExperimentTab() {
       <section className={css.group}>
         <h3 className={css.groupTitle}>{copy.visual}</h3>
         <p className={css.note}>{copy.visualNote}</p>
+        <h4 className={`${css.subtitle} ${css.apart}`}>{light.title}</h4>
+        <LightPicker />
         {slider('timeRate')}
         {VISUAL.map((key) => slider(key))}
         <Button disabled={untouched} onClick={params.resetParams}>

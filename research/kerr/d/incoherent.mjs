@@ -29,5 +29,7 @@ say('14. vitesse impossible, beta = 1,5', () => { const { lambda, eta } = o.phot
 say('15. direction infinie', () => o.photonFrom(seen(), { right: Infinity, up: 0, forward: 1 }).lambda);
 say('16. photon aux constantes non finies, verdict', () => s.verdict({ ...o.photonFrom(seen(), look), lambda: NaN }).fate);
 say('17. azimut remplacé par NaN', () => o.photonFrom({ ...seen(), phi: NaN }, look).n);
+say('20. revue de RESONANCE 0 : rayon un arrondi sous l’horizon', () => brief(o.observe('zamo', { ...o.placeAbove(1e-60, 0, 1), r: 1.9999999999999998 }, 0)));
+say('21. revue de RESONANCE 0 : incertitude infinie', () => { const p = o.placeAbove(0.1, 0, 1); return brief(o.observe('zamo', { ...p, height: { ...p.height, blur: Infinity } }, 0)); });
 say('18. témoin : hauteur infime, r confondu avec l’horizon', () => brief(o.observe('zamo', o.placeAbove(1e-60, 0.998, 1), 0.998)));
 say('19. témoin : incertitude gardée', () => { const p = o.observe('zamo', o.place(1.4358898943540674 * (1 + 1e-12), 1), 0.9); return [p, o.observe('principal', p, 0.9), o.observe('zamo', p, 0.9)].map((x) => x.height.blur); });

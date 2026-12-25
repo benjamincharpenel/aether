@@ -102,3 +102,14 @@ Distinct du journal des versions. Seules y figurent les corrections réellement 
 - **Impact** : Températures, couleur la plus émise et formules. Sur l’image, la lumière est répartie autrement : bord interne plus sombre, disque plus clair au loin. Exposition, teinte, trajets de la lumière et ombre inchangés.
 - **Références** : D. N. Page 1974 ; K. S. Thorne 1974 ; J.-P. Luminet 1979 ; N. I. Shakura 1973
 - **Tests** : `tests/unit/accretion.test.ts`, `tests/unit/integrity.test.ts`
+
+## SC-010 : Un trou noir qui peut tourner
+
+2026-12-25, version 0.3.0.
+
+- **Avant** : Le trou noir de la scène ne tournait pas. Loin de lui dans l’image, la lumière du ciel était déviée par une formule approchée : jusqu’à 7,6 × 10⁻³ radian d’écart, vu de 62 r_s.
+- **Après** : La lumière est suivie jusqu’au bout dans l’espace-temps d’un trou noir qui peut tourner. À rotation nulle, l’image reste celle d’avant à ces petits écarts près. L’épaisseur du disque, elle, n’est plus dessinée.
+- **Pourquoi** : Presque tous les vrais trous noirs tournent sans doute, et la rotation change l’ombre, le disque et ses couleurs.
+- **Impact** : Image, mesures, repères, formules et textes. Les cartes graphiques qui refusent ce calcul gardent l’ancienne image et ses valeurs.
+- **Références** : R. P. Kerr 1963 ; B. Carter 1968 ; J. M. Bardeen 1972 ; V. Perlick 2022
+- **Tests** : `tests/unit/kerr-rays.test.ts`, `tests/unit/kerr-measures.test.ts`, `tests/unit/kerr-shader.test.ts`

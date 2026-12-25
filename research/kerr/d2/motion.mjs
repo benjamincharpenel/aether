@@ -13,12 +13,15 @@ page.on('pageerror', (e) => { throw e; });
 await page.goto(new URL('../../accretion/compare.html?driven', import.meta.url).href);
 await page.waitForFunction(() => window.compare);
 const result = await page.evaluate((which) => {
-  const { stage, local } = window.compare;
+  const { stage, local, tally } = window.compare;
   const at = (spin, more) => (t) => ({ spin, ...more(t) });
   const [orbit, approach] = [(t) => ({ polar: 82 - 30 * t }), (t) => ({ distance: 23 - 12 * t })];
   const sequence = { 'orbit-0': at(0, orbit), 'approach-0': at(0, approach), orbit: at(0.9, orbit), approach: at(0.9, approach), gas: at(0.9, () => ({})), spin: (t) => ({ spin: t ? 0.9 : 0 }) }[which];
   const o = { polar: 82, distance: 23, inner: 3, quality: 'high', width: 688, height: 288, gas: 5, seconds: 0.2 };
   const run = (profile, kerr) => local(stage, sequence, { ...o, kerr, profiles: [profile] })[profile];
+  // At its start and at its end, no pixel of the film may be without an answer, as the engine reports it.
+  const unknown = [0, o.seconds].map((t) => tally(stage.report({ ...o, ...sequence(t) })).unknown);
+  if (unknown.some((n) => n > 0)) throw new Error(`pixels without an answer: ${unknown}`);
   return { ...(which.endsWith('-0') && { today: run('new', {}) }), d1: run('kerr', { uSamples: 0 }), d2: run('kerr', {}) };
 }, name);
 writeFileSync(new URL(`results/motion-${name}.json`, import.meta.url), JSON.stringify(result, null, 1));

@@ -33,6 +33,30 @@ describe('a radius, a height and a direction that belong together', () => {
     expect(() => observe('zamo', altered, spin(0))).toThrow(IncoherentPlace);
   });
 
+  it('refuses a radius below the horizon by a single rounding, and an uncertainty without end: the review of RESONANCE 0', () => {
+    for (const a of SPINS) {
+      const low = placeAbove(lengthM(1e-60), a, 1);
+      const edge = horizon(a);
+      // The number just below: 1.9999999999999998 M without rotation.
+      const under = edge - edge * Number.EPSILON * 0.5;
+      expect(under).toBeLessThan(edge);
+      for (const use of [(p: Place) => observe('zamo', p, a), (p: Place) => observe('principal', p, a), (p: Place) => principalObserver(p, a)]) {
+        expect(() => use({ ...low, r: m(under) })).toThrow(IncoherentPlace);
+        for (const blur of NOT_FINITE) expect(() => use({ ...placeAbove(lengthM(0.1), a, 1), height: { spin: a, above: lengthM(0.1), blur } })).toThrow(IncoherentPlace);
+        // Rounded exactly to the horizon, a tiny height is a place like any other, and stays one from frame to frame.
+        expect(use(low)).toMatchObject({ r: edge, height: { above: 1e-60, blur: 0 } });
+        expect(use(use(use(low))).height).toEqual(low.height);
+      }
+      const o = observe('zamo', low, a);
+      expect(() => photonFrom({ ...o, r: m(under) }, LOOK)).toThrow(IncoherentPlace);
+      expect(() => kerrView({ ...o, height: { ...o.height, blur: Infinity } })).toThrow(IncoherentPlace);
+      // Valid uncertainties, however large, go through.
+      const near = observe('zamo', place(m(edge + 4 * edge * Number.EPSILON), 1), a);
+      expect(near.height.blur).toBeLessThan(Infinity);
+      expect(observe('principal', near, a).height).toEqual(near.height);
+    }
+  });
+
   it('refuses the second one: a height, or a radius, that is not a finite number', () => {
     for (const x of NOT_FINITE) {
       expect(() => placeAbove(m(x), spin(0), 1)).toThrow(ImpossibleObserver);

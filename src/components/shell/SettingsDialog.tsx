@@ -11,6 +11,7 @@ import { useStage } from '@/stores/stage';
 import { openOverlay } from '@/stores/navigation';
 import { Dialog } from './Dialog';
 import { GuideSettings } from './HelpDialog';
+import { LightPicker } from './LightPicker';
 import { ResetPreferences } from './ResetPreferences';
 import { SoundSettings } from './SoundSettings';
 import { VersionDetails } from './VersionMark';
@@ -45,6 +46,10 @@ export function SettingsDialog() {
             <DataRow label={copy.measured} value={`${formatFixed(fps, language, 0)} FPS`} />
             <DataRow label={copy.render} value={`${w} × ${h} px`} />
           </dl>
+        </section>
+        <section>
+          <h3>{copy.light.title}</h3>
+          <LightPicker />
         </section>
         <section>
           <Toggle

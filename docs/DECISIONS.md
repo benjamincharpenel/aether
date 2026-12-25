@@ -282,3 +282,24 @@ Une exposition et un exposant, neutres par défaut, qu'un test empêche d'approc
 
 ### 93. Un shader se compile avant de se montrer
 Hors de l'image, puis on demande au programme lui-même s'il est valable. Attendre le premier dessin aurait déjà perdu une image, et laissé un écran noir en cas de refus.
+
+### 94. Un seul moteur principal, à toutes les rotations
+Le moteur de Kerr dessine aussi le trou noir immobile. Garder l'ancien à zéro aurait fait sauter l'image au premier mouvement du curseur. L'ancien dessine pendant que l'autre se prépare, prend le relais s'il est refusé, et sert de comparaison.
+
+### 95. On ne mesure que ce qui est dessiné
+Mesures, repères et formules partent de la rotation du moteur qui dessine, jamais de celle qui est demandée. Sans moteur capable de tourner, il n'y a ni curseur ni valeur de rotation, et le choix est gardé.
+
+### 96. Un verdict est un nombre, une couleur est pour l'œil
+Le shader écrit ses verdicts avant toute exposition, dans une image que rien n'affiche. Aucune mesure ne lit une couleur (E-27).
+
+### 97. Le bord du disque se souvient de ce qu'on lui a demandé
+Il suit la dernière orbite stable par défaut. Réglé à la main, il garde la valeur demandée ; si la rotation la rend impossible, la limite s'applique, l'application le dit, et la demande revient dès qu'elle redevient possible.
+
+### 98. Pas de cercle pour ce qui n'est plus rond
+Avec rotation, ni l'horizon ni la région photonique n'ont de cercle : seul le bord calculé de l'ombre est tracé. L'ombre a une largeur et une hauteur, pas un diamètre. Ce qui n'a pas de définition est écrit « dépend de la chute », sans nombre.
+
+### 99. Partager Doppler et gravitation est une convention, et elle est dite
+La gravitation est le ralentissement d'un observateur sans moment cinétique placé là où est le gaz. Tout le reste est l'effet Doppler, entraînement compris. À rotation nulle, c'est le partage d'avant. Seul le produit se mesure.
+
+### 100. L'interprétation AETHER est le traitement par défaut
+Choix du fondateur. Les trois traitements partagent les mêmes calculs et les mêmes valeurs ; le choix est une préférence gardée dans le navigateur.

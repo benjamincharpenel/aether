@@ -172,6 +172,13 @@ export const musicScenarios = {
       await press('ArrowLeft', '+', 'g', 'Escape', 'i', 'e', 'a', 'Escape', 'k', 'Escape', 'c');
       const pace = page.getByRole('slider', { name: 'Vitesse' });
       await pace.press('End');
+      // Rotation, disk and light: the same black hole for the ear.
+      await press('Escape', 'e');
+      const panel = page.locator('aside');
+      await until(page, () => window.aether.engine().drawing === 'kerr', 'the engine with rotation never draws', 90_000);
+      for (const name of ['Rotation remarquable suivante', 'Rotation remarquable suivante', 'Revenir à zéro', 'Rotation remarquable précédente']) { await panel.getByRole('button', { name }).click(); await page.waitForTimeout(400); }
+      await panel.getByRole('switch', { name: /Suivre la dernière orbite stable/ }).click();
+      for (const name of ['Photographique', 'Scientifique', 'AETHER']) await panel.getByRole('radio', { name, exact: true }).click();
       await press('Escape', 'h', 'h', 'f');
       await page.waitForTimeout(500);
       await press('f');

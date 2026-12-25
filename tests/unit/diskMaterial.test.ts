@@ -10,7 +10,7 @@ import { DEFAULT_PARAMS } from '@/modules/singularity/store';
 import shader from '@/shaders/blackhole.frag.glsl?raw';
 
 const make = (): BlackHoleMaterial => new BlackHoleMaterial({ sky: new Texture(), noise: new Texture(), blackbody: new Texture() }, new Matrix3());
-const frame = (m: BlackHoleMaterial, innerRadius: number, dt = 1 / 60): void => { m.update({ ...DEFAULT_PARAMS, innerRadius, phenomenon: null }, new PerspectiveCamera(), 400, QUALITY_PRESETS.low, dt, 0); };
+const frame = (m: BlackHoleMaterial, innerRadius: number, dt = 1 / 60): void => { m.update({ ...DEFAULT_PARAMS, edgeFollows: false, innerRadius, phenomenon: null }, new PerspectiveCamera(), 400, QUALITY_PRESETS.low, dt, 0); };
 const read = (m: BlackHoleMaterial): { rin: number; slack: number; scale: number; texture: DataTexture; values: Float32Array } => {
   const u = m.material.uniforms;
   const texture = u.uDiskTable?.value as DataTexture;

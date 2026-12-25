@@ -175,10 +175,10 @@ describe('models', () => {
 
   it('typesets every equation, in both languages, without changing a sign of it', () => {
     const POWERS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-    const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', Omega: 'Ω', Sigma: 'Σ', chi: 'χ', theta: 'θ', Theta: 'Θ', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '' };
+    const LETTERS: Record<string, string> = { alpha: 'α', beta: 'β', eta: 'η', sigma: 'σ', pi: 'π', omega: 'ω', Omega: 'Ω', Sigma: 'Σ', chi: 'χ', theta: 'θ', Theta: 'Θ', tau: 'τ', psi: 'ψ', lambda: 'λ', Delta: 'Δ', sin: 'sin', cos: 'cos', times: '×', to: '→', propto: '∝', approx: '≈', dots: '…', sqrt: '√', cdot: '', log: 'log', ln: 'ln', le: '≤', gamma: 'γ' };
     // What is left once the grouping is set aside, fractions being written with a bar or a slash.
     const signs = (s: string): string => s.replace(/[()[\]{}/·_^\s\u00a0\u202f]/g, '');
-    const ofText = (s: string): string => signs(s.replace(/, (entre|from) x_in (et|to) x$/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
+    const ofText = (s: string): string => signs(s.replace(/, (entre|from) x_in (et|to) x$/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(POWERS.indexOf(d))).replace(/[₀₂]/g, (d) => (d === '₀' ? '0' : '2')).replaceAll('Ṁ', 'M˙').replaceAll('″', '′′'));
     const ofTex = (s: string): string =>
       signs(
         s.replace(/\\dot\{M\}/g, 'M˙').replaceAll('\\mathcal{R}', '𝓡').replaceAll('\\int_{x_\\mathrm{in}}^{x}', '∫').replace(/\\(?:mathbf|mathrm|text|frac|left|right|biggl|biggr|quad)(?![a-z])/g, '').replaceAll('\\,', ' ').replace(/\\([A-Za-z]+)/g, (_, name: string) => LETTERS[name] ?? `?${name}?`)
@@ -192,30 +192,26 @@ describe('models', () => {
       expect(html).toContain('<math');
       expect(/\d[.,]\d/.exec(text[lang])?.[0].includes(lang === 'fr' ? '.' : ',') ?? false, text[lang]).toBe(false);
     }
-    expect(count).toBe(58);
+    expect(count).toBe(68);
   });
 
-  it('says of the rotating black hole that it is in preparation, and keeps it behind the diagnostic access', () => {
-    expect(MODEL_IDS.filter((id) => MODELS[id].prepared)).toEqual(['kerrOrbits', 'kerrObservers', 'kerrLight']);
+  it('measures the rotation that is drawn, and downloads the engine that draws it apart', () => {
     const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !f.includes('physics/kerr/'));
     expect(sources.length).toBeGreaterThan(80);
     const text = (f: string): string => readFileSync(`src/${f}`, 'utf8');
-    const users = (path: RegExp): string[] => sources.filter((f) => path.test(text(f))).toSorted();
-    // Since phase D, the engine that follows light around a rotating hole has two users, and they have one: a module
-    // downloaded only when the diagnostic access gives a spin.
-    expect(users(/(from|import\() ?'[^']*(physics\/kerr\/|\/kerr\/)/)).toEqual(['modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/kerrView.ts']);
-    expect(users(/rendering\/(kerrView|kerrShader)'/)).toEqual(['modules/singularity/KerrMaterial.ts']);
-    expect(users(/KerrMaterial'/)).toEqual(['modules/singularity/BlackHoleScene.tsx']);
-    expect(text('modules/singularity/BlackHoleScene.tsx')).toMatch(/import type \{ KerrMaterial \}[\s\S]*if \(rotating\) void import\('\.\/KerrMaterial'\)/);
-    // That spin can only be given from the console, on a page opened with #debug. No control offers it.
-    expect(users(/showKerr|useDiagnostic/)).toEqual(['main.tsx', 'modules/singularity/Annotations.tsx', 'modules/singularity/BlackHoleScene.tsx', 'modules/singularity/diagnostic.ts']);
-    expect(users(/showKerr/)).toEqual(['main.tsx', 'modules/singularity/diagnostic.ts']);
+    const users = (path: RegExp): string[] => sources.filter((f) => path.test(text(f))).map((f) => f.replace('modules/singularity/', '~/')).toSorted();
+    // The renderer comes on its own, and its absence is one of the states of the application.
+    expect(users(/rendering\/(kerrView|kerrShader)'/)).toEqual(['~/KerrMaterial.ts']);
+    expect(users(/KerrMaterial'/)).toEqual(['~/BlackHoleScene.tsx']);
+    expect(text('modules/singularity/BlackHoleScene.tsx')).toMatch(/import type \{ KerrMaterial \}[\s\S]*import\('\.\/KerrMaterial'\)\.then/);
+    // Whatever is computed or said starts from the rotation of the engine that draws. The one asked for is read by its
+    // control, by that engine, and by the module that tells which of the two holds.
+    expect(users(/activeSpin|useActiveSpin/)).toEqual(['~/Annotations.tsx', '~/engine.ts', '~/live.ts', '~/panel/ExperimentTab.tsx', '~/panel/ObserveTab.tsx', '~/useSeen.ts']);
+    expect(users(/(\bs|getState\(\)|params|\bp|scene)\.spin\b/)).toEqual(['~/KerrMaterial.ts', '~/engine.ts', '~/panel/Rotation.tsx']);
+    for (const f of sources) for (const [, args] of text(f).matchAll(/\bderive\((.*?)\)(?:;| \{)/g)) expect(args, f).toMatch(/, a$|: PhysicalParams, a: Spin$/);
+    // The console only opens with #debug, or while developing.
+    expect(users(/showKerr/)).toEqual(['main.tsx', '~/engine.ts']);
     expect(text('main.tsx')).toMatch(/if \(import\.meta\.env\.DEV \|\| window\.location\.hash === '#debug'\) \{[\s\S]*showKerr/);
-    // The disk on screen uses the circular orbits, from these places only, and always without rotation.
-    expect(users(/from '[^']*kerrOrbits'/)).toEqual(['core/physics/accretion/disk.ts', 'core/physics/accretion/pageThorne.ts', 'knowledge/formulas.ts', 'modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/diskTable.ts']);
-    expect(users(/from '[^']*physics\/accretion\//)).toEqual(['knowledge/formulas.ts', 'modules/singularity/derived.ts', 'modules/singularity/rendering/diskTable.ts']);
-    expect(users(/from '[^']*(rendering|\.)\/diskTable'/)).toEqual(['modules/singularity/BlackHoleMaterial.ts', 'modules/singularity/KerrMaterial.ts', 'modules/singularity/rendering/brightness.ts']);
-    for (const f of sources) for (const [, value] of text(f).matchAll(/\bspin\(([^)]*)\)/g)) if (!/physics\/units\.ts$|KerrMaterial\.ts$|singularity\/diagnostic\.ts$/.test(f)) expect(value, f).toBe('0');
   });
 
   it('describes sound as it behaves: from the entrance, announced, and refusable', () => {
@@ -230,7 +226,7 @@ describe('models', () => {
       lightPaths: 'theory', thinDisk: 'theory', shifts: 'theory', clocks: 'theory',
       farField: 'approximation', diskLayer: 'approximation', colours: 'approximation', guides: 'approximation', figures: 'approximation',
       stars: 'observation', milkyWay: 'artistic', ambience: 'artistic',
-      kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory',
+      kerrOrbits: 'theory', kerrObservers: 'theory', kerrLight: 'theory', lightTreatment: 'artistic',
     });
     // The outcome of a published model since version 0.3.0. The Newtonian formula before it was 23 % off.
     expect(FORMULAS.diskTemperature.evidence).toBe('calculated');
@@ -353,11 +349,13 @@ describe('dimensions of the formulas', () => {
     eddington: ({ G = 0, M = 0, mp = 0, c = 0, sigmaT = 0 }) => (4 * Math.PI * G * M * mp * c) / sigmaT,
     wien: ({ bw = 0, Tmax = 0 }) => bw / Tmax,
     stefan: ({ sigma = 0, Tmax = 0 }) => sigma * Tmax ** 4,
+    horizonKerr: ({ Rs = 0, a = 0 }) => (Rs / 2) * (1 + Math.sqrt(1 - a ** 2)),
+    periodKerr: ({ rin = 0, G = 0, M = 0, a = 0, c = 0 }) => 2 * Math.PI * (Math.sqrt(rin ** 3 / (G * M)) + (a * G * M) / c ** 3),
     hawking: ({ h = 0, c = 0, G = 0, M = 0, kB = 0 }) => (h * c ** 3) / (16 * Math.PI ** 2 * G * M * kB),
     tide: ({ G = 0, M = 0, l = 0, Rs = 0 }) => (2 * G * M * l) / Rs ** 3,
     lightTime: ({ r = 0, c = 0 }) => r / c,
   };
-  const values = { M: 1.7e31, r: 9e5, rin: 1.6e5, lambda: 0.1 };
+  const values = { M: 1.7e31, r: 9e5, rin: 1.6e5, lambda: 0.1, spin: 0.4 };
 
   it.each(Object.keys(RIGHT) as FormulaId[])('%s has the same dimensions on both sides', (id) => {
     const target = /<(\w+)>/.exec(formula(id).left)?.[1] as SymbolId;
@@ -369,7 +367,7 @@ describe('dimensions of the formulas', () => {
   });
 
   it('leaves none of the dimensional formulas aside', () => {
-    const pure = ['shadowNear', 'efficiency', 'orbitalSpeed', 'doppler', 'deflection', 'timeDilation', 'redshift', 'metric', 'geodesic', 'magnitude'];
+    const pure = ['shadowNear', 'efficiency', 'orbitalSpeed', 'doppler', 'deflection', 'timeDilation', 'redshift', 'metric', 'geodesic', 'magnitude', 'iscoKerr', 'staticLimit'];
     expect([...Object.keys(RIGHT), ...pure].toSorted()).toEqual(Object.keys(FORMULAS).toSorted());
   });
 });

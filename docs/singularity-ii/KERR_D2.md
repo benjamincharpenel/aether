@@ -1,6 +1,8 @@
 # Phase D.2 : anneau lissé, confiance visible, repli, et trois façons de montrer l'éclat
 
 > 25 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `fae7ea7`. **v0.3.0-dev.9.** Tout est mesuré en rendu logiciel (SwiftShader) : aucune durée ne vient d'une carte graphique. Aucune relecture humaine à ce jour.
+>
+> **Rectifié en D.3** ([KERR_D3.md](KERR_D3.md)) : le compte des pixels magenta était faux dès que l'exposition différait de 1 (E-27) ; il est refait. La cible du lissage, moyenne de 256 images, portait jusqu'à 0,46 % d'erreur au bord de l'ombre. Le moteur est devenu celui de l'application, et le traitement AETHER son défaut.
 
 ## 1. En bref
 
@@ -68,7 +70,7 @@ Seuls les pixels à moins de 16 du bord reçoivent plus d'un rayon : 8 en qualit
 | Bleu | Zone lissée autour du bord |
 | Ambre | Le pixel touche la zone où le verdict direct refuse de trancher. Plus vif quand elle est large |
 | Rouge | Le rayon suivi contredit le verdict. **Aucun pixel sur 10 millions** |
-| Magenta | Aucun trajet trouvé, pour plus d'un vingtième du pixel. **Aucun pixel sur 103 millions** |
+| Magenta | Aucun trajet trouvé, pour plus d'un vingtième du pixel. *Annoncé : aucun sur 103 millions. **Non établi** : 31 millions de ces pixels étaient mal comptés. Refait en D.3* |
 
 ![Confiance](../../research/kerr/figures/d2-confiance.jpg)
 

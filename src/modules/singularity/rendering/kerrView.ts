@@ -19,6 +19,8 @@ export interface KerrView {
   uScales: readonly [number, number];
   uEnds: readonly [stop: number, until: number];
   uInnerEdge: number;
+  /** Energy measured here, for light of energy one far away. The same for every direction, at rest. */
+  uClock: number;
 }
 
 export interface Ends {
@@ -51,6 +53,7 @@ export function kerrView(o: Observer, ends: Ends = {}): KerrView {
     uScales: [Math.sqrt(sigma), Math.sqrt(sigma * delta) / (r * r)],
     uEnds: [1 / (ends.stop ?? lengthM(outer * (1 + HORIZON_MARGIN))), ends.until === undefined ? 0 : 1 / ends.until],
     uInnerEdge: 1 / (ends.inner ?? outer),
+    uClock: 1 / (g * lapse + omega * s * round * beta),
   };
 }
 

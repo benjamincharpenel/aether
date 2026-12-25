@@ -17,7 +17,7 @@ page.on('console', (m) => { if (m.type() === 'error') console.log(m.text().slice
 await page.goto(new URL('../../accretion/compare.html?driven', import.meta.url).href);
 await page.waitForFunction(() => window.compare);
 const { found, url } = await page.evaluate(({ spin, v }) => {
-  const { stage } = window.compare;
+  const { stage, FLAG } = window.compare;
   const [w, h] = [320, 240];
   const o = { ...v, inner: 3, spin, quality: 'high', width: w, height: h, halo: 0 };
   const shot = (more, shift = null) => { stage.draw({ ...o, profile: 'kerr', ...more, shift }); return stage.light(); };
@@ -35,10 +35,10 @@ const { found, url } = await page.evaluate(({ spin, v }) => {
     return show(sum.map((x) => x / total));
   };
   const one = { kerr: { uSamples: 0 } };
-  // Where the edge is, read in the picture of doubt: amber on it, blue around.
-  const marks = shot({ look: { brightness: 'fixed', doubt: true } });
-  const amber = Array.from({ length: w * h }, (_, i) => marks[3 * i] > 0 && marks[3 * i + 2] === 0 && Math.abs(marks[3 * i + 1] / marks[3 * i] - 0.45) < 0.01);
-  const far = Float32Array.from({ length: w * h }, (_, i) => { let best = 99; for (let y = -17; y <= 17; y++) for (let x = -17; x <= 17; x++) { const [X, Y] = [(i % w) + x, Math.floor(i / w) + y]; if (X >= 0 && Y >= 0 && X < w && Y < h && amber[Y * w + X]) best = Math.min(best, Math.hypot(x, y)); } return best; });
+  // Where the edge is, as the engine reports it.
+  const told = stage.report(o);
+  const edge = Array.from({ length: w * h }, (_, i) => (told[4 * i] & FLAG.undecided) > 0);
+  const far = Float32Array.from({ length: w * h }, (_, i) => { let best = 99; for (let y = -17; y <= 17; y++) for (let x = -17; x <= 17; x++) { const [X, Y] = [(i % w) + x, Math.floor(i / w) + y]; if (X >= 0 && Y >= 0 && X < w && Y < h && edge[Y * w + X]) best = Math.min(best, Math.hypot(x, y)); } return best; });
   const places = { edge: (d) => d <= 2, around: (d) => d > 2 && d <= 16, rest: (d) => d > 16 };
   const error = (l, truth) => { const s = show(l); return Object.fromEntries(Object.entries(places).map(([p, inside]) => { const d = []; for (let i = 0; i < s.length; i++) if (inside(far[i])) d.push(Math.abs(s[i] - truth[i])); d.sort((a, b) => a - b); return [p, { pixels: d.length, rms: Math.hypot(...d) / Math.sqrt(d.length), p99: d[Math.floor(0.99 * d.length)], max: d.at(-1) }]; })); };
   const truth = mean(one);

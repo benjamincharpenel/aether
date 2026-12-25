@@ -100,4 +100,14 @@ export const CORRECTIONS: readonly Correction[] = [
     impact: t('Températures, couleur la plus émise et formules. Sur l’image, la lumière est répartie autrement : bord interne plus sombre, disque plus clair au loin. Exposition, teinte, trajets de la lumière et ombre inchangés.', 'Temperatures, most emitted colour and formulas. On the image, light is spread differently: darker inner edge, brighter disk far out. Exposure, hue, light paths and shadow unchanged.'),
     tests: ['tests/unit/accretion.test.ts', 'tests/unit/integrity.test.ts'],
   },
+  {
+    id: 'SC-010', date: '2026-12-25', version: '0.3.0',
+    title: t('Un trou noir qui peut tourner', 'A black hole that can rotate'),
+    before: t('Le trou noir de la scène ne tournait pas. Loin de lui dans l’image, la lumière du ciel était déviée par une formule approchée : jusqu’à 7,6 × 10⁻³ radian d’écart, vu de 62 r_s.', 'The black hole of the scene did not rotate. Far from it in the picture, the light of the sky was bent by an approximate formula: up to 7.6 × 10⁻³ radian off, seen from 62 r_s.'),
+    after: t('La lumière est suivie jusqu’au bout dans l’espace-temps d’un trou noir qui peut tourner. À rotation nulle, l’image reste celle d’avant à ces petits écarts près. L’épaisseur du disque, elle, n’est plus dessinée.', 'Light is followed to its end in the spacetime of a black hole that can rotate. At zero rotation, the picture stays what it was but for these small differences. The thickness of the disk, however, is no longer drawn.'),
+    why: t('Presque tous les vrais trous noirs tournent sans doute, et la rotation change l’ombre, le disque et ses couleurs.', 'Almost all real black holes probably rotate, and rotation changes the shadow, the disk and its colours.'),
+    sources: ['kerr1963', 'carter1968', 'bardeen1972', 'perlick2022'],
+    impact: t('Image, mesures, repères, formules et textes. Les cartes graphiques qui refusent ce calcul gardent l’ancienne image et ses valeurs.', 'Picture, measures, guides, formulas and texts. Graphics cards that refuse this computation keep the former picture and its values.'),
+    tests: ['tests/unit/kerr-rays.test.ts', 'tests/unit/kerr-measures.test.ts', 'tests/unit/kerr-shader.test.ts'],
+  },
 ];

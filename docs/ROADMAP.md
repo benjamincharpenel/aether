@@ -41,7 +41,7 @@ Cinq phases : [singularity-ii/ROADMAP.md](singularity-ii/ROADMAP.md).
 - **B. KERR** : physique du trou noir en rotation, testée, non branchée. Validée.
 - **C. ACCRETION** : profil relativiste du disque (Page et Thorne) et rendement énergétique, traités ensemble. À l'écran depuis C.2, validé. E-17 fermé.
 - **C.2.1** : E-22 résolu, version de développement affichée, typographie Poppins.
-- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. D.2, anneau lissé et trois traitements de l'éclat, est terminée et à valider.
+- **D. VISUALIZATION** : le shader, et trois traitements de l'éclat à comparer. D.1, le calcul et sa validation, est validée comme étape de diagnostic. D.2, anneau lissé et trois traitements de l'éclat, est validée. D.3, la rotation dans l'application, est terminée et à valider.
 - **RESONANCE 0** : première playlist, intercalée avant D.2 par le fondateur. Validée le 24 décembre 2026.
 - **E. DISCOVERY** : l'expérience et les explications.
 

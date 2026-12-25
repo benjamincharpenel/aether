@@ -203,6 +203,7 @@ export const fr = {
     hide: 'Masquer la formule',
     legend: 'Symboles',
     now: 'Avec les valeurs actuelles',
+    atRest: 'Cette formule vaut pour un trou noir sans rotation. Elle ne donne donc pas les valeurs de celui que vous avez réglé.',
     si: 'Valeurs en unités du Système international.',
     example: 'Exemple : trou noir d’une masse solaire, vu à dix rayons.',
   },
@@ -246,6 +247,16 @@ export const fr = {
     motion: 'Animations',
     motions: { system: 'Système', full: 'Complètes', reduced: 'Réduites' },
     language: 'Langue',
+    light: {
+      title: 'Traitement de la lumière',
+      names: { aether: 'AETHER', camera: 'Photographique', fixed: 'Scientifique' },
+      notes: {
+        aether: 'Adoucit les contrastes pour préserver les détails du disque, même lorsque le trou noir tourne très vite. C’est un choix artistique.',
+        camera: 'Adapte progressivement l’exposition à la lumière reçue, comme un appareil photo.',
+        fixed: 'Conserve une exposition fixe pour comparer les effets de la rotation sur le modèle. Ce n’est pas ce qu’un œil verrait.',
+      },
+      limited: 'Votre carte graphique n’utilise que l’exposition fixe. Votre choix est gardé.',
+    },
     audio: {
       title: 'Son',
       note: 'Musique générée avec Suno et choisie pour AETHER ; ambiances et sons d’interaction créés pour lui. Une œuvre, pas un signal : le son ne se propage pas dans le vide.',
@@ -321,7 +332,6 @@ export const fr = {
     },
     model: {
       represents: 'Ce qu’il représente', equations: 'Équations', assumptions: 'Hypothèses', validity: 'Domaine de validité', simplifications: 'Simplifications', uncertainties: 'Incertitudes', absent: 'Ce qui manque', artistic: 'Choix artistiques',
-      prepared: 'En préparation', preparedNote: 'Ce modèle est écrit et testé, mais rien de ce que vous voyez dans AETHER ne l’utilise encore. Le trou noir affiché ne tourne pas.',
       tests: 'Tests', testLimits: 'Ce que les tests ne disent pas', history: 'Introduit en {since}, revu en {changed}.', sources: 'Sources', relies: 'Textes qui s’appuient dessus', noTest: 'Aucun test.',
     },
     correction: { before: 'Avant', after: 'Après', why: 'Pourquoi', impact: 'Ce que cela change', sources: 'Références', tests: 'Tests associés', none: 'Aucun test associé.' },

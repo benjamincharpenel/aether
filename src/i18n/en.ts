@@ -205,6 +205,7 @@ export const en: Copy = {
     hide: 'Hide the formula',
     legend: 'Symbols',
     now: 'With the current values',
+    atRest: 'This formula holds for a black hole without rotation. It therefore does not give the values of the one you have set.',
     si: 'Values in units of the International System.',
     example: 'Example: black hole of one solar mass, seen from ten radii.',
   },
@@ -248,6 +249,16 @@ export const en: Copy = {
     motion: 'Animations',
     motions: { system: 'System', full: 'Full', reduced: 'Reduced' },
     language: 'Language',
+    light: {
+      title: 'Treatment of light',
+      names: { aether: 'AETHER', camera: 'Photographic', fixed: 'Scientific' },
+      notes: {
+        aether: 'Softens contrasts to keep the details of the disk, even when the black hole spins very fast. This is an artistic choice.',
+        camera: 'Gradually adapts the exposure to the light received, like a camera.',
+        fixed: 'Keeps one exposure, to compare what rotation does to the model. It is not what an eye would see.',
+      },
+      limited: 'Your graphics card only uses the fixed exposure. Your choice is kept.',
+    },
     audio: {
       title: 'Sound',
       note: 'Music generated with Suno and chosen for AETHER; ambience and interaction sounds created for it. A work, not a signal: sound does not travel through a vacuum.',
@@ -323,7 +334,6 @@ export const en: Copy = {
     },
     model: {
       represents: 'What it stands for', equations: 'Equations', assumptions: 'Assumptions', validity: 'Where it holds', simplifications: 'Simplifications', uncertainties: 'Uncertainties', absent: 'What is missing', artistic: 'Artistic choices',
-      prepared: 'In preparation', preparedNote: 'This model is written and tested, but nothing you see in AETHER uses it yet. The black hole on screen does not rotate.',
       tests: 'Tests', testLimits: 'What the tests do not say', history: 'Introduced in {since}, reviewed in {changed}.', sources: 'Sources', relies: 'Texts that rest on it', noTest: 'No test.',
     },
     correction: { before: 'Before', after: 'After', why: 'Why', impact: 'What it changes', sources: 'References', tests: 'Related tests', none: 'No related test.' },

@@ -2,6 +2,31 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.10] SINGULARITY II, phase D.3 : le trou noir tourne
+
+**L'image d'AETHER change** : le moteur de Kerr devient le moteur principal. À rotation nulle, elle reste presque celle d'avant ; l'écart est mesuré dans KERR_D3.
+
+### Ajouté
+
+- **Curseur « Rotation »**, de −0,998 à +0,998, avec six rotations remarquables et un retour à zéro.
+- Bord du disque qui suit la dernière orbite stable, ou reste où on l'a mis ; valeur demandée et valeur appliquée.
+- **Trois traitements de la lumière** au choix : AETHER par défaut, Photographique, Scientifique. Choix gardé.
+- Repères et mesures qui suivent la rotation : limite statique, région photonique, largeur et hauteur de l'ombre, contour calculé.
+- « Et si le trou noir tournait ? » dans Observer ; articles « Ergosphère » et « Entraînement de l'espace » ; quatre formules.
+- Images de référence du moteur de Kerr, à côté des 19 du premier moteur.
+
+### Modifié
+
+- Le premier moteur devient celui de secours et de comparaison. S'il doit dessiner, la rotation n'est ni réglable ni mesurée, et la page le dit.
+- Une formule qui ne vaut que sans rotation le dit, et n'affiche plus de valeur quand le trou noir tourne.
+- Textes, fiches de modèle et étiquettes revus pour un trou noir qui peut tourner. Correction SC-010.
+- Plus rien n'est « en préparation » dans Open Knowledge.
+
+### Corrigé
+
+- **E-27** : les pixels sans réponse étaient comptés d'après leur couleur, donc mal dès que l'exposition changeait. Le shader écrit maintenant ses verdicts en nombres.
+- **E-24, suite** : un rayon juste sous l'horizon et une incertitude infinie sont refusés.
+
 ## [0.3.0-dev.9] SINGULARITY II, phase D.2 : l'anneau lissé, et trois façons de montrer l'éclat
 
 **L'image d'AETHER n'a pas changé d'un bit.** Tout se passe dans le moteur en préparation, derrière `#debug`.

@@ -6,9 +6,9 @@ Un nouveau module ajoute ses fiches au même registre. L’onglet Modèle en don
 
 La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hypothèses, listées à part, sans être une simple hypothèse ; ce qu’il donne est calculé, pas observé.
 
-## Trajets de la lumière (`lightPaths`)
+## Trajets de la lumière, moteur sans rotation (`lightPaths`)
 
-**Nature : modèle théorique.** La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation. Module : `singularity`. Introduit en 0.1.0, revu en 0.1.0.
+**Nature : modèle théorique.** La déviation de la lumière, l’ombre et l’anneau de photons autour d’un trou noir sans rotation. C’est le premier moteur d’AETHER. Il dessine pendant que l’autre se prépare, prend le relais si la carte graphique refuse la rotation, et sert de référence de comparaison. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Équations** : `x″ = −(3/2) r_s h² x/|x|⁵, h = |x × x′|` ; `|x′|² = 1 + h²/r³ (r_s = 1)` ; `sin α = (3√3/2)(r_s/r)√(1 − r_s/r)`
 - **Sources** : K. Schwarzschild 1916 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; V. Perlick 2022 (vérifiée) ; J. L. Synge 1966 (vérifiée)
@@ -46,7 +46,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Hypothèses**
   - Champ faible : b très grand devant r_s.
 - **Domaine de validité**
-  - Utilisé pour l’image hors d’une sphère d’au moins 20 r_s, où ne reste qu’une petite part de la déviation.
+  - Moteur sans rotation seulement : utilisé pour l’image hors d’une sphère d’au moins 20 r_s, où ne reste qu’une petite part de la déviation.
   - Pour un rayon entier, la formule donne 15 % de moins que le calcul exact à b = 10 r_s (0,200 rad au lieu de 0,236), 1,5 % à 100 r_s.
 - **Simplifications**
   - Premier ordre seulement.
@@ -71,10 +71,10 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Domaine de validité**
   - De 1 à 30 % environ de la limite d’Eddington. La borne haute est appuyée par une source ouverte ; la borne basse est un usage courant, sans source vérifiée ici.
   - Les réglages d’AETHER vont plus loin que ce domaine, de 0,1 % à 100 % de la limite d’Eddington, pour laisser essayer. L’application le signale. Leurs bornes sont un choix, pas une limite de la physique.
-  - Bord interne à 3 r_s, la dernière orbite stable : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.
+  - Bord interne sur la dernière orbite stable, à 3 r_s sans rotation : le cas des articles. Plus loin, c’est une approximation : le gaz y tourne encore sans tomber, et le modèle ne dit pas ce qui arrête le disque.
 - **Simplifications**
-  - La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation.
-  - La lumière que le disque se renvoie n’est pas ajoutée : 1,7 % de l’énergie émise, sans rotation et avec un bord à 3 r_s.
+  - La luminosité compte toute la lumière émise. Une petite part tombe dans le trou noir : moins de 1 % sans rotation, 5 % à 0,998 d’après Thorne (1974).
+  - La lumière que le disque se renvoie n’est pas ajoutée : 1,7 % de l’énergie émise sans rotation, 27 % à 0,9999 d’après Li et al. (2005). Près de la rotation maximale, l’éclat du bord interne est donc à prendre avec réserve.
 - **Incertitudes**
   - La température affichée est celle du modèle, pas une mesure. Elle situe un domaine (rayons X, ultraviolet, visible).
   - Si un couple agit au bord d’un disque éloigné, le gaz y est plus chaud. Dans un cas étudié, bord à 6 r_s et disque qui continue sans briller, de 20 % au maximum de température.
@@ -83,7 +83,7 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Écoulements chauds à faible débit, comme celui de Sagittarius A*.
 - **Choix artistiques**
   - La température utilisée pour la teinte à l’écran est un réglage visuel, distinct de celle-ci. L’image ne reprend du modèle que la répartition de la lumière.
-  - Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.
+  - Le point le plus lumineux est toujours ramené au même niveau, quels que soient la masse, la rotation, la luminosité et le bord interne. L’éclat à l’écran ne permet donc pas de comparer la puissance de deux disques : les valeurs calculées, si.
 - **Tests**
   - `tests/unit/accretion.test.ts` : is that of the conservation laws, integrated in 34 digits from the metric alone
   - `tests/unit/accretion.test.ts` : agrees with the numbers printed by Luminet (1979) and Thorne (1974)
@@ -102,9 +102,10 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Hypothèses**
   - Orbites circulaires, dans un seul plan, jusqu’au bord interne.
 - **Domaine de validité**
-  - Bord interne à 3 r_s ou plus : plus près, les orbites circulaires sont instables.
+  - Bord interne sur la dernière orbite stable ou plus loin : plus près, les orbites circulaires sont instables. Les deux dernières équations valent sans rotation ; les orbites avec rotation ont leur propre fiche.
 - **Simplifications**
-  - Couche gaussienne d’épaisseur proportionnelle au rayon, d’opacité réglable, sans transfert radiatif.
+  - Avec le moteur principal, la lumière traverse le disque en un point de son plan : son épaisseur est ignorée. Le moteur sans rotation garde une couche gaussienne d’épaisseur proportionnelle au rayon.
+  - Opacité réglable, sans transfert radiatif.
   - Le retard de la lumière est ignoré : tout le disque est montré au même instant.
   - La texture est renouvelée par fondu, pour ne pas s’enrouler sans fin.
 - **Absent**
@@ -127,7 +128,9 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Hypothèses**
   - Gaz en orbite circulaire, observateur immobile, corps noir d’intensité isotrope dans le repère local du gaz.
 - **Domaine de validité**
-  - Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique.
+  - La première équation est celle d’un trou noir sans rotation. Avec rotation, le facteur total vient des orbites et de l’observateur en rotation, et redonne celle-ci à rotation nulle.
+  - Partager ce facteur entre gravitation et effet Doppler est une convention. Celle d’AETHER : la gravitation est le ralentissement d’un observateur sans moment cinétique, à l’endroit du gaz ; tout le reste, entraînement de l’espace compris, est l’effet Doppler. Seul le produit des deux se mesure.
+  - Exact dans le modèle. Dès qu’un interrupteur est coupé, l’image ne correspond plus à aucune situation physique : c’est une expérience pédagogique.
 - **Absent**
   - Mouvement propre de la caméra.
 - **Choix artistiques**
@@ -162,14 +165,14 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Horloge locale (`clocks`)
 
-**Nature : modèle théorique.** Le temps qui s’écoule moins vite près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
+**Nature : modèle théorique.** Le temps qui s’écoule moins vite près du trou noir. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
-- **Équations** : `Δτ/Δt = √(1 − r_s/r)`
-- **Sources** : K. Schwarzschild 1916 (vérifiée) ; S. M. Carroll 1997 (vérifiée)
+- **Équations** : `Δτ/Δt = √(1 − r_s/r)` ; `Δτ/Δt = √(1 − 2r/Σ), Σ = r² + a² cos² θ (GM/c² = 1)`
+- **Sources** : K. Schwarzschild 1916 (vérifiée) ; S. M. Carroll 1997 (vérifiée) ; J. M. Bardeen 1972 (vérifiée)
 - **Hypothèses**
   - Horloge immobile, comme tenue par un moteur.
 - **Domaine de validité**
-  - Hors de l’horizon.
+  - Hors de l’horizon sans rotation, hors de l’ergosphère avec : plus près, aucune horloge ne peut rester immobile.
 - **Simplifications**
   - Le mouvement de la caméra est ignoré.
 - **Absent**
@@ -179,20 +182,22 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Repères posés sur l’image (`guides`)
 
-**Nature : approximation.** Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Module : `singularity`. Introduit en 0.1.0, revu en 0.2.0.
+**Nature : approximation.** Où se trouvent des lieux que l’on ne voit pas, et les noms sur la scène. Module : `singularity`. Introduit en 0.1.0, revu en 0.3.0.
 
 - **Équations** : `1 − cos α = (1 − cos ψ)(1 − r_s/R)`
-- **Sources** : A. M. Beloborodov 2002 (vérifiée)
+- **Sources** : A. M. Beloborodov 2002 (vérifiée) ; V. Perlick 2022 (vérifiée)
 - **Hypothèses**
-  - Gaz devant ou à côté du trou noir, pas juste derrière.
+  - Sans rotation, formule approchée : gaz devant ou à côté du trou noir, pas juste derrière.
 - **Domaine de validité**
-  - R supérieur à 2 r_s.
+  - Sans rotation : R supérieur à 2 r_s.
+  - Avec rotation, la formule n’est plus utilisée : la place d’un nom est cherchée en suivant la lumière, et le contour de l’ombre vient des orbites de la lumière.
 - **Simplifications**
-  - L’horizon et la sphère de photons sont dessinés à la taille qu’ils auraient sans déviation. Ces cercles situent, ils ne montrent pas ce que l’on verrait.
+  - L’horizon et la sphère de photons sont dessinés à la taille qu’ils auraient sans déviation. Ces cercles situent, ils ne montrent pas ce que l’on verrait. Avec rotation, ce ne sont plus des sphères : aucun cercle n’est dessiné.
 - **Incertitudes**
   - Position des noms : moins de 2 % d’écart dans les cas testés.
 - **Tests**
   - `tests/unit/annotations.test.ts` : accounts for an observer at %d r_s
+  - `tests/unit/kerr-measures.test.ts` : draw the edge of the shadow where light stops coming, for any spin and any seat
 - **Ce que les tests ne disent pas**
   - Ces formules ne servent jamais à l’image elle-même.
 
@@ -268,8 +273,6 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Orbites autour d’un trou noir en rotation (`kerrOrbits`)
 
-> **En préparation** : écrit et testé, utilisé par rien dans l’application.
-
 **Nature : modèle théorique.** Jusqu’où la matière peut s’approcher sans tomber, et l’énergie qu’elle cède en chemin. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `ω = 2ar/A` ; `Ω = 1/(r√r + a)` ; `η = 1 − E`
@@ -283,18 +286,13 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 - **Incertitudes**
   - Le rendement 1 − E est une énergie de liaison. La lumière avalée en retire peu sans rotation, 5 % à rotation maximale.
 - **Absent**
-  - Température et éclat du disque : calculés aujourd’hui sans rotation.
   - Matière sous la dernière orbite stable.
 - **Tests**
   - `tests/unit/kerr.test.ts` : has the limits printed by Bardeen et al. (1972)
   - `tests/unit/kerr.test.ts` : follows geodesics: u.u = -1, constant E and L from the metric, and the right period
   - `tests/unit/kerr.test.ts` : releases what Thorne (1974) prints: 0.0572, 0.318 and 0.423
-- **Ce que les tests ne disent pas**
-  - Aucun test ne porte sur l’image : ce modèle n’y sert pas encore.
 
 ## Regarder un trou noir en rotation (`kerrObservers`)
-
-> **En préparation** : écrit et testé, utilisé par rien dans l’application.
 
 **Nature : modèle théorique.** Ce que voit un observateur immobile, et pourquoi il ne peut plus l’être trop près. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
@@ -318,8 +316,6 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
 
 ## Lumière autour d’un trou noir en rotation (`kerrLight`)
 
-> **En préparation** : écrit et testé, utilisé par rien dans l’application.
-
 **Nature : modèle théorique.** Les trajets de la lumière quand l’espace est entraîné, et l’ombre décalée et aplatie qui en résulte. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
 
 - **Équations** : `R = (r² + a² − aλ)² − Δ((λ − a)² + η)` ; `Θ = η + a² cos² θ − λ² cos² θ/sin² θ` ; `Δ = r² − 2r + a²`
@@ -337,8 +333,6 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - Dérivation interne : AETHER ne suit pas ces équations telles quelles, mais une forme équivalente, sans difficulté aux pôles. Elle est vérifiée par calcul formel et par deux autres méthodes. Aucun physicien ne l’a relue, et elle n’est pas présentée comme nouvelle.
 - **Absent**
   - Retard de la lumière. Lumière que le disque se renvoie.
-- **Choix artistiques**
-  - Trois façons de montrer l’éclat sont à l’essai : exposition fixe, exposition d’appareil photo, contraste adouci. La première est la référence. Aucune ne touche aux trajets, aux décalages ni au flux calculés.
 - **Tests**
   - `tests/unit/kerr-rays.test.ts` : finds the sky, and the place, the azimuth and the order of every crossing
   - `tests/unit/kerr-rays.test.ts` : is made of the light that circles for ever: Perlick & Tsupko (2022), equation 58
@@ -347,4 +341,28 @@ La **nature** dit ce qu’est la fiche. Un modèle théorique repose sur des hyp
   - `tests/e2e/scenarios.mjs` : kerr engine: its shader follows light as the reference in thirty digits does
 - **Ce que les tests ne disent pas**
   - Les références ont été écrites par le même assistant, avec d’autres équations. Une erreur de compréhension commune reste possible.
-  - Un moteur de rendu en préparation suit ces trajets, hors de portée des visiteurs. Il est comparé à une autre méthode, rayon par rayon, sans vraie carte graphique. L’image d’AETHER ne s’en sert pas encore.
+  - Sur la carte graphique, l’image est comparée à une autre méthode, rayon par rayon, mais jamais encore sur une vraie carte : les tests tournent sur une carte simulée.
+  - Tout contre le bord de l’ombre, plusieurs rayons par pixel sont moyennés. Quand le verdict direct ne tranche pas pour une petite part d’entre eux, 5 % au plus, elle est écartée de la moyenne. Au-delà, le pixel est peint en magenta.
+
+## Traitement de la lumière (`lightTreatment`)
+
+**Nature : choix artistique.** Trois façons de montrer le même disque, dont l’éclat change énormément avec la rotation. Module : `singularity`. Introduit en 0.3.0, revu en 0.3.0.
+
+- **Équations** : `I → I^k` ; `k = √(ln F₀/ln F_a) ≤ 1` ; `E = 0,7 log₂(0,13/m)` ; `−2 ≤ E ≤ 4`
+- **Hypothèses**
+  - AETHER : k est l’exposant appliqué à l’éclat I du disque. Photographique : E est l’ouverture, en diaphragmes, et m la lumière moyenne de l’image.
+  - F₀ et F_a sont les parts d’éclat à 10 r_s, comparées au maximum, sans rotation et avec celle qui est dessinée.
+- **Domaine de validité**
+  - Les trajets, les décalages, le flux calculé et les valeurs affichées sont les mêmes dans les trois traitements.
+  - Le mode Scientifique garde la même exposition : deux rotations s’y comparent. Les deux autres ne le permettent pas.
+  - Aucun ne montre ce qu’un œil verrait.
+- **Simplifications**
+  - Même en mode Scientifique, le maximum du disque est ramené au même niveau pour chaque rotation : on compare des formes et des contrastes, pas des puissances.
+  - Le spectre est réduit à trois couleurs, à partir d’une teinte choisie. Le halo et la courbe de contraste de l’écran restent.
+- **Absent**
+  - Sensibilité de l’œil, éblouissement, couleurs réelles d’un disque de rayons X.
+- **Choix artistiques**
+  - Les deux lois sont des choix d’AETHER, retenus après comparaison. Elles n’imitent ni une pellicule ni un capteur précis.
+- **Tests**
+  - `tests/unit/kerr-shader.test.ts` : softens the contrast more as the rotation grows, by half of what would erase it
+  - `tests/unit/kerr-shader.test.ts` : opens the camera by a written law, within bounds

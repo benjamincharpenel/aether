@@ -1,0 +1,147 @@
+{
+ "spin--0.998": {
+  "sha256": "13650fd9a2c87e29b6183ee64f558f2a568f151a7932b4edc99913a71f725648",
+  "mean": 0.2170705791565124,
+  "unknown": 0
+ },
+ "spin--0.9": {
+  "sha256": "7cb2c6cdf0ca84c7afde3bd8158746c637f793052efe69156a5615a633e2d64e",
+  "mean": 0.21140076090488583,
+  "unknown": 0
+ },
+ "spin--0.5": {
+  "sha256": "bf7f96b279d6f6bcad2e5c6bcedcb45bfab049174792b07d1e8610153d45a06e",
+  "mean": 0.18353059742879121,
+  "unknown": 0
+ },
+ "spin-0": {
+  "sha256": "20f8f6448e8d48ec39b6618466f182a53cf59282d48a0e71bf2d416eb04306ef",
+  "mean": 0.13952214084208633,
+  "unknown": 0
+ },
+ "spin-0.5": {
+  "sha256": "ce8d2be3f15b87ced67b63b1ec5cd2bea1ce5df72efa3716af9eac9bb62991ec",
+  "mean": 0.08857285916712135,
+  "unknown": 0
+ },
+ "spin-0.9": {
+  "sha256": "5ac57b41227a641d788511329d0aa245efe04f729b293c8c91438ad4a5b608c8",
+  "mean": 0.04454447945649736,
+  "unknown": 0
+ },
+ "spin-0.998": {
+  "sha256": "8ce866e6891bc6d15b26761fcf7c6e1af6e7c48ca859b269c28fe6623d465d08",
+  "mean": 0.0268331535977001,
+  "unknown": 0
+ },
+ "pres-0": {
+  "sha256": "7647a65cc6ea27795af9bc6f901bc4835e255f23a31452c564ae900c498a0442",
+  "mean": 0.37653934000168615,
+  "unknown": 0
+ },
+ "pres-0.9": {
+  "sha256": "6b45ead1381c3aa32028e68928fec1c5ab952192136cd13e6522cc123e05f122",
+  "mean": 0.19395543293080603,
+  "unknown": 0
+ },
+ "haut-0": {
+  "sha256": "f0419613ff83fcce2b1b79a67ea02eaa7856a992cf8d42e658d642457dcce484",
+  "mean": 0.11756156996210726,
+  "unknown": 0
+ },
+ "haut-0.9": {
+  "sha256": "5b7706d14084d94e4ed94a9b764c7f89c67001bba66f7650c2dc23e5ebcb0fc3",
+  "mean": 0.013864447057014331,
+  "unknown": 0
+ },
+ "tranche-0": {
+  "sha256": "bf7cca8cf3bfaba15bab5bcac7563e8bb2e938371b45509d06303ad3ac2627bb",
+  "mean": 0.062031494419711335,
+  "unknown": 0
+ },
+ "tranche-0.9": {
+  "sha256": "722a64d287a3ad6ef4cc8a3efc327553711b900f7620e5abc6e229b33fb704a9",
+  "mean": 0.042073891032176715,
+  "unknown": 0
+ },
+ "dessous-0": {
+  "sha256": "102ba1e6dc86b979011a1d8ee24fff2633cc92060abf2a706d4872acc0b3bec9",
+  "mean": 0.22890006540056007,
+  "unknown": 0
+ },
+ "dessous-0.9": {
+  "sha256": "bf789d18107e1692b1811586b677212598798127ee216757d35dd58a23aeab53",
+  "mean": 0.04184978903752441,
+  "unknown": 0
+ },
+ "quality-low": {
+  "sha256": "863b7d13970caeabc3e7723feda5dde1f7c4667febffe9b25a45ef61a675dbfa",
+  "mean": 0.044998067214231316,
+  "unknown": 0
+ },
+ "quality-medium": {
+  "sha256": "19815684bceae5b5d687f36ba74ad0e2ef196007f63fdaccbed6e656eb2a6bde",
+  "mean": 0.04499492034323824,
+  "unknown": 0
+ },
+ "quality-ultra": {
+  "sha256": "9992fa8e3780266da40a57cc8c94a67a15061cdd5826bec9433b66e05f2c13f6",
+  "mean": 0.04453957754971149,
+  "unknown": 0
+ },
+ "light-camera": {
+  "sha256": "a73a754a89f71431176e25be4f5362ec11a1c772d66a5e1cf5a841a62a92e3c1",
+  "mean": 0.09394928657356649,
+  "unknown": 0
+ },
+ "light-aether": {
+  "sha256": "f07bafc6be69456d12d3fffa94eca7decfea5d22a7dda217723be0c5a469e54a",
+  "mean": 0.0763073656608661,
+  "unknown": 0
+ },
+ "no-lensing-0": {
+  "sha256": "8ac78c52f1303341ff84da4657935b51ba825f3bad8cb3ddf1614a1892f83b4e",
+  "mean": 0.09261611391906627,
+  "unknown": 0
+ },
+ "no-lensing-0.9": {
+  "sha256": "8fba4260ef8ea32f8e2f19e723b1a75e9d1d00a4c22f39f660ed21fada58dcee",
+  "mean": 0.020324510460797078,
+  "unknown": 0
+ },
+ "no-doppler-0": {
+  "sha256": "f20b6933225510ef60a09eef23d3b1d06aae95609165c96d69ace7ab986838bd",
+  "mean": 0.10876071019719044,
+  "unknown": 0
+ },
+ "no-doppler-0.9": {
+  "sha256": "d61a354393eb0c524b55230ae4cec59b8760af865ec08fa50812bb84d13d5042",
+  "mean": 0.032113062816672026,
+  "unknown": 0
+ },
+ "no-redshift-0": {
+  "sha256": "59527d26e4020ea77c8440479af93de75530aa2c052359eb7c978ccaebf49e3e",
+  "mean": 0.17639658007669884,
+  "unknown": 0
+ },
+ "no-redshift-0.9": {
+  "sha256": "1d7d3ac7e58907e00fd64f29cda951bbb85e0c7e6499b3fa20457ba96f67ebfe",
+  "mean": 0.0869052008605407,
+  "unknown": 0
+ },
+ "edge-3-0.9": {
+  "sha256": "f93f5a7cec23784c24181a56cb0b68d1616913ec13370b5a0150746e1cb73cc4",
+  "mean": 0.0977587721182499,
+  "unknown": 0
+ },
+ "guides-0": {
+  "sha256": "b29c896fc9c8f16e4f10e932891533af797d8664b1a3cf2ceff2703bc88c745f",
+  "mean": 0.11994271259421173,
+  "unknown": 0
+ },
+ "guides-0.9": {
+  "sha256": "08a3c1300848d6c3ff61a5ea1e67500c0cf354102677d8ca9ebc6cc6d81824e1",
+  "mean": 0.01588376913840572,
+  "unknown": 0
+ }
+}

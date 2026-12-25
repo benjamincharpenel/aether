@@ -23,4 +23,5 @@ export const VIEWPOINTS: Record<PhenomenonId, Partial<Orbit>> = {
   isco: { polar: deg(24), distance: 21 },
   gravitationalRedshift: { polar: deg(40), distance: 16 },
   timeDilation: { polar: deg(76), distance: 9 },
+  rotatingBlackHole: { polar: deg(78), distance: 15 },
 };

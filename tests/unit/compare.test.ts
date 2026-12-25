@@ -7,6 +7,7 @@ import { REFERENCES } from '@/knowledge/references';
 import { fitConcentric, fitPair } from '@/knowledge/scale';
 import { derive } from '@/modules/singularity/derived';
 import { schwarzschildRadius } from '@/modules/singularity/physics/schwarzschild';
+import { spin } from '@/core/physics/units';
 import { DEFAULT_PARAMS } from '@/modules/singularity/store';
 
 const diameterOf = (mass: number): Measure => ({ aspect: 'diameter', si: 2 * schwarzschildRadius(mass) });
@@ -54,7 +55,7 @@ describe('comparisons', () => {
   });
 
   it('counts turns per second for very short orbits', () => {
-    const period = derive({ ...DEFAULT_PARAMS, mass: 21.2 }).innerPeriod;
+    const period = derive({ ...DEFAULT_PARAMS, mass: 21.2 }, spin(0)).innerPeriod;
     expect(picture({ aspect: 'period', si: period }, 'en')).toEqual(['about 100 turns per second']);
   });
 
