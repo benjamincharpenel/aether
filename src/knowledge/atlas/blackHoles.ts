@@ -33,7 +33,7 @@ export const BLACK_HOLES = {
     levels: {
       discovery: [
         calculated(['carroll1997'], 'L’horizon est une limite invisible. En deçà, tous les chemins mènent vers l’intérieur, même ceux de la lumière.', 'The horizon is an invisible limit. Inside it, every path leads inwards, even those of light.'),
-        calculated(['perlick2022'], 'On ne le voit pas dans la scène. La tache noire au centre est l’[[shadow|ombre]], 2,6 fois plus large que lui vue de loin.', 'You cannot see it in the scene. The dark patch in the centre is the [[shadow|shadow]], 2.6 times wider than the horizon from afar.', ['formula:shadowFar']),
+        calculated(['perlick2022'], 'On ne le voit pas dans la scène. La tache noire au centre est l’[[shadow|ombre]], 2,6 fois plus large que lui, vue de loin et sans rotation.', 'You cannot see it in the scene. The dark patch in the centre is the [[shadow|shadow]], 2.6 times wider than the horizon, from afar and without rotation.', ['formula:shadowFar']),
         calculated(['carroll1997'], 'Rien ne marque son passage : pour un trou noir géant, un voyageur le franchirait sans rien sentir de particulier.', 'Nothing marks its crossing: for a giant black hole, a traveller would pass it without feeling anything special.', ['formula:tide']),
       ],
       enthusiast: [
