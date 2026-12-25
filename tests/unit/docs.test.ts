@@ -2,6 +2,7 @@
  * Four documents are written from the registries, so that they can never say something else than the
  * application. After a change: `npm run docs`, then read the difference.
  */
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { ASSETS } from '@/data/assets';
 import { CORRECTIONS } from '@/data/corrections';
@@ -125,4 +126,9 @@ describe('documents written from the registries', () => {
   ] as const)('docs/%s.md is up to date', async (name, write) => {
     await expect(write()).toMatchFileSnapshot(`../../docs/${name}.md`);
   });
+});
+
+// E-28: phase D.3 said more than its data. The numbers of its correction are written from the raw results.
+it('the report of phase D.3.1 says what its measurements say', () => {
+  expect(execFileSync(process.execPath, ['research/kerr/d31/report.mjs', '--check'], { encoding: 'utf8' })).toContain('says what the results say');
 });

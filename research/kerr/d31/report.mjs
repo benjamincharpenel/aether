@@ -65,9 +65,9 @@ const blocks = {
   'grid-words': [
     `- **Erreur d'intégration**, pas de 0,1 contre 0,025, même grille : ${pc(most(cases, 'step').step, 3)} % au pire (${most(cases, 'step').name.toLowerCase()}).`,
     `- **Erreur d'échantillonnage spatial** d'une grille de 1 024, même pas : ${pc(most(cases, 'g1024').g1024, 3)} % au pire (${most(cases, 'g1024').name.toLowerCase()}). **D.3 annonçait 0,026 %, en mesurant le pas.**`,
-    `- **De 256 à 4 096 échantillons**, l'écart passe en moyenne de ${pc(cases.reduce((a, c) => a + c.g256, 0) / cases.length, 3)} à ${pc(cases.reduce((a, c) => a + c.g1024, 0) / cases.length, 3)} % quand la grille est quatre fois plus dense : un facteur ${fr(cases.reduce((a, c) => a + c.g256, 0) / cases.reduce((a, c) => a + c.g1024, 0), 1)}. C'est lent, et attendu : le bord de l'ombre empile une infinité d'anneaux.`,
+    `- **De 256 à 4 096 échantillons**, l'écart passe en moyenne de ${pc(cases.reduce((a, c) => a + c.g256, 0) / cases.length, 3)} à ${pc(cases.reduce((a, c) => a + c.g1024, 0) / cases.length, 3)} % quand la grille est quatre fois plus dense : un facteur ${fr(cases.reduce((a, c) => a + c.g256, 0) / cases.reduce((a, c) => a + c.g1024, 0), 1)}. C'est lent, sans doute parce que le bord de l'ombre empile des anneaux de plus en plus fins.`,
     `- **Incertitude résiduelle de la référence de 4 096** : ${pc(most(cases, 'left').left, 3)} % au pire (${most(cases, 'left').name.toLowerCase()}).`,
-    `- **Erreur du moteur temps réel** : de ${pc(Math.min(...cases.map((c) => c.engine)))} à ${pc(Math.max(...cases.map((c) => c.engine)))} %. Elle vaut au moins ${fr(Math.min(...cases.map((c) => c.engine / c.left)), 0)} fois l'incertitude de la référence : elle est donc bien mesurée.`,
+    `- **Erreur du moteur temps réel** : de ${pc(Math.min(...cases.map((c) => c.engine)))} à ${pc(Math.max(...cases.map((c) => c.engine)))} %. Elle vaut au moins ${fr(Math.min(...cases.map((c) => c.engine / c.left)), 0)} fois l'incertitude de la référence : elle ne se confond donc pas avec elle.`,
   ].join('\n'),
   lost: table(['', 'Haute, budget de D.2', 'Basse, budget de D.2', 'Haute, maintenant', 'Basse, maintenant'], [
     ['Pixels regardés', ...['before-high', 'before-low', 'high', 'low'].map((k) => big(lost[k].pixels / 3))],

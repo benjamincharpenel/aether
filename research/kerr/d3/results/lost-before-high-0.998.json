@@ -1,0 +1,1357 @@
+{
+ "counts": {
+  "face fixed": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 854,
+   "smoothed": 14289,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "face camera": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 854,
+   "smoothed": 14289,
+   "mostLost": 0,
+   "gain": 3.6062745017469084,
+   "compression": 1
+  },
+  "face aether": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 854,
+   "smoothed": 14289,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "pres fixed": {
+   "pixels": 1238400,
+   "whole": 1238394,
+   "partial": 6,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2722,
+   "smoothed": 48921,
+   "mostLost": 0.02109426073729992,
+   "gain": 1,
+   "compression": 1
+  },
+  "pres camera": {
+   "pixels": 1238400,
+   "whole": 1238394,
+   "partial": 6,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2722,
+   "smoothed": 48921,
+   "mostLost": 0.02109426073729992,
+   "gain": 2.3461312838451667,
+   "compression": 1
+  },
+  "pres aether": {
+   "pixels": 1238400,
+   "whole": 1238394,
+   "partial": 6,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2722,
+   "smoothed": 48921,
+   "mostLost": 0.02109426073729992,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "haut fixed": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 678,
+   "smoothed": 15900,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "haut camera": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 678,
+   "smoothed": 15900,
+   "mostLost": 0,
+   "gain": 16,
+   "compression": 1
+  },
+  "haut aether": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 678,
+   "smoothed": 15900,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "tranche fixed": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 546,
+   "smoothed": 12034,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "tranche camera": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 546,
+   "smoothed": 12034,
+   "mostLost": 0,
+   "gain": 3.143614844089974,
+   "compression": 1
+  },
+  "tranche aether": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 546,
+   "smoothed": 12034,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "dessous fixed": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 954,
+   "smoothed": 16483,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "dessous camera": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 954,
+   "smoothed": 16483,
+   "mostLost": 0,
+   "gain": 6.433999453864814,
+   "compression": 1
+  },
+  "dessous aether": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 954,
+   "smoothed": 16483,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "contact fixed": {
+   "pixels": 1238400,
+   "whole": 1238311,
+   "partial": 89,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 1055,
+   "smoothed": 17713,
+   "mostLost": 0.023216405883431435,
+   "gain": 1,
+   "compression": 1
+  },
+  "contact camera": {
+   "pixels": 1238400,
+   "whole": 1238311,
+   "partial": 89,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 1055,
+   "smoothed": 17713,
+   "mostLost": 0.023216405883431435,
+   "gain": 0.27962267290403214,
+   "compression": 1
+  },
+  "contact aether": {
+   "pixels": 1238400,
+   "whole": 1238311,
+   "partial": 89,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 1055,
+   "smoothed": 17713,
+   "mostLost": 0.023216405883431435,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  },
+  "pole fixed": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2613,
+   "smoothed": 59025,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 1
+  },
+  "pole camera": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2613,
+   "smoothed": 59025,
+   "mostLost": 0,
+   "gain": 7.486471511140644,
+   "compression": 1
+  },
+  "pole aether": {
+   "pixels": 1238400,
+   "whole": 1238400,
+   "partial": 0,
+   "unknown": 0,
+   "watched": 0,
+   "contradicted": 0,
+   "undecided": 2613,
+   "smoothed": 59025,
+   "mostLost": 0,
+   "gain": 1,
+   "compression": 0.41159825017409774
+  }
+ },
+ "left": {
+  "face": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 854,
+    "smoothed": 14289,
+    "mostLost": 0
+   }
+  },
+  "pres": {
+   "rows": [
+    {
+     "x": 730,
+     "y": 259,
+     "lost": 0.02109426073729992,
+     "unknown": false,
+     "edge": -0.37809136509895325,
+     "still": 0,
+     "light": 0.00009293561162621033,
+     "byte": 0
+    },
+    {
+     "x": 731,
+     "y": 246,
+     "lost": 0.005298481322824955,
+     "unknown": false,
+     "edge": -0.7118368744850159,
+     "still": 0,
+     "light": 0.00008722732558871793,
+     "byte": 0
+    },
+    {
+     "x": 732,
+     "y": 242,
+     "lost": 0.0024044045712798834,
+     "unknown": false,
+     "edge": -0.2337893694639206,
+     "still": 0,
+     "light": 0.00005523011859059901,
+     "byte": 0
+    },
+    {
+     "x": 733,
+     "y": 242,
+     "lost": 0.008937408216297626,
+     "unknown": false,
+     "edge": 0.7652599215507507,
+     "still": 0,
+     "light": 0.00021060364359219708,
+     "byte": 0
+    },
+    {
+     "x": 733,
+     "y": 238,
+     "lost": 0.012685906141996384,
+     "unknown": false,
+     "edge": 0.18443916738033295,
+     "still": 0,
+     "light": 0.000054236828500559,
+     "byte": 0
+    },
+    {
+     "x": 734,
+     "y": 236,
+     "lost": 0.0028084737714380026,
+     "unknown": false,
+     "edge": 0.860833466053009,
+     "still": 0,
+     "light": 0.000055842967780425634,
+     "byte": 0
+    }
+   ],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 2722,
+    "smoothed": 48921,
+    "mostLost": 0
+   }
+  },
+  "haut": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 678,
+    "smoothed": 15900,
+    "mostLost": 0
+   }
+  },
+  "tranche": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 546,
+    "smoothed": 12034,
+    "mostLost": 0
+   }
+  },
+  "dessous": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 954,
+    "smoothed": 16483,
+    "mostLost": 0
+   }
+  },
+  "contact": {
+   "rows": [
+    {
+     "x": 237,
+     "y": 719,
+     "lost": 0.008624822832643986,
+     "unknown": false,
+     "edge": -0.7596924304962158,
+     "still": 0,
+     "light": 0,
+     "byte": 1
+    },
+    {
+     "x": 238,
+     "y": 719,
+     "lost": 0.0015379000687971711,
+     "unknown": false,
+     "edge": 0.23820362985134125,
+     "still": 0,
+     "light": 0.0002757748551796002,
+     "byte": 1
+    },
+    {
+     "x": 238,
+     "y": 718,
+     "lost": 0.02321414276957512,
+     "unknown": false,
+     "edge": 0.13837267458438873,
+     "still": 0,
+     "light": 0.003729870002197072,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 716,
+     "lost": 0.0017099023098126054,
+     "unknown": false,
+     "edge": 0.9439191818237305,
+     "still": 0,
+     "light": 0.0005328236652853424,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 714,
+     "lost": 0.007619346957653761,
+     "unknown": false,
+     "edge": 0.7433316111564636,
+     "still": 0,
+     "light": 0.0006974509113987226,
+     "byte": 0
+    },
+    {
+     "x": 238,
+     "y": 713,
+     "lost": 0.01825118623673916,
+     "unknown": false,
+     "edge": -0.35700926184654236,
+     "still": 0,
+     "light": 0.00213012812251015,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 713,
+     "lost": 0.0015177635941654444,
+     "unknown": false,
+     "edge": 0.644590437412262,
+     "still": 0,
+     "light": 0.00011040726853417393,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 710,
+     "lost": 0.01653556153178215,
+     "unknown": false,
+     "edge": 0.3449230194091797,
+     "still": 0,
+     "light": 0.0037318202523931587,
+     "byte": 2
+    },
+    {
+     "x": 238,
+     "y": 709,
+     "lost": 0.008224143646657467,
+     "unknown": false,
+     "edge": -0.752913236618042,
+     "still": 0,
+     "light": 0.0009856624207471298,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 709,
+     "lost": 0.0002587169874459505,
+     "unknown": false,
+     "edge": 0.2448056936264038,
+     "still": 0,
+     "light": 0.00009591310218343141,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 708,
+     "lost": 0.02151232212781906,
+     "unknown": false,
+     "edge": 0.14557276666164398,
+     "still": 0,
+     "light": 0.002686152837638567,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 706,
+     "lost": 0.001869126921519637,
+     "unknown": false,
+     "edge": 0.9522538781166077,
+     "still": 0,
+     "light": 0.00045678533522457154,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 704,
+     "lost": 0.0011396812042221427,
+     "unknown": false,
+     "edge": -0.2521510720252991,
+     "still": 0,
+     "light": 0.0001370543594297613,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 704,
+     "lost": 0.008082190528512001,
+     "unknown": false,
+     "edge": 0.7505983114242554,
+     "still": 0,
+     "light": 0.002856406895826072,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 703,
+     "lost": 0.017527878284454346,
+     "unknown": false,
+     "edge": -0.3518593907356262,
+     "still": 0,
+     "light": 0.0019404705434665215,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 699,
+     "lost": 0.007934663444757462,
+     "unknown": false,
+     "edge": -0.7482367157936096,
+     "still": 0,
+     "light": 0.00012296946323528402,
+     "byte": 0
+    },
+    {
+     "x": 240,
+     "y": 699,
+     "lost": 0.0007047640974633396,
+     "unknown": false,
+     "edge": 0.24985089898109436,
+     "still": 0,
+     "light": 0.00017336139734291933,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 698,
+     "lost": 0.020591164007782936,
+     "unknown": false,
+     "edge": 0.1495063155889511,
+     "still": 0,
+     "light": 0.0036181738315239353,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 696,
+     "lost": 0.0019483622163534164,
+     "unknown": false,
+     "edge": 0.956986665725708,
+     "still": 0,
+     "light": 0.0009849237958511996,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 694,
+     "lost": 0.008427483960986137,
+     "unknown": false,
+     "edge": 0.756306529045105,
+     "still": 0,
+     "light": 0.0016331977247488472,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 693,
+     "lost": 0.016943152993917465,
+     "unknown": false,
+     "edge": -0.3477543890476227,
+     "still": 0,
+     "light": 0.0035495228568145076,
+     "byte": 0
+    },
+    {
+     "x": 240,
+     "y": 689,
+     "lost": 0.007665844634175301,
+     "unknown": false,
+     "edge": -0.7440434694290161,
+     "still": 0,
+     "light": 0.00026273841441576407,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 689,
+     "lost": 0.0015150660183280706,
+     "unknown": false,
+     "edge": 0.25414785742759705,
+     "still": 0,
+     "light": 0.0004886502420592131,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 688,
+     "lost": 0.019352097064256668,
+     "unknown": false,
+     "edge": 0.1548396497964859,
+     "still": 0,
+     "light": 0.0016766047122075967,
+     "byte": 1
+    },
+    {
+     "x": 242,
+     "y": 684,
+     "lost": 0.008779339492321014,
+     "unknown": false,
+     "edge": 0.762411892414093,
+     "still": 0,
+     "light": 0.004319979115999236,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 683,
+     "lost": 0.016027722507715225,
+     "unknown": false,
+     "edge": -0.3414289653301239,
+     "still": 0,
+     "light": 0.0017258202215263696,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 679,
+     "lost": 0.007052160799503326,
+     "unknown": false,
+     "edge": -0.7349470257759094,
+     "still": 0,
+     "light": 0.0006228204757099398,
+     "byte": 0
+    },
+    {
+     "x": 242,
+     "y": 679,
+     "lost": 0.0032330912072211504,
+     "unknown": false,
+     "edge": 0.2634289562702179,
+     "still": 0,
+     "light": 0.0002180908613499538,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 677,
+     "lost": 0.0014145458117127419,
+     "unknown": false,
+     "edge": -0.932013988494873,
+     "still": 0,
+     "light": 0.00008836388207850154,
+     "byte": 0
+    },
+    {
+     "x": 243,
+     "y": 674,
+     "lost": 0.009425132535398006,
+     "unknown": false,
+     "edge": 0.7745177745819092,
+     "still": 0,
+     "light": 0.0046367924101115635,
+     "byte": 1
+    },
+    {
+     "x": 242,
+     "y": 673,
+     "lost": 0.014213405549526215,
+     "unknown": false,
+     "edge": -0.32923680543899536,
+     "still": 0,
+     "light": 0.0013651262555123556,
+     "byte": 1
+    },
+    {
+     "x": 242,
+     "y": 669,
+     "lost": 0.005931987427175045,
+     "unknown": false,
+     "edge": -0.7197619080543518,
+     "still": 0,
+     "light": 0.00014460109560110457,
+     "byte": 1
+    },
+    {
+     "x": 243,
+     "y": 669,
+     "lost": 0.006120709236711264,
+     "unknown": false,
+     "edge": 0.2795836925506592,
+     "still": 0,
+     "light": 0.0004384884600561745,
+     "byte": 0
+    },
+    {
+     "x": 243,
+     "y": 668,
+     "lost": 0.013538407161831856,
+     "unknown": false,
+     "edge": 0.18056216835975647,
+     "still": 0,
+     "light": 0.0007199697695602636,
+     "byte": 1
+    },
+    {
+     "x": 242,
+     "y": 667,
+     "lost": 0.000763743999414146,
+     "unknown": false,
+     "edge": -0.9139662384986877,
+     "still": 0,
+     "light": 0.000007923597692971462,
+     "byte": 0
+    },
+    {
+     "x": 244,
+     "y": 659,
+     "lost": 0.010416088625788689,
+     "unknown": false,
+     "edge": 0.3050543963909149,
+     "still": 0,
+     "light": 0.0007157637001415085,
+     "byte": 0
+    },
+    {
+     "x": 244,
+     "y": 658,
+     "lost": 0.007791981566697359,
+     "unknown": false,
+     "edge": 0.20728972554206848,
+     "still": 0,
+     "light": 0.0003743095196837576,
+     "byte": 0
+    },
+    {
+     "x": 246,
+     "y": 637,
+     "lost": 0.0077074854634702206,
+     "unknown": false,
+     "edge": 0.20769381523132324,
+     "still": 0,
+     "light": 0.0009398289463240228,
+     "byte": 0
+    },
+    {
+     "x": 246,
+     "y": 631,
+     "lost": 0.0173126682639122,
+     "unknown": false,
+     "edge": -0.3503425121307373,
+     "still": 0,
+     "light": 0.0008712030574767327,
+     "byte": 0
+    },
+    {
+     "x": 247,
+     "y": 628,
+     "lost": 0.021025072783231735,
+     "unknown": false,
+     "edge": 0.37756118178367615,
+     "still": 0,
+     "light": 0.0024996626758896356,
+     "byte": 0
+    },
+    {
+     "x": 246,
+     "y": 627,
+     "lost": 0.0056779454462230206,
+     "unknown": false,
+     "edge": -0.7165325880050659,
+     "still": 0,
+     "light": 0.0014409558582655912,
+     "byte": 1
+    },
+    {
+     "x": 248,
+     "y": 609,
+     "lost": 0.014626172371208668,
+     "unknown": false,
+     "edge": -0.33197203278541565,
+     "still": 0,
+     "light": 0.0016572227197596545,
+     "byte": 1
+    },
+    {
+     "x": 250,
+     "y": 594,
+     "lost": 0.021901026368141174,
+     "unknown": false,
+     "edge": 0.3843384385108948,
+     "still": 0,
+     "light": 0.007448417729003398,
+     "byte": 1
+    },
+    {
+     "x": 252,
+     "y": 159,
+     "lost": 0.012792445719242096,
+     "unknown": false,
+     "edge": -0.3199867308139801,
+     "still": 0,
+     "light": 0.001910209497822446,
+     "byte": 0
+    },
+    {
+     "x": 250,
+     "y": 141,
+     "lost": 0.001269420376047492,
+     "unknown": false,
+     "edge": -0.927280068397522,
+     "still": 0,
+     "light": 0.00028304863320022244,
+     "byte": 0
+    },
+    {
+     "x": 250,
+     "y": 125,
+     "lost": 0.02190348505973816,
+     "unknown": false,
+     "edge": 0.384357750415802,
+     "still": 0,
+     "light": 0.001566857456271803,
+     "byte": 0
+    },
+    {
+     "x": 246,
+     "y": 92,
+     "lost": 0.005673967767506838,
+     "unknown": false,
+     "edge": -0.716482400894165,
+     "still": 0,
+     "light": 0.0008196291250888721,
+     "byte": 1
+    },
+    {
+     "x": 247,
+     "y": 91,
+     "lost": 0.02102581225335598,
+     "unknown": false,
+     "edge": 0.377566933631897,
+     "still": 0,
+     "light": 0.0033472747223710075,
+     "byte": 1
+    },
+    {
+     "x": 246,
+     "y": 82,
+     "lost": 0.007531394250690937,
+     "unknown": false,
+     "edge": 0.20853696763515472,
+     "still": 0,
+     "light": 0.001061635932615615,
+     "byte": 0
+    },
+    {
+     "x": 246,
+     "y": 81,
+     "lost": 0.009972721338272095,
+     "unknown": false,
+     "edge": 0.30233827233314514,
+     "still": 0,
+     "light": 0.0006548139620571602,
+     "byte": 1
+    },
+    {
+     "x": 246,
+     "y": 76,
+     "lost": 0.009618537500500679,
+     "unknown": false,
+     "edge": 0.7784102559089661,
+     "still": 0,
+     "light": 0.004294839857126007,
+     "byte": 1
+    },
+    {
+     "x": 245,
+     "y": 71,
+     "lost": 0.00009552238770993426,
+     "unknown": false,
+     "edge": 0.246652752161026,
+     "still": 0,
+     "light": 0.0000018373765577617274,
+     "byte": 1
+    },
+    {
+     "x": 245,
+     "y": 70,
+     "lost": 0.016390185803174973,
+     "unknown": false,
+     "edge": 0.34391894936561584,
+     "still": 0,
+     "light": 0.0035696753566714923,
+     "byte": 1
+    },
+    {
+     "x": 244,
+     "y": 61,
+     "lost": 0.007797236554324627,
+     "unknown": false,
+     "edge": 0.20726467669010162,
+     "still": 0,
+     "light": 0.0005627942292161375,
+     "byte": 0
+    },
+    {
+     "x": 244,
+     "y": 60,
+     "lost": 0.010411416180431843,
+     "unknown": false,
+     "edge": 0.30502554774284363,
+     "still": 0,
+     "light": 0.0013460006533717317,
+     "byte": 1
+    },
+    {
+     "x": 243,
+     "y": 56,
+     "lost": 0.010887502692639828,
+     "unknown": false,
+     "edge": -0.3079657256603241,
+     "still": 0,
+     "light": 0.0011488771328686531,
+     "byte": 0
+    },
+    {
+     "x": 242,
+     "y": 50,
+     "lost": 0.005938644986599684,
+     "unknown": false,
+     "edge": -0.7198476195335388,
+     "still": 0,
+     "light": 0.00015320897177983905,
+     "byte": 0
+    },
+    {
+     "x": 242,
+     "y": 46,
+     "lost": 0.0142049016430974,
+     "unknown": false,
+     "edge": -0.32918065786361694,
+     "still": 0,
+     "light": 0.0019372837014572653,
+     "byte": 0
+    },
+    {
+     "x": 243,
+     "y": 45,
+     "lost": 0.009440784342586994,
+     "unknown": false,
+     "edge": 0.7748276591300964,
+     "still": 0,
+     "light": 0.004698370849013537,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 42,
+     "lost": 0.0014044741401448846,
+     "unknown": false,
+     "edge": -0.9316667318344116,
+     "still": 0,
+     "light": 0.00014964583151644284,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 40,
+     "lost": 0.007050973363220692,
+     "unknown": false,
+     "edge": -0.7349300980567932,
+     "still": 0,
+     "light": 0.0007098588415113682,
+     "byte": 0
+    },
+    {
+     "x": 242,
+     "y": 40,
+     "lost": 0.003227188717573881,
+     "unknown": false,
+     "edge": 0.26339659094810486,
+     "still": 0,
+     "light": 0.0008153715937068567,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 36,
+     "lost": 0.015960270538926125,
+     "unknown": false,
+     "edge": -0.34096765518188477,
+     "still": 0,
+     "light": 0.0025767352294316093,
+     "byte": 0
+    },
+    {
+     "x": 242,
+     "y": 35,
+     "lost": 0.00878200400620699,
+     "unknown": false,
+     "edge": 0.7624592185020447,
+     "still": 0,
+     "light": 0.003451010921868135,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 30,
+     "lost": 0.007640916854143143,
+     "unknown": false,
+     "edge": -0.7436613440513611,
+     "still": 0,
+     "light": 0.00011868545433887934,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 30,
+     "lost": 0.0016464247601106763,
+     "unknown": false,
+     "edge": 0.25484907627105713,
+     "still": 0,
+     "light": 0.0004199879287589692,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 29,
+     "lost": 0.01783658005297184,
+     "unknown": false,
+     "edge": 0.35404735803604126,
+     "still": 0,
+     "light": 0.0002748533124148911,
+     "byte": 0
+    },
+    {
+     "x": 240,
+     "y": 26,
+     "lost": 0.01695999503135681,
+     "unknown": false,
+     "edge": -0.3478718400001526,
+     "still": 0,
+     "light": 0.002372050108057383,
+     "byte": 1
+    },
+    {
+     "x": 241,
+     "y": 25,
+     "lost": 0.008337185718119144,
+     "unknown": false,
+     "edge": 0.7547882199287415,
+     "still": 0,
+     "light": 0.0031447945997312016,
+     "byte": 0
+    },
+    {
+     "x": 241,
+     "y": 23,
+     "lost": 0.0019336269469931722,
+     "unknown": false,
+     "edge": 0.9560831189155579,
+     "still": 0,
+     "light": 0.0009915789824741887,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 21,
+     "lost": 0.020597007125616074,
+     "unknown": false,
+     "edge": 0.1494813710451126,
+     "still": 0,
+     "light": 0.002552871102502602,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 20,
+     "lost": 0.007924207486212254,
+     "unknown": false,
+     "edge": -0.7480711936950684,
+     "still": 0,
+     "light": 0.00008563943126596585,
+     "byte": 0
+    },
+    {
+     "x": 240,
+     "y": 20,
+     "lost": 0.0007312849047593772,
+     "unknown": false,
+     "edge": 0.24999064207077026,
+     "still": 0,
+     "light": 0.00010707641087071007,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 16,
+     "lost": 0.01752113550901413,
+     "unknown": false,
+     "edge": -0.35181140899658203,
+     "still": 0,
+     "light": 0.003216513767620832,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 15,
+     "lost": 0.0011386889964342117,
+     "unknown": false,
+     "edge": -0.25214576721191406,
+     "still": 0,
+     "light": 0.00013726605822089732,
+     "byte": 0
+    },
+    {
+     "x": 240,
+     "y": 15,
+     "lost": 0.00808064267039299,
+     "unknown": false,
+     "edge": 0.7505732774734497,
+     "still": 0,
+     "light": 0.002951897053211333,
+     "byte": 1
+    },
+    {
+     "x": 240,
+     "y": 13,
+     "lost": 0.0018718934152275324,
+     "unknown": false,
+     "edge": 0.9524131417274475,
+     "still": 0,
+     "light": 0.00015289310115841614,
+     "byte": 0
+    },
+    {
+     "x": 238,
+     "y": 12,
+     "lost": 0.0018339388770982623,
+     "unknown": false,
+     "edge": -0.9502702951431274,
+     "still": 0,
+     "light": 0,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 11,
+     "lost": 0.021562999114394188,
+     "unknown": false,
+     "edge": 0.14535696804523468,
+     "still": 0,
+     "light": 0.003484340542914549,
+     "byte": 2
+    },
+    {
+     "x": 238,
+     "y": 10,
+     "lost": 0.008211503736674786,
+     "unknown": false,
+     "edge": -0.7527052164077759,
+     "still": 0,
+     "light": 0.0005699345481927909,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 10,
+     "lost": 0.00033168026129715145,
+     "unknown": false,
+     "edge": 0.24442622065544128,
+     "still": 0,
+     "light": 0.00005829461396078539,
+     "byte": 0
+    },
+    {
+     "x": 239,
+     "y": 9,
+     "lost": 0.01653396710753441,
+     "unknown": false,
+     "edge": 0.3449120819568634,
+     "still": 0,
+     "light": 0.0007702761535733071,
+     "byte": 1
+    },
+    {
+     "x": 238,
+     "y": 6,
+     "lost": 0.018259387463331223,
+     "unknown": false,
+     "edge": -0.35706835985183716,
+     "still": 0,
+     "light": 0.0027605206322267872,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 6,
+     "lost": 0.00157817336730659,
+     "unknown": false,
+     "edge": 0.6440908908843994,
+     "still": 0,
+     "light": 0.00011040726853417393,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 5,
+     "lost": 0.007643451448529959,
+     "unknown": false,
+     "edge": 0.7437001466751099,
+     "still": 0,
+     "light": 0.0008478293142430704,
+     "byte": 1
+    },
+    {
+     "x": 239,
+     "y": 3,
+     "lost": 0.0017092698253691196,
+     "unknown": false,
+     "edge": 0.943889319896698,
+     "still": 0,
+     "light": 0.00035360811756625365,
+     "byte": 1
+    },
+    {
+     "x": 238,
+     "y": 1,
+     "lost": 0.023216405883431435,
+     "unknown": false,
+     "edge": 0.1383630782365799,
+     "still": 0,
+     "light": 0.003955857064089685,
+     "byte": 1
+    },
+    {
+     "x": 237,
+     "y": 0,
+     "lost": 0.008642124012112617,
+     "unknown": false,
+     "edge": -0.7599940299987793,
+     "still": 0,
+     "light": 0.000284053081633151,
+     "byte": 0
+    },
+    {
+     "x": 238,
+     "y": 0,
+     "lost": 0.0017257841536775231,
+     "unknown": false,
+     "edge": 0.23724250495433807,
+     "still": 0,
+     "light": 0.000344497884369771,
+     "byte": 1
+    }
+   ],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 1055,
+    "smoothed": 17713,
+    "mostLost": 0
+   }
+  },
+  "pole": {
+   "rows": [],
+   "elsewhere": {
+    "pixels": 0,
+    "light": 0
+   },
+   "afterLonger": {
+    "pixels": 1238400,
+    "whole": 1238400,
+    "partial": 0,
+    "unknown": 0,
+    "watched": 0,
+    "contradicted": 0,
+    "undecided": 2613,
+    "smoothed": 59025,
+    "mostLost": 0
+   }
+  }
+ }
+}

@@ -60,7 +60,7 @@ Sept rotations, sept vues dont une au contact, à 2 r_s dans le plan, et une par
 
 | | Haute, réglage de D.2 | Basse, réglage de D.2 | **Les deux, maintenant** |
 | --- | --- | --- | --- |
-| Pixels sans réponse | 0 | **2**, à ±0,998 | **0** |
+| Pixels sans réponse | 0 | **2**, à −0,998, de près (*précisé en D.3.1*) | **0** |
 | Pixels ayant perdu une part de lumière | 215 | 88 | **0** |
 | Plus grande part écartée | 2,7 % | 6,8 % | 0 |
 | Répartition des parts : moins de 1 %, 1 à 2 %, 2 à 5 %, plus | 129, 66, 20, 0 | 40, 12, 34, 2 | |
@@ -68,7 +68,7 @@ Sept rotations, sept vues dont une au contact, à 2 r_s dans le plan, et une par
 | Effet sur l'éclat final, au plus | 0,7 % de l'échelle, 2 niveaux sur 255 | 2 pixels magenta | 0 |
 | Verdicts identiques dans les trois traitements | Oui | Oui | Oui |
 
-**Ce que la mesure a révélé** : en qualité Basse, deux pixels magenta restaient visibles à ±0,998. Un rayon qui tourne longtemps épuisait son budget de pas. **Le budget est doublé dans toutes les qualités.** Seuls ces rayons coûtent davantage, et aucun seuil n'a bougé. La tolérance de 5 %, acceptée provisoirement, reste en place mais ne sert plus à rien dans ces 364 millions de pixels.
+**Ce que la mesure a révélé** : en qualité Basse, deux pixels magenta restaient visibles à −0,998. Un rayon qui tourne longtemps épuisait son budget de pas. **Le budget est doublé dans toutes les qualités.** Seuls ces rayons coûtent davantage, et aucun seuil n'a bougé. La tolérance de 5 %, acceptée provisoirement, reste en place mais ne sert plus à rien dans ces 364 millions de pixels.
 
 **Un pixel qui a perdu une part de lumière n'est pas un pixel validé** : le rapport le garde à part, avec sa part exacte.
 
@@ -97,7 +97,7 @@ La cible de D.2 était une moyenne de 256 images décalées. Elle est ici compar
 | −0,998, de près | 6,42 | **0,84** | 0,46 | 0,025 |
 | −0,998, tranche | 5,95 | **0,93** | 0,23 | 0,010 |
 
-- ~~**1 024 suffit** : son erreur est de 0,03 % au pire.~~ *Faux, rectifié en D.3.1.* Les deux références comparées dans cette colonne avaient la même grille : elle ne mesure que l'effet du pas d'intégration. L'erreur de la grille est environ dix fois plus grande. Le moteur en reste loin.
+- ~~**1 024 suffit** : son erreur est de 0,03 % au pire.~~ *Faux, rectifié en D.3.1.* Les deux références comparées dans cette colonne avaient la même grille : elle ne mesure que l'effet du pas d'intégration. L'erreur de la grille est plus grande : 0,14 % au pire dans ces vues, et 0,76 % au contact, que cette table n'avait pas mesuré. Le moteur en reste loin.
 - **256 ne suffisait pas partout** : jusqu'à 0,46 % au bord, plus de la moitié de l'écart attribué au moteur. **Les écarts de D.2 au repos et à rotation contraire étaient donc un peu surestimés.** Leur ordre et leurs conclusions tiennent.
 - **Un cas se dégrade** : à 0,998, de face, le lissage fait un peu moins bien qu'un seul rayon. L'anneau n'y est plus visible, et il ne reste rien à lisser.
 - **Vu par la tranche**, quelques pixels restent faux, jusqu'à 21 % de l'échelle. Connu depuis D.2.

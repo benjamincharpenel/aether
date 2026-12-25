@@ -320,4 +320,4 @@ La convergence de la grille se mesure à pas constant, celle du pas à grille co
 Les types promettent, l'exécution vérifie : ni `null`, ni texte, ni objet ne devient un nombre en silence. Le contrôle est aux deux portes, lieu et photon, et ne coûte rien par pas de rayon.
 
 ### 106. Orbite caméra, rotation du trou noir
-Deux gestes, deux noms, dans les deux langues. Sur les téléphones les plus étroits, « Caméra » seul.
+Deux gestes, deux noms, dans les deux langues. Sur les téléphones de 400 pixels ou moins, « Caméra » seul.

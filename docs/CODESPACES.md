@@ -43,11 +43,11 @@ git status --short
 Rien ne doit s'afficher. Sinon, ces fichiers ont été modifiés dans le Codespace : les garder d'abord avec `git stash`.
 
 ```bash
-git fetch origin singularity-ii-v0.3.0:refs/remotes/origin/singularity-ii-v0.3.0
+git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*" && git fetch origin
 ```
 
 ```bash
-git switch singularity-ii-v0.3.0 || git switch -c singularity-ii-v0.3.0 --track origin/singularity-ii-v0.3.0
+git switch singularity-ii-v0.3.0
 ```
 
 ```bash

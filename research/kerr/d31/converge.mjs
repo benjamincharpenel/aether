@@ -13,9 +13,10 @@ const [spin, view] = process.argv.slice(2);
 const { page, close } = await open();
 const result = await page.evaluate(({ spin, v }) => {
   const { stage, FLAG } = window.compare;
-  const [w, h] = [240, 180];
+  // In contact, the shadow fills a narrow picture: a wide one, as on a screen, for as many pixels.
+  const [w, h] = v.wide ? [334, 140] : [240, 180];
   const size = w * h;
-  const o = { ...v, inner: 3, spin, quality: 'high', width: w, height: h, profile: 'kerr', at: 900 };
+  const o = { polar: v.polar, distance: v.distance, inner: 3, spin, quality: 'high', width: w, height: h, profile: 'kerr', at: 900 };
   const HIGH = { uStep: 0.1, uBudget: 600 };
   const STEPS = { 0.1: HIGH, 0.05: { uStep: 0.05, uBudget: 1200 }, 0.025: { uStep: 0.025, uBudget: 2400 } };
   const show = (l) => Float64Array.from({ length: size }, (_, i) => { const y = l[3 * i] * 0.2126 + l[3 * i + 1] * 0.7152 + l[3 * i + 2] * 0.0722; return y / (1 + y); });
@@ -50,6 +51,7 @@ const result = await page.evaluate(({ spin, v }) => {
 
   const told = stage.report(o);
   const near = Array.from({ length: size }, (_, i) => Math.abs(told[4 * i + 2]));
+  if (near.filter((d) => d <= 2).length < 100) throw new Error('the edge of the shadow is not in the picture: nothing to measure');
   const places = { edge: (d) => d <= 2, around: (d) => d > 2 && d <= 16, rest: (d) => d > 16 };
   /** Root mean square, 99th percentile and largest of what is left between two pictures, in three places. */
   const spread = (difference) => Object.fromEntries(Object.entries(places).map(([p, inside]) => {
@@ -87,7 +89,7 @@ const result = await page.evaluate(({ spin, v }) => {
     engine: { 'against 4096, same step': spread(minus(engine.picture, G[4096])), 'against the best': spread(minus(engine.picture, best)) },
     single: { 'against the best': spread(minus(single.picture, best)) },
   };
-}, { spin: Number(spin), v: { ...VIEWS, contact: { polar: 90, distance: 2 } }[view] });
+}, { spin: Number(spin), v: { ...VIEWS, contact: { polar: 90, distance: 2, wide: true } }[view] });
 keep(`converge-${view}-${spin}`, result);
 const line = (r) => Object.entries(r).map(([p, x]) => `${p} ${(100 * x.rms).toFixed(4)} max ${(100 * x.max).toFixed(2)}`).join(' | ');
 for (const group of ['grid', 'step', 'left', 'engine', 'single']) for (const [k, r] of Object.entries(result[group])) console.log(spin.padEnd(6), view.padEnd(8), group.padEnd(6), k.padEnd(38), line(r));

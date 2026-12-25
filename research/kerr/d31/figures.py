@@ -113,7 +113,7 @@ def plates(folder):
         (picture('fr-scene').crop(DOCK), 'Barre de la scène, français'), (picture('en-scene').crop(DOCK), 'Barre de la scène, anglais'),
         (picture('fr-rotation').crop(PANEL), 'Paramètre physique, français'), (picture('en-rotation').crop(PANEL), 'Paramètre physique, anglais'),
     ], 2, 'Deux gestes, deux noms : tourner autour du trou noir, ou choisir un trou noir qui tourne')
-    plate('d31-telephone.jpg', [(phone('fr-phone-scene'), 'Scène, français'), (phone('fr-phone-rotation'), 'Expérimenter, français'), (phone('en-phone-scene'), 'Scène, anglais'), (phone('en-phone-rotation'), 'Expérimenter, anglais')], 4, 'Téléphone, 390 pixels')
+    plate('d31-telephone.jpg', [(phone('fr-phone-scene'), 'Scène en pause, français'), (phone('fr-phone-rotation'), 'Expérimenter, français'), (phone('en-phone-scene'), 'Scène en pause, anglais'), (phone('en-phone-rotation'), 'Expérimenter, anglais')], 4, 'Téléphone, 390 pixels')
     for language, word in [('fr', 'français'), ('en', 'anglais')]:
         plate(f'd31-textes-{language}.jpg', [(picture(f'{language}-{n}').crop(PANEL), legend) for n, legend in [
             ('horizon', 'Deux tailles de l’horizon'), ('bord', 'Bord impossible'), ('coupee', 'Courbure coupée'),

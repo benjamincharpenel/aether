@@ -129,7 +129,7 @@
 .power { font-size: 0.72em; line-height: 0; }
 
 .captioned > [data-brief] { display: none; }
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .captioned > [data-long='true'] { display: none; }
   .captioned > [data-brief] { display: block; }
 }

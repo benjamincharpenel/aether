@@ -1312,8 +1312,19 @@ export const scenarios = {
         assert((await orbit.innerText()).toLowerCase().includes(t.camera.toLowerCase().split(' ').at(language === 'fr' ? -1 : 0)), `the caption is ${await orbit.innerText()}`);
         const plain = await page.evaluate(() => [...document.querySelectorAll('button, [aria-label]')].map((e) => (e.getAttribute('aria-label') ?? e.textContent).trim()).filter((x) => /^(Rotation|Rotate)$/.test(x)));
         assert(plain.length === 0, `a command is still called only ${plain}`);
-        const fits = await dock.evaluate((d) => [d, ...d.querySelectorAll('button, button > span[aria-hidden]:not([class])')].map((e) => e.getBoundingClientRect()).every((r) => r.left >= 0 && r.right <= innerWidth));
-        assert(fits, `the dock overflows at ${width}`);
+        const fitting = () => dock.evaluate((d) => [d, ...d.querySelectorAll('button, button > span[aria-hidden]:not([class])')].map((e) => e.getBoundingClientRect()).every((r) => r.left >= 0 && r.right <= innerWidth));
+        assert(await fitting(), `the dock overflows at ${width}`);
+        // Every small width, running and paused: the words are not the same, and « Reprendre » is the longest.
+        if (width <= 390) {
+          for (const paused of [true, false]) for (const w of [320, 344, 360, 390, 401, 412, 430]) {
+            await page.setViewportSize({ width: w, height });
+            await page.evaluate((p) => window.aether.useSingularity.getState().set({ paused: p }), paused);
+            await until(page, (p) => window.aether.useSingularity.getState().paused === p && innerWidth > 0, 'the pause', 10_000, paused);
+            await page.waitForTimeout(150);
+            assert(await fitting(), `the dock overflows at ${w}, ${paused ? 'paused' : 'running'}, in ${language}`);
+          }
+          await page.setViewportSize({ width, height });
+        }
         await page.screenshot({ path: `${OUTPUT}commands-${language}-${width}.png` });
         // By the keyboard: O turns the camera and leaves the hole alone.
         await page.keyboard.press('o');

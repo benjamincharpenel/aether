@@ -14,7 +14,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **Étape D.3, v0.3.0-dev.10, validée par le fondateur le 25 décembre 2026** ([KERR_D3.md](singularity-ii/KERR_D3.md)) : **le trou noir tourne dans l'application**, sans console. Le moteur de Kerr est le moteur principal ; l'ancien sert de secours et de comparaison. 29 références nouvelles à côté des 19 ; disque plus fin par la tranche.
 
-**Étape D.3.1, v0.3.0-dev.11, en cours : mesures à terminer** ([KERR_D31.md](singularity-ii/KERR_D31.md)) : contre-expertise de ChatGPT traitée. Image inchangée au bit près ; mesures refaites, E-24 et E-27 élargis, E-28 ouvert et corrigé ; deux commandes, deux noms.
+**Étape D.3.1, v0.3.0-dev.11, terminée et en attente de validation** ([KERR_D31.md](singularity-ii/KERR_D31.md)) : contre-expertise de ChatGPT traitée. Image inchangée au bit près ; mesures refaites, E-24 et E-27 élargis, E-28 ouvert et corrigé ; deux commandes, deux noms.
 
 ## Fonctionne
 
@@ -36,9 +36,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 480 sur 480, dont 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
+| Tests unitaires | 487 sur 487, dont 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
 | Build de production | Réussi. 656 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : moteur de Kerr (13 ko), KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 74 sur 74, dont 7 avec les vrais morceaux |
+| Scénarios de bout en bout, Chromium | 75 sur 75, dont 7 avec les vrais morceaux |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation, ni pendant les transitions |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |
@@ -55,7 +55,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Équations des modèles | 34, comparées signe par signe à leur écriture en texte ; aucune ne déborde à 320 px |
 | Mise en page | Huit tailles de 320 × 640 à 2560 × 1080, panneau ouvert et fermé : rien ne sort de l'écran ni ne se chevauche |
 | Image 3D depuis la 0.2.4 | Avec l'ancien profil remis en place, 19 vues identiques au bit près : seul le disque a changé. Nouvelles vues validées par le fondateur, devenues la référence |
-| **Shader de Kerr**, moteur principal | 364 millions de pixels, sept rotations, deux qualités : aucun sans réponse, aucun contredit. [KERR_D3.md](singularity-ii/KERR_D3.md) |
+| **Shader de Kerr**, moteur principal | 364 millions de pixels, sept rotations, deux qualités : aucun sans réponse, aucun contredit. [KERR_D31.md](singularity-ii/KERR_D31.md) |
+| Shader de Kerr, bord de l'ombre | Écart quadratique moyen à une référence de 4 096 rayons par pixel : de 0,08 à 1,15 % dans dix-huit vues, jusqu'à 2,8 % au contact |
+| Vues de référence | 48 sur 48 identiques, 19 de l'ancien moteur et 29 du moteur de Kerr |
 | Shader de Kerr, trajets | 55 430 rayons face à une autre méthode : aucun mal classé au pas 0,1, aucun laissé sans réponse. [KERR_D1.md](singularity-ii/KERR_D1.md) |
 | Physique de Kerr, processeur | 25 200 rayons sur 168 configurations : aucun mal classé au pas 0,1. Jusqu'à 4 GM/c², 5 030 rayons de plus : aucun. Détail et maximums dans [singularity-ii/KERR.md](singularity-ii/KERR.md) |
 | Bord de l'ombre de Kerr, tout près de l'horizon | 7 152 bords face à 240 chiffres : la valeur exacte est toujours dans l'encadrement rendu |

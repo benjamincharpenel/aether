@@ -24,8 +24,15 @@
    "1 to 2 %": 0,
    "2 to 3 %": 0,
    "3 to 5 %": 0,
-   "above 5 %, unknown": 0
+   "above 5 %, unknown": 0,
+   "watched, 3 % or more": 0
   },
+  "kinds": {
+   "whole": 60681600,
+   "partial": 0,
+   "unknown": 0
+  },
+  "unknownPixels": [],
   "distanceToEdge": {
    "most": 0,
    "under a quarter of a pixel": 0,
@@ -68,8 +75,15 @@
    "1 to 2 %": 0,
    "2 to 3 %": 0,
    "3 to 5 %": 0,
-   "above 5 %, unknown": 0
+   "above 5 %, unknown": 0,
+   "watched, 3 % or more": 0
   },
+  "kinds": {
+   "whole": 60681600,
+   "partial": 0,
+   "unknown": 0
+  },
+  "unknownPixels": [],
   "distanceToEdge": {
    "most": 0,
    "under a quarter of a pixel": 0,
@@ -85,6 +99,133 @@
   "neighbours": {
    "pixels": 0,
    "light": 0
+  }
+ },
+ "before-high": {
+  "pictures": 147,
+  "pixels": 182044800,
+  "unknown": 0,
+  "contradicted": 0,
+  "smoothed": 3938457,
+  "sameInThreeLooks": true,
+  "unknownWithLongerBudget": 0,
+  "partial": 215,
+  "bySpin": {
+   "0": 0,
+   "-0.5": 0,
+   "-0.9": 1,
+   "-0.998": 119,
+   "0.5": 0,
+   "0.9": 0,
+   "0.998": 95
+  },
+  "share": {
+   "most": 0.02724716253578663,
+   "under 0.5 %": 80,
+   "0.5 to 1 %": 49,
+   "1 to 2 %": 66,
+   "2 to 3 %": 20,
+   "3 to 5 %": 0,
+   "above 5 %, unknown": 0,
+   "watched, 3 % or more": 0
+  },
+  "kinds": {
+   "whole": 60681385,
+   "partial": 215,
+   "unknown": 0
+  },
+  "unknownPixels": [],
+  "distanceToEdge": {
+   "most": 0.9993236064910889,
+   "under a quarter of a pixel": 67,
+   "a quarter to a half": 46,
+   "a half to one": 102
+  },
+  "whatItWouldHaveChanged": {
+   "light": 0.007448417729003398,
+   "byte": 2,
+   "no byte at all": 138,
+   "stillWithoutAnswer": 0
+  },
+  "neighbours": {
+   "pixels": 8,
+   "light": 0.0006419078917854282
+  }
+ },
+ "before-low": {
+  "pictures": 147,
+  "pixels": 182044800,
+  "unknown": 6,
+  "contradicted": 0,
+  "smoothed": 3941487,
+  "sameInThreeLooks": true,
+  "unknownWithLongerBudget": 0,
+  "partial": 88,
+  "bySpin": {
+   "0": 0,
+   "-0.5": 0,
+   "-0.9": 0,
+   "-0.998": 60,
+   "0.5": 0,
+   "0.9": 0,
+   "0.998": 28
+  },
+  "share": {
+   "most": 0.06755026429891586,
+   "under 0.5 %": 30,
+   "0.5 to 1 %": 10,
+   "1 to 2 %": 12,
+   "2 to 3 %": 21,
+   "3 to 5 %": 13,
+   "above 5 %, unknown": 2,
+   "watched, 3 % or more": 15
+  },
+  "kinds": {
+   "whole": 60681512,
+   "partial": 86,
+   "unknown": 2
+  },
+  "unknownPixels": [
+   {
+    "x": 990,
+    "y": 445,
+    "lost": 0.0675475150346756,
+    "unknown": true,
+    "edge": -0.2863493263721466,
+    "still": 0,
+    "light": 0.5169445454136204,
+    "byte": 243,
+    "id": "pres",
+    "spin": -0.998
+   },
+   {
+    "x": 990,
+    "y": 274,
+    "lost": 0.06755026429891586,
+    "unknown": true,
+    "edge": -0.28634247183799744,
+    "still": 0,
+    "light": 0.4990382928773311,
+    "byte": 234,
+    "id": "pres",
+    "spin": -0.998
+   }
+  ],
+  "distanceToEdge": {
+   "most": 0.9939724802970886,
+   "under a quarter of a pixel": 0,
+   "a quarter to a half": 41,
+   "a half to one": 47
+  },
+  "whatItWouldHaveChanged": {
+   "light": 0.5169445454136204,
+   "byte": 243,
+   "no byte at all": 60,
+   "stillWithoutAnswer": 0
+  },
+  "neighbours": {
+   "pixels": 21,
+   "light": 0.0015911847315753125
   }
  }
 }

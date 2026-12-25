@@ -285,3 +285,5 @@
   .zoom { padding: 0; }
   .dock .zoom button { width: 38px; }
 }
+/* The widest words of the dock, those of a French pause, still fit. */
+@media (max-width: 340px) { .dock button { padding-inline: 2px; } }

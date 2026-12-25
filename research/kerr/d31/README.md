@@ -13,7 +13,7 @@
 
 Remplace `converge.mjs` et `flicker.mjs` de D.3, retirés ; leurs résultats bruts restent dans `../d3/results`, et leur code dans le commit `e3374a7`.
 
-Construire la page d'abord, avec `node research/accretion/build.mjs`. De deux à dix minutes par commande de rendu.
+Construire la page d'abord, avec `node research/accretion/build.mjs`. De trois à dix minutes par commande de rendu. Avec `fine` en deuxième mot, `flicker.mjs` compare à 1 024 images : fait pour `approche-0`, `rotation-0-0.9`, `par-zero` et `extreme-`.
 
 ```bash
 for a in 0 0.5 0.9 0.998 -0.9 -0.998; do for v in face pres tranche; do node research/kerr/d31/converge.mjs $a $v; done; done; for a in 0.998 -0.998; do node research/kerr/d31/converge.mjs $a contact; done
