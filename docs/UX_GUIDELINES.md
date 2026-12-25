@@ -32,7 +32,7 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 | --- | --- | --- |
 | 1 | La scène | Glisser, zoomer. Toujours disponible, rien ne l'intercepte |
 | 2 | Les quatre intentions | Des mots, visibles en permanence |
-| 3 | Les gestes courants (rotation, pause, repères, distance, recentrer) | Icône **et** mot |
+| 3 | Les gestes courants (orbite caméra, pause, repères, distance, recentrer) | Icône **et** mot |
 | 4 | Le confort (langue, son, plein écran, aide, paramètres) | Icône connue, infobulle avec la touche |
 | 5 | L'avancé (mesures, réglages fins, raccourcis) | À une étape, jamais imposé |
 
@@ -62,7 +62,8 @@ En pratique, avant d'ajouter quoi que ce soit : *est-ce que cela donne envie de 
 
 ## Rotation du trou noir
 
-- **« Rotation »**, jamais « spin » hors du niveau Expert. Un nom avant un nombre : « Rapide, dans le sens du disque », puis +0,9.
+- **« Rotation du trou noir »** dans les paramètres, **« Orbite caméra »** dans la barre : deux gestes, deux noms, jamais « Rotation » seul. En anglais, *Black hole spin* et *Camera orbit*.
+- Jamais « spin » en français hors du niveau Expert. Un nom avant un nombre : « Rapide, dans le sens du disque », puis +0,9.
 - Six rotations remarquables à une flèche de distance, sans six boutons. Le retour à zéro est toujours au même endroit.
 - **Ce n'est pas un trou noir qui accélère** : la phrase est sous le curseur, aux trois niveaux.
 - Une valeur devenue impossible ne disparaît pas en silence : on dit ce qui était demandé, ce qui est appliqué, et que le choix reviendra.

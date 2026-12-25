@@ -84,6 +84,8 @@ Tolérances écrites avant les mesures. Détail : [ACCRETION.md](ACCRETION.md).
 - `research/reference` : 19 vues du shader actuel, en flottants, avant halo et grain. Chaque vue est accompagnée de tous ses paramètres : caméra, orientation, champ, définition, qualité, réglages physiques et artistiques, temps de simulation, effets relativistes. Le bruit n'a pas de graine : il est entièrement fixé par son shader.
 - `node research/reference/capture.mjs --check` redessine et compare. **Refait deux fois de suite : 19 sur 19 identiques au bit près.** Ailleurs, comparer les images réduites, avec une tolérance de 2 × 10⁻³.
 - En phase D : même jeu pour Kerr à spin nul face à Schwarzschild, avec des seuils fixés après examen, puisque le profil du disque aura changé.
+- **`research/reference/kerr.mjs --check`** : 29 vues du moteur de Kerr, validées par le fondateur le 25 décembre 2026. **48 vues de référence en tout.** Aucune ne se met à jour sans une anomalie démontrée, un avant et un après, et son accord.
+- **Une chose à la fois** : la convergence de la grille se mesure à pas constant, celle du pas à grille constante. Deux films se comparent au même instant, relu dans chaque dessin.
 - Le ciel étoilé, le halo et l'interface restent contrôlés par les scénarios de navigateur.
 - **Matériel réel** : aucun essai avant le déploiement, par décision du fondateur. La liste est unique : [RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md). Un rendu logiciel n'est jamais présenté comme une mesure de carte.
 

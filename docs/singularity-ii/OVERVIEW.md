@@ -15,6 +15,7 @@
 | [ROADMAP.md](ROADMAP.md) | Phases B à E, expérience, extensions |
 | [KERR.md](KERR.md), [KERR_MATRIX.md](KERR_MATRIX.md) | **Phase B** : ce qui est construit, et les 168 configurations |
 | [KERR_B1.md](KERR_B1.md) | **Phase B.1** : contre-exemples de la revue, causes, corrections |
+| [KERR_D31.md](KERR_D31.md) | **Phase D.3.1** : contre-expertise, mesures refaites, E-28 |
 | [KERR_D3.md](KERR_D3.md) | **Phase D.3** : la rotation dans l'application, E-24 consolidé, E-27 |
 | [KERR_D2.md](KERR_D2.md) | **Phase D.2** : anneau lissé, confiance, repli, trois traitements de l'éclat |
 | [KERR_D1.md](KERR_D1.md) | **Phase D.1** : le calcul de Kerr dans le shader, E-23, puis E-24 |

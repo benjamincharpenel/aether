@@ -12,7 +12,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 **Étape D.2, v0.3.0-dev.9, validée** ([KERR_D2.md](singularity-ii/KERR_D2.md)) : anneau lissé, vue de confiance, repli, trois traitements de l'éclat, AETHER par défaut.
 
-**Étape D.3, v0.3.0-dev.10, terminée et en attente de validation** ([KERR_D3.md](singularity-ii/KERR_D3.md)) : **le trou noir tourne dans l'application**, sans console. Le moteur de Kerr est le moteur principal ; l'ancien sert de secours et de comparaison.
+**Étape D.3, v0.3.0-dev.10, validée par le fondateur le 25 décembre 2026** ([KERR_D3.md](singularity-ii/KERR_D3.md)) : **le trou noir tourne dans l'application**, sans console. Le moteur de Kerr est le moteur principal ; l'ancien sert de secours et de comparaison. 29 références nouvelles à côté des 19 ; disque plus fin par la tranche.
+
+**Étape D.3.1, v0.3.0-dev.11, en cours : mesures à terminer** ([KERR_D31.md](singularity-ii/KERR_D31.md)) : contre-expertise de ChatGPT traitée. Image inchangée au bit près ; mesures refaites, E-24 et E-27 élargis, E-28 ouvert et corrigé ; deux commandes, deux noms.
 
 ## Fonctionne
 
@@ -24,7 +26,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - **Version affichée** dans l'interface et dans Paramètres. Voir [ART_DIRECTION.md](ART_DIRECTION.md) et [VISUAL_AUDIT.md](VISUAL_AUDIT.md).
 - Explorer : destination ouverte, sept points de vue en images, six voyages à venir dessinés.
 - Système pédagogique : trois niveaux, infobulles, comparaisons, formules, Atlas de 77 articles. Voir [EDUCATION.md](EDUCATION.md).
-- **Open Knowledge** : 49 sources, 16 modèles, 10 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
+- **Open Knowledge** : 49 sources, 16 modèles, 11 corrections, ressources et licences, méthodes. Signalement local et réinitialisation des préférences.
 - **Son** : playlist de deux morceaux générés avec Suno, deux ambiances quand elle se tait, huit sons d'interaction, quatre volumes, un panneau. Il commence avec l'entrée, annoncée ; on peut entrer en silence. Voir [AUDIO.md](AUDIO.md).
 - **Vitesse de la contemplation**, de 0,25× à 2×, sans dépasser 3 degrés par seconde.
 - Six autres modules : annoncés comme non développés, non ouvrables.
@@ -78,7 +80,7 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 - Le maintien de l'écran allumé dépend du navigateur et n'est pas testé.
 - **Aucune relecture scientifique externe.** Les contrôles ont été faits par un assistant.
 - **Le coût du verre dépoli sur une vraie carte graphique**, d'où son extinction par défaut.
-- **Conformité à la charte** : vingt-sept écarts suivis, dont dix-sept corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
+- **Conformité à la charte** : vingt-huit écarts suivis, dont dix-huit corrigés (deux demandent encore une vérification), dans [CHARTER_GAPS.md](CHARTER_GAPS.md).
 - Textes juridiques provisoires, non relus, **non intégrés à l'application**. Prérequis de publication.
 
 ## Limites connues
@@ -95,4 +97,4 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 
 ## Prochaine étape conseillée
 
-Revue de D.3 par ChatGPT, puis validation du fondateur : la rotation dans l'application, et les images de référence du moteur de Kerr. **La phase suivante n'est pas commencée.** Aucune mesure matérielle ne la bloque. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Revue de D.3.1 par ChatGPT, puis validation du fondateur. **La phase E n'est pas commencée.** Aucune mesure matérielle ne la bloque. En parallèle, ce que personne ici ne peut faire : relecture par un astrophysicien, essais avec un lecteur d'écran et de vrais visiteurs, avis juridiques. Voir [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

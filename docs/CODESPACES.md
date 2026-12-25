@@ -32,6 +32,30 @@ git log -1 --format=%h
 
 Relancer AETHER et cliquer sur le numéro de version, en bas à gauche (sous le titre sur un téléphone). **La ligne « Commit » doit donner le même code**, et la version être celle de `package.json`. Si ce n'est pas le cas, recharger la page avec Ctrl + Maj + R. « modifié depuis » veut dire qu'un fichier a changé dans le Codespace.
 
+## Depuis un Codespace resté sur `main`
+
+`main` porte encore la 0.2.4. Arrêter le serveur avec Ctrl + C, puis, dans l'ordre :
+
+```bash
+git status --short
+```
+
+Rien ne doit s'afficher. Sinon, ces fichiers ont été modifiés dans le Codespace : les garder d'abord avec `git stash`.
+
+```bash
+git fetch origin singularity-ii-v0.3.0:refs/remotes/origin/singularity-ii-v0.3.0
+```
+
+```bash
+git switch singularity-ii-v0.3.0 || git switch -c singularity-ii-v0.3.0 --track origin/singularity-ii-v0.3.0
+```
+
+```bash
+git pull --ff-only && npm ci && npm run dev
+```
+
+`npm ci` demande Node.js 22.12 ou plus récent. Si `node --version` donne moins : `nvm install 22 && nvm use 22`.
+
 ## La musique
 
 ```bash

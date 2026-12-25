@@ -31,10 +31,11 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | E-21 | 07 | Open Knowledge dit le son « coupé par défaut » | Basse | 0.3.0, phase B | Corrigé et vérifié |
 | E-22 | 05 | Bord de l'ombre imprécis tout contre l'horizon, sans avertissement | Basse | 0.3.0, phase C.2.1 | Corrigé et vérifié |
 | E-23 | 05 | Moteur de Kerr : une position mesurée pour un trou noir, acceptée pour un autre | Moyenne | 0.3.0, phase D.1 | Corrigé et vérifié |
-| E-24 | 05 | Moteur de Kerr : rayon, hauteur et direction qui ne décrivent pas le même lieu, valeurs non finies | Moyenne | 0.3.0, RESONANCE 0, consolidé en D.3 | Corrigé et vérifié |
+| E-24 | 05 | Moteur de Kerr : rayon, hauteur et direction qui ne décrivent pas le même lieu, valeurs non finies | Moyenne | 0.3.0, RESONANCE 0, consolidé en D.3 et D.3.1 | Corrigé et vérifié |
 | E-25 | 19 | Le dépôt GitHub est public | Haute | Décision du fondateur | Bloqué |
 | E-26 | 13 | Compositions Suno : droits non vérifiés | Haute | Avant toute diffusion | Bloqué |
-| E-27 | 05 | Pixels sans réponse comptés d'après leur couleur : compte faux dès que l'exposition change | Moyenne | 0.3.0, phase D.3 | Corrigé et vérifié |
+| E-27 | 05 | Pixels sans réponse comptés d'après leur couleur : compte faux dès que l'exposition change | Moyenne | 0.3.0, phase D.3, généralisé en D.3.1 | Corrigé et vérifié |
+| E-28 | 05, 16 | Rapport D.3 : quatre affirmations plus fortes que leurs données | Moyenne | 0.3.0, phase D.3.1 | Corrigé et vérifié |
 
 ## Détail
 
@@ -194,6 +195,8 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Préservé** : les hauteurs infimes, même quand le rayon se confond avec l'horizon, car on compare la somme et non la différence ; et les incertitudes.
 - **Preuve** : `kerr-coherence.test.ts`, 5 tests, 6 216 lieux valides acceptés ; `research/kerr/d/incoherent.mjs`, avant et après.
 - **Consolidé en D.3, 25 décembre 2026.** Deux cas de plus signalés par ChatGPT, reproduits, puis refusés : un rayon juste sous l'horizon, 1,9999999999999998 pour un horizon à 2, avec une hauteur infime ; et une hauteur dont l'incertitude est infinie. La tolérance d'arrondi était symétrique : elle laissait passer le mauvais côté de l'horizon. Le rayon doit maintenant être au moins celui de l'horizon, et l'incertitude finie et positive.
+- **Élargi en D.3.1.** ChatGPT signale `blur: null`, `blur: "0"` et un sinus négatif. Reproduits. La cause est commune : JavaScript convertit sans le dire, `null >= 0` est vrai. **Sur 124 entrées essayées, 73 passaient, dont 4 seulement étaient légitimes.** Lieu, hauteur, observateur, vitesse, ligne de visée et photon n'acceptent plus que des nombres finis, sans conversion. Le sinus est positif ou nul, la vitesse est celle du référentiel annoncé, et la direction est contrôlée même quand seul le rayon est donné, ce qui manquait.
+- **Preuve** : `kerr-coherence.test.ts`, dix déguisements d'un nombre sur chaque champ, sept rotations, trois référentiels ; `research/kerr/d31/loose.mjs`, avant et après.
 - **Reste possible, exactement ceci** : quand la hauteur est plus petite que l'arrondi du rayon, soit environ 2 × 10⁻¹⁶ fois celui-ci, deux hauteurs infimes donnent le même rayon. Remplacer l'une par l'autre à la main n'est pas décelable. La hauteur fait alors foi, avec son incertitude ; le rayon égal à l'horizon après arrondi est accepté, et c'est voulu.
 
 ### E-25. Le dépôt GitHub est public
@@ -215,7 +218,14 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 - **Portée** : les images du traitement photographique, soit 31 des 103 millions de pixels annoncés en D.2. « Aucun pixel magenta sur 103 millions » n'était pas établi. Les deux autres indicateurs, ambre et rouge, se lisaient aussi dans les couleurs ; ils n'ont été comptés qu'à l'exposition 1.
 - **Corrigé par l'architecture.** Le shader écrit ses verdicts en nombres, avant toute exposition, dans une image à part que rien n'affiche. Les mesures ne lisent plus aucune couleur. Le magenta reste, pour l'œil seulement, et ne dépend plus de l'exposition.
 - **Preuve** : `research/kerr/d3/counter.mjs`, avant et après, sept expositions ; `kerr-shader.test.ts` refuse qu'une exposition précède les verdicts, ou qu'un script de mesure relise une couleur. Toutes les mesures de D.2 sont refaites : [KERR_D3.md](singularity-ii/KERR_D3.md).
+- **Généralisé en D.3.1.** `converge.mjs`, écrit après cette correction, cherchait encore le magenta. Le shader a maintenant une sortie de mesure : la lumière et l'état *des mêmes rayons*, dans le même dessin. Les références suréchantillonnées s'en servent à chaque décalage. Un test lit tous les scripts de `research` et refuse qu'un état soit lu dans une couleur, sauf dans celui qui démontre le défaut.
 - **Gravité** : moyenne. L'image était juste ; c'est l'affirmation à son sujet qui ne reposait sur rien.
+
+### E-28. Quatre affirmations plus fortes que leurs données
+
+- **Constat**, contre-expertise de D.3 par ChatGPT, le 25 décembre 2026. (1) « Le moteur suit l'image idéale à un demi-point près » : les données du rapport donnaient jusqu'à 2,7 points. (2) « 1 024 images suffisent, erreur de 0,03 % » : les deux références comparées avaient la même grille, et l'erreur mesurée était celle du pas. **Trouvé en les vérifiant** : (3) les séries de scintillement n'étaient pas synchronisées ; (4) « courbure coupée, droite à moins d'un centième de pixel » n'avait jamais été mesuré : 0,06 au pire.
+- **Conséquence** : aucune sur l'image. Le moteur est inchangé. Mais un rapport doit résister à la relecture de ses propres chiffres.
+- **Corrigé** : mesures refaites séparément, conclusions réécrites, passages rectifiés dans KERR_D3. Les phrases du nouveau rapport qui portent un nombre sont produites à partir des données : `research/kerr/d31/report.mjs`.
 
 ## Les vingt articles
 
@@ -225,7 +235,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | --- | --- |
 | 01, 02, 03, 06, 10, 17, 18, 20 | Aucun écart relevé |
 | 04 Immersion | E-15 et E-16 corrigés et vérifiés |
-| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 à E-24 et E-27 corrigés |
+| 05 Rigueur scientifique | E-06 en cours ; E-17, E-22 à E-24, E-27 et E-28 corrigés |
 | 07 Transparence | E-04 et E-05 corrigés, E-06 en cours, E-21 corrigé |
 | 08 Ergonomie | E-07 corrigé |
 | 09 Accessibilité | E-12 en cours |
@@ -234,7 +244,7 @@ Suivi permanent des écarts entre le projet et [AETHER_CHARTER.md](../AETHER_CHA
 | 13 Propriété intellectuelle | E-01 et E-02 corrigés ; E-03, E-18 et E-19 bloqués ; E-20 ouvert ; E-26 bloqué |
 | 14 Conformité juridique | E-09 et E-19 bloqués |
 | 15 Confidentialité | E-07 et E-08 corrigés |
-| 16 Intégrité | E-10 corrigé, sans adresse de réception |
+| 16 Intégrité | E-10 corrigé, sans adresse de réception ; E-28 corrigé |
 | 19 Publication | E-11 corrigé ; E-25 bloqué ; AETHER n'est pas prêt à être publié |
 
 Aucune contradiction relevée entre la charte et les règles du dépôt.

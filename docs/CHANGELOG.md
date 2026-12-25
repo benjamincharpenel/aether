@@ -2,6 +2,25 @@
 
 Format inspiré de Keep a Changelog, versions sémantiques.
 
+## [0.3.0-dev.11] SINGULARITY II, phase D.3.1 : le moteur de Kerr consolidé
+
+**L'image n'a pas changé d'un bit** : 48 vues de référence sur 48.
+
+### Modifié
+
+- **« Orbite caméra »** dans la barre de la scène, **« Rotation du trou noir »** dans les paramètres physiques. *Camera orbit*, *Black hole spin*.
+- Doppler et gravitation expliqués aux trois niveaux : le gaz, l'espace qui l'emporte, et la convention qui les partage.
+- Les deux tailles de l'horizon expliquées, et distinguées de l'ombre.
+- « Région photonique » autour d'un trou noir qui tourne. Plus aucun texte ne laisse croire que le curseur accélère un trou noir.
+- Un effet relativiste coupé dit ce qu'il change, et Observer prévient que l'image ne suit plus les explications.
+- Le diagnostic distingue les pixels complets, partiels et inconnus, et signale les partiels dès 3 %.
+
+### Corrigé
+
+- **E-24, élargi** : 69 entrées incohérentes étaient encore acceptées, dont `null` et `"0"` lus comme zéro.
+- **E-27, généralisé** : plus aucune mesure ne lit un état dans une couleur.
+- **E-28** : quatre affirmations du rapport D.3 allaient plus loin que ses données. Mesures refaites, rapport rectifié.
+
 ## [0.3.0-dev.10] SINGULARITY II, phase D.3 : le trou noir tourne
 
 **L'image d'AETHER change** : le moteur de Kerr devient le moteur principal. À rotation nulle, elle reste presque celle d'avant ; l'écart est mesuré dans KERR_D3.

@@ -1,6 +1,10 @@
 # Phase D.3 : la rotation dans l'application
 
 > 25 décembre 2026. Branche `singularity-ii-v0.3.0`, à la suite de `d829227`. **v0.3.0-dev.10.** Tout est mesuré en rendu logiciel (SwiftShader) : aucune durée ne vient d'une carte graphique. Aucune relecture humaine à ce jour.
+>
+> **Validée par le fondateur le 25 décembre 2026**, avec les 29 références du moteur de Kerr et le disque plus fin vu par la tranche.
+>
+> **Rectifiée en D.3.1** ([KERR_D31.md](KERR_D31.md)), après contre-expertise de ChatGPT. Quatre affirmations de ce rapport allaient plus loin que ses données : le scintillement « à un demi-point près » (§ 4.3), l'erreur de la référence de 1 024 images (§ 4.2), la courbure coupée « à moins d'un centième de pixel » (§ 5), et E-24 « consolidé » (§ 3). Les passages concernés le disent.
 
 ## 1. En bref
 
@@ -44,6 +48,8 @@ Le nombre annoncé était donc juste, mais il n'avait pas été établi. Élargi
 
 La tolérance d'arrondi était symétrique : elle excusait aussi le mauvais côté de l'horizon. Le rayon doit être fini et au moins égal à celui de l'horizon ; l'incertitude, finie et positive. **Préservés**, par des tests : les hauteurs infimes dont le rayon s'arrondit exactement à l'horizon, les incertitudes valides, les conversions en chaîne.
 
+*Rectifié en D.3.1 : d'autres entrées incohérentes passaient encore, 69 sur les 120 essayées. Voir [KERR_D31.md](KERR_D31.md), § 5.*
+
 **Limite exacte** : quand la hauteur est plus petite que l'arrondi du rayon, environ 2 × 10⁻¹⁶ fois celui-ci, deux hauteurs infimes donnent le même rayon. Les échanger à la main n'est pas décelable. La hauteur fait foi.
 
 ## 4. Lissage
@@ -68,7 +74,7 @@ Sept rotations, sept vues dont une au contact, à 2 r_s dans le plan, et une par
 
 ### 4.2 La référence avait sa propre erreur
 
-La cible de D.2 était une moyenne de 256 images décalées. Elle est ici comparée à 1 024 images, prises ailleurs, avec un pas deux fois plus fin. Écart moyen au bord de l'ombre, en % de l'échelle d'éclat, 240 × 180 :
+La cible de D.2 était une moyenne de 256 images décalées. Elle est ici comparée à 1 024 images, prises ailleurs, avec un pas deux fois plus fin. Écart quadratique moyen au bord de l'ombre, en % de l'échelle d'éclat, 240 × 180 :
 
 | Rotation, vue | Un rayon (D.1) | **Moteur** | Erreur de l’ancienne référence, 256 | Erreur de la nouvelle, 1 024 |
 | --- | --- | --- | --- | --- |
@@ -91,7 +97,7 @@ La cible de D.2 était une moyenne de 256 images décalées. Elle est ici compar
 | −0,998, de près | 6,42 | **0,84** | 0,46 | 0,025 |
 | −0,998, tranche | 5,95 | **0,93** | 0,23 | 0,010 |
 
-- **1 024 suffit** : son erreur est de 0,03 % au pire, très en dessous de celle du moteur.
+- ~~**1 024 suffit** : son erreur est de 0,03 % au pire.~~ *Faux, rectifié en D.3.1.* Les deux références comparées dans cette colonne avaient la même grille : elle ne mesure que l'effet du pas d'intégration. L'erreur de la grille est environ dix fois plus grande. Le moteur en reste loin.
 - **256 ne suffisait pas partout** : jusqu'à 0,46 % au bord, plus de la moitié de l'écart attribué au moteur. **Les écarts de D.2 au repos et à rotation contraire étaient donc un peu surestimés.** Leur ordre et leurs conclusions tiennent.
 - **Un cas se dégrade** : à 0,998, de face, le lissage fait un peu moins bien qu'un seul rayon. L'anneau n'y est plus visible, et il ne reste rien à lisser.
 - **Vu par la tranche**, quelques pixels restent faux, jusqu'à 21 % de l'échelle. Connu depuis D.2.
@@ -100,7 +106,7 @@ La cible de D.2 était une moyenne de 256 images décalées. Elle est ici compar
 
 ### 4.3 Scintillement, au bord réel de chaque ombre
 
-En D.2, la zone surveillée était l'anneau d'un trou noir au repos. Elle suit maintenant, à chaque image, le bord que le moteur calcule : tout pixel à moins de deux pixels de lui. Une troisième colonne est ajoutée : **l'image idéale**, moyenne de 64 images. Ce qui clignote encore là vient de la scène elle-même, vue à travers des pixels, et aucun moteur ne peut faire mieux. Aller-retour d'un pixel en trois images, centile 99, en % :
+En D.2, la zone surveillée était l'anneau d'un trou noir au repos. Elle suit maintenant, à chaque image, le bord que le moteur calcule : tout pixel à moins de deux pixels de lui. Une troisième colonne est ajoutée : **l'image idéale**, moyenne de 64 images. Ce qui clignote encore là vient surtout de la scène elle-même, vue à travers des pixels. Aller-retour d'un pixel en trois images, centile 99, en % :
 
 | Séquence | Un rayon (D.1) | **Moteur** | Image idéale | Moteur, à 120 par s |
 | --- | --- | --- | --- | --- |
@@ -117,7 +123,7 @@ En D.2, la zone surveillée était l'anneau d'un trou noir au repos. Elle suit m
 | Rotation de 0,9 à 0,998 | 10,7 | **2,3** | 2,8 | 0,8 |
 | Rotation de −0,9 à −0,998 | 5,8 | **1,7** | 4,4 | 1,1 |
 
-- **Le moteur suit l'image idéale à un demi-point près**, un peu au-dessus dans quatre films, un peu en dessous dans les autres.
+- ~~**Le moteur suit l'image idéale à un demi-point près.**~~ *Faux, rectifié en D.3.1.* Cette table contredit déjà la phrase : 2,7 points d'écart pour la rotation de −0,9 à −0,998. De plus, le gaz n'était pas au même endroit dans les séries comparées, et une moyenne de 64 images n'est pas une image idéale.
 - **Il reste pourtant un résidu mesurable, et il n'est pas petit** : jusqu'à 28 % quand la caméra avance de 60 r_s par seconde. L'anneau y saute de plusieurs pixels d'une image à l'autre. Seul un flou de mouvement l'effacerait, ce qui est un choix artistique.
 - Ces mouvements sont cinq fois plus rapides qu'en D.2. Les nombres des deux phases ne se comparent pas.
 - Passer par zéro ne se voit pas. Aucun pixel sans réponse, dans aucun film.
@@ -129,7 +135,7 @@ En D.2, la zone surveillée était l'anneau d'un trou noir au repos. Elle suit m
 
 **Passage de relais.** L'ancien moteur dessine à l'arrivée. Celui de Kerr se télécharge et se compile hors de l'image, puis se superpose en 0,9 s. Ni rechargement, ni saut de caméra, ni reprise de la musique.
 
-**Ce qui change au repos** : même cadrage, mêmes formes. Écart à l'écran, sur 255 : médiane 0 à 1 ; centile 99 de 4 à 17, et 28 presque par la tranche. Lumière totale à 1 % près. À l'œil : anneau plus net, moins de moirage de près, **disque plus fin vu par la tranche**, puisqu'il n'a plus d'épaisseur. *C'est ce changement que le fondateur doit valider.*
+**Ce qui change au repos** : même cadrage, mêmes formes. Écart à l'écran, sur 255 : médiane 0 à 1 ; centile 99 de 4 à 17, et 28 presque par la tranche. Lumière totale à 1 % près. À l'œil : anneau plus net, moins de moirage de près, **disque plus fin vu par la tranche**, puisqu'il n'a plus d'épaisseur. *Validé par le fondateur.*
 
 ![Repos, ancien et nouveau moteur](../../research/kerr/figures/d3-repos.jpg)
 
@@ -141,7 +147,7 @@ En D.2, la zone surveillée était l'anneau d'un trou noir au repos. Elle suit m
 
 | Interrupteur | Ce qu'il fait | Nature |
 | --- | --- | --- |
-| Courbure | Suit la lumière autour d'un trou noir 100 000 fois moins massif, vu d'autant plus loin : elle va droit, à moins d'un centième de pixel. Le disque garde ses vitesses et son flux | Expérience pédagogique |
+| Courbure | Suit la lumière autour d'un trou noir 100 000 fois moins massif, vu d'autant plus loin : elle va droit, à 0,06 pixel près au pire (*rectifié en D.3.1 ; annoncé : un centième*). Le disque garde ses vitesses et son flux | Expérience pédagogique |
 | Doppler | Retire la vitesse du gaz *et* l'entraînement de l'espace | Expérience pédagogique, partage conventionnel |
 | Décalage gravitationnel | Retire le ralentissement d'un observateur sans moment cinétique | Idem |
 

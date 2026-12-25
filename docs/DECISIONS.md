@@ -303,3 +303,21 @@ La gravitation est le ralentissement d'un observateur sans moment cinétique pla
 
 ### 100. L'interprétation AETHER est le traitement par défaut
 Choix du fondateur. Les trois traitements partagent les mêmes calculs et les mêmes valeurs ; le choix est une préférence gardée dans le navigateur.
+
+### 101. Les références du moteur de Kerr sont validées
+29 vues, acceptées par le fondateur le 25 décembre 2026, à côté des 19 du premier moteur, qui restent. 48 en tout. Aucune ne se met à jour pour faire passer un test : il faut une anomalie démontrée, un avant et un après, et son accord.
+
+### 102. Tolérance de 5 %, surveillance dès 3 %
+Choix confirmé par le fondateur. Un pixel est complet, partiel ou inconnu, et ces trois comptes ne se confondent jamais. Dès 3 % de lumière sans réponse, le diagnostic le signale.
+
+### 103. Une mesure porte son état avec elle
+Une image de référence est faite de rayons. L'état de chacun est écrit dans la même sortie que sa lumière, par le même dessin. Vérifier un autre dessin, même identique en principe, ne prouve rien sur celui que l'on mesure.
+
+### 104. Une seule chose change à la fois
+La convergence de la grille se mesure à pas constant, celle du pas à grille constante. Deux séries comparées le sont au même instant, et cet instant est relu dans les réglages de chaque dessin, pas supposé.
+
+### 105. Un nombre d'entrée est un nombre
+Les types promettent, l'exécution vérifie : ni `null`, ni texte, ni objet ne devient un nombre en silence. Le contrôle est aux deux portes, lieu et photon, et ne coûte rien par pas de rayon.
+
+### 106. Orbite caméra, rotation du trou noir
+Deux gestes, deux noms, dans les deux langues. Sur les téléphones les plus étroits, « Caméra » seul.

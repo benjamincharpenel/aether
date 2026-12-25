@@ -51,7 +51,7 @@ Le facteur total g = ν_reçue/ν_émise est unique. Son partage ne l'est pas. A
 
 À spin nul, c'est le partage habituel, √(1 − r_s/r) et √(1 − β²)/(1 − ΩL). Couper un effet remplace son facteur par 1 : c'est une expérience pédagogique, dite comme telle. Le produit des deux est toujours g, à l'arrondi près.
 
-**Couper la courbure** suit la lumière autour d'un trou noir 10⁵ fois moins massif, vu d'autant plus loin : la lumière y va droit à moins d'un centième de pixel, et la transition passe par de vrais trous noirs. Le disque, ses vitesses et son flux restent ceux du trou noir choisi.
+**Couper la courbure** suit la lumière autour d'un trou noir 10⁵ fois moins massif, vu d'autant plus loin : la lumière y va presque droit. Elle tourne encore de 4 × 10⁻⁵/b radian, b étant sa distance de passage en GM/c² : 0,06 pixel au pire sur un écran de 1 080 pixels de haut, contre l'horizon d'un trou noir presque extrême ([KERR_D31.md](KERR_D31.md), § 6). La transition passe par de vrais trous noirs. Le disque, ses vitesses et son flux restent ceux du trou noir choisi.
 
 ## Observateur
 
