@@ -101,6 +101,19 @@ La transition dure un tiers de seconde. Avec les animations réduites, c'est une
 
 Les points ne sont ni du gaz, ni des particules, ni des morceaux d'espace : la légende le dit à chaque niveau. Le schéma ne montre ni la chute, ni la courbure, ni l'entraînement hors du plan. Une vitesse angulaire dépend du temps choisi : un autre observateur en donnerait une autre.
 
+### 4.4 Équations employées
+
+G = c = M = 1, plan équatorial, a positif dans le sens du disque. Toutes viennent de Bardeen, Press et Teukolsky 1972, déjà ouvert.
+
+| Grandeur | Équation |
+| --- | --- |
+| Entraînement | ω = 2ar/A, A = (r² + a²)² − a²Δ, Δ = r² − 2r + a² |
+| Au loin | ω ≈ 2a/r³, soit 2GJ/(c²r³) |
+| Sur l'horizon | ω = a/(2r₊), r₊ = 1 + √(1 − a²) |
+| Vitesses permises à un rayon | ω ± r²√Δ/A. La borne basse s'annule à r = 2, la limite statique |
+| Gaz | Ω = 1/(r√r + a), au-dessus du bord du disque |
+| Bord de l'ombre, observateur équatorial lointain | −λ des deux orbites circulaires de la lumière : −2,11 et 7,00 à a = 0,998 ; ± 5,20 à l'arrêt |
+
 ## 5. Six questions, six expériences
 
 | Question | Expérience | Article |

@@ -12,9 +12,9 @@
 .dots { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0.001 0.999; opacity: 0.5; }
 .gas { fill: none; stroke: var(--warm); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.12 0.88; opacity: 0.8; }
 .line { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.55; stroke-linejoin: round; }
-.mark { fill: var(--starlight); }
+.mark { fill: var(--accent); }
 .asked { fill: none; stroke: var(--starlight); stroke-width: 0.75; opacity: 0.6; }
-.askedMark { fill: var(--accent); stroke: var(--starlight); stroke-width: 1.25; }
+.askedMark { fill: var(--starlight); stroke: var(--accent); stroke-width: 1.5; }
 .dragging figcaption { margin-top: 10px; color: var(--text-soft); font-size: var(--size-body); line-height: var(--leading); text-wrap: pretty; }
 .dragging figcaption strong { color: var(--text); font-weight: var(--w-strong); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 4px; padding: 0; list-style: none; color: var(--text-dim); font-size: var(--size-small); }
