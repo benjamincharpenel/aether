@@ -140,6 +140,9 @@ function Radii({ id }: { id: PhenomenonId }) {
   );
 }
 
+/** A line never ends inside a word with a hyphen, as in « peut-il » or « passe-t-il ». */
+const Unbroken = ({ text }: { text: string }) => text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className={css.unbroken}>{part}</span> : part));
+
 /** The experiment of a question: one gesture there, one gesture back. */
 function Experience({ id }: { id: RotationQuestion }) {
   const { experience: copy } = useSingularityCopy();
@@ -185,7 +188,7 @@ export function ObserveTab() {
             onClick={() => set({ phenomenon: expanded ? null : id })}
           >
             {/* The space separates the two in the name read aloud. */}
-            {level === 'discovery' && <span className={css.question}>{copy.questions[id]} </span>}
+            {level === 'discovery' && <span className={css.question}><Unbroken text={copy.questions[id]} /> </span>}
             <span className={css.term} data-alone={level !== 'discovery'}>
               {(rotating ? copy.titleRotating[id] : undefined) ?? entry.title[lang]}
             </span>

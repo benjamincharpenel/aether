@@ -9,7 +9,7 @@ Format inspiré de Keep a Changelog, versions sémantiques.
 - **« Voir sans rotation »** : maintenu, un coup d'œil ; touché, la comparaison reste. Touche `Z`, Échap pour revenir. Même masse, même vue, même instant ; aucun réglage n'est modifié.
 - **« Espace entraîné »** : un schéma animé de ce que la rotation emporte, avec le gaz sur demande. Aucune amplification.
 - **Six questions sur la rotation**, chacune avec une expérience d'un geste, et un bouton pour retrouver ses réglages et sa vue.
-- Quatre articles : disque dans le sens du trou noir, disque à contresens, ombre d'un trou noir qui tourne, lumière de retour. Cinq enrichis.
+- Quatre articles : disque dans le sens du trou noir, disque à contresens, ombre d'un trou noir qui tourne, lumière de retour. Quatre enrichis.
 - Cinq sources, dont Gravity Probe B, LARES et LAGEOS, et Cunningham 1976. Un modèle et une formule.
 
 ### Modifié

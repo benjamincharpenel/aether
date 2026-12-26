@@ -16,7 +16,7 @@
 
 | Développé | Testé | Démontré | Approché | Inconnu |
 | --- | --- | --- | --- | --- |
-| Comparaison, schéma, six expériences, quatre articles nouveaux et cinq enrichis | Tout, dans Chromium, à la souris, au doigt et au clavier | La vitesse d'entraînement, contre la métrique écrite à part ; la restauration des réglages | Le schéma : coordonnée r, plan du disque, sans lentille ; la mesure terrestre ne dit rien d'un trou noir | Ce qu'une personne en comprend ; la fluidité sur une vraie carte graphique |
+| Comparaison, schéma, six expériences, quatre articles nouveaux et quatre enrichis | Tout, dans Chromium, à la souris, au doigt et au clavier | La vitesse d'entraînement, contre la métrique écrite à part ; la restauration des réglages | Le schéma : coordonnée r, plan du disque, sans lentille ; la mesure terrestre ne dit rien d'un trou noir | Ce qu'une personne en comprend ; la fluidité sur une vraie carte graphique |
 
 ## 2. Décisions enregistrées
 
@@ -65,6 +65,8 @@ Doigt qui glisse, autre fenêtre, onglet caché, panneau fermé : la version mai
 
 La transition dure un tiers de seconde. Avec les animations réduites, c'est une coupe.
 
+![Avec et sans rotation](../../research/kerr/figures/e-comparaison.jpg)
+
 ## 4. L'espace entraîné
 
 ### 4.1 Deux solutions, une retenue
@@ -95,7 +97,7 @@ La transition dure un tiers de seconde. Avec les animations réduites, c'est une
 
 **Animations réduites** : une image fixe, à un instant annoncé.
 
-![Quatre rotations](../../research/kerr/figures/e-entrainement.jpg)
+![Six rotations](../../research/kerr/figures/e-entrainement.jpg)
 
 ### 4.3 Ce qu'il ne faut pas y lire
 
@@ -131,6 +133,8 @@ G = c = M = 1, plan équatorial, a positif dans le sens du disque. Toutes vienne
 
 **Un même chemin** : ce que l'on voit, puis pourquoi, puis les équations. Aucune formule au niveau Découverte, vérifié par test.
 
+![Trois niveaux](../../research/kerr/figures/e-niveaux.jpg)
+
 ![Six expériences](../../research/kerr/figures/e-questions.jpg)
 
 ## 6. La lumière de retour
@@ -160,6 +164,8 @@ Kerr, ergosphère, orbites stables, région photonique et forme de l'ombre repos
 
 **Ce qu'une mesure terrestre ne prouve pas**, écrit dans l'article : elle porte sur un champ plus d'un milliard de fois plus faible. L'étendre au voisinage d'un trou noir est une extrapolation, et ne valide pas la métrique de Kerr employée ici.
 
+![Open Knowledge](../../research/kerr/figures/e-open-knowledge.jpg)
+
 ## 8. Coût
 
 Application construite, 860 × 560, qualité Basse, **rendu logiciel**. *Ces durées ne disent rien d'une carte graphique.* Moyennes sur six secondes :
@@ -178,7 +184,29 @@ Application construite, 860 × 560, qualité Basse, **rendu logiciel**. *Ces dur
 
 ## 9. Tests
 
-*Suite complète en cours.*
+| Contrôle | Résultat |
+| --- | --- |
+| Tests unitaires | **507 sur 507** ; 487 avant |
+| Scénarios Chromium | *suite finale en cours* |
+| Vues de référence | **48 sur 48 identiques** : 19 de l'ancien moteur, 29 du moteur de Kerr. Aucune n'a été refaite |
+| Types, ESLint, builds ordinaire et privé | Corrects |
+| Vulnérabilités connues | 0, aucune dépendance ajoutée |
+| GitHub Actions, matériel du fondateur | **Non lancés**, comme demandé |
+
+**Nouveaux scénarios**, huit : maintenir, toucher et taper la comparaison, dix fois de suite, aux deux rotations extrêmes ; image rendue identique au grain près, et caméra automatique qui attend ; doigt qui glisse ou que l'on interrompt ; vitesses du schéma lues dans la page et comparées à l'équation, dans les deux sens, à l'arrêt, en pause ; schéma fixe sans animations ; six expériences dans les deux langues et aux trois niveaux, accessibilité comprise, avec restitution complète ; annonces sur huit écrans de 320 à 2 560 pixels, sans rien recouvrir ; moteur de secours.
+
+**Musique** : le scénario qui surveille la lecture passe maintenant aussi par une comparaison maintenue, une gardée, le schéma et une expérience. Aucun arrêt, saut ni rechargement.
+
+**Tests existants modifiés** : seize entrées dans Observer au lieu de onze ; nombre d'équations ; liste des modèles et des fichiers qui lisent la rotation choisie. **Aucun seuil n'a été relâché.**
+
+**Régressions** : aucune trouvée. **Rencontré et corrigé en chemin :**
+
+- Sur téléphone, l'annonce recouvrait le trou noir, puis débordait de sa pastille à 320 pixels en français et à 390 en anglais. Le test ne regardait que son contour ; il regarde maintenant ce qu'elle contient.
+- Une étiquette de la scène passait sous la barre à 320 pixels. *Défaut antérieur à cette phase.*
+- La légende du schéma disait bleu, et les points étaient blancs.
+- Une première vidéo superposait deux animations : l'horloge de tournage ignorait les annulations. L'application, elle, était juste. Les films ont été refaits.
+
+**Vidéos** : rendu logiciel, tournées image par image à la vitesse réelle de l'application. *Elles ne montrent pas la fluidité d'une vraie machine.*
 
 ## 10. Limites
 

@@ -8,6 +8,7 @@
 .disclosure { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--s-3); width: 100%; padding: 15px 16px; border-radius: var(--round-l); text-align: left; transition: background-color var(--quick); }
 .disclosure:hover { background: var(--hover); }
 .question { font: var(--question); color: var(--text); text-wrap: balance; }
+.unbroken { white-space: nowrap; }
 .term { grid-column: 1; font-size: var(--size-small); line-height: 1.4; font-weight: var(--w-label); color: var(--text-dim); }
 .term[data-alone='true'] { font-size: var(--size-lead); font-weight: var(--w-strong); color: var(--text); }
 .disclosure svg { grid-column: 2; grid-row: 1 / span 2; flex: none; width: 18px; height: 18px; color: var(--text-dim); stroke-width: 1.5; transition: transform var(--t-2) var(--ease); }

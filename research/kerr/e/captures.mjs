@@ -71,7 +71,7 @@ await withApp({ width: 1440, height: 900, ...SIZES[what], base: `http://localhos
       await page.waitForTimeout(500);
       await panel.locator('[data-open=true] figure').first().evaluate((e) => e.scrollIntoView({ block: 'start' }));
       await shot(`${l}-diagram`);
-      await panel.locator('[data-open=true] [class*=statement]').first().evaluate((e) => e.scrollIntoView({ block: 'start' }));
+      await panel.locator('[data-open=true] [class*=evidence]').nth(1).evaluate((e) => e.scrollIntoView({ block: 'start' }));
       await shot(`${l}-text`);
     }
   }

@@ -199,7 +199,7 @@ export const BLACK_HOLES = {
     title: ['Trou noir en rotation', 'Rotating black hole'],
     aliases: ['Kerr, métrique de Kerr, spin', 'Kerr, Kerr metric, spin'],
     symbol: 'a',
-    short: ['Un trou noir qui tourne sur lui-même et entraîne l’espace autour de lui. Dans Expérimenter, « Rotation du trou noir » en compare plusieurs.', 'A black hole that spins and drags space around with it. Under Experiment, “Black hole spin” compares several of them.'],
+    short: ['Un trou noir qui tourne sur lui-même et entraîne l’espace autour de lui.', 'A black hole that spins and drags space around with it.'],
     levels: {
       discovery: [
         calculated(['bardeen1972', 'james2015'], 'Trois choses changent d’un coup. Le disque descend beaucoup plus bas, l’[[shiftedShadow|ombre]] glisse sur le côté et s’aplatit, et l’[[frameDragging|espace lui-même]] est emporté.', 'Three things change at once. The disk reaches much lower, the [[shiftedShadow|shadow]] slides sideways and flattens, and [[frameDragging|space itself]] is carried along.', ['model:kerrLight', 'model:kerrOrbits']),
