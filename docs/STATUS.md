@@ -38,9 +38,9 @@ Dernière version validée : **0.2.4 RESONANCE**. **Définitivement validée par
 | Contrôle | Résultat |
 | --- | --- |
 | TypeScript strict, ESLint | Aucune erreur |
-| Tests unitaires | 487 sur 487, dont 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
+| Tests unitaires | 507 sur 507, dont 18 pour la playlist et les morceaux exclus, 29 pour le disque relativiste et 11 pour la version |
 | Build de production | Réussi. 656 ko de JavaScript compressé en tout, dont 190 pour three.js, et des parties chargées à la demande : moteur de Kerr (13 ko), KaTeX, Atlas, Open Knowledge |
-| Scénarios de bout en bout, Chromium | 75 sur 75, dont 7 avec les vrais morceaux |
+| Scénarios de bout en bout, Chromium | 83 sur 83, dont 7 avec les vrais morceaux |
 | Son, mesuré sur le signal qui sort de l'application | Rien avant un geste ; muet en moins de 0,7 s ; boucle sans trou ; pas de saturation, ni pendant les transitions |
 | Production du son | Refaite deux fois : fichiers WAV identiques à l'octet près |
 | Vitesse de la contemplation | Jamais plus de 3 degrés par seconde, de 0,25× à 2×, depuis quatre positions de départ |

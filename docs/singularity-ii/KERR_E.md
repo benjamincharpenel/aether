@@ -187,7 +187,7 @@ Application construite, 860 × 560, qualité Basse, **rendu logiciel**. *Ces dur
 | Contrôle | Résultat |
 | --- | --- |
 | Tests unitaires | **507 sur 507** ; 487 avant |
-| Scénarios Chromium | *suite finale en cours* |
+| Scénarios Chromium | **83 sur 83**, dont 7 avec les vrais morceaux ; 75 avant. Une première suite complète avait donné 80 : deux comptes écrits en dur dans des tests, et la pastille ci-dessous, corrigée. Suite entière rejouée ensuite sur le code livré |
 | Vues de référence | **48 sur 48 identiques** : 19 de l'ancien moteur, 29 du moteur de Kerr. Aucune n'a été refaite |
 | Types, ESLint, builds ordinaire et privé | Corrects |
 | Vulnérabilités connues | 0, aucune dépendance ajoutée |
@@ -197,11 +197,12 @@ Application construite, 860 × 560, qualité Basse, **rendu logiciel**. *Ces dur
 
 **Musique** : le scénario qui surveille la lecture passe maintenant aussi par une comparaison maintenue, une gardée, le schéma et une expérience. Aucun arrêt, saut ni rechargement.
 
-**Tests existants modifiés** : seize entrées dans Observer au lieu de onze ; nombre d'équations ; liste des modèles et des fichiers qui lisent la rotation choisie. **Aucun seuil n'a été relâché.**
+**Tests existants modifiés** : seize entrées dans Observer au lieu de onze ; nombre d'équations, de modèles et de sources non consultées ; liste des modèles et des fichiers qui lisent la rotation choisie. **Aucun seuil n'a été relâché.**
 
 **Régressions** : aucune trouvée. **Rencontré et corrigé en chemin :**
 
 - Sur téléphone, l'annonce recouvrait le trou noir, puis débordait de sa pastille à 320 pixels en français et à 390 en anglais. Le test ne regardait que son contour ; il regarde maintenant ce qu'elle contient.
+- À 320 pixels, elle touchait encore le numéro de version, un peu plus large en « dev.12 ».
 - Une étiquette de la scène passait sous la barre à 320 pixels. *Défaut antérieur à cette phase.*
 - La légende du schéma disait bleu, et les points étaient blancs.
 - Une première vidéo superposait deux animations : l'horloge de tournage ignorait les annulations. L'application, elle, était juste. Les films ont été refaits.
