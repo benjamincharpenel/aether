@@ -1631,7 +1631,7 @@ export const scenarios = {
       await room.getByRole('button', { name: /Modèles et approximations/ }).click();
       const cards = room.locator('[data-view^="model "]');
       const ids = await cards.evaluateAll((list) => list.map((e) => e.dataset.view));
-      assert(ids.length === 16, `${ids.length} models`);
+      assert(ids.length === 17, `${ids.length} models`);
       assert(engine.length === 0, 'the formula engine loads before any formula is shown');
       let equations = 0;
       for (const width of [390, 320]) {
@@ -1651,7 +1651,7 @@ export const scenarios = {
           assert((await page.evaluate(() => document.activeElement?.dataset.view)) === id, `going back from ${id} loses the place`);
         }
       }
-      assert(equations === 68, `${equations} equations seen`);
+      assert(equations === 72, `${equations} equations seen`);
       assert(engine.length > 0, 'the engine was never asked for');
     }),
 
@@ -1700,7 +1700,7 @@ export const scenarios = {
         assert((await room.getByText(t.old).count()) === 0, 'a source is still said to be read by extracts');
         await room.getByRole('button', { name: t.filter }).or(room.getByRole('radio', { name: t.filter })).first().click();
         const listed = room.locator('[data-view^="source"]');
-        assert((await listed.count()) === 5, `${await listed.count()} sources cited without being consulted, instead of 5`);
+        assert((await listed.count()) === 6, `${await listed.count()} sources cited without being consulted, instead of 6`);
         await room.locator('[data-view*="kerr1963"]').click();
         await room.getByText(t.mark, { exact: true }).waitFor();
         await room.getByText(t.never, { exact: true }).waitFor();

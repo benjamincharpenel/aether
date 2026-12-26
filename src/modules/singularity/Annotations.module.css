@@ -35,7 +35,7 @@
 }
 /* The narrowest: the way back says enough by itself. What it leads back from is still read aloud. */
 @media (max-width: 385px) {
-  .notice { padding-left: 3px; }
+  .notice { max-width: calc(100vw - 118px); padding-left: 3px; }
   .notice p:has(+ button) .lent { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .notice:has(.lent) { gap: 0; }
   .notice p:has(+ button):not(:has(.lent)) { padding-left: 11px; }
